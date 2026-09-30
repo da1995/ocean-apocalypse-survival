@@ -14,7 +14,7 @@ namespace Aqua.Tests
         private const string AssetPath = "Assets/InputSystem_Actions.inputactions";
         private static readonly string[] ExpectedActions =
         {
-            "Move", "Aim", "Interact", "PrimaryAction", "Dodge", "Inventory", "Build", "Pause"
+            "Move", "Aim", "Interact", "PrimaryAction", "Dodge", "Inventory", "Build", "Pause", "Weapon"
         };
 
         [Test]
@@ -47,6 +47,8 @@ namespace Aqua.Tests
             Assert.That(paths, Does.Contain("<Mouse>/leftButton"));
             Assert.That(paths, Does.Contain("<Keyboard>/e"));
             Assert.That(paths, Does.Contain("<Keyboard>/escape"));
+            Assert.That(paths, Does.Contain("<Keyboard>/1"));
+            Assert.That(paths, Does.Contain("<Keyboard>/2"));
             Assert.That(paths, Does.Contain("<Gamepad>/leftStick"));
             Assert.That(paths, Does.Contain("<Gamepad>/rightStick"));
             Assert.That(paths, Does.Contain("<Gamepad>/buttonSouth"));

@@ -184,6 +184,7 @@ namespace Aqua.S1
         public float hunger;
         public float thirst;
         public float stamina;
+        public float temperature = 100f;
     }
 
     [Serializable]
@@ -218,7 +219,7 @@ namespace Aqua.S1
     [Serializable]
     public sealed class S1SaveData
     {
-        public int schemaVersion = 100;
+        public int schemaVersion = 200;
         public string buildId;
         public string sceneId = "S1Gameplay";
         public Vector3 position;
@@ -232,6 +233,14 @@ namespace Aqua.S1
         public List<S1InventoryEntry> inventory = new List<S1InventoryEntry>();
         public List<S1FacilityState> facilities = new List<S1FacilityState>();
         public List<S1InventoryEntry> recoveryItems = new List<S1InventoryEntry>();
+        public string weatherPhase = "Clear";
+        public float weatherRemaining;
+        public int weaponSlot = 1;
+        public int ammoCount;
+        public float reloadRemaining;
+        public bool shallowsDiscovered;
+        public bool poiDiscovered;
+        public bool campfireBuilt;
         public S1ProductionState production = new S1ProductionState();
         public S1RecoveryCrateState recoveryCrate = new S1RecoveryCrateState();
         public S1ProgressFlags progressFlags = new S1ProgressFlags();

@@ -18,6 +18,7 @@ namespace Aqua.Input
         private InputAction inventoryAction;
         private InputAction buildAction;
         private InputAction pauseAction;
+        private InputAction weaponAction;
         private bool worldInputEnabled = true;
         private bool applicationFocused = true;
         private bool requireMoveRelease;
@@ -155,6 +156,7 @@ namespace Aqua.Input
             inventoryAction = actionMap.FindAction("Inventory", false);
             buildAction = actionMap.FindAction("Build", false);
             pauseAction = actionMap.FindAction("Pause", false);
+            weaponAction = actionMap.FindAction("Weapon", false);
 
             if (moveAction == null || aimAction == null || interactAction == null || primaryAction == null ||
                 dodgeAction == null || inventoryAction == null || buildAction == null || pauseAction == null)
@@ -203,6 +205,7 @@ namespace Aqua.Input
             inventoryAction = null;
             buildAction = null;
             pauseAction = null;
+            weaponAction = null;
         }
 
         private void OnActionTriggered(InputAction.CallbackContext context)
@@ -241,6 +244,7 @@ namespace Aqua.Input
                 "Inventory" => InputActionId.Inventory,
                 "Build" => InputActionId.Build,
                 "Pause" => InputActionId.Pause,
+                "Weapon" => InputActionId.Weapon,
                 _ => InputActionId.Move
             };
         }
@@ -283,6 +287,7 @@ namespace Aqua.Input
                 InputActionId.Inventory => inventoryAction,
                 InputActionId.Build => buildAction,
                 InputActionId.Pause => pauseAction,
+                InputActionId.Weapon => weaponAction,
                 _ => null
             };
         }

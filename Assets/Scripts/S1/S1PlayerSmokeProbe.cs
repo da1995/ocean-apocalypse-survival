@@ -77,6 +77,17 @@ namespace Aqua.S1
             Debug.Log("S1_SMOKE result=" + (passed ? "PASS" : "FAIL") +
                       " mode=" + (direct ? "direct" : "input") +
                       " scene=" + ActiveScene() + " state=" + S0WorldState.Current + " hud=" + hudOk);
+
+            var soak = 0f;
+            var args = Environment.GetCommandLineArgs();
+            for (var i = 0; i < args.Length - 1; i++)
+                if (string.Equals(args[i], "-aquaSmokeS1Soak", StringComparison.Ordinal))
+                    soak = float.TryParse(args[i + 1], out var parsed) ? parsed : 0f;
+            if (soak > 0f)
+            {
+                Debug.Log("S1_SMOKE soak=" + soak.ToString("0") + "s (perf sampling window)");
+                yield return new WaitForSecondsRealtime(soak);
+            }
             Application.Quit();
         }
 

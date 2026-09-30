@@ -38,7 +38,9 @@
     {"id":"medkit_basic","weight":0.5,"maxStack":5,"source":"danger_point","purpose":"health"},
     {"id":"hook","weight":0.0,"maxStack":1,"source":"start","purpose":"salvage"},
     {"id":"basic_tool","weight":2.0,"maxStack":1,"source":"workbench","purpose":"combat,salvage"},
-    {"id":"enemy_scrap","weight":0.5,"maxStack":10,"source":"enemy","purpose":"tool"}
+    {"id":"enemy_scrap","weight":0.5,"maxStack":10,"source":"enemy","purpose":"tool"},
+    {"id":"ammo","weight":0.1,"maxStack":30,"source":"salvage,workbench,poi","purpose":"pistol"},
+    {"id":"raincoat","weight":1.0,"maxStack":1,"source":"workbench","purpose":"weather"}
   ],
   "recipes": [
     {"id":"purifier_basic","inputs":[{"itemId":"wood","quantity":6},{"itemId":"metal","quantity":2},{"itemId":"plastic","quantity":2}],"outputs":[],"productionSeconds":8.0,"requiredFacility":"raft"},

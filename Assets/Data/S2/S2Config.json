@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "buildId": "S2-LOCAL",
+  "weather": {
+    "firstRainEarliest": 480.0,
+    "warnSeconds": 30.0,
+    "rainDurationMin": 120.0,
+    "rainDurationMax": 300.0,
+    "clearDurationMin": 480.0,
+    "clearDurationMax": 900.0,
+    "rainAttractFactor": 2.0,
+    "respawnSeconds": 90.0
+  },
+  "cold": {
+    "tempMax": 100.0,
+    "rainDrainPerMin": 2.0,
+    "coatDrainPerMin": 1.0,
+    "recoverPerMin": 0.5,
+    "fireRecoverPerMin": 6.0,
+    "fireRadius": 4.0,
+    "coldThreshold": 90.0,
+    "severeThreshold": 70.0,
+    "severeHpPerMin": 1.5
+  },
+  "weapons": {
+    "pistolDamage": 15.0,
+    "pistolRange": 14.0,
+    "fireInterval": 0.5,
+    "magSize": 6,
+    "reloadSeconds": 2.0,
+    "startingAmmo": 6
+  },
+  "dodge": {
+    "staminaCost": 20.0,
+    "duration": 0.25,
+    "speedFactor": 2.6,
+    "cooldown": 2.0,
+    "staminaRegenPerSec": 6.0
+  },
+  "ambusher": {
+    "hp": 30.0,
+    "damage": 15.0,
+    "alertRadius": 8.0,
+    "windupSeconds": 1.0,
+    "pounceSpeed": 5.0,
+    "pounceSeconds": 0.6,
+    "chaseSeconds": 6.0,
+    "chaseSpeed": 2.8,
+    "rainAttractFactor": 2.0,
+    "respawnSeconds": 90.0
+  },
+  "vision": {
+    "dayRadius": 18.0,
+    "nightRadius": 9.0,
+    "rainRadius": 12.0,
+    "fireRadius": 4.0,
+    "maxDarkness": 0.85
+  },
+  "campfire": {
+    "costWood": 4,
+    "localAnchor": { "x": -2.0, "y": 0.3, "z": 3.0 }
+  },
+  "areas": {
+    "shallowsCenter": { "x": 7.0, "z": 5.0 },
+    "shallowsRadius": 7.0,
+    "poiCenter": { "x": 8.0, "z": 8.0 },
+    "poiRadius": 5.0
+  }
+}

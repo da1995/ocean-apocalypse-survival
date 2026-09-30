@@ -103,6 +103,12 @@ namespace Aqua.S1
 
     public sealed class S1GameManager : MonoBehaviour
     {
+        public static Func<bool> PrimaryActionOverride;
+        public static Func<bool> InteractOverride;
+        public static Func<bool> BuildActionOverride;
+        public static Action<S1SaveData> SaveExtender;
+        public static Action<S1SaveData> RestoreNotifier;
+
         [SerializeField] private TextAsset configAsset;
         [SerializeField] private S0PlayerController player;
         [SerializeField] private Camera targetCamera;
@@ -183,6 +189,7 @@ namespace Aqua.S1
                 if (target != null && !target.gameObject.activeSelf) target.gameObject.SetActive(true);
             inventory.TryAdd("hook", 1, out _);
             if (S1Session.TryTake(out var restore)) Restore(restore); else status = "新游戏 · 先打捞 3 次";
+            RestoreNotifier?.Invoke(restore);
             if (hud != null) hud.Configure(this);
             hud?.ConfigurePauseActions(Resume, SaveFromPause, LoadFromPause, ReturnToTitle, QuitGame);
         }
@@ -211,6 +218,7 @@ namespace Aqua.S1
             }
             if (input.WasPressed(InputActionId.PrimaryAction))
             {
+                if (PrimaryActionOverride != null && PrimaryActionOverride()) return;
                 if (enemy != null && !enemy.IsDead)
                 {
                     if (Vector3.Distance(player.Position, enemy.transform.position) <= 2.3f)
@@ -226,11 +234,16 @@ namespace Aqua.S1
                 var interacted = TryStartPurification();
                 if (!interacted && inventory.Count("clean_water") > 0) { Consume("clean_water"); interacted = true; }
                 if (!interacted && HasFacility("workbench_basic") && IsNearBase()) interacted = TryCraftTool();
+                if (!interacted && InteractOverride != null) interacted = InteractOverride();
                 if (!interacted) interacted = TryReturnToRaft();
                 if (!interacted) interacted = TrySalvageNearest();
                 if (!interacted) SetInteractHint();
             }
-            if (input.WasPressed(InputActionId.Build)) TryBuildNextFacility();
+            if (input.WasPressed(InputActionId.Build))
+            {
+                if (BuildActionOverride != null && BuildActionOverride()) return;
+                TryBuildNextFacility();
+            }
             if (input.WasPressed(InputActionId.Inventory)) status = "库存 · " + InventorySummary();
         }
 
@@ -472,7 +485,7 @@ namespace Aqua.S1
                 var dropped = entry.quantity / 2;
                 if (dropped > 0) { inventory.TryRemove(entry.itemId, dropped, out _); recoveryItems.Add(new S1InventoryEntry(entry.itemId, dropped)); }
             }
-            vitals.hp = 60f; vitals.hunger = 50f; vitals.thirst = 50f; vitals.stamina = 100f;
+            vitals.hp = 60f; vitals.hunger = 50f; vitals.thirst = 50f; vitals.stamina = 100f; vitals.temperature = 100f;
             paused = false; Time.timeScale = 1f; S0WorldState.Current = GameStateId.Gameplay; input?.SetWorldInputEnabled(true);
             status = "已死亡 · 返回木筏领取回收物资";
         }
@@ -613,6 +626,7 @@ namespace Aqua.S1
                     firstNightSurvived = firstNightSurvived
                 }
             };
+            SaveExtender?.Invoke(data);
             return saveService.Save(data);
         }
 

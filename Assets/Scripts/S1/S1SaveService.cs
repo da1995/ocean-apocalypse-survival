@@ -28,7 +28,8 @@ namespace Aqua.S1
 
     public sealed class S1SaveService
     {
-        public const int CurrentSchemaVersion = 100;
+        public const int CurrentSchemaVersion = 200;
+        public const int LegacySchemaVersion = 100;
         private readonly string pathOverride;
         public S1SaveService(string path = null) { pathOverride = path; }
         public string DefaultPath => Path.Combine(Application.persistentDataPath, "s1_slot0.json");
@@ -76,7 +77,8 @@ namespace Aqua.S1
 
         public S1SaveResult Validate(S1SaveData data)
         {
-            if (data == null || data.schemaVersion != CurrentSchemaVersion) return new S1SaveResult(false, "S1_SAVE_VERSION_UNSUPPORTED", "save.version");
+            if (data == null || (data.schemaVersion != CurrentSchemaVersion && data.schemaVersion != LegacySchemaVersion))
+                return new S1SaveResult(false, "S1_SAVE_VERSION_UNSUPPORTED", "save.version");
             if (!string.Equals(data.sceneId, "S1Gameplay", StringComparison.Ordinal)) return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.scene");
             if (data.vitals == null || data.inventory == null || data.facilities == null || data.recoveryItems == null ||
                 data.production == null || data.recoveryCrate == null || data.progressFlags == null)

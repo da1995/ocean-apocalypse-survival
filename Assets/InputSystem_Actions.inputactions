@@ -12,7 +12,8 @@
                 { "name": "Dodge", "type": "Button", "id": "5d9febbd-af20-444a-8088-beb344cb0b5b", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
                 { "name": "Inventory", "type": "Button", "id": "1a7ef275-333d-49e8-bd4e-8bd2b0eeb54f", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
                 { "name": "Build", "type": "Button", "id": "1f041d37-a6e4-4544-89c7-7e5ddfab1205", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
-                { "name": "Pause", "type": "Button", "id": "b3a11019-4ac2-4e3d-bf1f-dfe512a6f7bb", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false }
+                { "name": "Pause", "type": "Button", "id": "b3a11019-4ac2-4e3d-bf1f-dfe512a6f7bb", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "Weapon", "type": "Button", "id": "c7e91a24-3f5b-4c68-9d02-8a13e4b6f715", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false }
             ],
             "bindings": [
                 { "name": "", "id": "f7aa4426-d465-4d56-b74d-bf14329b3211", "path": "2DVector", "interactions": "", "processors": "", "groups": "KeyboardMouse", "action": "Move", "isComposite": true, "isPartOfComposite": false },
@@ -41,7 +42,9 @@
                 { "name": "", "id": "8a3a8d57-1db4-4e74-8742-1ec8cb2ebc7d", "path": "<Keyboard>/b", "interactions": "", "processors": "", "groups": "KeyboardMouse", "action": "Build", "isComposite": false, "isPartOfComposite": false },
                 { "name": "", "id": "2bd02588-95a9-481b-b7fa-65770fd6eb34", "path": "<Gamepad>/buttonWest", "interactions": "", "processors": "", "groups": "Gamepad", "action": "Build", "isComposite": false, "isPartOfComposite": false },
                 { "name": "", "id": "4d0747de-8e3f-445e-b68d-5ac6de78538a", "path": "<Keyboard>/escape", "interactions": "", "processors": "", "groups": "KeyboardMouse", "action": "Pause", "isComposite": false, "isPartOfComposite": false },
-                { "name": "", "id": "4f0b189d-c686-4427-8d31-87fd844af84a", "path": "<Gamepad>/start", "interactions": "", "processors": "", "groups": "Gamepad", "action": "Pause", "isComposite": false, "isPartOfComposite": false }
+                { "name": "", "id": "4f0b189d-c686-4427-8d31-87fd844af84a", "path": "<Gamepad>/start", "interactions": "", "processors": "", "groups": "KeyboardMouse", "action": "Pause", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "d41c5f09-6b7a-4e22-8c33-90ab4d7e5a61", "path": "<Keyboard>/1", "interactions": "", "processors": "", "groups": "KeyboardMouse", "action": "Weapon", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "e83a6c17-2d94-4f0b-b5d4-71c9f3a28b52", "path": "<Keyboard>/2", "interactions": "", "processors": "", "groups": "KeyboardMouse", "action": "Weapon", "isComposite": false, "isPartOfComposite": false }
             ]
         }
     ],
