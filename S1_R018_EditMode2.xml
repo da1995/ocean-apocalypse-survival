@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="32" result="Passed" total="32" passed="32" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.2757891">
+  <test-suite type="TestSuite" id="1000" name="Aqua Apocalypse" fullname="Aqua Apocalypse" runstate="Runnable" testcasecount="32" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.275789" total="32" passed="32" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1025" name="Aqua.S0.EditModeTests.dll" fullname="E:/海上末日/Library/ScriptAssemblies/Aqua.S0.EditModeTests.dll" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.192136" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="29040" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1026" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.191699" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1027" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.191420" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="S0DataAndSaveTests" fullname="Aqua.Tests.S0DataAndSaveTests" classname="Aqua.Tests.S0DataAndSaveTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.104879" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1002" name="ConfigDefaultsAreValid" fullname="Aqua.Tests.S0DataAndSaveTests.ConfigDefaultsAreValid" methodname="ConfigDefaultsAreValid" classname="Aqua.Tests.S0DataAndSaveTests" runstate="Runnable" seed="1671442882" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.032547" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="OutOfBoundsPositionIsRejected" fullname="Aqua.Tests.S0DataAndSaveTests.OutOfBoundsPositionIsRejected" methodname="OutOfBoundsPositionIsRejected" classname="Aqua.Tests.S0DataAndSaveTests" runstate="Runnable" seed="333629603" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.008477" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="PositionOutsideConfiguredCharacterSafetyMarginIsRejected" fullname="Aqua.Tests.S0DataAndSaveTests.PositionOutsideConfiguredCharacterSafetyMarginIsRejected" methodname="PositionOutsideConfiguredCharacterSafetyMarginIsRejected" classname="Aqua.Tests.S0DataAndSaveTests" runstate="Runnable" seed="1427617615" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.001321" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="SaveRoundTripPreservesApprovedFields" fullname="Aqua.Tests.S0DataAndSaveTests.SaveRoundTripPreservesApprovedFields" methodname="SaveRoundTripPreservesApprovedFields" classname="Aqua.Tests.S0DataAndSaveTests" runstate="Runnable" seed="372283717" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.041456" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1006" name="S0InputAssetContractTests" fullname="Aqua.Tests.S0InputAssetContractTests" classname="Aqua.Tests.S0InputAssetContractTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.048008" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1008" name="AssetBindingsCoverFrozenKeyboardMouseAndGamepadControlsOnly" fullname="Aqua.Tests.S0InputAssetContractTests.AssetBindingsCoverFrozenKeyboardMouseAndGamepadControlsOnly" methodname="AssetBindingsCoverFrozenKeyboardMouseAndGamepadControlsOnly" classname="Aqua.Tests.S0InputAssetContractTests" runstate="Runnable" seed="297808900" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.008280" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="AssetContainsExactlyTheFrozenS0Actions" fullname="Aqua.Tests.S0InputAssetContractTests.AssetContainsExactlyTheFrozenS0Actions" methodname="AssetContainsExactlyTheFrozenS0Actions" classname="Aqua.Tests.S0InputAssetContractTests" runstate="Runnable" seed="1947837176" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.008219" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="BootAndTestScenesPersistRuntimeAssetReferences" fullname="Aqua.Tests.S0InputAssetContractTests.BootAndTestScenesPersistRuntimeAssetReferences" methodname="BootAndTestScenesPersistRuntimeAssetReferences" classname="Aqua.Tests.S0InputAssetContractTests" runstate="Runnable" seed="215090124" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.028798" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1010" name="S0PerfMathTests" fullname="Aqua.Tests.S0PerfMathTests" classname="Aqua.Tests.S0PerfMathTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.023923" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1011" name="EmptyInputProducesZeroStats" fullname="Aqua.Tests.S0PerfMathTests.EmptyInputProducesZeroStats" methodname="EmptyInputProducesZeroStats" classname="Aqua.Tests.S0PerfMathTests" runstate="Runnable" seed="1585669269" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.003856" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="NonFiniteAndNonPositiveFramesAreIgnored" fullname="Aqua.Tests.S0PerfMathTests.NonFiniteAndNonPositiveFramesAreIgnored" methodname="NonFiniteAndNonPositiveFramesAreIgnored" classname="Aqua.Tests.S0PerfMathTests" runstate="Runnable" seed="1941121627" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.004626" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="SteadySixtyFpsReportsSixtyAverageAndLow" fullname="Aqua.Tests.S0PerfMathTests.SteadySixtyFpsReportsSixtyAverageAndLow" methodname="SteadySixtyFpsReportsSixtyAverageAndLow" classname="Aqua.Tests.S0PerfMathTests" runstate="Runnable" seed="1486958302" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.001934" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="WorstFramesDriveOnePercentLowBelowAverage" fullname="Aqua.Tests.S0PerfMathTests.WorstFramesDriveOnePercentLowBelowAverage" methodname="WorstFramesDriveOnePercentLowBelowAverage" classname="Aqua.Tests.S0PerfMathTests" runstate="Runnable" seed="1739314041" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.004943" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1015" name="S0RuntimeConfigTests" fullname="Aqua.Tests.S0RuntimeConfigTests" classname="Aqua.Tests.S0RuntimeConfigTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.009757" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1020" name="BootstrapAcceptsExplicitConfigAssetInjection" fullname="Aqua.Tests.S0RuntimeConfigTests.BootstrapAcceptsExplicitConfigAssetInjection" methodname="BootstrapAcceptsExplicitConfigAssetInjection" classname="Aqua.Tests.S0RuntimeConfigTests" runstate="Runnable" seed="1692324221" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.002455" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="InvalidNumericValuesAreRejected" fullname="Aqua.Tests.S0RuntimeConfigTests.InvalidNumericValuesAreRejected" methodname="InvalidNumericValuesAreRejected" classname="Aqua.Tests.S0RuntimeConfigTests" runstate="Runnable" seed="1229735897" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.001561" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1017" name="MissingAssetFailsAndClearsPreviouslyLoadedConfig" fullname="Aqua.Tests.S0RuntimeConfigTests.MissingAssetFailsAndClearsPreviouslyLoadedConfig" methodname="MissingAssetFailsAndClearsPreviouslyLoadedConfig" classname="Aqua.Tests.S0RuntimeConfigTests" runstate="Runnable" seed="2146559562" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.001280" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1018" name="MissingFieldIsNotFilledFromDataDefaults" fullname="Aqua.Tests.S0RuntimeConfigTests.MissingFieldIsNotFilledFromDataDefaults" methodname="MissingFieldIsNotFilledFromDataDefaults" classname="Aqua.Tests.S0RuntimeConfigTests" runstate="Runnable" seed="1630671740" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.001585" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="ProjectConfigLoadsAndExposesValidatedValues" fullname="Aqua.Tests.S0RuntimeConfigTests.ProjectConfigLoadsAndExposesValidatedValues" methodname="ProjectConfigLoadsAndExposesValidatedValues" classname="Aqua.Tests.S0RuntimeConfigTests" runstate="Runnable" seed="2087172347" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.001125" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1021" name="S0TitleFlowTests" fullname="Aqua.Tests.S0TitleFlowTests" classname="Aqua.Tests.S0TitleFlowTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.002230" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1024" name="ContinueRequiresSourceWithValidSave" fullname="Aqua.Tests.S0TitleFlowTests.ContinueRequiresSourceWithValidSave" methodname="ContinueRequiresSourceWithValidSave" classname="Aqua.Tests.S0TitleFlowTests" runstate="Runnable" seed="1490412616" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.000407" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="MissingSourceFallsBackToS0TestSceneAndBlocksContinue" fullname="Aqua.Tests.S0TitleFlowTests.MissingSourceFallsBackToS0TestSceneAndBlocksContinue" methodname="MissingSourceFallsBackToS0TestSceneAndBlocksContinue" classname="Aqua.Tests.S0TitleFlowTests" runstate="Runnable" seed="1674789920" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.000311" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1023" name="StageSourceRoutesPrimaryFlowToItsOwnScene" fullname="Aqua.Tests.S0TitleFlowTests.StageSourceRoutesPrimaryFlowToItsOwnScene" methodname="StageSourceRoutesPrimaryFlowToItsOwnScene" classname="Aqua.Tests.S0TitleFlowTests" runstate="Runnable" seed="1867316691" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.000314" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1043" name="Aqua.S1.EditModeTests.dll" fullname="E:/海上末日/Library/ScriptAssemblies/Aqua.S1.EditModeTests.dll" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.073020" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="29040" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1044" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.072806" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1045" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.072614" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1046" name="S1" fullname="Aqua.Tests.S1" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.072376" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1028" name="S1DataAndRuntimeTests" fullname="Aqua.Tests.S1.S1DataAndRuntimeTests" classname="Aqua.Tests.S1.S1DataAndRuntimeTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.053608" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1036" name="BuildWithoutMaterialsShowsReadableFacilityHint" fullname="Aqua.Tests.S1.S1DataAndRuntimeTests.BuildWithoutMaterialsShowsReadableFacilityHint" methodname="BuildWithoutMaterialsShowsReadableFacilityHint" classname="Aqua.Tests.S1.S1DataAndRuntimeTests" runstate="Runnable" seed="2106219981" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.013994" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1032" name="InventoryRejectsOverweightWithoutPartialMutation" fullname="Aqua.Tests.S1.S1DataAndRuntimeTests.InventoryRejectsOverweightWithoutPartialMutation" methodname="InventoryRejectsOverweightWithoutPartialMutation" classname="Aqua.Tests.S1.S1DataAndRuntimeTests" runstate="Runnable" seed="371142980" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.002955" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1031" name="InventoryRejectsPollutedWaterAsUnknownUseButStoresIt" fullname="Aqua.Tests.S1.S1DataAndRuntimeTests.InventoryRejectsPollutedWaterAsUnknownUseButStoresIt" methodname="InventoryRejectsPollutedWaterAsUnknownUseButStoresIt" classname="Aqua.Tests.S1.S1DataAndRuntimeTests" runstate="Runnable" seed="158673413" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.001400" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1037" name="PurificationRequiresBuiltFacility" fullname="Aqua.Tests.S1.S1DataAndRuntimeTests.PurificationRequiresBuiltFacility" methodname="PurificationRequiresBuiltFacility" classname="Aqua.Tests.S1.S1DataAndRuntimeTests" runstate="Runnable" seed="762135399" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.001743" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1029" name="S1ConfigHasClosedResourceAndRecipeData" fullname="Aqua.Tests.S1.S1DataAndRuntimeTests.S1ConfigHasClosedResourceAndRecipeData" methodname="S1ConfigHasClosedResourceAndRecipeData" classname="Aqua.Tests.S1.S1DataAndRuntimeTests" runstate="Runnable" seed="24526331" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.002083" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1030" name="S1ConfigRejectsNonFiniteTuning" fullname="Aqua.Tests.S1.S1DataAndRuntimeTests.S1ConfigRejectsNonFiniteTuning" methodname="S1ConfigRejectsNonFiniteTuning" classname="Aqua.Tests.S1.S1DataAndRuntimeTests" runstate="Runnable" seed="534429311" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.001597" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1034" name="S1SaveRejectsCorruptEnvelopeAndUnknownScene" fullname="Aqua.Tests.S1.S1DataAndRuntimeTests.S1SaveRejectsCorruptEnvelopeAndUnknownScene" methodname="S1SaveRejectsCorruptEnvelopeAndUnknownScene" classname="Aqua.Tests.S1.S1DataAndRuntimeTests" runstate="Runnable" seed="1569674115" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.014461" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1033" name="S1SaveRoundTripKeepsS1StateAndRejectsWrongSchema" fullname="Aqua.Tests.S1.S1DataAndRuntimeTests.S1SaveRoundTripKeepsS1StateAndRejectsWrongSchema" methodname="S1SaveRoundTripKeepsS1StateAndRejectsWrongSchema" classname="Aqua.Tests.S1.S1DataAndRuntimeTests" runstate="Runnable" seed="297107770" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.011343" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1035" name="SurvivalDrainAndNightClockUseConfiguredSeconds" fullname="Aqua.Tests.S1.S1DataAndRuntimeTests.SurvivalDrainAndNightClockUseConfiguredSeconds" methodname="SurvivalDrainAndNightClockUseConfiguredSeconds" classname="Aqua.Tests.S1.S1DataAndRuntimeTests" runstate="Runnable" seed="1962515045" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.001750" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1038" name="S1PlayerIntegrationContractTests" fullname="Aqua.Tests.S1.S1PlayerIntegrationContractTests" classname="Aqua.Tests.S1.S1PlayerIntegrationContractTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.018288" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1041" name="BootstrapRoutesS1GameplayToGameplayStateInsteadOfError" fullname="Aqua.Tests.S1.S1PlayerIntegrationContractTests.BootstrapRoutesS1GameplayToGameplayStateInsteadOfError" methodname="BootstrapRoutesS1GameplayToGameplayStateInsteadOfError" classname="Aqua.Tests.S1.S1PlayerIntegrationContractTests" runstate="Runnable" seed="734466541" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.000623" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1039" name="PlayerBuildStartsAtBootAndIncludesS0TitleAndS1" fullname="Aqua.Tests.S1.S1PlayerIntegrationContractTests.PlayerBuildStartsAtBootAndIncludesS0TitleAndS1" methodname="PlayerBuildStartsAtBootAndIncludesS0TitleAndS1" classname="Aqua.Tests.S1.S1PlayerIntegrationContractTests" runstate="Runnable" seed="317383664" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.001325" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1040" name="S1SceneBindsSharedInputAssetAndUsesOrthographicIsoCamera" fullname="Aqua.Tests.S1.S1PlayerIntegrationContractTests.S1SceneBindsSharedInputAssetAndUsesOrthographicIsoCamera" methodname="S1SceneBindsSharedInputAssetAndUsesOrthographicIsoCamera" classname="Aqua.Tests.S1.S1PlayerIntegrationContractTests" runstate="Runnable" seed="1817951037" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.011516" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1042" name="TitleSceneCarriesSingleStageGameSourceRoutingToS1" fullname="Aqua.Tests.S1.S1PlayerIntegrationContractTests.TitleSceneCarriesSingleStageGameSourceRoutingToS1" methodname="TitleSceneCarriesSingleStageGameSourceRoutingToS1" classname="Aqua.Tests.S1.S1PlayerIntegrationContractTests" runstate="Runnable" seed="940127108" result="Passed" start-time="2026-09-29 15:51:14Z" end-time="2026-09-29 15:51:14Z" duration="0.003165" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/xu/AppData/LocalLow/Aqua Apocalypse Studio/Aqua Apocalypse\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

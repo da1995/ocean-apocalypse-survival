@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="6" result="Failed(Child)" total="6" passed="5" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-09-29 15:11:14Z" end-time="2026-09-29 15:11:22Z" duration="7.84052">
+  <test-suite type="TestSuite" id="1020" name="Aqua Apocalypse" fullname="Aqua Apocalypse" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-09-29 15:11:14Z" end-time="2026-09-29 15:11:22Z" duration="7.840520" total="6" passed="5" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1006" name="Aqua.S0.PlayModeTests.dll" fullname="E:/海上末日/Library/ScriptAssemblies/Aqua.S0.PlayModeTests.dll" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-09-29 15:11:14Z" end-time="2026-09-29 15:11:16Z" duration="2.126426" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="4300" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1007" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-09-29 15:11:14Z" end-time="2026-09-29 15:11:16Z" duration="2.125766" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1008" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-09-29 15:11:14Z" end-time="2026-09-29 15:11:16Z" duration="2.125437" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="S0RuntimeIntegrationTests" fullname="Aqua.Tests.S0RuntimeIntegrationTests" classname="Aqua.Tests.S0RuntimeIntegrationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-09-29 15:11:14Z" end-time="2026-09-29 15:11:16Z" duration="2.122565" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1005" name="BootTitleStartKeyboardPauseAndSaveRestoreUseIsolatedData" fullname="Aqua.Tests.S0RuntimeIntegrationTests.BootTitleStartKeyboardPauseAndSaveRestoreUseIsolatedData" methodname="BootTitleStartKeyboardPauseAndSaveRestoreUseIsolatedData" classname="Aqua.Tests.S0RuntimeIntegrationTests" runstate="Runnable" seed="185450104" result="Passed" start-time="2026-09-29 15:11:14Z" end-time="2026-09-29 15:11:16Z" duration="1.738122" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[AudioListener component deleted: Component belongs to a disabled built-in package.
+AudioListener component deleted: Component belongs to a disabled built-in package.
+]]></output>
+            </test-case>
+            <test-case id="1002" name="InputServiceAcceptsActionAssetAssignedAfterAwake" fullname="Aqua.Tests.S0RuntimeIntegrationTests.InputServiceAcceptsActionAssetAssignedAfterAwake" methodname="InputServiceAcceptsActionAssetAssignedAfterAwake" classname="Aqua.Tests.S0RuntimeIntegrationTests" runstate="Runnable" seed="2087706339" result="Passed" start-time="2026-09-29 15:11:16Z" end-time="2026-09-29 15:11:16Z" duration="0.099073" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="RestoredPlayerPositionRespectsConfiguredSafetyMargin" fullname="Aqua.Tests.S0RuntimeIntegrationTests.RestoredPlayerPositionRespectsConfiguredSafetyMargin" methodname="RestoredPlayerPositionRespectsConfiguredSafetyMargin" classname="Aqua.Tests.S0RuntimeIntegrationTests" runstate="Runnable" seed="689022702" result="Passed" start-time="2026-09-29 15:11:16Z" end-time="2026-09-29 15:11:16Z" duration="0.066505" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="VirtualGamepadDrivesMoveAndDeviceDetection" fullname="Aqua.Tests.S0RuntimeIntegrationTests.VirtualGamepadDrivesMoveAndDeviceDetection" methodname="VirtualGamepadDrivesMoveAndDeviceDetection" classname="Aqua.Tests.S0RuntimeIntegrationTests" runstate="Runnable" seed="1881103590" result="Passed" start-time="2026-09-29 15:11:16Z" end-time="2026-09-29 15:11:16Z" duration="0.195376" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1013" name="Aqua.S1.PlayModeTests.dll" fullname="E:/海上末日/Library/ScriptAssemblies/Aqua.S1.PlayModeTests.dll" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-09-29 15:11:16Z" end-time="2026-09-29 15:11:22Z" duration="5.701794" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="4300" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1014" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-09-29 15:11:16Z" end-time="2026-09-29 15:11:22Z" duration="5.687746" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1015" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-09-29 15:11:16Z" end-time="2026-09-29 15:11:22Z" duration="5.671050" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1016" name="S1" fullname="Aqua.Tests.S1" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-09-29 15:11:16Z" end-time="2026-09-29 15:11:22Z" duration="5.654433" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1009" name="S1GoldenPathTests" fullname="Aqua.Tests.S1.S1GoldenPathTests" classname="Aqua.Tests.S1.S1GoldenPathTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-09-29 15:11:16Z" end-time="2026-09-29 15:11:16Z" duration="0.367100" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1010" name="SalvagePurifyCraftFightNightAndSaveRoundTrip" fullname="Aqua.Tests.S1.S1GoldenPathTests.SalvagePurifyCraftFightNightAndSaveRoundTrip" methodname="SalvagePurifyCraftFightNightAndSaveRoundTrip" classname="Aqua.Tests.S1.S1GoldenPathTests" runstate="Runnable" seed="394438076" result="Passed" start-time="2026-09-29 15:11:16Z" end-time="2026-09-29 15:11:16Z" duration="0.350332" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AudioListener component deleted: Component belongs to a disabled built-in package.
+S1_CRAFT_REJECT materials recipe=wood:1,metal:1,fiber:1 inv=canned_food×1,clean_water×1,fiber×1,hook×1,plastic×2,wood×5
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1011" name="S1TitleFlowPlayModeTests" fullname="Aqua.Tests.S1.S1TitleFlowPlayModeTests" classname="Aqua.Tests.S1.S1TitleFlowPlayModeTests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-09-29 15:11:16Z" end-time="2026-09-29 15:11:22Z" duration="5.270148" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1012" name="TitlePrimaryStartLoadsS1GameplayThroughRealInput" fullname="Aqua.Tests.S1.S1TitleFlowPlayModeTests.TitlePrimaryStartLoadsS1GameplayThroughRealInput" methodname="TitlePrimaryStartLoadsS1GameplayThroughRealInput" classname="Aqua.Tests.S1.S1TitleFlowPlayModeTests" runstate="Runnable" seed="1923170869" result="Failed" start-time="2026-09-29 15:11:16Z" end-time="2026-09-29 15:11:22Z" duration="5.248472" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Boot did not reach Title.
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.S1.S1TitleFlowPlayModeTests+<TitlePrimaryStartLoadsS1GameplayThroughRealInput>d__0.MoveNext () [0x000b6] in E:\海上末日\Assets\Tests\PlayMode\S1\S1TitleFlowPlayModeTests.cs:27
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@082c24152fd4\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[Saving results to: C:/Users/xu/AppData/LocalLow/Aqua Apocalypse Studio/Aqua Apocalypse\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

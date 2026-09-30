@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-09-28 19:12:35Z" end-time="2026-09-28 19:12:35Z" duration="0.3376776">
+  <test-suite type="TestSuite" id="1018" name="Aqua Apocalypse" fullname="Aqua Apocalypse" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-09-28 19:12:35Z" end-time="2026-09-28 19:12:35Z" duration="0.337678" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1011" name="Aqua.S1.PlayModeTests.dll" fullname="E:/海上末日/Library/ScriptAssemblies/Aqua.S1.PlayModeTests.dll" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-09-28 19:12:35Z" end-time="2026-09-28 19:12:35Z" duration="0.326189" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="18052" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1012" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-09-28 19:12:35Z" end-time="2026-09-28 19:12:35Z" duration="0.325500" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1013" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-09-28 19:12:35Z" end-time="2026-09-28 19:12:35Z" duration="0.325046" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1014" name="S1" fullname="Aqua.Tests.S1" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-09-28 19:12:35Z" end-time="2026-09-28 19:12:35Z" duration="0.324622" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1009" name="S1GoldenPathTests" fullname="Aqua.Tests.S1.S1GoldenPathTests" classname="Aqua.Tests.S1.S1GoldenPathTests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-09-28 19:12:35Z" end-time="2026-09-28 19:12:35Z" duration="0.323173" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1010" name="SalvagePurifyCraftFightNightAndSaveRoundTrip" fullname="Aqua.Tests.S1.S1GoldenPathTests.SalvagePurifyCraftFightNightAndSaveRoundTrip" methodname="SalvagePurifyCraftFightNightAndSaveRoundTrip" classname="Aqua.Tests.S1.S1GoldenPathTests" runstate="Runnable" seed="2138606726" result="Failed" start-time="2026-09-28 19:12:35Z" end-time="2026-09-28 19:12:35Z" duration="0.309649" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.S1.S1GoldenPathTests+<SalvagePurifyCraftFightNightAndSaveRoundTrip>d__1.MoveNext () [0x00138] in E:\海上末日\Assets\Tests\PlayMode\S1\S1GoldenPathTests.cs:42
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@082c24152fd4\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[AudioListener component deleted: Component belongs to a disabled built-in package.
+S1_TARGET_SCAN pos=(-4.00, 0.15, 2.00) all=S1_Salvage_01|True|False|(1.00, 0.35, 4.00)|5.39;S1_Salvage_04|True|False|(10.00, 0.35, 4.00)|14.14;S1_Salvage_05|True|False|(11.00, 0.35, 9.00)|16.55 candidates=S1_Salvage_01
+S1_GRANT inv=hook×1,metal×2,plastic×2,polluted_water×1,wood×8
+S1_SALVAGE success id=S1_Salvage_01 count=1 inv=hook×1,metal×2,plastic×2,polluted_water×1,wood×8
+S1_TARGET_SCAN pos=(4.00, 0.15, 5.00) all=S1_Salvage_01|True|True|(1.00, 0.35, 4.00)|3.17;S1_Salvage_04|True|False|(10.00, 0.35, 4.00)|6.09;S1_Salvage_05|True|False|(11.00, 0.35, 9.00)|8.06 candidates=S1_Salvage_04,S1_Salvage_05
+S1_GRANT inv=hook×1,metal×2,plastic×2,polluted_water×1,wood×14
+S1_SALVAGE success id=S1_Salvage_04 count=2 inv=hook×1,metal×2,plastic×2,polluted_water×1,wood×14
+S1_TARGET_SCAN pos=(7.00, 0.15, 5.00) all=S1_Salvage_01|True|True|(1.00, 0.35, 4.00)|6.09;S1_Salvage_04|True|True|(10.00, 0.35, 4.00)|3.17;S1_Salvage_05|True|False|(11.00, 0.35, 9.00)|5.66 candidates=S1_Salvage_05
+S1_SALVAGE rejected id=S1_Salvage_05 weight=19/20
+Saving results to: C:/Users/xu/AppData/LocalLow/Aqua Apocalypse Studio/Aqua Apocalypse\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

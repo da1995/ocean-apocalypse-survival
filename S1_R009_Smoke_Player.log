@@ -1,0 +1,52 @@
+Mono path[0] = 'E:/海上末日/Builds/S1_FixedFinal3/AquaApocalypseS1_FixedFinal3_Data/Managed'
+Mono config path = 'E:/海上末日/Builds/S1_FixedFinal3/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.84f1 (78ab6fc243d5)
+[Subsystems] Discovering subsystems at path E:/海上末日/Builds/S1_FixedFinal3/AquaApocalypseS1_FixedFinal3_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.0]
+    Renderer: NVIDIA GeForce GTS 450 (ID=0x1245)
+    Vendor:   NVIDIA
+    VRAM:     969 MB
+    Driver:   23.21.13.9135
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.210 seconds
+- Finished resetting the current domain, in  0.004 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 0.744300 ms
+RenderGraph is now enabled.
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.025900 ms
+S1_SMOKE step=title ok=True scene=Title state=Title focus=True state=Title
+S1_SMOKE step=input_ready ok=True focus=True state=Title
+Unloading 5 unused Assets to reduce memory usage. Loaded Objects now: 1582.
+Total: 3.662800 ms (FindLiveObjects: 0.137800 ms CreateObjectMapping: 0.051800 ms MarkObjects: 3.450900 ms  DeleteObjects: 0.022200 ms)
+
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.770700 ms
+S1_SMOKE step=enter_s1 ok=True scene=S1Gameplay state=Gameplay focus=True state=Gameplay
+S1_SMOKE step=state ok=True scene=S1Gameplay state=Gameplay state=Gameplay
+Unloading 1 unused Assets to reduce memory usage. Loaded Objects now: 1727.
+Total: 8.131100 ms (FindLiveObjects: 0.198800 ms CreateObjectMapping: 0.046800 ms MarkObjects: 7.869800 ms  DeleteObjects: 0.015200 ms)
+
+S1_SMOKE step=hud ok=True status=S1_LOAD OK · 白天 state=Gameplay
+S1_SMOKE step=wasd ok=True moved=2.99 state=Gameplay
+S1_SMOKE step=pause_enter ok=True scene=S1Gameplay state=PauseMenu focus=True state=PauseMenu
+S1_SMOKE step=pause_resume ok=True scene=S1Gameplay state=Gameplay focus=True state=Gameplay
+S1_SMOKE result=PASS scene=S1Gameplay state=Gameplay hud=True
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

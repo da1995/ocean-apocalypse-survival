@@ -1,0 +1,46 @@
+Mono path[0] = 'E:/海上末日/Builds/S0_010_Perf/AquaApocalypse_Data/Managed'
+Mono config path = 'E:/海上末日/Builds/S0_010_Perf/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.84f1 (78ab6fc243d5)
+[Subsystems] Discovering subsystems at path E:/海上末日/Builds/S0_010_Perf/AquaApocalypse_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.0]
+    Renderer: NVIDIA GeForce GTS 450 (ID=0x1245)
+    Vendor:   NVIDIA
+    VRAM:     969 MB
+    Driver:   23.21.13.9135
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.212 seconds
+- Finished resetting the current domain, in  0.004 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 1.340600 ms
+S0_PERF sampler active -> E:\海上末日\S0_010_PerfSample.csv interval=10 quitAfter=660 autoStart=True
+RenderGraph is now enabled.
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.041800 ms
+Unloading 5 unused Assets to reduce memory usage. Loaded Objects now: 1566.
+Total: 4.076400 ms (FindLiveObjects: 0.113600 ms CreateObjectMapping: 0.041200 ms MarkObjects: 3.901700 ms  DeleteObjects: 0.019700 ms)
+
+S0_PERF autoStart -> TestScene
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.673200 ms
+Unloading 1 unused Assets to reduce memory usage. Loaded Objects now: 1660.
+Total: 4.073500 ms (FindLiveObjects: 0.116700 ms CreateObjectMapping: 0.042200 ms MarkObjects: 3.906200 ms  DeleteObjects: 0.008100 ms)
+
+S0_PERF quitAfter reached at 660.0s
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

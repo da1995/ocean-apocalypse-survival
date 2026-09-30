@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Failed(Child)" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-09-28 00:03:59Z" end-time="2026-09-28 00:04:00Z" duration="0.6859076">
+  <test-suite type="TestSuite" id="1011" name="Aqua Apocalypse" fullname="Aqua Apocalypse" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-09-28 00:03:59Z" end-time="2026-09-28 00:04:00Z" duration="0.685908" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1005" name="Aqua.S0.PlayModeTests.dll" fullname="E:/海上末日/Library/ScriptAssemblies/Aqua.S0.PlayModeTests.dll" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-09-28 00:03:59Z" end-time="2026-09-28 00:04:00Z" duration="0.673775" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="34412" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1006" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-09-28 00:03:59Z" end-time="2026-09-28 00:04:00Z" duration="0.673051" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1007" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-09-28 00:03:59Z" end-time="2026-09-28 00:04:00Z" duration="0.672697" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1001" name="S0RuntimeIntegrationTests" fullname="Aqua.Tests.S0RuntimeIntegrationTests" classname="Aqua.Tests.S0RuntimeIntegrationTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-09-28 00:03:59Z" end-time="2026-09-28 00:04:00Z" duration="0.671263" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1004" name="BootTitleStartAndKeyboardMovementCompleteWithoutWritingSave" fullname="Aqua.Tests.S0RuntimeIntegrationTests.BootTitleStartAndKeyboardMovementCompleteWithoutWritingSave" methodname="BootTitleStartAndKeyboardMovementCompleteWithoutWritingSave" classname="Aqua.Tests.S0RuntimeIntegrationTests" runstate="Runnable" seed="554299395" result="Failed" start-time="2026-09-28 00:03:59Z" end-time="2026-09-28 00:04:00Z" duration="0.626561" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Keyboard device is unavailable in the PlayMode test runner.
+  Expected: not null
+  But was:  null
+]]></message>
+                <stack-trace><![CDATA[at Aqua.Tests.S0RuntimeIntegrationTests+<BootTitleStartAndKeyboardMovementCompleteWithoutWritingSave>d__3.MoveNext () [0x00120] in E:\海上末日\Assets\Tests\PlayMode\S0RuntimeIntegrationTests.cs:89
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@082c24152fd4\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1002" name="InputServiceAcceptsActionAssetAssignedAfterAwake" fullname="Aqua.Tests.S0RuntimeIntegrationTests.InputServiceAcceptsActionAssetAssignedAfterAwake" methodname="InputServiceAcceptsActionAssetAssignedAfterAwake" classname="Aqua.Tests.S0RuntimeIntegrationTests" runstate="Runnable" seed="1061789922" result="Failed" start-time="2026-09-28 00:04:00Z" end-time="2026-09-28 00:04:00Z" duration="0.020082" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[Expected log did not appear: [Error] S0 input disabled: InputSystem_Actions asset is not assigned.]]></message>
+              </failure>
+            </test-case>
+            <test-case id="1003" name="RestoredPlayerPositionRespectsConfiguredSafetyMargin" fullname="Aqua.Tests.S0RuntimeIntegrationTests.RestoredPlayerPositionRespectsConfiguredSafetyMargin" methodname="RestoredPlayerPositionRespectsConfiguredSafetyMargin" classname="Aqua.Tests.S0RuntimeIntegrationTests" runstate="Runnable" seed="1880893775" result="Passed" start-time="2026-09-28 00:04:00Z" end-time="2026-09-28 00:04:00Z" duration="0.008992" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/xu/AppData/LocalLow/Aqua Apocalypse Studio/Aqua Apocalypse\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
