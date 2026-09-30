@@ -83,3 +83,12 @@
 - 物理手柄实体设备实测：无硬件，沿用 S0 延期项。
 - 个别 1% low 抖动桶：纳入 Profiler 深观测。
 - 目标中端 PC（非 GTS 450）重采：正式内容量产后执行；在当前阻塞修复前不参与阶段放行。
+
+## 2.4 第五轮回归（打捞节奏，S1-R023）
+
+| 门 | 命令/证据 | 结果 |
+|---|---|---|
+| Unity 编译 | `S1_R023_Build.log` | `Succeeded errors=0`；输出 `Builds/S1_SalvageRhythm/AquaApocalypseS1_SalvageRhythm.exe` |
+| EditMode 全量 | `S1_R023_EditMode.xml` | 32/32 通过 |
+| PlayMode 全量 | `S1_R023_PlayMode.xml` | 6/6 通过；黄金路径新增吟唱期重复按键拒绝、3 秒推进到账、15 秒刷新重可用断言 |
+| 真机按键冒烟 | `S1_R023_Smoke_Player.log` | `result=PASS mode=input`：Enter→S1Gameplay、WASD 2.98、Esc 暂停菜单开/关 |

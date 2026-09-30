@@ -132,6 +132,11 @@ namespace Aqua.S1
         private string status = "S1 初始化";
         private S0InputService input;
         private S1Enemy enemy;
+        private S1SalvageTarget channelTarget;
+        private float salvageChannelRemaining = -1f;
+
+        public float SalvageChannelRemaining => salvageChannelRemaining;
+        public string ChannelTargetId => channelTarget != null ? channelTarget.TargetId : string.Empty;
 
         public S0PlayerController Player => player;
         public S1Inventory Inventory => inventory;
@@ -192,6 +197,7 @@ namespace Aqua.S1
             gameSeconds += dt;
             TickVitals(dt);
             TickProduction(dt);
+            TickSalvageChannel(dt);
             HandleActions();
             HandleNightTransition();
         }
@@ -230,21 +236,67 @@ namespace Aqua.S1
 
         public bool TrySalvageNearest()
         {
+            if (salvageChannelRemaining >= 0f)
+            {
+                status = "打捞进行中 · " + ChannelTargetId + "（重复按键无效）";
+                return false;
+            }
             var allTargets = FindSalvageTargets();
             var targets = allTargets
-                .Where(x => x.isActiveAndEnabled && !x.Claimed && Vector3.Distance(player.Position, x.transform.position) <= S1ConfigRuntime.Current.salvageRange)
+                .Where(x => x.IsAvailable && Vector3.Distance(player.Position, x.transform.position) <= S1ConfigRuntime.Current.salvageRange)
                 .OrderBy(x => Vector3.Distance(player.Position, x.transform.position)).ToArray();
             if (targets.Length == 0)
             {
                 status = allTargets.Length == 0 ? "S1_TARGETS_MISSING" : "S1_TARGET_OUT_OF_RANGE";
-                Debug.LogError("S1_SALVAGE_REJECTED status=" + status + " pos=" + player.Position + " all=" + string.Join(",", allTargets.Select(x => x.TargetId + ":" + x.isActiveAndEnabled + ":" + x.Claimed + ":" + Vector3.Distance(player.Position, x.transform.position).ToString("0.0"))));
+                Debug.LogError("S1_SALVAGE_REJECTED status=" + status + " pos=" + player.Position + " all=" + string.Join(",", allTargets.Select(x => x.TargetId + ":" + x.IsAvailable + ":" + Vector3.Distance(player.Position, x.transform.position).ToString("0.0"))));
                 return false;
             }
-            if (!targets[0].TryClaim(this)) { status = "S1_INVENTORY_FULL"; Debug.Log("S1_SALVAGE rejected id=" + targets[0].TargetId + " weight=" + inventory.CurrentWeight + "/" + inventory.Capacity); return false; }
-            salvageCount++;
-            status = "打捞成功 · " + salvageCount + "/3 · " + InventorySummary();
-            if (salvageCount >= 3 && !enemySpawned) SpawnEnemy();
+            var target = targets[0];
+            if (!target.TryBeginClaim(this)) { status = "S1_TARGET_BUSY"; return false; }
+            channelTarget = target;
+            salvageChannelRemaining = S1ConfigRuntime.Current.salvageDuration;
+            status = "打捞中 · " + target.TargetId + "（剩余 " + Mathf.CeilToInt(salvageChannelRemaining) + " 秒）";
             return true;
+        }
+
+        private void TickSalvageChannel(float seconds)
+        {
+            if (salvageChannelRemaining < 0f) return;
+            if (dead) { CancelSalvageChannel("打捞中断 · 已死亡"); return; }
+            if (channelTarget == null || !channelTarget.isActiveAndEnabled ||
+                Vector3.Distance(player.Position, channelTarget.transform.position) > S1ConfigRuntime.Current.salvageRange)
+            {
+                CancelSalvageChannel("打捞中断 · 目标超出射程");
+                return;
+            }
+            salvageChannelRemaining -= seconds;
+            if (salvageChannelRemaining > 0f)
+            {
+                status = "打捞中 · " + channelTarget.TargetId + "（剩余 " + Mathf.CeilToInt(salvageChannelRemaining) + " 秒）";
+                return;
+            }
+            var target = channelTarget;
+            channelTarget = null;
+            salvageChannelRemaining = -1f;
+            if (target.CompleteClaim(this))
+            {
+                salvageCount++;
+                status = "打捞成功 · " + salvageCount + "/3 · " + InventorySummary();
+                if (salvageCount >= 3 && !enemySpawned) SpawnEnemy();
+            }
+            else
+            {
+                status = "S1_INVENTORY_FULL";
+                Debug.Log("S1_SALVAGE rejected id=" + target.TargetId + " weight=" + inventory.CurrentWeight + "/" + inventory.Capacity);
+            }
+        }
+
+        private void CancelSalvageChannel(string reason)
+        {
+            if (channelTarget != null) channelTarget.CancelClaim();
+            channelTarget = null;
+            salvageChannelRemaining = -1f;
+            status = reason;
         }
 
         public bool TryGrantSalvage(IEnumerable<S1Amount> amounts)
@@ -346,7 +398,7 @@ namespace Aqua.S1
         public void AdvanceGameTimeForTest(float seconds)
         {
             if (seconds <= 0f || paused) return;
-            gameSeconds += seconds; TickVitals(seconds); TickProduction(seconds); HandleNightTransition();
+            gameSeconds += seconds; TickVitals(seconds); TickProduction(seconds); TickSalvageChannel(seconds); HandleNightTransition();
         }
 
         public void SpawnEnemyForTest() { SpawnEnemy(); }
@@ -412,7 +464,7 @@ namespace Aqua.S1
 
         private void Die()
         {
-            dead = true; S0WorldState.Current = GameStateId.PauseMenu; input?.SetWorldInputEnabled(false);
+            dead = true; CancelSalvageChannel("打捞中断 · 已死亡"); S0WorldState.Current = GameStateId.PauseMenu; input?.SetWorldInputEnabled(false);
             recoveryItems.Clear();
             foreach (var entry in inventory.ToEntries())
             {
@@ -439,6 +491,11 @@ namespace Aqua.S1
 
         private void SetInteractHint()
         {
+            if (salvageChannelRemaining >= 0f && channelTarget != null)
+            {
+                status = "打捞中 · " + channelTarget.TargetId + "（剩余 " + Mathf.CeilToInt(salvageChannelRemaining) + " 秒）";
+                return;
+            }
             if (inventory.Count("polluted_water") > 0 && !HasFacility("purifier_basic"))
             {
                 status = "有污染水 · 先按 B 建造净水器（" + RecipeText(Recipe("purifier_basic")) + "）";

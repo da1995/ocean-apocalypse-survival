@@ -37,13 +37,18 @@ namespace Aqua.Tests.S1
             var player = manager.Player;
             Assert.That(player, Is.Not.Null);
             Assert.That(manager.TrySalvageNearest(), Is.True);
+            Assert.That(manager.TrySalvageNearest(), Is.False, "3 秒吟唱期间重复按键必须无效");
+            manager.AdvanceGameTimeForTest(3f);
+            Assert.That(manager.SalvageChannelRemaining, Is.LessThan(0f), "3 秒吟唱完成后必须回到空闲");
             Assert.That(manager.Inventory.Count("polluted_water"), Is.EqualTo(1));
             Assert.That(manager.TryUseItem("polluted_water").Code, Is.EqualTo("S1_POLLUTED_WATER_UNSAFE"));
             Assert.That(manager.Inventory.Count("polluted_water"), Is.EqualTo(1));
             player.SetSpawnState(new Vector3(4f, 0.15f, 5f), Vector3.forward);
             Assert.That(manager.TrySalvageNearest(), Is.True);
+            manager.AdvanceGameTimeForTest(3f);
             player.SetSpawnState(new Vector3(7f, 0.15f, 5f), Vector3.forward);
             Assert.That(manager.TrySalvageNearest(), Is.True);
+            manager.AdvanceGameTimeForTest(3f);
             Assert.That(manager.SalvageCount, Is.EqualTo(3));
             Assert.That(manager.TryBuildNextFacility(), Is.True);
             Assert.That(manager.HasFacility("purifier_basic"), Is.True);
@@ -53,8 +58,10 @@ namespace Aqua.Tests.S1
             Assert.That(manager.TryStartPurification(), Is.False);
             player.SetSpawnState(new Vector3(10f, 0.15f, 4f), Vector3.forward);
             Assert.That(manager.TrySalvageNearest(), Is.True);
+            manager.AdvanceGameTimeForTest(3f);
             player.SetSpawnState(new Vector3(11f, 0.15f, 9f), Vector3.forward);
             Assert.That(manager.TrySalvageNearest(), Is.True);
+            manager.AdvanceGameTimeForTest(3f);
             Assert.That(manager.TryBuildNextFacility(), Is.True);
             var woodBeforeFailedCraft = manager.Inventory.Count("wood");
             Assert.That(manager.Inventory.TryRemove("metal", manager.Inventory.Count("metal"), out _), Is.True);
@@ -87,6 +94,12 @@ namespace Aqua.Tests.S1
             Assert.That(manager.IsDead, Is.True);
             Assert.That(manager.TryClaimRecoveryForTest(), Is.True);
             Assert.That(manager.TryClaimRecoveryForTest(), Is.False);
+            var firstTarget = GameObject.Find("S1_Salvage_01")?.GetComponent<S1SalvageTarget>();
+            Assert.That(firstTarget, Is.Not.Null);
+            Assert.That(firstTarget.Claimed, Is.True, "首次打捞完成后目标应进入 15 秒刷新冷却");
+            firstTarget.TickRefresh(16f);
+            Assert.That(firstTarget.Claimed, Is.False, "刷新冷却结束后漂浮物应重新可用");
+            Assert.That(firstTarget.IsAvailable, Is.True);
             yield return null;
         }
     }
