@@ -495,7 +495,6 @@ namespace Aqua.S1
 
         private void Aim(Vector3 world)
         {
-            world.y = 0f;
             var screen = Camera.main.WorldToScreenPoint(world);
             pointer = new Vector2(screen.x, screen.y);
             InputSystem.QueueStateEvent(mouse, new MouseState { position = pointer });

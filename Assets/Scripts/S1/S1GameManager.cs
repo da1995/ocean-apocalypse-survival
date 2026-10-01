@@ -268,7 +268,20 @@ namespace Aqua.S1
         }
         public bool TrySalvageNearest()
         {
-            var ok = SalvageService.TryStartSalvage(null, player.Position, player.Facing, out var error);
+            string pointedTarget = null;
+            var camera = targetCamera != null ? targetCamera : Camera.main;
+            if (input != null && input.Aim.HasScreenPosition && camera != null)
+            {
+                var ray = camera.ScreenPointToRay(input.Aim.ScreenPosition);
+                foreach (var hit in Physics.RaycastAll(ray, 100f, ~0, QueryTriggerInteraction.Ignore).OrderBy(x => x.distance))
+                {
+                    if (hit.transform == player.transform || hit.transform.IsChildOf(player.transform)) continue;
+                    var target = hit.transform.GetComponentInParent<S1SalvageTarget>();
+                    if (target != null && target.IsAvailable) pointedTarget = target.TargetId;
+                    break;
+                }
+            }
+            var ok = SalvageService.TryStartSalvage(pointedTarget, player.Position, player.Facing, out var error);
             status = ok ? "抓钩命中 · 拉回中" : error; return ok;
         }
         private void OnSalvageCompleted(S1SalvageResult result)

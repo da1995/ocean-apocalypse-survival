@@ -98,7 +98,7 @@ namespace Aqua.S1
             var phase = manager.IsNight ? "夜晚" : "白天";
             var day = Mathf.FloorToInt((float)(manager.GameSeconds / cfg.gameDaySeconds)) + 1;
             var clock = manager.GameSeconds % cfg.gameDaySeconds;
-            var timeText = "第 " + day + " 日 · " + phase + " · " + (clock / 60f).ToString("00") + ":" + (clock % 60f).ToString("00");
+            var timeText = "第 " + day + " 日 · " + phase + " · " + ((int)clock / 60).ToString("00") + ":" + ((int)clock % 60).ToString("00");
             GUI.Label(new Rect(18, 14, 540, 28), StageTitle, accent);
             GUI.Label(new Rect(18, 44, 700, 24),
                 "HP " + manager.Vitals.hp.ToString("0") + "/" + cfg.hpMax.ToString("0") +
@@ -106,7 +106,7 @@ namespace Aqua.S1
                 "  口渴 " + manager.Vitals.thirst.ToString("0") +
                 "  耐力 " + manager.Vitals.stamina.ToString("0") +
                 "  负重 " + manager.Inventory.CurrentWeight.ToString("0.0") + "/" + manager.Inventory.Capacity.ToString("0.0"), small);
-            GUI.Label(new Rect(18, 70, 700, 24), timeText + " · 打捞 " + manager.SalvageCount + "/3 · 敌人 " + manager.ActiveEnemyCount, small);
+            GUI.Label(new Rect(18, 70, 700, 24), timeText + " · 打捞次数 " + manager.SalvageCount + " · 敌人 " + manager.ActiveEnemyCount, small);
             GUI.Label(new Rect(18, 96, Mathf.Max(500, Screen.width - 36), 24), "目标：" + manager.CurrentObjective, small);
             GUI.Label(new Rect(18, Screen.height - 80, Mathf.Max(600, Screen.width - 36), 24), "E设施/回收 · 左键抓钩/攻击 · B建造 · F食物 G饮水 H药品 · Tab仓储 · Esc暂停", small);
             GUI.Label(new Rect(18, Screen.height - 52, Mathf.Max(500, Screen.width - 36), 24), "状态：" + manager.Status, small);
