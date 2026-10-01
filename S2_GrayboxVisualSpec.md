@@ -11,3 +11,17 @@
 - 制作入口清晰显示材料，食物/净水/药品有使用按钮；点击HUD不得同时开火。
 
 证据必须来自修复版Player实际截图。截图人工目视检查由本次开发记录单独列出；自动截屏不等于真实用户试玩。性能必须包含暗罩实际绘制，不复用旧版未绘制遮罩的基线结论。
+
+## 2D 最终美术覆盖说明（2026-10-01）
+
+本文件的视野半径、昼夜/天气规则、攻击反馈、暗罩范围、HUD 信息和材质兼容验收继续有效；其中立方体、胶囊和 URP 材质只作为当前技术灰盒/自动测试实现。最终 Demo 表现改用 Sprite、Tilemap、2D 遮罩/特效和 Canvas UI；不得把新增 3D 模型、PBR 材质或真实 3D 光照作为完成 2D 重构的条件。
+
+### 2D 表现层落地（路线 A · V1–V2 · 2026-10-02）
+
+同一自安装 `AquaScenePresenter`（`Aqua.Presentation.Runtime`）覆盖 S2 对象，纯表现、不触玩法/数值/输入/存档/碰撞/阶段门：
+- 伏击者 `S2Ambusher`：billboard `enemy_ambusher`，受击白闪（读 `S2Ambusher.Health` 公开探针）。
+- 篝火 `S2Campfire`：billboard `campfire`；其 `Point Light` 与 `S2VisionController` 暗罩逻辑保持不变（仅隐藏原网格，灯光/遮罩照常）。
+- 手枪 `S2_Pistol`（玩家子物体）：billboard `pistol`，随武器槽 SetActive 一并显隐。
+- 暗罩/天气：`S2VisionController` 的 96×96 IMGUI 遮罩、雾、环境光逻辑一律不改；表现层只替换实体外观。
+
+HUD 迁移（IMGUI→Canvas）属 V3，本阶段未改动 `S2GameplayController` 的 OnGUI。V1–V2 验证同 S1：编译 0 error、EditMode 206/PlayMode 40 全通过、黄金路径 `ok=True`、真实截图入 `Evidence/S0_S1_Repair/V1/`。

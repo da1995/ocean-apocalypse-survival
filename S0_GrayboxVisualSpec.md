@@ -141,3 +141,11 @@
 - 未创建：Unity 场景、Prefab、材质、贴图或代码；这些属于后续工程集成锁。
 - 未加入：战斗、生存、资源、库存、制作、净水、建造、奖励、联网、Android。
 - Unity 编译/运行测试：未执行；工程尚未创建。
+
+## 2D 最终美术覆盖说明（2026-10-01）
+
+本文件的空间尺寸、碰撞、输入、边界和 HUD 读图要求继续有效；其中“占位体/灰盒/材质”的表述只代表技术验证，不代表最终美术方向。最终 Demo 资源统一替换为 Sprite、Sprite Sheet、Isometric Tilemap、2D 特效和 Canvas UI，具体按 `11_2D美术与界面重构总方案.md` 执行。
+
+### 2D 表现层落地（路线 A · V1 · 2026-10-02）
+
+新增 `Aqua.Presentation.Runtime` 表现层通过自安装 `AquaScenePresenter` 为 S0 玩家（`S0PlayerController`）挂载 billboard sprite 皮肤，朝 `Camera.main`（S0 等距正交相机）。纯表现替换，不改动相机参数、输入、存档或碰撞。编译/测试/黄金路径验证见 S1 规格 6.1 节与 `Evidence/S0_S1_Repair/V1/`。

@@ -43,3 +43,25 @@ HUD 必须持续显示：HP、饥饿、口渴、耐力、负重、游戏时间/�
 ## 5. 资源替换边界
 
 S1 占位资源可由最终资源替换，但不得改变根节点、包围盒、碰撞层、交互锚点、唯一 ID、攻击前摇读图或性能预算。S1 不创建动画状态机、复杂粒子、水面反射、最终材质或音频依赖。
+
+## 6. 2D 最终美术覆盖说明（2026-10-01）
+
+本文件的场景布局、距离、碰撞、交互锚点、颜色语义和读图验收继续有效；“灰盒/占位资源”仅用于工程验证。最终表现使用 Sprite、Sprite Sheet、Isometric Tilemap、分层排序和 2D 特效，不再制作新的 3D 最终模型或 PBR 材质。替换时必须保持根节点、包围盒、碰撞层、交互锚点、唯一 ID 和攻击前摇读图不变。
+
+### 6.1 2D 表现层落地（路线 A · V1–V2 · 2026-10-02）
+
+实现方式为**非侵入表现适配层**，新增程序集 `Aqua.Presentation.Runtime`（`Assets/Scripts/Presentation/`），通过 `[RuntimeInitializeOnLoadMethod]` 自安装的 `AquaScenePresenter` 周期扫描场景并挂载皮肤，**不修改任何玩法脚本、数值、输入、存档、碰撞或阶段门**。原始网格用 `Renderer.forceRenderingOff=true` 隐藏（非 `.enabled`，以免干扰 `S1SalvageTarget.SetVisible`）；碰撞体、Transform、唯一 ID、交互锚点全部保持原样。
+
+- 海面 `S1_Water*`：`AquaGroundSkin` 平铺 `sea` 程序贴图（value-noise 波纹+泡沫，tiling≈6），色 #1B5964。
+- 木筏 `S1_RaftModule*/S1_Raft*`：`AquaGroundSkin` 平铺 `wood` 木板贴图，色 #8C6844。
+- 边界 `S1_Boundary*`：隐藏网格（表现层不绘制实体墙）。
+- 危险艇 `S1_HalfSunkRepairBoat`：billboard sprite `danger_boat`。
+- 玩家 `S0PlayerController`：billboard sprite `player`（#F6A623，足底锚点）。
+- 变异鲨 `S1Enemy`：billboard `enemy_shark`，受击白闪（读 `S1Enemy.Health` 公开探针，血量下降触发 0.14s 叠加白图）。
+- 设施 `S1Facility`：billboard `facility_<FacilityId>`（净水/工作台/储物各一键）。
+- 打捞点 `S1SalvageTarget`：billboard `salvage` / `salvage_ammo` / `salvage_medkit`（按 TargetId/名称区分），`Busy` 为真时整体染 #4DE1C1 高亮。
+- 回收箱 `S1_RecoveryCrate`：billboard `recovery_crate`。
+
+所有占位 sprite 为运行时程序生成（零美术资源依赖），并保留 `Resources.Load<Sprite>("AquaSprites/<key>")` 覆盖通道以便后续替换真实 PNG。PixelsPerUnit=64，billboard 朝 `Camera.main`，`sortingOrder = -round(dot(pos, cam.forward)*100)` 做深度排序。
+
+**验证（commit 前）**：批处理编译 0 error；EditMode 206/206、PlayMode 40/40 通过；S1 黄金路径验收 Player（窗口化真机渲染）`result finished ok=True`，无 `ok=False`，56 帧真实截图于 `Evidence/S0_S1_Repair/V1/golden_win/`；运行期无异常。
