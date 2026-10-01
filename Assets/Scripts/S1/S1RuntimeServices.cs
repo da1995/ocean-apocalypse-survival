@@ -160,8 +160,8 @@ namespace Aqua.S1
             if (!S1ProductionRuntime.Finite(facing) || new Vector2(facing.x, facing.z).sqrMagnitude < 0.01f) { error = "S1_INVALID_DIRECTION"; return false; }
             if ((origin - owner.Player.Position).sqrMagnitude > 0.01f) { error = "S1_ORIGIN_INVALID"; return false; }
             var candidates = Targets.Where(x => string.IsNullOrEmpty(targetId) || x.TargetId == targetId)
-                .Where(x => x.IsAvailable && InSight(x, origin, facing)).OrderBy(x => Vector3.Angle(facing, x.transform.position - origin))
-                .ThenBy(x => Vector3.Distance(origin, x.transform.position)).ToArray();
+                .Where(x => x.IsAvailable && InSight(x, origin, facing)).OrderBy(x => PlanarAngle(facing, x.transform.position - origin))
+                .ThenBy(x => S1ProductionRuntime.FlatDistance(origin, x.transform.position)).ToArray();
             if (candidates.Length == 0) { error = "S1_TARGET_OUT_OF_RANGE"; return false; }
             target = candidates[0];
             if (!target.TryBeginClaim(owner)) { target = null; error = "S1_TARGET_BUSY"; return false; }
@@ -181,6 +181,8 @@ namespace Aqua.S1
             }
             return true;
         }
+        private static float PlanarAngle(Vector3 facing, Vector3 delta)
+        { facing.y = 0; delta.y = 0; return Vector3.Angle(facing, delta); }
         public void Tick(float seconds)
         {
             if (!IsBusy || seconds < 0 || float.IsNaN(seconds) || float.IsInfinity(seconds)) return;

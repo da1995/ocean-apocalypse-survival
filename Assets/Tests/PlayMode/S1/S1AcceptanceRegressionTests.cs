@@ -272,6 +272,17 @@ namespace Aqua.Tests.S1
         }
 
         [Test]
+        public void RaisedPlayerSelectsTheTargetUnderPlanarAimRatherThanFartherLowAngleTarget()
+        {
+            Move(new Vector3(9.84f, .78f, 1.68f));
+            var aimed = Target("QA_RaisedNear", new Vector3(10f, .35f, 4f), false);
+            Target("QA_RaisedFar", new Vector3(11f, .35f, 9f), false);
+            var direction = aimed.transform.position - player.Position; direction.y = 0;
+            Assert.That(manager.SalvageService.TryStartSalvage(null, player.Position, direction.normalized, out var error), Is.True, error);
+            Assert.That(manager.ChannelTargetId, Is.EqualTo(aimed.TargetId), "Target ranking must use the same ground-plane angle as aim eligibility.");
+        }
+
+        [Test]
         public void FullInventoryKeepsCompletedWaterUntilCapacityBecomesAvailable()
         {
             Purifier();
