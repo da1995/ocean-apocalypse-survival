@@ -50,6 +50,7 @@ namespace Aqua.S1
         private static S1AcceptanceProbe instance;
         private Keyboard keyboard;
         private Mouse mouse;
+        private readonly List<InputDevice> isolatedDevices = new List<InputDevice>();
         private S1GameManager manager;
         private S1SaveService saves;
         private StreamWriter events;
@@ -147,6 +148,16 @@ namespace Aqua.S1
             saves = new S1SaveService();
             Require(string.Equals(Path.GetFullPath(saves.DefaultPath), summary.savePath, StringComparison.OrdinalIgnoreCase), "save_route");
             initialized = true;
+            // Keep this opt-in input test independent of the desktop's parked cursor.
+            // Value actions arbitrate multiple pointer positions by magnitude, not recency.
+            // Only this Player's Input System devices are isolated; focus and gameplay guards remain active.
+            foreach (var device in InputSystem.devices.ToArray())
+            {
+                if (!device.enabled || !(device is Mouse || device is Keyboard || device is Gamepad)) continue;
+                isolatedDevices.Add(device);
+                InputSystem.DisableDevice(device);
+                Record("input_setup", "isolate_device", true, device.deviceId + ":" + device.layout);
+            }
             keyboard = InputSystem.AddDevice<Keyboard>();
             mouse = InputSystem.AddDevice<Mouse>();
             pointer = new Vector2(Screen.width * .5f, Screen.height * .5f);
@@ -675,6 +686,9 @@ namespace Aqua.S1
             }
             if (keyboard != null && keyboard.added) InputSystem.RemoveDevice(keyboard);
             if (mouse != null && mouse.added) InputSystem.RemoveDevice(mouse);
+            foreach (var device in isolatedDevices)
+                if (device.added) InputSystem.EnableDevice(device);
+            isolatedDevices.Clear();
             if (!alreadyQuitting) Application.Quit(1);
         }
 
