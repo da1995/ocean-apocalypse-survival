@@ -260,6 +260,8 @@ namespace Aqua.S1
             approach.y = manager.Player.Position.y;
             yield return WalkTo(approach, "walk_to_" + id);
             yield return Until(() => target.IsAvailable, "target_refresh_" + id, 20f);
+            // Follow-camera projection must settle after ordinary movement before aiming.
+            yield return new WaitForSecondsRealtime(.5f);
             Aim(target.transform.position);
             yield return null;
             yield return null;
@@ -500,6 +502,9 @@ namespace Aqua.S1
             Aim(position);
             Record("input", "aim_click", true, "world=" + position.ToString("F2") + ";screen=" + pointer);
             yield return null;
+            Record("diagnostic", "aim_observation", true, "requested=" + pointer + ";read=" + S0InputService.Instance.Aim.ScreenPosition +
+                ";facing=" + manager.Player.Facing + ";camera=" + Camera.main.transform.position + ";mice=" +
+                string.Join("|", InputSystem.devices.OfType<Mouse>().Select(x => x.deviceId + ":" + x.position.ReadValue())));
             yield return ClickPointer();
         }
 
