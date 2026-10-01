@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="18" result="Failed(Child)" total="18" passed="5" failed="13" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.1897349">
+  <test-suite type="TestSuite" id="1000" name="Aqua Apocalypse" fullname="Aqua Apocalypse" runstate="Runnable" testcasecount="50" result="Failed" site="Child" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.189735" total="18" passed="5" failed="13" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1062" name="Aqua.S1.EditModeTests.dll" fullname="C:/Users/xu/.codex/worktrees/s0-s1-audit/海上末日/Library/ScriptAssemblies/Aqua.S1.EditModeTests.dll" runstate="Runnable" testcasecount="31" result="Failed" site="Child" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.179927" total="18" passed="5" failed="13" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="21176" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1063" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="31" result="Failed" site="Child" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.179381" total="18" passed="5" failed="13" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1064" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="31" result="Failed" site="Child" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.179096" total="18" passed="5" failed="13" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1066" name="Audit" fullname="Aqua.Tests.Audit" runstate="Runnable" testcasecount="18" result="Failed" site="Child" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.178422" total="18" passed="5" failed="13" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1043" name="S0S1AuditRegressionTests" fullname="Aqua.Tests.Audit.S0S1AuditRegressionTests" classname="Aqua.Tests.Audit.S0S1AuditRegressionTests" runstate="Runnable" testcasecount="18" result="Failed" site="Child" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.176937" total="18" passed="5" failed="13" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1044" name="A01_WaterGuaranteeMustSurviveDifferentFirstTarget" fullname="Aqua.Tests.Audit.S0S1AuditRegressionTests.A01_WaterGuaranteeMustSurviveDifferentFirstTarget" methodname="A01_WaterGuaranteeMustSurviveDifferentFirstTarget" classname="Aqua.Tests.Audit.S0S1AuditRegressionTests" runstate="Runnable" seed="792927543" result="Failed" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.050075" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  A non-water first salvage permanently disables the only water source.
+  Expected: greater than 0
+  But was:  0
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.Audit.S0S1AuditRegressionTests.A01_WaterGuaranteeMustSurviveDifferentFirstTarget () [0x00052] in C:\Users\xu\.codex\worktrees\s0-s1-audit\海上末日\Assets\Tests\EditMode\S1\S0S1AuditRegressionTests.cs:85
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1045" name="A02_RefreshedWaterSourceMustRemainRenewable" fullname="Aqua.Tests.Audit.S0S1AuditRegressionTests.A02_RefreshedWaterSourceMustRemainRenewable" methodname="A02_RefreshedWaterSourceMustRemainRenewable" classname="Aqua.Tests.Audit.S0S1AuditRegressionTests" runstate="Runnable" seed="1960398370" result="Failed" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.014236" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Refreshing the source must not remove water from all future harvests.
+  Expected: greater than 0
+  But was:  0
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.Audit.S0S1AuditRegressionTests.A02_RefreshedWaterSourceMustRemainRenewable () [0x0009a] in C:\Users\xu\.codex\worktrees\s0-s1-audit\海上末日\Assets\Tests\EditMode\S1\S0S1AuditRegressionTests.cs:99
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1046" name="A03_NewDeathMustMergeUnclaimedRecovery" fullname="Aqua.Tests.Audit.S0S1AuditRegressionTests.A03_NewDeathMustMergeUnclaimedRecovery" methodname="A03_NewDeathMustMergeUnclaimedRecovery" classname="Aqua.Tests.Audit.S0S1AuditRegressionTests" runstate="Runnable" seed="1249245204" result="Failed" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.006872" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Previous unclaimed recovery must not be erased.
+  Expected: 2
+  But was:  0
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.Audit.S0S1AuditRegressionTests.A03_NewDeathMustMergeUnclaimedRecovery () [0x0003f] in C:\Users\xu\.codex\worktrees\s0-s1-audit\海上末日\Assets\Tests\EditMode\S1\S0S1AuditRegressionTests.cs:108
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1047" name="A04_DeathMustRespawnAtRaft" fullname="Aqua.Tests.Audit.S0S1AuditRegressionTests.A04_DeathMustRespawnAtRaft" methodname="A04_DeathMustRespawnAtRaft" classname="Aqua.Tests.Audit.S0S1AuditRegressionTests" runstate="Runnable" seed="2130255958" result="Failed" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.003624" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Death should respawn the player at the raft per ProductRules section 5.
+  Expected: less than or equal to 3.0f
+  But was:  11.4027405f
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.Audit.S0S1AuditRegressionTests.A04_DeathMustRespawnAtRaft () [0x0003e] in C:\Users\xu\.codex\worktrees\s0-s1-audit\海上末日\Assets\Tests\EditMode\S1\S0S1AuditRegressionTests.cs:116
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1048" name="A05_AliveWithRemainingRecoveryMustStayAliveAfterRestore" fullname="Aqua.Tests.Audit.S0S1AuditRegressionTests.A05_AliveWithRemainingRecoveryMustStayAliveAfterRestore" methodname="A05_AliveWithRemainingRecoveryMustStayAliveAfterRestore" classname="Aqua.Tests.Audit.S0S1AuditRegressionTests" runstate="Runnable" seed="446933315" result="Failed" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.022913" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Unclaimed cargo is not the player's death state.
+  Expected: False
+  But was:  True
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.Audit.S0S1AuditRegressionTests.A05_AliveWithRemainingRecoveryMustStayAliveAfterRestore () [0x00072] in C:\Users\xu\.codex\worktrees\s0-s1-audit\海上末日\Assets\Tests\EditMode\S1\S0S1AuditRegressionTests.cs:127
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1049" name="A06_SaveMustRejectUnknownInventoryId" fullname="Aqua.Tests.Audit.S0S1AuditRegressionTests.A06_SaveMustRejectUnknownInventoryId" methodname="A06_SaveMustRejectUnknownInventoryId" classname="Aqua.Tests.Audit.S0S1AuditRegressionTests" runstate="Runnable" seed="888795087" result="Failed" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.001583" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Accepted save later fails inventory.Restore and can be overwritten by autosave.
+  Expected: False
+  But was:  True
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.Audit.S0S1AuditRegressionTests.A06_SaveMustRejectUnknownInventoryId () [0x00032] in C:\Users\xu\.codex\worktrees\s0-s1-audit\海上末日\Assets\Tests\EditMode\S1\S0S1AuditRegressionTests.cs:135
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1050" name="A07_PurificationMustUseConfiguredDuration" fullname="Aqua.Tests.Audit.S0S1AuditRegressionTests.A07_PurificationMustUseConfiguredDuration" methodname="A07_PurificationMustUseConfiguredDuration" classname="Aqua.Tests.Audit.S0S1AuditRegressionTests" runstate="Runnable" seed="1087961675" result="Failed" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.002579" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  The production recipe duration must control runtime production.
+  Expected: 1
+  But was:  0
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.Audit.S0S1AuditRegressionTests.A07_PurificationMustUseConfiguredDuration () [0x0009a] in C:\Users\xu\.codex\worktrees\s0-s1-audit\海上末日\Assets\Tests\EditMode\S1\S0S1AuditRegressionTests.cs:147
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1051" name="A08_PurifierInteractionMustRequireFacilityRange" fullname="Aqua.Tests.Audit.S0S1AuditRegressionTests.A08_PurifierInteractionMustRequireFacilityRange" methodname="A08_PurifierInteractionMustRequireFacilityRange" classname="Aqua.Tests.Audit.S0S1AuditRegressionTests" runstate="Runnable" seed="807693166" result="Failed" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.001513" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  E must not operate a raft facility from the far corner of the map.
+  Expected: False
+  But was:  True
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.Audit.S0S1AuditRegressionTests.A08_PurifierInteractionMustRequireFacilityRange () [0x00062] in C:\Users\xu\.codex\worktrees\s0-s1-audit\海上末日\Assets\Tests\EditMode\S1\S0S1AuditRegressionTests.cs:157
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1052" name="A09_HookMustRespectFacingDirection" fullname="Aqua.Tests.Audit.S0S1AuditRegressionTests.A09_HookMustRespectFacingDirection" methodname="A09_HookMustRespectFacingDirection" classname="Aqua.Tests.Audit.S0S1AuditRegressionTests" runstate="Runnable" seed="1420607489" result="Failed" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.003490" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Aiming forward must not collect a closer object behind the player.
+  Expected string length 5 but was 6. Strings differ at index 0.
+  Expected: "ahead"
+  But was:  "behind"
+  -----------^
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.Audit.S0S1AuditRegressionTests.A09_HookMustRespectFacingDirection () [0x00063] in C:\Users\xu\.codex\worktrees\s0-s1-audit\海上末日\Assets\Tests\EditMode\S1\S0S1AuditRegressionTests.cs:167
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1053" name="A10_PauseMustCancelSalvageAsReported" fullname="Aqua.Tests.Audit.S0S1AuditRegressionTests.A10_PauseMustCancelSalvageAsReported" methodname="A10_PauseMustCancelSalvageAsReported" classname="Aqua.Tests.Audit.S0S1AuditRegressionTests" runstate="Runnable" seed="1737683773" result="Failed" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.014948" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  R023 says pause cancels the channel and releases the target.
+  Expected: less than 0.0f
+  But was:  3.0f
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.Audit.S0S1AuditRegressionTests.A10_PauseMustCancelSalvageAsReported () [0x00033] in C:\Users\xu\.codex\worktrees\s0-s1-audit\海上末日\Assets\Tests\EditMode\S1\S0S1AuditRegressionTests.cs:176
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1054" name="A11_S0SaveMustRejectUnknownScene" fullname="Aqua.Tests.Audit.S0S1AuditRegressionTests.A11_S0SaveMustRejectUnknownScene" methodname="A11_S0SaveMustRejectUnknownScene" classname="Aqua.Tests.Audit.S0S1AuditRegressionTests" runstate="Runnable" seed="26218347" result="Failed" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.002172" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  The S0 contract accepts only legal scenes.
+  Expected: False
+  But was:  True
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.Audit.S0S1AuditRegressionTests.A11_S0SaveMustRejectUnknownScene () [0x0003c] in C:\Users\xu\.codex\worktrees\s0-s1-audit\海上末日\Assets\Tests\EditMode\S1\S0S1AuditRegressionTests.cs:183
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1055" name="A12_S0SaveMustRejectNonFiniteFacing" fullname="Aqua.Tests.Audit.S0S1AuditRegressionTests.A12_S0SaveMustRejectNonFiniteFacing" methodname="A12_S0SaveMustRejectNonFiniteFacing" classname="Aqua.Tests.Audit.S0S1AuditRegressionTests" runstate="Runnable" seed="1668802799" result="Failed" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.001461" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  NaN bypasses the facing length comparison.
+  Expected: False
+  But was:  True
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.Audit.S0S1AuditRegressionTests.A12_S0SaveMustRejectNonFiniteFacing () [0x0004c] in C:\Users\xu\.codex\worktrees\s0-s1-audit\海上末日\Assets\Tests\EditMode\S1\S0S1AuditRegressionTests.cs:191
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1056" name="A13_ConfigMustValidateActualEnemyDefinition" fullname="Aqua.Tests.Audit.S0S1AuditRegressionTests.A13_ConfigMustValidateActualEnemyDefinition" methodname="A13_ConfigMustValidateActualEnemyDefinition" classname="Aqua.Tests.Audit.S0S1AuditRegressionTests" runstate="Runnable" seed="63914293" result="Failed" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.004651" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Runtime reads enemies[].attackWindup, not the validated top-level duplicate.
+  Expected: not <empty>
+  But was:  <empty>
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.Audit.S0S1AuditRegressionTests.A13_ConfigMustValidateActualEnemyDefinition () [0x00016] in C:\Users\xu\.codex\worktrees\s0-s1-audit\海上末日\Assets\Tests\EditMode\S1\S0S1AuditRegressionTests.cs:198
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1057" name="A14_ClaimingRecoveryMustRestoreGameplayActions" fullname="Aqua.Tests.Audit.S0S1AuditRegressionTests.A14_ClaimingRecoveryMustRestoreGameplayActions" methodname="A14_ClaimingRecoveryMustRestoreGameplayActions" classname="Aqua.Tests.Audit.S0S1AuditRegressionTests" runstate="Runnable" seed="48436289" result="Passed" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.004794" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1058" name="A15_FullInventoryMustNotDeleteRecoveryCargo" fullname="Aqua.Tests.Audit.S0S1AuditRegressionTests.A15_FullInventoryMustNotDeleteRecoveryCargo" methodname="A15_FullInventoryMustNotDeleteRecoveryCargo" classname="Aqua.Tests.Audit.S0S1AuditRegressionTests" runstate="Runnable" seed="81612305" result="Passed" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.001485" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1059" name="A16_SalvageMultiItemGrantMustBeAtomic" fullname="Aqua.Tests.Audit.S0S1AuditRegressionTests.A16_SalvageMultiItemGrantMustBeAtomic" methodname="A16_SalvageMultiItemGrantMustBeAtomic" classname="Aqua.Tests.Audit.S0S1AuditRegressionTests" runstate="Runnable" seed="1401059654" result="Passed" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.001283" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1060" name="A17_FullInventoryMustNotLoseCompletedPurification" fullname="Aqua.Tests.Audit.S0S1AuditRegressionTests.A17_FullInventoryMustNotLoseCompletedPurification" methodname="A17_FullInventoryMustNotLoseCompletedPurification" classname="Aqua.Tests.Audit.S0S1AuditRegressionTests" runstate="Runnable" seed="1102372248" result="Passed" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.014818" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1061" name="A18_EscapingWindupMustAvoidOutOfRangeDamage" fullname="Aqua.Tests.Audit.S0S1AuditRegressionTests.A18_EscapingWindupMustAvoidOutOfRangeDamage" methodname="A18_EscapingWindupMustAvoidOutOfRangeDamage" classname="Aqua.Tests.Audit.S0S1AuditRegressionTests" runstate="Runnable" seed="1188982986" result="Passed" start-time="2026-09-30 13:48:30Z" end-time="2026-09-30 13:48:30Z" duration="0.004956" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/xu/AppData/LocalLow/Aqua Audit 20260930/Aqua Apocalypse\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

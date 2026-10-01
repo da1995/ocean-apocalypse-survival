@@ -1,0 +1,288 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Aqua.Core;
+using Aqua.Input;
+using Aqua.Player;
+using Aqua.S1;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Aqua.S2
+{
+    /// <summary>Owns S2 session extensions and composes the independently testable systems.</summary>
+    public sealed class S2GameplayController : MonoBehaviour
+    {
+        [SerializeField] private TextAsset configAsset;
+        [SerializeField] private S1GameManager manager;
+        [SerializeField] private S0PlayerController player;
+        [SerializeField] private Camera targetCamera;
+        [SerializeField] private AudioClip rainLoop, hitClip, craftClip;
+        public static S2GameplayController Current { get; private set; }
+        public S2WeatherController Weather { get; private set; }
+        public S2ColdController Cold { get; private set; }
+        public S2WeaponRuntime Weapons { get; private set; }
+        public S2DodgeController Dodge { get; private set; }
+        public S2AreaController Areas { get; private set; }
+        public bool CampfireBuilt => campfire != null;
+        public float VisionDarkness => vision?.Darkness ?? 0f;
+        private S2Ambusher ambusher;
+        private float respawnRemaining = -1f;
+        private S2Campfire campfire;
+        private S2VisionController vision;
+        private AudioSource rainAudio, effectsAudio;
+        private S1SaveData pendingRestore;
+        private bool receivedSession, ready;
+        private float previousHp, hurtFlash, traceRemaining;
+        private LineRenderer trace;
+        private GameObject pistolMarker;
+        private Material traceMaterial;
+        private Rect controlsRect;
+
+        private void Awake()
+        {
+            Current = this;
+            S1GameManager.SaveExtender = ExtendSave;
+            S1GameManager.RestoreNotifier = ReceiveSession;
+            S1GameManager.DeathExtender = HandleDeath;
+        }
+
+        private void Start()
+        {
+            if (!S2ConfigRuntime.Initialize(configAsset, out var error))
+            {
+                Debug.LogError("S2 disabled: " + error, this); ReleaseHooks(); enabled = false; return;
+            }
+            if (manager == null) manager = FindFirstObjectByType<S1GameManager>();
+            if (player == null) player = manager != null ? manager.Player : null;
+            if (targetCamera == null) targetCamera = Camera.main;
+            if (manager == null || player == null || manager.Inventory == null)
+            {
+                Debug.LogError("S2 disabled: missing S1 session.", this); ReleaseHooks(); enabled = false; return;
+            }
+            var cfg = S2ConfigRuntime.Current;
+            Weather = new S2WeatherController(cfg.weather, cfg.weather.firstRainEarliest);
+            Cold = new S2ColdController(cfg.cold, manager, () => player.Position, FirePositions);
+            var input = S0InputService.Instance ?? FindFirstObjectByType<S0InputService>();
+            Weapons = new S2WeaponRuntime(cfg.weapons, manager, input, targetCamera, () => PlayEffect(hitClip), () => ambusher);
+            Dodge = new S2DodgeController(cfg.dodge, manager, input, () => Cold.IsCold);
+            Areas = new S2AreaController(cfg.areas, manager, () => player.Position);
+            vision = gameObject.AddComponent<S2VisionController>();
+            vision.Configure(manager, player, targetCamera, Weather, cfg.vision);
+            rainAudio = GetComponent<AudioSource>() ?? gameObject.AddComponent<AudioSource>();
+            rainAudio.clip = rainLoop; rainAudio.loop = true; rainAudio.playOnAwake = false; rainAudio.volume = 0f;
+            effectsAudio = gameObject.AddComponent<AudioSource>(); effectsAudio.playOnAwake = false;
+            CreateWeaponVisuals(); Weapons.ShotTraced += ShowShot;
+            S1GameManager.PrimaryActionOverride = Weapons.HandlePrimary;
+            S1GameManager.InteractOverride = HandleInteractCraft;
+            S1GameManager.BuildActionOverride = TryBuildCampfire;
+            S1GameManager.WorldPointerBlocked = IsPointerOverControls;
+            var hud = FindFirstObjectByType<S1HudController>();
+            if (hud != null) { hud.StageTitle = "AQUA APOCALYPSE · S2 天气与战斗"; hud.ShowNightNotice = false; }
+            ready = true;
+            // A notification is required: either Start order is valid, including a new game (null data).
+            if (receivedSession) RestoreState(pendingRestore);
+            previousHp = manager.Vitals.hp;
+            ambusher = SpawnAmbusher();
+        }
+
+        private IEnumerable<Vector3> FirePositions()
+        {
+            foreach (var fire in S2Campfire.All) if (fire != null) yield return fire.transform.position;
+        }
+
+        private void ReceiveSession(S1SaveData data)
+        {
+            receivedSession = true; pendingRestore = data;
+            if (ready) RestoreState(data);
+        }
+
+        public void RestoreState(S1SaveData data)
+        {
+            if (!ready) { receivedSession = true; pendingRestore = data; return; }
+            Dodge.Reset();
+            if (data == null) Weapons.GiveStartingAmmo();
+            else
+            {
+                Weather.RestorePhase((S2WeatherPhase)Enum.Parse(typeof(S2WeatherPhase), data.weatherPhase), data.weatherRemaining);
+                Weapons.RestoreFromSave(data.weaponSlot, data.magRemaining, data.reloadRemaining, data.fireCooldown, data.meleeCooldown);
+                manager.Vitals.temperature = data.vitals.temperature;
+                Areas.Restore(data.shallowsDiscovered, data.poiDiscovered);
+                if (data.campfireBuilt && campfire == null) CreateCampfire();
+                else if (!data.campfireBuilt && campfire != null) { Destroy(campfire.gameObject); campfire = null; }
+            }
+            if (Environment.GetCommandLineArgs().Contains("-aquaS2ForceRain")) Weather.ForcePhaseForTest(S2WeatherPhase.Rain, 86400f);
+            pendingRestore = null;
+        }
+
+        private void Update()
+        {
+            if (!ready) return;
+            if (S0WorldState.Current != GameStateId.Gameplay || manager.IsPaused)
+            {
+                if (rainAudio.isPlaying) rainAudio.Pause();
+                return;
+            }
+            var dt = Time.deltaTime;
+            Weather.Tick(dt); Cold.Tick(dt, Weather.IsRaining, manager.Inventory.Count("raincoat") > 0);
+            Weapons.Tick(dt); Dodge.Tick(dt);
+            if (!manager.IsDead) Areas.Tick();
+            TickAmbusherRespawn(dt);
+            rainAudio.volume = Mathf.MoveTowards(rainAudio.volume, Weather.IsRaining ? 0.55f : 0f, dt * 0.5f);
+            if (rainAudio.volume > 0.01f && !rainAudio.isPlaying) rainAudio.Play();
+            else if (rainAudio.volume <= 0.01f && rainAudio.isPlaying) rainAudio.Pause();
+            if (manager.Vitals.hp < previousHp) hurtFlash = 0.3f;
+            previousHp = manager.Vitals.hp; hurtFlash = Mathf.Max(0f, hurtFlash - dt);
+            traceRemaining = Mathf.Max(0f, traceRemaining - dt); trace.enabled = traceRemaining > 0f;
+            pistolMarker.SetActive(Weapons.Slot == 2 && !manager.IsDead);
+        }
+
+        private void HandleDeath(List<S1InventoryEntry> recovery)
+        {
+            if (!ready) return;
+            var loaded = Weapons.MagRemaining;
+            if (loaded > 0)
+            {
+                var entry = recovery.Find(x => x.itemId == "ammo");
+                if (entry == null) recovery.Add(new S1InventoryEntry("ammo", loaded)); else entry.quantity += loaded;
+            }
+            Weapons.ResetForDeath(); Dodge.Reset(); hurtFlash = 0.3f;
+        }
+
+        private bool HandleInteractCraft()
+        {
+            if (!manager.IsAtBase || !manager.HasFacility("workbench_basic")) return false;
+            if (manager.Inventory.Count("raincoat") == 0 && CanAfford("raincoat")) return TryCraft("raincoat");
+            if (CanAfford("ammo_pack")) return TryCraft("ammo_pack");
+            return false;
+        }
+
+        private bool CanAfford(string id)
+        {
+            var recipe = S2ConfigRuntime.Current.recipes.FirstOrDefault(x => x.id == id);
+            return recipe != null && recipe.inputs.All(x => manager.Inventory.Count(x.itemId) >= x.quantity);
+        }
+
+        public bool TryCraft(string recipeId)
+        {
+            if (!ready || manager.IsDead || manager.IsPaused || S0WorldState.Current != GameStateId.Gameplay) return false;
+            var recipe = S2ConfigRuntime.Current.recipes.FirstOrDefault(x => x.id == recipeId);
+            if (recipe == null) return false;
+            if (!manager.IsAtBase || !manager.HasFacility(recipe.requiredFacility))
+            {
+                manager.SetCombatStatus("请返回木筏，在工作台旁制作"); return false;
+            }
+            if (!manager.Inventory.TryExchange(recipe.inputs, recipe.outputs, out var error))
+            {
+                manager.SetCombatStatus("制作未完成 · 材料不足或背包已满（" + error + "）"); return false;
+            }
+            manager.SetCombatStatus(recipeId == "raincoat" ? "雨衣已制作 · 持有时暴雨降温减半" : "弹药已制作 · +6");
+            PlayEffect(craftClip); return true;
+        }
+
+        public bool TryBuildCampfire()
+        {
+            if (!ready || campfire != null || manager.IsDead || manager.IsPaused || !manager.IsAtBase) return false;
+            if (!(manager.HasFacility("purifier_basic") && manager.HasFacility("workbench_basic") && manager.HasFacility("storage_basic"))) return false;
+            var cost = (int)S2ConfigRuntime.Current.campfire.costWood;
+            if (!manager.Inventory.TryRemove("wood", cost, out _)) { manager.SetCombatStatus("火堆需要木材 ×" + cost); return false; }
+            CreateCampfire(); manager.SetCombatStatus("火堆建造完成 · 靠近取暖和照明"); PlayEffect(craftClip); return true;
+        }
+
+        private void CreateCampfire()
+        {
+            var go = GameObject.CreatePrimitive(PrimitiveType.Cube); go.name = "S2_Campfire"; go.transform.SetParent(transform);
+            go.transform.position = S2ConfigRuntime.Current.campfire.localAnchor;
+            go.transform.localScale = new Vector3(0.7f, 0.5f, 0.7f); campfire = go.AddComponent<S2Campfire>();
+        }
+
+        private void ExtendSave(S1SaveData data)
+        {
+            if (!ready) return;
+            data.buildId = S2ConfigRuntime.Current.buildId;
+            data.weatherPhase = Weather.Phase.ToString(); data.weatherRemaining = Weather.PhaseRemaining;
+            data.weaponSlot = Weapons.Slot; data.ammoCount = manager.Inventory.Count("ammo");
+            data.magRemaining = Weapons.MagRemaining; data.reloadRemaining = Weapons.ReloadRemaining;
+            data.fireCooldown = Mathf.Max(0f, Weapons.FireCooldown); data.meleeCooldown = Mathf.Max(0f, Weapons.MeleeCooldown);
+            data.vitals.temperature = manager.Vitals.temperature;
+            data.shallowsDiscovered = Areas.ShallowsDiscovered; data.poiDiscovered = Areas.PoiDiscovered;
+            data.campfireBuilt = CampfireBuilt;
+        }
+
+        private void TickAmbusherRespawn(float dt)
+        {
+            if (ambusher != null && !ambusher.IsDead) return;
+            var cfg = S2ConfigRuntime.Current.ambusher;
+            if (respawnRemaining < 0f) respawnRemaining = cfg.respawnSeconds;
+            respawnRemaining -= dt * (Weather.IsRaining ? cfg.rainAttractFactor : 1f);
+            if (respawnRemaining <= 0f && !manager.IsDead) { respawnRemaining = -1f; ambusher = SpawnAmbusher(); }
+        }
+
+        private S2Ambusher SpawnAmbusher()
+        {
+            var poi = S2ConfigRuntime.Current.areas.poiCenter;
+            var go = GameObject.CreatePrimitive(PrimitiveType.Capsule); go.name = "S2_Ambusher"; go.transform.SetParent(transform);
+            var anchor = new Vector3(poi.x + 1.5f, 0.55f, poi.y + 0.5f);
+            go.transform.localScale = new Vector3(1.4f, 0.4f, 0.8f);
+            go.GetComponent<Renderer>().material.color = new Color(0.55f, 0.3f, 0.65f);
+            var component = go.AddComponent<S2Ambusher>(); component.Configure(S2ConfigRuntime.Current.ambusher, manager, anchor); return component;
+        }
+
+        private void CreateWeaponVisuals()
+        {
+            pistolMarker = GameObject.CreatePrimitive(PrimitiveType.Cube); pistolMarker.name = "S2_Pistol";
+            Destroy(pistolMarker.GetComponent<Collider>()); pistolMarker.transform.SetParent(player.transform, false);
+            pistolMarker.transform.localPosition = new Vector3(0.4f, 0.55f, 0.45f); pistolMarker.transform.localScale = new Vector3(0.16f, 0.16f, 0.55f);
+            pistolMarker.GetComponent<Renderer>().material.color = new Color(0.22f, 0.25f, 0.3f);
+            trace = new GameObject("S2_ShotTrace").AddComponent<LineRenderer>(); trace.transform.SetParent(transform);
+            traceMaterial = new Material(Shader.Find("Universal Render Pipeline/Unlit")); traceMaterial.color = new Color(1f, 0.85f, 0.35f);
+            trace.sharedMaterial = traceMaterial; trace.positionCount = 2; trace.startWidth = 0.08f; trace.endWidth = 0.025f; trace.enabled = false;
+        }
+
+        private void ShowShot(Vector3 from, Vector3 to) { trace.SetPosition(0, from); trace.SetPosition(1, to); traceRemaining = 0.12f; trace.enabled = true; }
+        private void PlayEffect(AudioClip clip) { if (clip != null && effectsAudio != null) effectsAudio.PlayOneShot(clip, 0.6f); }
+        private bool IsPointerOverControls()
+        {
+            if (Mouse.current == null) return false;
+            var p = Mouse.current.position.ReadValue(); return controlsRect.Contains(new Vector2(p.x, Screen.height - p.y));
+        }
+
+        private void OnGUI()
+        {
+            if (!ready) return;
+            GUI.depth = -1;
+            var small = new GUIStyle(GUI.skin.label) { fontSize = 15, normal = { textColor = Color.white } };
+            var weatherText = Weather.Phase == S2WeatherPhase.Rain ? "暴雨 · " + Weather.PhaseRemaining.ToString("0") + "s" :
+                Weather.IsWarning ? "暴雨将至 · " + Weather.PhaseRemaining.ToString("0") + "s" : "晴天";
+            GUI.Label(new Rect(Screen.width - 300f, 16f, 280f, 26f), (manager.IsNight ? "夜晚 / " : "白天 / ") + weatherText, small);
+            GUI.Label(new Rect(18, 124, Screen.width - 36, 24), "体温 " + manager.Vitals.temperature.ToString("0.0") +
+                (Cold.IsCold ? " · 寒冷（耐力恢复减半）" : " · 温暖") + "  |  " +
+                (Weapons.Slot == 1 ? "1 抓钩/工具" : "2 手枪  弹匣 " + Weapons.MagRemaining + "/" + S2ConfigRuntime.Current.weapons.magSize + "  备弹 " + Weapons.AmmoInInventory) +
+                (Weapons.IsReloading ? "  换弹 " + Weapons.ReloadRemaining.ToString("0.0") + "s" : "") +
+                (manager.Inventory.Count("raincoat") > 0 ? "  雨衣已生效" : ""), small);
+            GUI.Label(new Rect(18, 150, Screen.width - 36, 24), "1/2 选择武器 · 空格 闪避 · 暴雨时返回木筏取暖；B 建火堆（基础三设施后）", small);
+            if (hurtFlash > 0f && Event.current.type == EventType.Repaint)
+            {
+                var old = GUI.color; GUI.color = new Color(1f, 0.12f, 0.1f, hurtFlash * 0.5f);
+                GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture); GUI.color = old;
+            }
+            if (manager.IsPaused) return;
+            controlsRect = new Rect(18, 180, 510, 72); GUI.enabled = !manager.IsDead;
+            if (GUI.Button(new Rect(18, 180, 160, 30), "制作弹药（metal ×1）")) TryCraft("ammo_pack");
+            if (GUI.Button(new Rect(184, 180, 230, 30), "制作雨衣（fiber ×4 plastic ×2）")) TryCraft("raincoat");
+            if (GUI.Button(new Rect(18, 216, 125, 30), "吃罐头 ×" + manager.Inventory.Count("canned_food"))) manager.TryUseItem("canned_food");
+            if (GUI.Button(new Rect(149, 216, 125, 30), "喝净水 ×" + manager.Inventory.Count("clean_water"))) manager.TryUseItem("clean_water");
+            if (GUI.Button(new Rect(280, 216, 134, 30), "用药品 ×" + manager.Inventory.Count("medkit_basic"))) manager.TryUseItem("medkit_basic");
+            GUI.enabled = true;
+        }
+
+        private void ReleaseHooks()
+        {
+            if (Current != this) return;
+            S1GameManager.PrimaryActionOverride = null; S1GameManager.InteractOverride = null; S1GameManager.BuildActionOverride = null;
+            S1GameManager.SaveExtender = null; S1GameManager.RestoreNotifier = null; S1GameManager.DeathExtender = null;
+            S1GameManager.WorldPointerBlocked = null; Current = null;
+        }
+        private void OnDestroy() { ReleaseHooks(); Dodge?.Reset(); if (traceMaterial != null) Destroy(traceMaterial); if (pistolMarker != null) Destroy(pistolMarker); }
+    }
+}

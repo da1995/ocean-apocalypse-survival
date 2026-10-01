@@ -24,8 +24,11 @@ namespace Aqua.S2
 
         public void Tick(float dt)
         {
+            if (dt <= 0f || float.IsNaN(dt) || float.IsInfinity(dt)) return;
             phaseRemaining -= dt;
-            if (phaseRemaining > 0f) return;
+            while (phaseRemaining <= 0f)
+            {
+            var overflow = -phaseRemaining;
             switch (phase)
             {
                 case S2WeatherPhase.Clear:
@@ -41,12 +44,21 @@ namespace Aqua.S2
                     phaseRemaining = Random.Range(cfg.clearDurationMin, cfg.clearDurationMax);
                     break;
             }
+            phaseRemaining -= overflow;
+            }
+        }
+
+        public void RestorePhase(S2WeatherPhase target, float remaining)
+        {
+            if (!System.Enum.IsDefined(typeof(S2WeatherPhase), target) || remaining < 0f || float.IsNaN(remaining) || float.IsInfinity(remaining))
+                throw new System.ArgumentOutOfRangeException(nameof(remaining));
+            phase = target;
+            phaseRemaining = remaining;
         }
 
         public void ForcePhaseForTest(S2WeatherPhase target, float remaining)
         {
-            phase = target;
-            phaseRemaining = Mathf.Max(0f, remaining);
+            RestorePhase(target, remaining);
         }
     }
 }

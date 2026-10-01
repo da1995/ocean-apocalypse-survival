@@ -14,6 +14,7 @@ namespace Aqua.EditorTools
             var directory = Path.GetDirectoryName(output);
             if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
             var scenes = ResolvePlayerScenes();
+            var sourceIdentity = S1BuildIdentity.Capture(scenes);
             Debug.Log("S1_BUILD scenes=" + string.Join(",", scenes));
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
@@ -24,6 +25,7 @@ namespace Aqua.EditorTools
                 options = BuildOptions.None
             });
             Debug.Log("S1_BUILD result=" + report.summary.result + " errors=" + report.summary.totalErrors + " output=" + report.summary.outputPath);
+            if (report.summary.result == BuildResult.Succeeded) S1BuildIdentity.Write(output, sourceIdentity);
             EditorApplication.Exit(report.summary.result == BuildResult.Succeeded ? 0 : 1);
         }
 

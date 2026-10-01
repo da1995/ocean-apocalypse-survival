@@ -85,18 +85,19 @@ namespace Aqua.Save
             if (validation.Code != ErrorCode.OK)
                 return validation;
 
-            var payload = JsonUtility.ToJson(data, false);
-            var envelope = new S0SaveEnvelope { payload = payload, checksum = ComputeChecksum(payload) };
-            var json = JsonUtility.ToJson(envelope, true);
-            var target = ResolvePath(path);
-            var temp = target + ".tmp";
+            string temp = null;
             try
             {
+                var payload = JsonUtility.ToJson(data, false);
+                var envelope = new S0SaveEnvelope { payload = payload, checksum = ComputeChecksum(payload) };
+                var json = JsonUtility.ToJson(envelope, true);
+                var target = ResolvePath(path);
+                temp = target + ".tmp";
                 var directory = Path.GetDirectoryName(target);
                 if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
-                File.WriteAllText(temp, json, Encoding.UTF8);
+                WriteDurably(temp, json);
                 if (File.Exists(target))
-                    File.Replace(temp, target, null);
+                    File.Replace(temp, target, ReadFile(target).Succeeded ? target + ".bak" : null);
                 else
                     File.Move(temp, target);
                 return new S0SaveResult(ErrorCode.OK, "save.ok", data);
@@ -110,19 +111,39 @@ namespace Aqua.Save
 
         public S0SaveResult Load(string path = null)
         {
-            var target = ResolvePath(path);
-            if (!File.Exists(target))
-                return new S0SaveResult(ErrorCode.SAVE_CORRUPT, "save.missing");
             try
             {
+                var target = ResolvePath(path);
+                var primary = ReadFile(target);
+                if (primary.Succeeded || primary.Code == ErrorCode.SAVE_VERSION_UNSUPPORTED) return primary;
+                var backup = ReadFile(target + ".bak");
+                return backup.Succeeded ? new S0SaveResult(ErrorCode.OK, "load.recovered.backup", backup.Data) : primary;
+            }
+            catch (Exception ex) { return new S0SaveResult(ErrorCode.SAVE_CORRUPT, "save.read.failed:" + ex.GetType().Name); }
+        }
+
+        private S0SaveResult ReadFile(string target)
+        {
+            try
+            {
+                if (!File.Exists(target))
+                    return new S0SaveResult(ErrorCode.SAVE_CORRUPT, "save.missing");
                 var envelope = JsonUtility.FromJson<S0SaveEnvelope>(File.ReadAllText(target, Encoding.UTF8));
-                if (envelope == null || string.IsNullOrWhiteSpace(envelope.payload) || string.IsNullOrWhiteSpace(envelope.checksum))
+                if (envelope == null || envelope.envelopeVersion != 1 ||
+                    string.IsNullOrWhiteSpace(envelope.payload) || string.IsNullOrWhiteSpace(envelope.checksum))
                     return new S0SaveResult(ErrorCode.SAVE_CORRUPT, "save.envelope.invalid");
                 if (!string.Equals(envelope.checksum, ComputeChecksum(envelope.payload), StringComparison.OrdinalIgnoreCase))
                     return new S0SaveResult(ErrorCode.SAVE_CORRUPT, "save.checksum.invalid");
-                var data = JsonUtility.FromJson<S0SaveData>(envelope.payload);
-                if (data == null)
-                    return new S0SaveResult(ErrorCode.SAVE_CORRUPT, "save.payload.invalid");
+                // Missing values must fail validation, rather than silently acquiring
+                // the valid zero/default values used by a new-game DTO.
+                var data = new S0SaveData
+                {
+                    schemaVersion = 0,
+                    runtimeSeconds = double.NaN,
+                    position = new S0Vector3Data(new Vector3(float.NaN, float.NaN, float.NaN)),
+                    facing = new S0Vector2Data(new Vector3(float.NaN, 0f, float.NaN))
+                };
+                JsonUtility.FromJsonOverwrite(envelope.payload, data);
                 if (data.schemaVersion != CurrentSchemaVersion)
                     return new S0SaveResult(ErrorCode.SAVE_VERSION_UNSUPPORTED, "save.version.unsupported");
                 var validation = Validate(data);
@@ -139,10 +160,14 @@ namespace Aqua.Save
             var config = S0RuntimeConfig.Current;
             if (!S0RuntimeConfig.IsReady || config == null)
                 return new S0SaveResult(ErrorCode.SAVE_REJECTED, "save.config.unavailable");
+            if (S0DataValidator.ValidateConfig(config).Count != 0)
+                return new S0SaveResult(ErrorCode.SAVE_REJECTED, "save.config.invalid");
             if (data == null || data.schemaVersion != CurrentSchemaVersion)
                 return new S0SaveResult(ErrorCode.SAVE_VERSION_UNSUPPORTED, "save.version.unsupported");
             if (string.IsNullOrWhiteSpace(data.buildId) || string.IsNullOrWhiteSpace(data.sceneId))
                 return new S0SaveResult(ErrorCode.SAVE_REJECTED, "save.requiredField.missing");
+            if (!string.Equals(data.sceneId, "TestScene", StringComparison.Ordinal))
+                return new S0SaveResult(ErrorCode.SAVE_REJECTED, "save.scene.invalid");
             if (data.position == null || data.facing == null)
                 return new S0SaveResult(ErrorCode.SAVE_REJECTED, "save.vector.missing");
             if (float.IsNaN(data.position.x) || float.IsNaN(data.position.y) || float.IsNaN(data.position.z) ||
@@ -154,7 +179,7 @@ namespace Aqua.Save
                 data.position.z > config.maxZ - config.boundaryMargin + PositionTolerance)
                 return new S0SaveResult(ErrorCode.SAVE_REJECTED, "save.position.outOfBounds");
             var facingLength = Mathf.Sqrt(data.facing.x * data.facing.x + data.facing.z * data.facing.z);
-            if (facingLength < 0.99f || facingLength > 1.01f)
+            if (float.IsNaN(facingLength) || float.IsInfinity(facingLength) || facingLength < 0.99f || facingLength > 1.01f)
                 return new S0SaveResult(ErrorCode.SAVE_REJECTED, "save.facing.invalid");
             if (data.runtimeSeconds < 0d || double.IsNaN(data.runtimeSeconds) || double.IsInfinity(data.runtimeSeconds))
                 return new S0SaveResult(ErrorCode.SAVE_REJECTED, "save.runtime.invalid");
@@ -166,6 +191,15 @@ namespace Aqua.Save
             using var sha = SHA256.Create();
             var bytes = sha.ComputeHash(Encoding.UTF8.GetBytes(payload));
             return BitConverter.ToString(bytes).Replace("-", string.Empty);
+        }
+
+        private static void WriteDurably(string path, string json)
+        {
+            using var stream = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None, 4096, FileOptions.WriteThrough);
+            using var writer = new StreamWriter(stream, new UTF8Encoding(true), 1024, true);
+            writer.Write(json);
+            writer.Flush();
+            stream.Flush(true);
         }
 
         private string ResolvePath(string path)

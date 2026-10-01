@@ -1,4 +1,5 @@
 using System.Collections;
+using System;
 using Aqua.Core;
 using Aqua.Data;
 using Aqua.Input;
@@ -17,6 +18,7 @@ namespace Aqua.SceneFlow
 
         public string BuildId => S0RuntimeConfig.Current == null ? string.Empty : S0RuntimeConfig.Current.buildId;
         public bool IsLoading => loading;
+        public string LastLoadError { get; private set; }
 
         public TextAsset ConfigurationAsset => configAsset;
 
@@ -71,7 +73,10 @@ namespace Aqua.SceneFlow
         public void LoadScene(string sceneId)
         {
             if (!loading && !string.IsNullOrWhiteSpace(sceneId))
+            {
+                LastLoadError = null;
                 StartCoroutine(LoadSceneRoutine(sceneId));
+            }
         }
 
         public static GameStateId ResolveStateAfterLoad(string sceneId)
@@ -88,30 +93,80 @@ namespace Aqua.SceneFlow
             }
         }
 
-        private IEnumerator LoadSceneRoutine(string sceneId)
+        private IEnumerator LoadSceneRoutine(string sceneId, bool allowErrorFallback = true)
         {
             loading = true;
             S0WorldState.Current = GameStateId.Loading;
-            var operation = SceneManager.LoadSceneAsync(sceneId, LoadSceneMode.Single);
-            if (operation == null)
+            try
             {
-                Debug.LogError("S0 scene load failed: " + sceneId, this);
+                if (!TryBeginSceneLoad(sceneId, out var operation, out var reason))
+                {
+                    RecordLoadFailure(sceneId, reason);
+                    if (allowErrorFallback && sceneId != errorScene)
+                        yield return LoadSceneRoutine(errorScene, false);
+                    yield break;
+                }
+                while (!operation.isDone)
+                    yield return null;
+                if (SceneManager.GetActiveScene().name != sceneId)
+                {
+                    RecordLoadFailure(sceneId, "activation.mismatch");
+                    if (allowErrorFallback && sceneId != errorScene)
+                        yield return LoadSceneRoutine(errorScene, false);
+                    yield break;
+                }
+                S0WorldState.Current = ResolveStateAfterLoad(sceneId);
+                if (S0WorldState.Current == GameStateId.Error && sceneId != errorScene)
+                {
+                    RecordLoadFailure(sceneId, "state.unmapped");
+                    if (allowErrorFallback) yield return LoadSceneRoutine(errorScene, false);
+                }
+            }
+            finally
+            {
+                // Also runs when a coroutine is cancelled or a loader throws.
                 loading = false;
-                S0WorldState.Current = GameStateId.Error;
-                yield break;
             }
-            while (!operation.isDone)
-                yield return null;
-            loading = false;
-            if (SceneManager.GetActiveScene().name != sceneId)
+        }
+
+        private static bool TryBeginSceneLoad(string sceneId, out AsyncOperation operation, out string reason)
+        {
+            operation = null;
+            reason = null;
+            try
             {
-                Debug.LogError("S0 scene load did not activate expected scene: " + sceneId, this);
-                S0WorldState.Current = GameStateId.Error;
-                yield break;
+                if (string.IsNullOrWhiteSpace(sceneId) || !Application.CanStreamedLevelBeLoaded(sceneId))
+                { reason = "scene.unavailable"; return false; }
+                operation = SceneManager.LoadSceneAsync(sceneId, LoadSceneMode.Single);
+                if (operation == null) { reason = "operation.null"; return false; }
+                return true;
             }
-            S0WorldState.Current = ResolveStateAfterLoad(sceneId);
-            if (S0WorldState.Current == GameStateId.Error)
-                Debug.LogError("S0 scene load reached unmapped scene: " + sceneId, this);
+            catch (Exception ex)
+            {
+                reason = "exception:" + ex.GetType().Name;
+                return false;
+            }
+        }
+
+        private void RecordLoadFailure(string sceneId, string reason)
+        {
+            LastLoadError = "SCENE_LOAD_FAILED · " + sceneId + " · " + reason;
+            S0WorldState.Current = GameStateId.Error;
+            Time.timeScale = 1f;
+            Debug.LogError(LastLoadError, this);
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+            loading = false;
+        }
+
+        private void OnGUI()
+        {
+            if (S0WorldState.Current != GameStateId.Error || loading) return;
+            if (GUI.Button(new Rect(Screen.width * 0.5f - 90f, Screen.height * 0.56f, 180f, 44f), "返回标题"))
+                LoadScene(titleScene);
         }
 
         private void OnApplicationQuit()

@@ -8,7 +8,6 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
-using UnityEngine.TestTools;
 
 namespace Aqua.Tests.S2
 {
@@ -48,7 +47,7 @@ namespace Aqua.Tests.S2
             Assert.That(manager, Is.Not.Null);
 
             // 暴雨 → 体温下降 → 雾/暗罩激活
-            root.Weather.ForcePhaseForTest(S2WeatherPhase.Rain, 999f);
+            root.Weather.ForcePhaseForTest(S2WeatherPhase.Rain, S2ConfigRuntime.Current.weather.rainDurationMax);
             yield return null;
             Assert.That(root.Weather.IsRaining, Is.True);
             root.Cold.Tick(60f, true, false);
@@ -63,7 +62,7 @@ namespace Aqua.Tests.S2
             Assert.That(root.Weapons.MagRemaining, Is.EqualTo(magBefore - 1), "射击必须消耗一发");
 
             // 区域发现
-            manager.Player.SetSpawnState(new Vector3(7f, 0.15f, 5f), Vector3.forward);
+            manager.Player.SetSpawnState(new Vector3(3f, 0.15f, 4f), Vector3.forward);
             yield return null;
             Assert.That(root.Areas.ShallowsDiscovered, Is.True, "进入浅滩必须触发发现标记");
             manager.Player.SetSpawnState(new Vector3(8f, 0.15f, 8f), Vector3.forward);
@@ -71,7 +70,7 @@ namespace Aqua.Tests.S2
             Assert.That(root.Areas.PoiDiscovered, Is.True, "进入兴趣点必须触发发现标记");
 
             // 暴雨结束
-            root.Weather.ForcePhaseForTest(S2WeatherPhase.Clear, 999f);
+            root.Weather.ForcePhaseForTest(S2WeatherPhase.Clear, S2ConfigRuntime.Current.weather.clearDurationMax);
             yield return null;
             Assert.That(root.Weather.IsRaining, Is.False);
         }

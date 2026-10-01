@@ -19,6 +19,7 @@ namespace Aqua.Input
         private InputAction buildAction;
         private InputAction pauseAction;
         private InputAction weaponAction;
+        private InputAction foodAction, waterAction, medicineAction;
         private bool worldInputEnabled = true;
         private bool applicationFocused = true;
         private bool requireMoveRelease;
@@ -31,6 +32,12 @@ namespace Aqua.Input
                                interactAction != null && primaryAction != null && dodgeAction != null &&
                                inventoryAction != null && buildAction != null && pauseAction != null;
         public InputActionAsset ActionsAsset => actionsAsset;
+        public int RequestedWeaponSlot => weaponAction?.activeControl?.name switch
+        {
+            "1" => 1,
+            "2" => 2,
+            _ => 0
+        };
         public Vector2 Move
         {
             get
@@ -157,6 +164,9 @@ namespace Aqua.Input
             buildAction = actionMap.FindAction("Build", false);
             pauseAction = actionMap.FindAction("Pause", false);
             weaponAction = actionMap.FindAction("Weapon", false);
+            foodAction = actionMap.FindAction("UseFood", false);
+            waterAction = actionMap.FindAction("UseWater", false);
+            medicineAction = actionMap.FindAction("UseMedicine", false);
 
             if (moveAction == null || aimAction == null || interactAction == null || primaryAction == null ||
                 dodgeAction == null || inventoryAction == null || buildAction == null || pauseAction == null)
@@ -245,6 +255,9 @@ namespace Aqua.Input
                 "Build" => InputActionId.Build,
                 "Pause" => InputActionId.Pause,
                 "Weapon" => InputActionId.Weapon,
+                "UseFood" => InputActionId.UseFood,
+                "UseWater" => InputActionId.UseWater,
+                "UseMedicine" => InputActionId.UseMedicine,
                 _ => InputActionId.Move
             };
         }
@@ -288,6 +301,9 @@ namespace Aqua.Input
                 InputActionId.Build => buildAction,
                 InputActionId.Pause => pauseAction,
                 InputActionId.Weapon => weaponAction,
+                InputActionId.UseFood => foodAction,
+                InputActionId.UseWater => waterAction,
+                InputActionId.UseMedicine => medicineAction,
                 _ => null
             };
         }

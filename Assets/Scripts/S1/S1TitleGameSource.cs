@@ -7,6 +7,7 @@ namespace Aqua.S1
     public sealed class S1TitleGameSource : MonoBehaviour, ITitleGameSource
     {
         [SerializeField] private string savePathOverride;
+        [SerializeField] private TextAsset configAsset;
         private S1SaveService saveService;
 
         public string GameplaySceneId => "S1Gameplay";
@@ -15,6 +16,8 @@ namespace Aqua.S1
 
         private void Awake()
         {
+            if (!S1ConfigRuntime.IsReady && configAsset != null)
+                S1ConfigRuntime.Initialize(configAsset, out _);
             saveService = string.IsNullOrWhiteSpace(savePathOverride)
                 ? new S1SaveService()
                 : new S1SaveService(savePathOverride);

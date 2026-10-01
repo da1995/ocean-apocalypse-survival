@@ -1,5 +1,8 @@
 using System.IO;
+using System.Linq;
+using Aqua.Core;
 using Aqua.Data;
+using Aqua.Player;
 using Aqua.S1;
 using NUnit.Framework;
 using UnityEditor;
@@ -36,7 +39,8 @@ namespace Aqua.Tests.S1
                 Assert.That(item.source, Is.Not.Empty, item.id);
                 Assert.That(item.purpose, Is.Not.Empty, item.id);
             }
-            Assert.That(config.recipes.Length, Is.EqualTo(5));
+            foreach (var recipe in new[] { "purifier_basic", "workbench_basic", "storage_basic", "basic_tool", "clean_water_batch", "scrap_metal" })
+                Assert.That(config.recipes.Any(x => x.id == recipe), Is.True, "missing required recipe " + recipe);
             Assert.That(config.enemies.Length, Is.EqualTo(1));
             Assert.That(config.gameDaySeconds, Is.EqualTo(1440f));
             Assert.That(config.daySeconds, Is.EqualTo(840f));
@@ -115,7 +119,8 @@ namespace Aqua.Tests.S1
             try
             {
                 Assert.That(manager.TryBuildNextFacility(), Is.False);
-                Assert.That(manager.Status, Does.Contain("材料不足"));
+                Assert.That(manager.Status, Does.Contain("材料"));
+                Assert.That(manager.Status, Does.Contain("S1_ITEM_INSUFFICIENT"));
                 Assert.That(manager.Status, Does.Contain("净水器"));
                 Assert.That(manager.Status, Does.Contain("wood×6"));
             }
@@ -135,10 +140,21 @@ namespace Aqua.Tests.S1
             finally { Object.DestroyImmediate(manager.gameObject); }
         }
 
-        private static S1GameManager CreateAwakenedManager(string name)
+        private S1GameManager CreateAwakenedManager(string name)
         {
             var obj = new GameObject(name);
+            var playerObject = new GameObject("Player");
+            playerObject.transform.SetParent(obj.transform);
+            var player = playerObject.AddComponent<S0PlayerController>();
+            typeof(S0PlayerController).GetMethod("Awake", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                ?.Invoke(player, null);
+            Assert.That(player.SetSpawnState(S1ConfigRuntime.Current.playerSpawnPosition, Vector3.forward), Is.True);
+            S0WorldState.Current = GameStateId.Gameplay;
+            var raft = new GameObject("Raft").transform; raft.SetParent(obj.transform); raft.position = player.Position;
+            var facilities = new GameObject("Facilities").transform; facilities.SetParent(obj.transform);
+            var enemies = new GameObject("Enemies").transform; enemies.SetParent(obj.transform);
             var manager = obj.AddComponent<S1GameManager>();
+            manager.Configure(AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Data/S1/S1Config.json"), player, null, raft, facilities, enemies, new S1SaveService(savePath));
             typeof(S1GameManager).GetMethod("Awake", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
                 ?.Invoke(manager, null);
             return manager;

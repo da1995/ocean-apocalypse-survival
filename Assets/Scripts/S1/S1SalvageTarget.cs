@@ -11,7 +11,8 @@ namespace Aqua.S1
         private bool claimed;
         private bool busy;
         private float refreshRemaining;
-        private Color originalColor;
+        private MaterialPropertyBlock originalProperties;
+        private MaterialPropertyBlock highlightProperties;
         private bool highlightApplied;
 
         public string TargetId => targetId;
@@ -19,6 +20,13 @@ namespace Aqua.S1
         public bool Busy => busy;
         public bool IsAvailable => !claimed && !busy && isActiveAndEnabled;
         public float RefreshRemaining => refreshRemaining;
+
+        public S1SalvageState CaptureState() => new S1SalvageState { targetId = targetId, claimed = claimed, refreshRemaining = refreshRemaining };
+        public void RestoreState(S1SalvageState state)
+        {
+            busy = false; claimed = state?.claimed ?? false; refreshRemaining = state?.refreshRemaining ?? 0f;
+            SetHighlight(false); SetVisible(!claimed);
+        }
 
         public void Configure(string id, S1Amount[] amounts, bool guarantee)
         {
@@ -40,7 +48,7 @@ namespace Aqua.S1
             if (!busy || manager == null) return false;
             var amounts = new List<S1Amount>();
             if (drops != null) amounts.AddRange(drops);
-            if (guaranteePollutedWater && manager.SalvageCount == 0)
+            if (guaranteePollutedWater && !amounts.Exists(x => x.itemId == "polluted_water"))
                 amounts.Add(new S1Amount { itemId = "polluted_water", quantity = 1 });
             if (!manager.TryGrantSalvage(amounts))
             {
@@ -52,8 +60,7 @@ namespace Aqua.S1
             claimed = true;
             refreshRemaining = S1ConfigRuntime.Current.salvageCooldown;
             SetHighlight(false);
-            var renderer = GetComponent<Renderer>();
-            if (renderer != null) renderer.enabled = false;
+            SetVisible(false);
             return true;
         }
 
@@ -67,13 +74,18 @@ namespace Aqua.S1
 
         public void TickRefresh(float seconds)
         {
-            if (!claimed || seconds <= 0f) return;
+            if (!claimed || seconds <= 0f || float.IsNaN(seconds) || float.IsInfinity(seconds)) return;
             refreshRemaining -= seconds;
             if (refreshRemaining > 0f) return;
             claimed = false;
             refreshRemaining = 0f;
-            var renderer = GetComponent<Renderer>();
-            if (renderer != null) renderer.enabled = true;
+            SetVisible(true);
+        }
+
+        private void SetVisible(bool visible)
+        {
+            // A collected crate must hide its child markings as well as its body.
+            foreach (var renderer in GetComponentsInChildren<Renderer>(true)) renderer.enabled = visible;
         }
 
         private void SetHighlight(bool value)
@@ -82,13 +94,19 @@ namespace Aqua.S1
             if (renderer == null) return;
             if (value && !highlightApplied)
             {
-                originalColor = renderer.material.color;
-                renderer.material.color = new Color(0.55f, 0.90f, 0.82f);
+                originalProperties ??= new MaterialPropertyBlock();
+                highlightProperties ??= new MaterialPropertyBlock();
+                renderer.GetPropertyBlock(originalProperties);
+                renderer.GetPropertyBlock(highlightProperties);
+                var tint = new Color(0.55f, 0.90f, 0.82f);
+                highlightProperties.SetColor("_BaseColor", tint);
+                highlightProperties.SetColor("_Color", tint);
+                renderer.SetPropertyBlock(highlightProperties);
                 highlightApplied = true;
             }
             else if (!value && highlightApplied)
             {
-                renderer.material.color = originalColor;
+                renderer.SetPropertyBlock(originalProperties);
                 highlightApplied = false;
             }
         }

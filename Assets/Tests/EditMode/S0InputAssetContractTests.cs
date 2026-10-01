@@ -14,7 +14,7 @@ namespace Aqua.Tests
         private const string AssetPath = "Assets/InputSystem_Actions.inputactions";
         private static readonly string[] ExpectedActions =
         {
-            "Move", "Aim", "Interact", "PrimaryAction", "Dodge", "Inventory", "Build", "Pause", "Weapon"
+            "Move", "Aim", "Interact", "PrimaryAction", "Dodge", "Inventory", "Build", "Pause", "Weapon", "UseFood", "UseWater", "UseMedicine"
         };
 
         [Test]

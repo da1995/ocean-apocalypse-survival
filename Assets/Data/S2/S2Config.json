@@ -8,8 +8,7 @@
     "rainDurationMax": 300.0,
     "clearDurationMin": 480.0,
     "clearDurationMax": 900.0,
-    "rainAttractFactor": 2.0,
-    "respawnSeconds": 90.0
+    "rainAttractFactor": 2.0
   },
   "cold": {
     "tempMax": 100.0,
@@ -18,14 +17,16 @@
     "recoverPerMin": 0.5,
     "fireRecoverPerMin": 6.0,
     "fireRadius": 4.0,
-    "coldThreshold": 90.0,
+    "coldThreshold": 96.0,
     "severeThreshold": 70.0,
     "severeHpPerMin": 1.5
   },
   "weapons": {
     "pistolDamage": 15.0,
     "pistolRange": 14.0,
-    "fireInterval": 0.5,
+    "fireInterval": 1.5,
+    "meleeRange": 2.3,
+    "meleeInterval": 1.0,
     "magSize": 6,
     "reloadSeconds": 2.0,
     "startingAmmo": 6
@@ -38,16 +39,19 @@
     "staminaRegenPerSec": 6.0
   },
   "ambusher": {
-    "hp": 30.0,
+    "hp": 40.0,
     "damage": 15.0,
-    "alertRadius": 8.0,
+    "alertRadius": 4.0,
     "windupSeconds": 1.0,
     "pounceSpeed": 5.0,
     "pounceSeconds": 0.6,
     "chaseSeconds": 6.0,
     "chaseSpeed": 2.8,
     "rainAttractFactor": 2.0,
-    "respawnSeconds": 90.0
+    "respawnSeconds": 90.0,
+    "contactRange": 1.3,
+    "dropAmmo": 3,
+    "dropScrap": 1
   },
   "vision": {
     "dayRadius": 18.0,
@@ -61,9 +65,13 @@
     "localAnchor": { "x": -2.0, "y": 0.3, "z": 3.0 }
   },
   "areas": {
-    "shallowsCenter": { "x": 7.0, "z": 5.0 },
-    "shallowsRadius": 7.0,
-    "poiCenter": { "x": 8.0, "z": 8.0 },
-    "poiRadius": 5.0
-  }
+    "shallowsCenter": { "x": 3.0, "y": 4.0 },
+    "shallowsRadius": 3.0,
+    "poiCenter": { "x": 8.0, "y": 8.0 },
+    "poiRadius": 3.0
+  },
+  "recipes": [
+    { "id": "ammo_pack", "inputs": [{ "itemId": "metal", "quantity": 1 }], "outputs": [{ "itemId": "ammo", "quantity": 6 }], "productionSeconds": 0.0, "requiredFacility": "workbench_basic" },
+    { "id": "raincoat", "inputs": [{ "itemId": "fiber", "quantity": 4 }, { "itemId": "plastic", "quantity": 2 }], "outputs": [{ "itemId": "raincoat", "quantity": 1 }], "productionSeconds": 0.0, "requiredFacility": "workbench_basic" }
+  ]
 }

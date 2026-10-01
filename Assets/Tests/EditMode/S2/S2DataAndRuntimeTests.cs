@@ -116,7 +116,7 @@ namespace Aqua.Tests.S2
                 Assert.That(weapons.MagRemaining, Is.EqualTo(S2ConfigRuntime.Current.weapons.magSize - 1));
                 for (var i = 0; i < S2ConfigRuntime.Current.weapons.magSize; i++)
                 {
-                    weapons.Tick(1f); // 推进射击间隔
+                    weapons.Tick(S2ConfigRuntime.Current.weapons.fireInterval); // 推进射击间隔
                     weapons.HandlePrimary();
                 }
                 Assert.That(weapons.IsReloading, Is.True, "弹匣打空必须自动换弹");
@@ -126,7 +126,7 @@ namespace Aqua.Tests.S2
         }
 
         [Test]
-        public void SaveSchema200RoundTripsS2FieldsAndAcceptsLegacy100()
+        public void SaveCurrentSchemaRoundTripsS2FieldsAndAcceptsLegacy100()
         {
             var service = new S1SaveService(System.IO.Path.Combine(Application.temporaryCachePath, "s2-save-test.json"));
             var data = new S1SaveData
@@ -139,7 +139,7 @@ namespace Aqua.Tests.S2
             Assert.That(service.Save(data).Succeeded, Is.True);
             var loaded = service.Load();
             Assert.That(loaded.Succeeded, Is.True, loaded.Message);
-            Assert.That(loaded.Data.schemaVersion, Is.EqualTo(200));
+            Assert.That(loaded.Data.schemaVersion, Is.EqualTo(S1SaveService.CurrentSchemaVersion));
             Assert.That(loaded.Data.weatherPhase, Is.EqualTo("Rain"));
             Assert.That(loaded.Data.vitals.temperature, Is.EqualTo(84.5f).Within(0.01f));
             Assert.That(loaded.Data.campfireBuilt, Is.True);
@@ -151,6 +151,9 @@ namespace Aqua.Tests.S2
             Assert.That(service.Save(legacy).Succeeded, Is.True, "100 旧档应可写入以便迁移测试");
             var legacyLoaded = service.Load();
             Assert.That(legacyLoaded.Succeeded, Is.True, "schema 100 必须被接受（自动补默认值）");
+            Assert.That(legacyLoaded.Data.schemaVersion, Is.EqualTo(S1SaveService.CurrentSchemaVersion));
+            Assert.That(legacyLoaded.Data.playerDead, Is.False);
+            Assert.That(legacyLoaded.Data.storage, Is.Empty);
             Assert.That(legacyLoaded.Data.weatherPhase, Is.EqualTo("Clear"), "旧档新字段补默认晴天");
             var unknown = new S1SaveData { buildId = "X", facing = Vector3.forward };
             unknown.schemaVersion = 999;

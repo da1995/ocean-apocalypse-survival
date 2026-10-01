@@ -93,17 +93,18 @@ namespace Aqua.Editor
             var title = EditorSceneManager.OpenScene(titlePath, OpenSceneMode.Additive);
             try
             {
-                var found = false;
+                S1TitleGameSource source = null;
                 foreach (var root in title.GetRootGameObjects())
-                    if (root.GetComponentInChildren<S1TitleGameSource>(true) != null) { found = true; break; }
-                if (!found)
+                    if ((source = root.GetComponentInChildren<S1TitleGameSource>(true)) != null) break;
+                if (source == null)
                 {
                     var entry = new GameObject("S1_TitleFlow");
                     SceneManager.MoveGameObjectToScene(entry, title);
-                    entry.AddComponent<S1TitleGameSource>();
-                    EditorSceneManager.MarkSceneDirty(title);
-                    EditorSceneManager.SaveScene(title);
+                    source = entry.AddComponent<S1TitleGameSource>();
                 }
+                Assign(source, "configAsset", AssetDatabase.LoadAssetAtPath<TextAsset>(ConfigPath));
+                EditorSceneManager.MarkSceneDirty(title);
+                EditorSceneManager.SaveScene(title);
             }
             finally { EditorSceneManager.CloseScene(title, true); }
         }

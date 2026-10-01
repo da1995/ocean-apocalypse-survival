@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Aqua.Core;
 using Aqua.Data;
 using Aqua.Input;
+using Aqua.Player;
 using Aqua.S1;
 using UnityEngine;
 
@@ -24,7 +25,7 @@ namespace Aqua.S2
         }
 
         public float Temperature => manager != null && manager.Vitals != null ? manager.Vitals.temperature : cfg.tempMax;
-        public bool IsCold => Temperature < cfg.coldThreshold;
+        public bool IsCold => Temperature <= cfg.coldThreshold;
         public bool IsSevere => Temperature < cfg.severeThreshold;
 
         public void Tick(float dt, bool raining, bool hasCoat)
@@ -44,7 +45,7 @@ namespace Aqua.S2
             manager.Vitals.temperature = Mathf.Clamp(manager.Vitals.temperature + rate * dt, 0f, cfg.tempMax);
             if (IsSevere)
             {
-                manager.Vitals.hp = Mathf.Max(0f, manager.Vitals.hp - cfg.severeHpPerMin / 60f * dt);
+                manager.SurvivalService.ApplyDamage(cfg.severeHpPerMin / 60f * dt, "cold");
                 if (lastWarn != "severe") { manager.SetCombatStatus("体温过低 · 生命流失中，寻找火堆"); lastWarn = "severe"; }
             }
             else if (IsCold)
@@ -67,10 +68,15 @@ namespace Aqua.S2
         private readonly Camera camera;
         private readonly Action shotFired;
         private readonly Func<S2Ambusher> findAmbusher;
+        private bool initialized;
+        private int lastToggleFrame = -1;
+
+        public event Action<Vector3, Vector3> ShotTraced;
 
         public int Slot { get; private set; } = 1;
         public int MagRemaining { get; private set; }
         public float FireCooldown { get; private set; }
+        public float MeleeCooldown { get; private set; }
         public float ReloadRemaining { get; private set; } = -1f;
         public bool IsReloading => ReloadRemaining >= 0f;
         public int AmmoInInventory => manager.Inventory.Count("ammo");
@@ -84,46 +90,74 @@ namespace Aqua.S2
 
         public void GiveStartingAmmo()
         {
-            manager.Inventory.TryAdd("ammo", cfg.startingAmmo, out _);
-            MagRemaining = Mathf.Min(cfg.magSize, cfg.startingAmmo);
-            manager.Inventory.TryRemove("ammo", MagRemaining, out _);
+            if (initialized) return;
+            var loaded = Mathf.Clamp(cfg.startingAmmo, 0, cfg.magSize);
+            var reserve = Mathf.Max(0, cfg.startingAmmo - loaded);
+            if (reserve > 0 && !manager.Inventory.TryAdd("ammo", reserve, out _))
+            {
+                manager.SetCombatStatus("初始弹药领取失败 · 背包空间不足");
+                return;
+            }
+            MagRemaining = loaded;
+            initialized = true;
         }
 
         public void Tick(float dt)
         {
-            if (FireCooldown > 0f) FireCooldown -= dt;
+            if (manager == null || manager.IsDead || manager.IsPaused || !S2CombatPhysics.ValidDelta(dt)) return;
+            ReadWeaponSelection();
+            FireCooldown = Mathf.Max(0f, FireCooldown - dt);
+            MeleeCooldown = Mathf.Max(0f, MeleeCooldown - dt);
             if (ReloadRemaining >= 0f)
             {
                 ReloadRemaining -= dt;
-                if (ReloadRemaining < 0f)
+                if (ReloadRemaining <= 0f)
                 {
+                    ReloadRemaining = -1f;
                     var take = Mathf.Min(cfg.magSize - MagRemaining, AmmoInInventory);
-                    if (take > 0)
-                    {
-                        manager.Inventory.TryRemove("ammo", take, out _);
+                    if (take > 0 && manager.Inventory.TryRemove("ammo", take, out _))
                         MagRemaining += take;
-                    }
                     manager.SetCombatStatus("换弹完成 · 弹匣 " + MagRemaining + "/" + cfg.magSize);
                 }
             }
         }
 
-        public bool SwitchSlot()
+        public bool SelectSlot(int slot)
         {
-            Slot = Slot == 1 ? 2 : 1;
+            if (slot != 1 && slot != 2) return false;
+            if (slot == Slot) return true;
+            CancelTransientActions();
+            Slot = slot;
             manager.SetCombatStatus(Slot == 1 ? "武器 · 抓钩/工具" : "武器 · 简易手枪（备弹 " + AmmoInInventory + "）");
             return true;
         }
 
-        /// <summary>PrimaryActionOverride：2 号位射击总是消费；1 号位仅命中伏击型时消费，其余落回 S1 近战/打捞。</summary>
+        public bool SwitchSlot() => SelectSlot(Slot == 1 ? 2 : 1);
+
+        private void ReadWeaponSelection()
+        {
+            if (input == null || !S0WorldState.AcceptsWorldInput || !input.WasPressed(InputActionId.Weapon)) return;
+            var slot = input.RequestedWeaponSlot;
+            if (slot != 0) SelectSlot(slot);
+            else if (lastToggleFrame != Time.frameCount)
+            {
+                lastToggleFrame = Time.frameCount;
+                SwitchSlot();
+            }
+        }
+
+        /// <summary>统一拦截两类敌人的工具攻击，防止冷却/无工具时落回 S1 无条件伤害。</summary>
         public bool HandlePrimary()
         {
+            if (manager == null || manager.IsDead || manager.IsPaused) return true;
+            // S1 的 Update 可能先于 S2，同帧切枪必须先于攻击。
+            ReadWeaponSelection();
             if (Slot == 2)
             {
                 TryFirePistol();
                 return true;
             }
-            return TryMeleeAmbusher();
+            return TryMelee();
         }
 
         private void TryFirePistol()
@@ -135,24 +169,52 @@ namespace Aqua.S2
             FireCooldown = cfg.fireInterval;
             MagRemaining--;
             shotFired?.Invoke();
-            var hitSomething = false;
+            var feedback = "射击 · ";
+            if (TryGetShotRay(out var ray))
+            {
+                var end = ray.GetPoint(cfg.pistolRange);
+                if (S2CombatPhysics.FirstSolidHit(ray, cfg.pistolRange, manager.Player.transform, out var hit))
+                {
+                    end = hit.point;
+                    var shark = hit.collider.GetComponentInParent<S1Enemy>();
+                    var ambusher = hit.collider.GetComponentInParent<S2Ambusher>();
+                    if (shark != null && !shark.IsDead)
+                    {
+                        shark.ApplyDamage(cfg.pistolDamage);
+                        feedback = shark.IsDead ? "击杀 · " : "命中 · 剩余 HP " + shark.Health.ToString("0") + " · ";
+                    }
+                    else if (ambusher != null && !ambusher.IsDead)
+                    {
+                        ambusher.ApplyDamage(cfg.pistolDamage);
+                        feedback = ambusher.IsDead ? "击杀 · " : "命中 · 剩余 HP " + ambusher.Health.ToString("0") + " · ";
+                    }
+                }
+                ShotTraced?.Invoke(ray.origin, end);
+            }
+            manager.SetCombatStatus(feedback + "弹匣 " + MagRemaining + "/" + cfg.magSize);
+            if (MagRemaining == 0) StartReload();
+        }
+
+        private bool TryGetShotRay(out Ray ray)
+        {
+            ray = default;
+            if (manager.Player == null) return false;
+            // 灰盒敌人贴近水面；从玩家碰撞体半径高度发射，避开水面与自身碰撞体。
+            var origin = manager.Player.Position + Vector3.up * S0NumericConstants.CharacterRadius;
+            var direction = manager.Player.Facing;
             var aim = input != null ? input.Aim : default;
             if (aim.HasScreenPosition && camera != null)
             {
-                var ray = camera.ScreenPointToRay(aim.ScreenPosition);
-                if (Physics.Raycast(ray, out var hit, cfg.pistolRange + 40f))
-                {
-                    if (Vector3.Distance(manager.Player.Position, hit.point) <= cfg.pistolRange)
-                    {
-                        var shark = hit.collider.GetComponentInParent<S1Enemy>();
-                        var ambusher = hit.collider.GetComponentInParent<S2Ambusher>();
-                        if (shark != null && !shark.IsDead) { shark.ApplyDamage(cfg.pistolDamage); hitSomething = true; }
-                        else if (ambusher != null && !ambusher.IsDead) { ambusher.ApplyDamage(cfg.pistolDamage); hitSomething = true; }
-                    }
-                }
+                var pointerRay = camera.ScreenPointToRay(aim.ScreenPosition);
+                var plane = new Plane(Vector3.up, origin);
+                if (plane.Raycast(pointerRay, out var distance)) direction = pointerRay.GetPoint(distance) - origin;
             }
-            manager.SetCombatStatus((hitSomething ? "命中 · " : "射击 · ") + "弹匣 " + MagRemaining + "/" + cfg.magSize);
-            if (MagRemaining == 0) StartReload();
+            else if (aim.HasStickDirection)
+                direction = new Vector3(aim.StickDirection.x, 0f, aim.StickDirection.y);
+            direction.y = 0f;
+            if (direction.sqrMagnitude < 0.0001f) return false;
+            ray = new Ray(origin, direction.normalized);
+            return true;
         }
 
         private void StartReload()
@@ -167,32 +229,93 @@ namespace Aqua.S2
             manager.SetCombatStatus("换弹中 · " + cfg.reloadSeconds.ToString("0.0") + "s");
         }
 
-        private bool TryMeleeAmbusher()
+        private bool TryMelee()
         {
+            if (manager.Player == null) return false;
+            Transform target = null;
+            S1Enemy sharkTarget = null;
             var ambusher = findAmbusher?.Invoke();
-            if (ambusher == null || ambusher.IsDead) return false;
-            if (Vector3.Distance(manager.Player.Position, ambusher.transform.position) > 2.3f) return false;
-            ambusher.ApplyDamage(S1ConfigRuntime.Current.weaponDamage);
+            var nearest = cfg.meleeRange;
+            if (ambusher != null && !ambusher.IsDead)
+            {
+                var distance = Vector3.Distance(manager.Player.Position, ambusher.transform.position);
+                if (distance <= nearest) { nearest = distance; target = ambusher.transform; }
+            }
+            var hasShark = false;
+            foreach (var shark in UnityEngine.Object.FindObjectsByType<S1Enemy>(FindObjectsSortMode.None))
+            {
+                if (shark.IsDead) continue;
+                hasShark = true;
+                var distance = Vector3.Distance(manager.Player.Position, shark.transform.position);
+                if (distance <= nearest) { nearest = distance; target = shark.transform; sharkTarget = shark; }
+            }
+            if (target == null)
+            {
+                if (hasShark) manager.SetCombatStatus("敌人超出攻击范围 · 靠近至 " + cfg.meleeRange.ToString("0.0") + " 米内后左键攻击");
+                return hasShark;
+            }
+            if (manager.Inventory.Count("basic_tool") == 0)
+            {
+                manager.SetCombatStatus("缺少近战工具 · 返回工作台制作");
+                return true;
+            }
+            if (MeleeCooldown > 0f) return true;
+            MeleeCooldown = cfg.meleeInterval;
+            var origin = manager.Player.Position + Vector3.up * S0NumericConstants.CharacterRadius;
+            var delta = target.position - origin;
+            if (S2CombatPhysics.FirstSolidHit(new Ray(origin, delta.normalized), delta.magnitude,
+                    manager.Player.transform, out var obstacle) && !obstacle.collider.transform.IsChildOf(target))
+            {
+                manager.SetCombatStatus("近战被遮挡");
+                return true;
+            }
+            if (sharkTarget != null) sharkTarget.ApplyDamage(S1ConfigRuntime.Current.weaponDamage);
+            else ambusher.ApplyDamage(S1ConfigRuntime.Current.weaponDamage);
             return true;
         }
 
-        public void RestoreFromSave(int ammoCount, int magEstimate)
+        public void RestoreFromSave(int slot, int mag, float reload, float fireCooldown = 0f, float meleeCooldown = 0f)
         {
-            MagRemaining = Mathf.Clamp(magEstimate, 0, cfg.magSize);
+            Slot = slot == 2 ? 2 : 1;
+            MagRemaining = Mathf.Clamp(mag, 0, cfg.magSize);
+            ReloadRemaining = S2CombatPhysics.Finite(reload) && reload >= 0f && MagRemaining < cfg.magSize
+                ? Mathf.Min(reload, cfg.reloadSeconds) : -1f;
+            FireCooldown = S2CombatPhysics.Finite(fireCooldown) ? Mathf.Clamp(fireCooldown, 0f, cfg.fireInterval) : 0f;
+            MeleeCooldown = S2CombatPhysics.Finite(meleeCooldown)
+                ? Mathf.Clamp(meleeCooldown, 0f, cfg.meleeInterval) : 0f;
+            initialized = true;
+        }
+
+        /// <summary>换弹未完成前备弹一直留在库存；取消无需退款，也不重置攻击冷却。</summary>
+        public void CancelTransientActions()
+        {
             ReloadRemaining = -1f;
+        }
+
+        /// <summary>返回待交给死亡库存/掉落钩子的弹匣弹数；重复调用返回 0，不自行发放备弹。</summary>
+        public int ResetForDeath()
+        {
+            var unloaded = MagRemaining;
+            MagRemaining = 0;
+            Slot = 1;
+            CancelTransientActions();
+            FireCooldown = 0f;
+            MeleeCooldown = 0f;
+            initialized = true;
+            return unloaded;
         }
     }
 
-    /// <summary>闪避短冲刺：耐力消耗/冷却/寒冷恢复减半；位移直接叠加在 S0 马达之上。</summary>
+    /// <summary>闪避期间暂时接管 S0 马达，防止基础移动叠加；根销毁/死亡时须调用 Reset。</summary>
     public sealed class S2DodgeController
     {
         private readonly S2DodgeConfig cfg;
         private readonly S1GameManager manager;
         private readonly S0InputService input;
         private readonly Func<bool> isCold;
-        private float cooldownRemaining;
         private float dashRemaining = -1f;
         private Vector3 dashDirection;
+        private S0PlayerController dashPlayer;
 
         public S2DodgeController(S2DodgeConfig config, S1GameManager owner, S0InputService inputService, Func<bool> cold)
         {
@@ -200,38 +323,88 @@ namespace Aqua.S2
         }
 
         public bool IsDashing => dashRemaining >= 0f;
+        public float CooldownRemaining { get; private set; }
 
         public void Tick(float dt)
         {
-            if (cooldownRemaining > 0f) cooldownRemaining -= dt;
-            if (manager.Vitals != null && !manager.IsDead)
-                manager.Vitals.stamina = Mathf.Min(100f, manager.Vitals.stamina + cfg.staminaRegenPerSec * (isCold() ? 0.5f : 1f) * dt);
-
-            if (input != null && input.WasPressed(InputActionId.Dodge) && cooldownRemaining <= 0f &&
-                !IsDashing && !manager.IsDead && manager.Vitals != null && manager.Vitals.stamina >= cfg.staminaCost)
+            if (manager == null || manager.IsDead) { Reset(); return; }
+            if (manager.IsPaused || !S0WorldState.AcceptsWorldInput || !S2CombatPhysics.ValidDelta(dt)) return;
+            CooldownRemaining = Mathf.Max(0f, CooldownRemaining - dt);
+            if (manager.Vitals != null)
             {
-                var move = input.Move;
-                var facing = manager.Player != null ? manager.Player.Facing : Vector3.forward;
-                var dir = move.sqrMagnitude > 0.01f
-                    ? new Vector3(move.x, 0f, move.y).normalized
-                    : new Vector3(facing.x, 0f, facing.z).normalized;
-                if (dir.sqrMagnitude > 0.01f)
+                var survival = S1ConfigRuntime.Current;
+                var hungryOrThirsty = manager.Vitals.hunger <= survival.dangerThreshold || manager.Vitals.thirst <= survival.dangerThreshold;
+                var cap = survival.staminaMax * (hungryOrThirsty ? 0.5f : 1f);
+                manager.Vitals.stamina = Mathf.Min(cap,
+                    manager.Vitals.stamina + cfg.staminaRegenPerSec * (isCold?.Invoke() == true ? 0.5f : 1f) * dt);
+            }
+
+            if (input != null && input.WasPressed(InputActionId.Dodge)) TryDodge(input.Move);
+
+            if (IsDashing)
+            {
+                if (dashPlayer == null) { Reset(); return; }
+                var controller = dashPlayer.GetComponent<CharacterController>();
+                if (controller == null || !controller.enabled) { Reset(); return; }
+                if (input != null) dashPlayer.ApplyAim(input.Aim);
+                var stepTime = Mathf.Min(dt, dashRemaining);
+                var config = S0RuntimeConfig.Current;
+                var destination = dashPlayer.Position + dashDirection * (config.playerMoveSpeed * cfg.speedFactor * stepTime);
+                destination.x = Mathf.Clamp(destination.x, config.minX + config.boundaryMargin, config.maxX - config.boundaryMargin);
+                destination.z = Mathf.Clamp(destination.z, config.minZ + config.boundaryMargin, config.maxZ - config.boundaryMargin);
+                controller.Move(destination - dashPlayer.Position);
+                // 碰撞解穿透也可能把角色推过边界，复用 S0 的最终坐标约束。
+                var actual = dashPlayer.Position;
+                var clamped = new Vector3(
+                    Mathf.Clamp(actual.x, config.minX + config.boundaryMargin, config.maxX - config.boundaryMargin), actual.y,
+                    Mathf.Clamp(actual.z, config.minZ + config.boundaryMargin, config.maxZ - config.boundaryMargin));
+                if ((clamped - actual).sqrMagnitude > 0.000001f)
                 {
-                    dashDirection = dir;
-                    dashRemaining = cfg.duration;
-                    cooldownRemaining = cfg.cooldown;
-                    manager.Vitals.stamina -= cfg.staminaCost;
-                    manager.SetCombatStatus("闪避冲刺 · 耐力 " + manager.Vitals.stamina.ToString("0"));
+                    controller.enabled = false;
+                    dashPlayer.transform.position = clamped;
+                    controller.enabled = true;
                 }
+                dashRemaining -= stepTime;
+                if (dashRemaining <= 0f) EndDash();
             }
+        }
 
-            if (IsDashing && manager.Player != null)
-            {
-                dashRemaining -= dt;
-                var speed = S0RuntimeConfig.Current.playerMoveSpeed * cfg.speedFactor;
-                manager.Player.GetComponent<CharacterController>()?.Move(dashDirection * (speed * dt));
-                if (dashRemaining < 0f) dashRemaining = -1f;
-            }
+        public bool TryDodge(Vector2 move)
+        {
+            if (manager == null || manager.Player == null || manager.Vitals == null || manager.IsDead || manager.IsPaused ||
+                !S0WorldState.AcceptsWorldInput || !S0RuntimeConfig.IsReady || IsDashing || CooldownRemaining > 0f ||
+                manager.Vitals.stamina < cfg.staminaCost || !manager.Player.enabled ||
+                !S2CombatPhysics.Finite(move.x) || !S2CombatPhysics.Finite(move.y) || cfg.duration <= 0f) return false;
+            var controller = manager.Player.GetComponent<CharacterController>();
+            if (controller == null || !controller.enabled) return false;
+            var facing = manager.Player.Facing;
+            var direction = move.sqrMagnitude > 0.01f
+                ? new Vector3(move.x, 0f, move.y).normalized
+                : new Vector3(facing.x, 0f, facing.z).normalized;
+            if (direction.sqrMagnitude < 0.0001f) return false;
+            dashDirection = direction;
+            dashRemaining = cfg.duration;
+            CooldownRemaining = cfg.cooldown;
+            manager.Vitals.stamina -= cfg.staminaCost;
+            dashPlayer = manager.Player;
+            dashPlayer.StopImmediate();
+            dashPlayer.enabled = false;
+            manager.SetCombatStatus("闪避冲刺 · 耐力 " + manager.Vitals.stamina.ToString("0"));
+            return true;
+        }
+
+        public void Reset()
+        {
+            EndDash();
+            CooldownRemaining = 0f;
+        }
+
+        private void EndDash()
+        {
+            dashRemaining = -1f;
+            dashDirection = Vector3.zero;
+            if (dashPlayer != null) dashPlayer.enabled = true;
+            dashPlayer = null;
         }
     }
 
@@ -274,5 +447,27 @@ namespace Aqua.S2
 
         private static bool Within(Vector3 p, Vector2 center, float radius) =>
             new Vector2(p.x - center.x, p.z - center.y).sqrMagnitude <= radius * radius;
+    }
+
+    internal static class S2CombatPhysics
+    {
+        internal static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
+        internal static bool ValidDelta(float value) => Finite(value) && value >= 0f;
+
+        internal static bool FirstSolidHit(Ray ray, float distance, Transform ignoredRoot, out RaycastHit first,
+            Transform otherIgnoredRoot = null)
+        {
+            first = default;
+            var nearest = float.PositiveInfinity;
+            foreach (var hit in Physics.RaycastAll(ray, distance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            {
+                if (hit.collider.transform.IsChildOf(ignoredRoot) ||
+                    (otherIgnoredRoot != null && hit.collider.transform.IsChildOf(otherIgnoredRoot))) continue;
+                if (hit.distance >= nearest) continue;
+                nearest = hit.distance;
+                first = hit;
+            }
+            return nearest < float.PositiveInfinity;
+        }
     }
 }

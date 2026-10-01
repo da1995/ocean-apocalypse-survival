@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "buildId": "S0-SAMPLE-1",
+  "items": [
+    { "id": "wood", "schemaVersion": 1, "source": "sample_asset", "purpose": "development_read_write_example" },
+    { "id": "polluted_water", "schemaVersion": 1, "source": "sample_asset", "purpose": "development_definition_example" }
+  ],
+  "recipes": [{ "id": "basic_recipe", "schemaVersion": 1, "source": "sample_asset", "purpose": "definition_only_no_runtime_crafting" }],
+  "playerStats": [
+    { "id": "hp", "schemaVersion": 1, "source": "sample_asset", "purpose": "basic_attribute_round_trip" },
+    { "id": "hunger", "schemaVersion": 1, "source": "sample_asset", "purpose": "basic_attribute_round_trip" },
+    { "id": "thirst", "schemaVersion": 1, "source": "sample_asset", "purpose": "basic_attribute_round_trip" },
+    { "id": "stamina", "schemaVersion": 1, "source": "sample_asset", "purpose": "basic_attribute_round_trip" }
+  ],
+  "enemies": [{ "id": "sample_enemy", "schemaVersion": 1, "source": "sample_asset", "purpose": "stable_id_only_no_spawn" }],
+  "regions": [{ "id": "sample_region", "schemaVersion": 1, "source": "sample_asset", "purpose": "stable_id_only_no_world_change" }],
+  "drops": [{ "id": "sample_drop", "schemaVersion": 1, "source": "sample_asset", "purpose": "stable_id_only_no_reward" }],
+  "buildings": [{ "id": "sample_building", "schemaVersion": 1, "source": "sample_asset", "purpose": "stable_id_only_no_placement" }],
+  "snapshot": {
+    "position": { "x": 1.0, "y": 0.15, "z": 2.0 },
+    "runtimeSeconds": 12.5,
+    "attributes": [
+      { "statId": "hp", "current": 80.0, "maximum": 100.0 },
+      { "statId": "hunger", "current": 70.0, "maximum": 100.0 },
+      { "statId": "thirst", "current": 60.0, "maximum": 100.0 },
+      { "statId": "stamina", "current": 90.0, "maximum": 100.0 }
+    ],
+    "testItemId": "wood",
+    "testItemQuantity": 1
+  }
+}

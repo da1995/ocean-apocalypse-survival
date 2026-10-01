@@ -1,18 +1,15 @@
 # Aqua Apocalypse / 水世界末日生存
 
-S0 工程底座：Unity 6000.0.84f1、URP 17.0.4、PC 单机。
+Unity 6000.0.84f1、URP 17.0.4、Windows PC单机。当前工作为 **S0/S1 审计整改与 S2 兼容集成，阶段门未放行**。单一当前状态见 [整改台账](S0_S1_修复台账.md)，规则和接口见 [修复契约](S0_S1_修复契约.md)。历史报告中的“阶段全通过”、预设80%成功率不能作为当前验收依据。
 
-当前阶段只建立可运行工程、输入/相机/场景/配置/最小存档的安全边界，不实现生存、战斗、资源、库存、建造、奖励、网络、支付、Android 或账号功能。
+正式入口为 `Assets/Scenes/S0/Boot.unity` → 标题 → `Assets/Scenes/S1/S1Gameplay.unity`。S2在S1闭环上增量实现，不新建第二套游戏入口。
 
-## 工程入口
+操作：WASD移动，鼠标瞄准，左键打捞/攻击，E设施/回收/返航确认，B依次建造净水器、工作台、储物箱，F吃饭、G饮水、H用药，Tab库存/仓储，Esc暂停。设施需靠近使用，净水/工具/基础设施按配方计时，满包产物保留。死亡后立即在木筏复活，返回死亡标记按E回收；背包20、仓储60硬容量。
 
-- `Assets/Scenes/S0/Boot.unity`
-- `Assets/Scenes/S0/Title.unity`
-- `Assets/Scenes/S0/TestScene.unity`
-- `Assets/Scenes/S0/Error.unity`
+正常模式保留S2天气、战斗与枪械：1/2选择武器、空格闪避。`-aquaStageS1`用于S1范围验收，关闭S2扩展；S1模式有夜间视野缩小和工作台附属基地灯。S1短闪避由S2承接，不能拿S2证据冒记为原S1已完成。
 
-场景与代码尚由 S0 后续任务创建；工程配置和包版本以 `Packages/manifest.json`、`ProjectSettings/ProjectVersion.txt` 及 `S0_TechnicalContract.md` 为准。
+当前构建将在本轮回归后生成，最终以构建目录的 `source_manifest.json` 和输入验收manifest共同绑定准确提交与构建哈希。原 `Builds/S2_Final` 及 `S2_Final_*` 为本轮集成前的保留证据，不能证明修改后的版本通过。
 
-## 开发约束
+开发前读取 `06_最终统一开发总纲.md`、`07_AI全自动开发执行手册.md`、`08_S0-S4阶段详细开工手册.md` 与当前整改台账，遵守角色和文件锁。新增阶段内容须等对应阶段门裁决，不提前实现S3或后续平台功能。
 
-所有任务必须先读取 `06_最终统一开发总纲.md`、`07_AI全自动开发执行手册.md`、当前阶段手册和 `S0_执行台账.md`，遵守台账中的文件锁。Unity 生成的 `Library/`、`Temp/`、`Logs/` 和 `UserSettings/` 不提交。
+不提交Unity生成的Library、Temp、Logs、UserSettings与Builds。所有自动化使用独立 `-aquaSavePath`，不得覆盖正常玩家槽。

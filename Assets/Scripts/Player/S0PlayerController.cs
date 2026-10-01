@@ -20,6 +20,7 @@ namespace Aqua.Player
         public Vector3 Facing => facing;
         public bool HasValidAim => hasValidAim;
         public Transform FollowTarget => transform;
+        public bool InputSuppressed { get; set; }
 
         public void Configure(S0InputService inputService, Camera camera)
         {
@@ -49,7 +50,7 @@ namespace Aqua.Player
 
         private void Update()
         {
-            if (input == null || !S0WorldState.AcceptsWorldInput)
+            if (input == null || InputSuppressed || !S0WorldState.AcceptsWorldInput)
             {
                 StopImmediate();
                 return;
@@ -68,7 +69,7 @@ namespace Aqua.Player
                 result = new MoveResult(ErrorCode.SCENE_LOAD_FAILED, transform.position, false);
                 return false;
             }
-            if (!S0WorldState.AcceptsWorldInput)
+            if (InputSuppressed || !S0WorldState.AcceptsWorldInput)
             {
                 StopImmediate();
                 result = new MoveResult(ErrorCode.INPUT_IGNORED_STATE, transform.position, false);
