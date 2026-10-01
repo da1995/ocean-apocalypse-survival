@@ -65,3 +65,11 @@ S1 占位资源可由最终资源替换，但不得改变根节点、包围盒�
 所有占位 sprite 为运行时程序生成（零美术资源依赖），并保留 `Resources.Load<Sprite>("AquaSprites/<key>")` 覆盖通道以便后续替换真实 PNG。PixelsPerUnit=64，billboard 朝 `Camera.main`，`sortingOrder = -round(dot(pos, cam.forward)*100)` 做深度排序。
 
 **验证（commit 前）**：批处理编译 0 error；EditMode 206/206、PlayMode 40/40 通过；S1 黄金路径验收 Player（窗口化真机渲染）`result finished ok=True`，无 `ok=False`，56 帧真实截图于 `Evidence/S0_S1_Repair/V1/golden_win/`；运行期无异常。
+
+### 6.2 HUD 迁移 IMGUI→UGUI（路线 A · V3 · 2026-10-02）
+
+S1 HUD 的绘制后端由 IMGUI（`S1HudController.OnGUI`）迁移至 Screen-Space-Overlay `Canvas`（`AquaHudCanvas`，`Aqua.Presentation.Runtime`），**所有输入轮询、暂停导航、背包/仓储/建造动作仍留在 `S1HudController`**，几何取自控制器公开的 rect 契约（`ItemButtonRect` / `PauseButtonRect` / `PausePanelRect`），因此验收探针点击目标与 IMGUI 像素一致。`S1HudController.ImguiSuppressed=true` 时 `OnGUI` 直接 return，暂停鼠标点击在 `Update()` 暂停分支内按同一 rect 命中处理（仅暂停态生效，不影响战斗左键）。`CanvasScaler` 用 `ConstantPixelSize`、`scaleFactor=1`，与 IMGUI 坐标 1:1；CJK 用 `Font.CreateDynamicFontFromOSFont`（微软雅黑等）回退 `LegacyRuntime.ttf`。
+
+**关键时序修复**：战斗为确定性时间驱动（无 RNG），scale=8 下帧量化使这场“再一下就赢”的战斗处于刀锋边缘。初版 UGUI 每帧重设文本、且战斗期状态文字（如“鲨鱼攻击前摇”“命中敌人 · 剩余 HP”）引入新 CJK 字形触发动态字体图集重建尖峰，扰动帧时序，导致玩家少打一个攻击周期而鲨鱼仍按游戏时间命中——`actual_combat_resolved ok=False`（玩家在鲨鱼剩 5 HP 时死亡）。修复：`Awake` 预热字体图集（全 ASCII + HUD/状态全部 CJK 字形 × 全部字号），标签属性脏检查（文本/字号/色/对齐变化才赋值，不变不重建网格），不变属性（字体/overflow）仅建池时设一次。战斗期不再有图集重建尖峰，黄金路径恢复 `ok=True`、`deathCount=0`。
+
+**验证（commit 前）**：批处理编译 0 error；EditMode 206/206、PlayMode 40/40 通过；S1 黄金路径验收 Player（窗口化真机渲染）`result finished ok=True`、`failures=0`、`deathCount=0`、`pathComplete=true`、56 帧真实截图于 `Evidence/S0_S1_Repair/V3/golden_win2/`。UGUI 字体/文字视觉正确性需人工目视截图确认（本模型不读图）。

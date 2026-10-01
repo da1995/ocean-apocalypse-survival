@@ -23,10 +23,15 @@ namespace Aqua.S1
         private int itemClickFrame = -1;
         public string StageTitle { get; set; } = "AQUA APOCALYPSE · S1 最小生存闭环";
         public bool ShowNightNotice { get; set; } = true;
+        /// <summary>Set by the UGUI presentation layer so the legacy IMGUI pass stops drawing. All input
+        /// polling and the public rect contracts below stay identical; only the draw backend changes.</summary>
+        public bool ImguiSuppressed { get; set; }
 
         private void Start() => input = S0InputService.Instance ?? FindFirstObjectByType<S0InputService>();
 
         public void Configure(S1GameManager owner) => manager = owner;
+        public S1GameManager Manager => manager;
+        public bool IsPaused => paused;
 
         public void SetPaused(bool value)
         {
@@ -74,6 +79,22 @@ namespace Aqua.S1
                 input.WasPressed(InputActionId.Interact);
             if (keyboardOrGamepadConfirm)
                 ActivateSelectedPauseOption();
+
+            // When the UGUI layer owns drawing there is no GUI.Button to catch pause clicks, so mirror the
+            // legacy mouse behaviour here against the same rects. Default IMGUI path is untouched.
+            if (ImguiSuppressed && input.PrimaryActionFromPointer && itemClickFrame != Time.frameCount)
+            {
+                var position = input.Aim.ScreenPosition;
+                var point = new Vector2(position.x, Screen.height - position.y);
+                for (var option = 0; option < PauseOptionCount; option++)
+                    if (PauseButtonRect(option).Contains(point))
+                    {
+                        itemClickFrame = Time.frameCount;
+                        selectedPauseOption = option;
+                        ActivateSelectedPauseOption();
+                        break;
+                    }
+            }
         }
 
         private void ActivateSelectedPauseOption()
@@ -90,6 +111,7 @@ namespace Aqua.S1
 
         private void OnGUI()
         {
+            if (ImguiSuppressed) return;
             GUI.depth = 0;
             if (manager == null || manager.Vitals == null) return;
             var small = new GUIStyle(GUI.skin.label) { fontSize = 15, normal = { textColor = new Color(0.93f, 0.97f, 0.95f) } };
@@ -158,6 +180,31 @@ namespace Aqua.S1
             var column = action == "deposit" ? 0 : action == "withdraw" ? 1 : 2;
             return new Rect(left + 285 + column * 65, 170 + index * 25, 60, 23);
         }
+
+        // Pause-panel geometry shared by the IMGUI pass, the pointer handler and the UGUI renderer so all
+        // three stay pixel-identical. Mirrors the layout literals used in OnGUI.
+        public int PauseOptions => PauseOptionCount;
+        public int SelectedPauseOption => selectedPauseOption;
+        public Rect PausePanelRect()
+        {
+            var panelWidth = Mathf.Min(380f, Screen.width - 32f);
+            var panelLeft = (Screen.width - panelWidth) * 0.5f;
+            var totalHeight = 42f * PauseOptionCount + 8f * (PauseOptionCount - 1) + 70f;
+            var panelTop = (Screen.height - totalHeight) * 0.5f;
+            return new Rect(panelLeft - 16f, panelTop - 14f, panelWidth + 32f, totalHeight + 28f);
+        }
+        public Rect PauseButtonRect(int option)
+        {
+            var panelWidth = Mathf.Min(380f, Screen.width - 32f);
+            var panelLeft = (Screen.width - panelWidth) * 0.5f;
+            var totalHeight = 42f * PauseOptionCount + 8f * (PauseOptionCount - 1) + 70f;
+            var panelTop = (Screen.height - totalHeight) * 0.5f;
+            return new Rect(panelLeft, panelTop + 40f + (42f + 8f) * option, panelWidth, 42f);
+        }
+        public static string PauseLabel(int option) => option switch
+        {
+            0 => "继续游戏", 1 => "保存存档", 2 => "读取存档", 3 => "保存并返回标题", 4 => "保存并退出游戏", _ => string.Empty
+        };
         private void DrawInventory(GUIStyle style)
         {
             var left = Mathf.Max(10, Screen.width - 510);

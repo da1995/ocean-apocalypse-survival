@@ -68,6 +68,7 @@ namespace Aqua.Presentation
             SkinCampfires();
             SkinNamed();
             SkinGround();
+            SkinHud();
         }
 
         private static bool Mark(GameObject go)
@@ -194,6 +195,13 @@ namespace Aqua.Presentation
                     if (Mark(go)) renderer.forceRenderingOff = true;
                 }
             }
+        }
+
+        private void SkinHud()
+        {
+            var hud = FindFirstObjectByType<S1HudController>(FindObjectsInactive.Include);
+            if (hud == null || hud.GetComponent<AquaHudCanvas>() != null) return;
+            hud.gameObject.AddComponent<AquaHudCanvas>();
         }
 
         private static GameObject FindInactiveByName(string objectName)
