@@ -408,6 +408,10 @@ namespace Aqua.S1
             summary.reloaded = true;
             yield return Capture("09_reopened_second_process");
             Record("milestone", "second_process_restored", true);
+            var restoredPosition = manager.Player.Position;
+            yield return WalkTo(restoredPosition + Vector3.back * 1.5f, "reopen_movement_input");
+            Require(FlatDistance(manager.Player.Position, restoredPosition) > .5f, "reopen_world_input_active");
+            yield return WalkTo(restoredPosition, "reopen_return_to_saved_position");
         }
 
         private IEnumerator ExitThroughMenu()
