@@ -49,8 +49,74 @@ namespace Aqua.S2
         private GameObject pistolMarker;
         private Material traceMaterial, pistolMaterial;
         private Rect controlsRect;
+        private int controlClickFrame = -1;
 
+        /// <summary>Presentation flag: when a UGUI canvas mirrors this HUD it suppresses the legacy OnGUI pass
+        /// and drives the control-button clicks here instead. No gameplay/input semantics change.</summary>
+        public bool ImguiSuppressed { get; set; }
+        public bool HudReady => ready;
+        public bool ControlsActive => IsSaveReady() && manager != null && manager.CanAct;
+        public bool ControlsInteractable => manager != null && !manager.IsDead;
+        public float HurtFlashAlpha => hurtFlash;
+        public bool IsNightNow => manager != null && manager.IsNight;
+        public int ControlButtonCount => 5;
 
+        public string TopStatusLine
+        {
+            get
+            {
+                var weatherText = Weather.Phase == S2WeatherPhase.Rain ? "暴雨 · " + Weather.PhaseRemaining.ToString("0") + "s" :
+                    Weather.IsWarning ? "暴雨将至 · " + Weather.PhaseRemaining.ToString("0") + "s" : "晴天";
+                return (manager.IsNight ? "夜晚 / " : "白天 / ") + weatherText;
+            }
+        }
+
+        public string VitalsWeaponLine =>
+            "体温 " + manager.Vitals.temperature.ToString("0.0") +
+            (Cold.IsCold ? " · 寒冷（耐力恢复减半）" : " · 温暖") + "  |  " +
+            (Weapons.Slot == 1 ? "1 抓钩/工具" : "2 手枪  弹匣 " + Weapons.MagRemaining + "/" + S2ConfigRuntime.Current.weapons.magSize + "  备弹 " + Weapons.AmmoInInventory) +
+            (Weapons.IsReloading ? "  换弹 " + Weapons.ReloadRemaining.ToString("0.0") + "s" : "") +
+            (manager.Inventory.Count("raincoat") > 0 ? "  雨衣已生效" : "");
+
+        public string ControlsHintLine => "1/2 选择武器 · 空格 闪避 · 暴雨时返回木筏取暖；B 建火堆（基础三设施后）";
+
+        public Rect ControlButtonRect(int index)
+        {
+            switch (index)
+            {
+                case 0: return new Rect(18, 180, 160, 30);
+                case 1: return new Rect(184, 180, 230, 30);
+                case 2: return new Rect(18, 216, 125, 30);
+                case 3: return new Rect(149, 216, 125, 30);
+                case 4: return new Rect(280, 216, 134, 30);
+                default: return default;
+            }
+        }
+
+        public string ControlButtonLabel(int index)
+        {
+            switch (index)
+            {
+                case 0: return "制作弹药（metal ×1）";
+                case 1: return "制作雨衣（fiber ×4 plastic ×2）";
+                case 2: return "吃罐头 ×" + manager.Inventory.Count("canned_food");
+                case 3: return "喝净水 ×" + manager.Inventory.Count("clean_water");
+                case 4: return "用药品 ×" + manager.Inventory.Count("medkit_basic");
+                default: return string.Empty;
+            }
+        }
+
+        private void ActivateControlButton(int index)
+        {
+            switch (index)
+            {
+                case 0: TryCraft("ammo_pack"); break;
+                case 1: TryCraft("raincoat"); break;
+                case 2: manager.TryUseItem("canned_food"); break;
+                case 3: manager.TryUseItem("clean_water"); break;
+                case 4: manager.TryUseItem("medkit_basic"); break;
+            }
+        }
 
         private void Awake()
         {
@@ -271,6 +337,23 @@ namespace Aqua.S2
             }
             var dt = Time.deltaTime;
 
+            // Keep the control-button region live every actionable frame so WorldPointerBlocked stays
+            // correct even when the legacy OnGUI pass is suppressed by the UGUI canvas.
+            controlsRect = new Rect(18, 180, 510, 72);
+            if (ImguiSuppressed && !manager.IsDead)
+            {
+                var pointerInput = S0InputService.Instance;
+                if (pointerInput != null && pointerInput.PrimaryActionFromPointer && controlClickFrame != Time.frameCount && Mouse.current != null)
+                {
+                    var p = Mouse.current.position.ReadValue();
+                    var guiPoint = new Vector2(p.x, Screen.height - p.y);
+                    for (var i = 0; i < ControlButtonCount; i++)
+                    {
+                        if (ControlButtonRect(i).Contains(guiPoint)) { controlClickFrame = Time.frameCount; ActivateControlButton(i); break; }
+                    }
+                }
+            }
+
             Weather.Tick(dt); Cold.Tick(dt, Weather.IsRaining, manager.Inventory.Count("raincoat") > 0);
             Weapons.Tick(dt); Dodge.Tick(dt);
             if (!manager.IsDead) Areas.Tick();
@@ -418,6 +501,7 @@ namespace Aqua.S2
 
         private void OnGUI()
         {
+            if (ImguiSuppressed) return;
             if (!ready) return;
             GUI.depth = -1;
             var small = new GUIStyle(GUI.skin.label) { fontSize = 15, normal = { textColor = Color.white } };

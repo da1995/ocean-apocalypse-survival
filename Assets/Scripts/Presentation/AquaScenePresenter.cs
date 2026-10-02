@@ -199,9 +199,26 @@ namespace Aqua.Presentation
 
         private void SkinHud()
         {
-            var hud = FindFirstObjectByType<S1HudController>(FindObjectsInactive.Include);
-            if (hud == null || hud.GetComponent<AquaHudCanvas>() != null) return;
-            hud.gameObject.AddComponent<AquaHudCanvas>();
+            var s1Hud = FindFirstObjectByType<S1HudController>(FindObjectsInactive.Include);
+            if (s1Hud != null && s1Hud.GetComponent<AquaHudCanvas>() == null)
+            {
+                s1Hud.gameObject.AddComponent<AquaHudCanvas>();
+                Debug.Log("AQUA_PRESENT skinned_hud=S1");
+            }
+
+            var s0Hud = FindFirstObjectByType<Aqua.UI.S0HudController>(FindObjectsInactive.Include);
+            if (s0Hud != null && s0Hud.GetComponent<AquaS0HudCanvas>() == null)
+            {
+                s0Hud.gameObject.AddComponent<AquaS0HudCanvas>();
+                Debug.Log("AQUA_PRESENT skinned_hud=S0");
+            }
+
+            var s2 = FindFirstObjectByType<Aqua.S2.S2GameplayController>(FindObjectsInactive.Include);
+            if (s2 != null && s2.GetComponent<AquaS2HudCanvas>() == null)
+            {
+                s2.gameObject.AddComponent<AquaS2HudCanvas>();
+                Debug.Log("AQUA_PRESENT skinned_hud=S2");
+            }
         }
 
         private static GameObject FindInactiveByName(string objectName)

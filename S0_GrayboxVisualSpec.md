@@ -149,3 +149,14 @@
 ### 2D 表现层落地（路线 A · V1 · 2026-10-02）
 
 新增 `Aqua.Presentation.Runtime` 表现层通过自安装 `AquaScenePresenter` 为 S0 玩家（`S0PlayerController`）挂载 billboard sprite 皮肤，朝 `Camera.main`（S0 等距正交相机）。纯表现替换，不改动相机参数、输入、存档或碰撞。编译/测试/黄金路径验证见 S1 规格 6.1 节与 `Evidence/S0_S1_Repair/V1/`。
+
+### HUD 迁移 IMGUI→UGUI（路线 A · V3 · 2026-10-02）
+
+S0 HUD（状态读出 + 4 项暂停菜单）的绘制后端迁移到 Screen-Space-Overlay 的 UGUI 画布 `AquaS0HudCanvas`（继承共享基类 `AquaCanvasHud`）。**只换绘制后端，不改输入/数值/存档/碰撞/阶段门**：
+
+- 全部暂停导航、确认与指针点击仍留在 `S0HudController`；暂停按钮几何由其公开契约 `PausePanelRect()/PauseButtonRect(i)/PauseOptionEnabled(i)/PauseLabel(i)` 提供，像素级对齐旧 IMGUI。
+- `S0HudController` 新增 `ImguiSuppressed`：画布就绪时置真，`OnGUI` 首行据此 `return`；销毁时复位，IMGUI 通道随时可回退。
+- 暂停态下，当 `ImguiSuppressed` 为真时，`S0HudController.Update` 以 `PrimaryActionFromPointer`（带 `pausePointerFrame` 去抖）命中测试暂停按钮矩形，复刻旧 `GUI.Button` 的点击语义。
+- 画布用 `CanvasScaler ConstantPixelSize`（scaleFactor 1）与屏幕像素 1:1；基类在 `Awake` 以 `RequestCharactersInTexture` 预热 CJK 字体图集（全尺寸 × 全可能字形），避免首次出现新字形触发图集重建卡顿。
+
+**验证（commit 前）**：批处理编译 0 error；EditMode 206/206、PlayMode 40/40 通过；`-aquaAutoStart` 窗口化进入 `TestScene` 运行 16s，日志出现 `AQUA_PRESENT skinned_hud=S0`、无任何异常、稳定约 60 FPS，证据于 `Evidence/S0_S1_Repair/V3/golden_s0_v3c/`。暂停菜单与中文文字的最终视觉正确性需人工目视截图确认（本模型不读图）。

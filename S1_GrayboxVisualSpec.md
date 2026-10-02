@@ -73,3 +73,5 @@ S1 HUD 的绘制后端由 IMGUI（`S1HudController.OnGUI`）迁移至 Screen-Spa
 **关键时序修复**：战斗为确定性时间驱动（无 RNG），scale=8 下帧量化使这场“再一下就赢”的战斗处于刀锋边缘。初版 UGUI 每帧重设文本、且战斗期状态文字（如“鲨鱼攻击前摇”“命中敌人 · 剩余 HP”）引入新 CJK 字形触发动态字体图集重建尖峰，扰动帧时序，导致玩家少打一个攻击周期而鲨鱼仍按游戏时间命中——`actual_combat_resolved ok=False`（玩家在鲨鱼剩 5 HP 时死亡）。修复：`Awake` 预热字体图集（全 ASCII + HUD/状态全部 CJK 字形 × 全部字号），标签属性脏检查（文本/字号/色/对齐变化才赋值，不变不重建网格），不变属性（字体/overflow）仅建池时设一次。战斗期不再有图集重建尖峰，黄金路径恢复 `ok=True`、`deathCount=0`。
 
 **验证（commit 前）**：批处理编译 0 error；EditMode 206/206、PlayMode 40/40 通过；S1 黄金路径验收 Player（窗口化真机渲染）`result finished ok=True`、`failures=0`、`deathCount=0`、`pathComplete=true`、56 帧真实截图于 `Evidence/S0_S1_Repair/V3/golden_win2/`。UGUI 字体/文字视觉正确性需人工目视截图确认（本模型不读图）。
+
+**基类重构与跨阶段预热（V3 · S0/S2 并入时）**：上述时序安全设施（字体图集预热 + 脏检查 + 不变属性仅建池设一次）抽到共享抽象基类 `AquaCanvasHud`，`AquaHudCanvas`(S1)/`AquaS0HudCanvas`(S0)/`AquaS2HudCanvas`(S2) 均继承之，从结构上保证三个 HUD 不会各自重新引入图集重建尖峰。由于 S2 的制作/状态文案经共享的 S1 HUD 状态行显示，`AquaHudCanvas` 的预热字形集已补入这些 S2 字形。重构后回归：编译 0 error、EditMode 206/PlayMode 40 全通过、S1 黄金路径 `result finished ok=true failures=0 deathCount=0`，证据于 `Evidence/S0_S1_Repair/V3/golden_s1_v3c/`。

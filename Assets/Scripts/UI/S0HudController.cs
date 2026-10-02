@@ -13,11 +13,47 @@ namespace Aqua.UI
         private bool paused;
         private bool navigationReady = true;
         private int selectedPauseOption;
+        private int pausePointerFrame = -1;
         private S0InputService input;
         private Action resumeAction;
         private Action saveAction;
         private Action returnToTitleAction;
         private Action quitAction;
+
+        /// <summary>Set by the UGUI presentation layer so the legacy IMGUI pass stops drawing. All input
+        /// polling and the public rect contracts below stay identical; only the draw backend changes.</summary>
+        public bool ImguiSuppressed { get; set; }
+        public string Status => status;
+        public bool IsPaused => paused;
+        public int PauseOptions => PauseOptionCount;
+        public int SelectedPauseOption => selectedPauseOption;
+        public string DeviceLabel => input != null ? input.Device.ToString() : null;
+        public string WorldStateLabel => (paused ? GameStateId.PauseMenu : S0WorldState.Current).ToString();
+        public bool PauseOptionEnabled(int option) => PauseActionFor(option) != null;
+        public static string PauseLabel(int option) => option switch
+        {
+            0 => "继续", 1 => "保存", 2 => "保存并返回标题", 3 => "保存并退出", _ => string.Empty
+        };
+        public Rect PausePanelRect()
+        {
+            var panelWidth = Mathf.Min(380f, Screen.width - 32f);
+            var panelLeft = (Screen.width - panelWidth) * 0.5f;
+            var totalHeight = 42f * PauseOptionCount + 8f * (PauseOptionCount - 1) + 70f;
+            var panelTop = (Screen.height - totalHeight) * 0.5f;
+            return new Rect(panelLeft - 16f, panelTop - 14f, panelWidth + 32f, totalHeight + 28f);
+        }
+        public Rect PauseButtonRect(int option)
+        {
+            var panelWidth = Mathf.Min(380f, Screen.width - 32f);
+            var panelLeft = (Screen.width - panelWidth) * 0.5f;
+            var totalHeight = 42f * PauseOptionCount + 8f * (PauseOptionCount - 1) + 70f;
+            var panelTop = (Screen.height - totalHeight) * 0.5f;
+            return new Rect(panelLeft, panelTop + 40f + (42f + 8f) * option, panelWidth, 42f);
+        }
+        private Action PauseActionFor(int option) => option switch
+        {
+            0 => resumeAction, 1 => saveAction, 2 => returnToTitleAction, 3 => quitAction, _ => null
+        };
 
         private void Start() => input = S0InputService.Instance ?? FindFirstObjectByType<S0InputService>();
 
@@ -60,6 +96,22 @@ namespace Aqua.UI
                 input.WasPressed(InputActionId.Interact);
             if (keyboardOrGamepadConfirm)
                 ActivateSelectedPauseOption();
+
+            // When the UGUI layer owns drawing there is no GUI.Button to catch pause clicks, so mirror the
+            // legacy mouse behaviour here against the same rects. Default IMGUI path is untouched.
+            if (ImguiSuppressed && input.PrimaryActionFromPointer && pausePointerFrame != Time.frameCount)
+            {
+                var position = input.Aim.ScreenPosition;
+                var point = new Vector2(position.x, Screen.height - position.y);
+                for (var option = 0; option < PauseOptionCount; option++)
+                    if (PauseButtonRect(option).Contains(point) && PauseOptionEnabled(option))
+                    {
+                        pausePointerFrame = Time.frameCount;
+                        selectedPauseOption = option;
+                        ActivateSelectedPauseOption();
+                        break;
+                    }
+            }
         }
 
         private void ActivateSelectedPauseOption()
@@ -75,6 +127,7 @@ namespace Aqua.UI
 
         private void OnGUI()
         {
+            if (ImguiSuppressed) return;
             var header = new GUIStyle(GUI.skin.label)
             {
                 fontSize = 16,

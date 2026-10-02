@@ -25,3 +25,14 @@
 - 暗罩/天气：`S2VisionController` 的 96×96 IMGUI 遮罩、雾、环境光逻辑一律不改；表现层只替换实体外观。
 
 HUD 迁移（IMGUI→Canvas）属 V3，本阶段未改动 `S2GameplayController` 的 OnGUI。V1–V2 验证同 S1：编译 0 error、EditMode 206/PlayMode 40 全通过、黄金路径 `ok=True`、真实截图入 `Evidence/S0_S1_Repair/V1/`。
+
+### HUD 迁移 IMGUI→UGUI（路线 A · V3 · 2026-10-02）
+
+S2 会话叠加层（天气/体温读出、控制按钮条、受击红闪）的绘制后端迁移到 UGUI 画布 `AquaS2HudCanvas`（继承 `AquaCanvasHud`）。旧 `OnGUI` 以 `GUI.depth=-1` 绘在共享 S1 HUD 之后，故本画布 `CanvasSortingOrder=45`，低于 S1 画布的 50，渲染层序一致。**只换绘制后端，不改玩法/数值/输入/存档/碰撞/阶段门**：
+
+- `S2GameplayController` 新增 `ImguiSuppressed`：画布就绪时置真，`OnGUI` 首行据此 `return`；销毁时复位。
+- `controlsRect`（指针拦截区）由原先只在 `OnGUI` 内赋值改为在 `Update` 每个可操作帧赋值，使 `WorldPointerBlocked=IsPointerOverControls` 在 OnGUI 被抑制时仍然正确——手枪开火经 `S1GameManager` 主动作仍受 `WorldPointerBlocked` 门控，点击按钮不会误开枪（与旧 IMGUI 行为一致）。
+- 抑制态下 `Update` 以 `PrimaryActionFromPointer`（带 `controlClickFrame` 去抖）命中测试 5 个控制按钮矩形并调用原 `TryCraft/manager.TryUseItem`，复刻旧 `GUI.Button` 语义；按钮矩形/文案由公开契约 `ControlButtonRect(i)/ControlButtonLabel(i)` 提供，像素级对齐。
+- S2 的制作/状态文案（如“雨衣已制作”“火堆需要木材 ×”）由共享的 S1 HUD 状态行显示，故 `AquaHudCanvas` 的字体图集预热集已补入这些字形，避免 S2 内首次出现时触发图集重建卡顿。
+
+**验证（commit 前）**：批处理编译 0 error；EditMode 206/206、PlayMode 40/40 通过；`-aquaSmokeS2` 窗口化冒烟 `result=PASS checks=197 failures=0 screenshots=9`（覆盖 combat/pause/rain/night_fire 等用到新画布的状态），证据于 `Evidence/S0_S1_Repair/V3/golden_s2_v3c/`；回归 S1 黄金路径 `result finished ok=true failures=0 deathCount=0`，确认共享基类重构未回退 S1，证据于 `Evidence/S0_S1_Repair/V3/golden_s1_v3c/`。中文文字最终视觉正确性需人工目视截图确认（本模型不读图）。
