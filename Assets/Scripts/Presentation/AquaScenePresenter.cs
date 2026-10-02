@@ -155,6 +155,8 @@ namespace Aqua.Presentation
         {
             SkinByName("S1_RecoveryCrate", "recovery_crate", 0.7f, 0f);
             SkinByName("S1_HalfSunkRepairBoat", "danger_boat", 2.4f, 0f);
+            SkinByName("S0_Blocker", "blocker", 1f, 0f);
+            SkinByName("S0_TestInteraction", "interaction", 1.2f, 0f);
             SkinPistol();
         }
 
@@ -183,15 +185,16 @@ namespace Aqua.Presentation
             {
                 var go = renderer.gameObject;
                 var name = go.name;
-                if (name.StartsWith("S1_Water"))
+                if (name.StartsWith("S1_Water") || name.StartsWith("S0_Water"))
                 {
                     if (Mark(go)) go.AddComponent<AquaGroundSkin>().Configure("sea", 6f, Color.white);
                 }
-                else if (name.StartsWith("S1_RaftModule") || name.StartsWith("S1_Raft"))
+                else if (name.StartsWith("S1_RaftModule") || name.StartsWith("S1_Raft") ||
+                         name.StartsWith("S0_RaftModule") || name.StartsWith("S0_Raft"))
                 {
                     if (Mark(go)) go.AddComponent<AquaGroundSkin>().Configure("wood", 1f, Color.white);
                 }
-                else if (name.StartsWith("S1_Boundary"))
+                else if (name.StartsWith("S1_Boundary") || name.StartsWith("S0_Boundary"))
                 {
                     if (Mark(go)) renderer.forceRenderingOff = true;
                 }

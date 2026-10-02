@@ -55,6 +55,8 @@ namespace Aqua.Presentation
                 case "recovery_crate": return Crate(AquaArt.Hex(0x3A6E5F), AquaArt.Interact, Icon.Arrow);
                 case "danger_boat": return Boat(AquaArt.Shade(AquaArt.Industrial, 0.8f), AquaArt.Danger);
                 case "pistol": return Pistol(AquaArt.Hex(0x383E46));
+                case "blocker": return Crate(AquaArt.Industrial, AquaArt.IndustrialDark, Icon.None);
+                case "interaction": return Pillar(AquaArt.Interact, AquaArt.Shade(AquaArt.Interact, 1.25f));
                 case "buoy": return Barrel(AquaArt.Danger, AquaArt.Text);
                 default: return Barrel(AquaArt.Industrial, AquaArt.Interact);
             }
@@ -203,6 +205,20 @@ namespace Aqua.Presentation
             });
             AquaArt.Stroke(tex, AquaArt.Shade(hull, 0.5f), 2);
             return ToSprite(tex, new Vector2(0.5f, 0.12f));
+        }
+
+        private static Sprite Pillar(Color body, Color cap)
+        {
+            var tex = AquaArt.Paint(72, 128, (u, v) =>
+            {
+                var column = u > 0.33f && u < 0.67f && v > 0.04f && v < 0.9f;
+                var top = v >= 0.86f && v < 0.98f && u > 0.28f && u < 0.72f;
+                if (top) return cap;
+                if (!column) return Color.clear;
+                return AquaArt.Shade(body, Mathf.Lerp(1.12f, 0.85f, u));
+            });
+            AquaArt.Stroke(tex, AquaArt.Shade(body, 0.45f), 2);
+            return ToSprite(tex, new Vector2(0.5f, 0.03f));
         }
 
         private static Sprite Pistol(Color metal)

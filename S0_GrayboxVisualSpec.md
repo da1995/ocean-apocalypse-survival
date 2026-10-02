@@ -160,3 +160,13 @@ S0 HUD（状态读出 + 4 项暂停菜单）的绘制后端迁移到 Screen-Spac
 - 画布用 `CanvasScaler ConstantPixelSize`（scaleFactor 1）与屏幕像素 1:1；基类在 `Awake` 以 `RequestCharactersInTexture` 预热 CJK 字体图集（全尺寸 × 全可能字形），避免首次出现新字形触发图集重建卡顿。
 
 **验证（commit 前）**：批处理编译 0 error；EditMode 206/206、PlayMode 40/40 通过；`-aquaAutoStart` 窗口化进入 `TestScene` 运行 16s，日志出现 `AQUA_PRESENT skinned_hud=S0`、无任何异常、稳定约 60 FPS，证据于 `Evidence/S0_S1_Repair/V3/golden_s0_v3c/`。暂停菜单与中文文字的最终视觉正确性需人工目视截图确认（本模型不读图）。
+
+### S0 场景世界皮肤补齐（路线 A · V5 · 2026-10-02）
+
+V3 只把 S0 HUD 迁到画布，`TestScene` 的海面/木筏/边界/阻挡体/交互点仍是 3D 灰盒（`AquaScenePresenter` 的地面与具名皮肤只匹配 `S1_` 前缀），与已 2D 化的 S1 画面不一致。本轮把表现层覆盖补齐到 S0，纯美术替换，不改输入/数值/存档/碰撞/阶段门：
+
+- 地面皮肤扩展到 `S0_` 前缀：`S0_Water` → 海面平铺贴图（`sea`），`S0_RaftModule_*` → 木纹平铺贴图（`wood`），`S0_Boundary_*` → `forceRenderingOff` 隐藏（碰撞体与边界逻辑不动）。
+- 具名 billboard 皮肤新增两项：`S0_Blocker` → 新增 `blocker` 精灵（赭灰工业箱 `#70777A`/`#4C5255`，无交互色），`S0_TestInteraction` → 新增 `interaction` 精灵（青绿立柱 `#4DE1C1` + 顶部高光环，仅交互对象用色）。两者沿用 `AquaEntitySkin`，隐藏原网格、保留碰撞/唯一 ID/交互半径。
+- 颜色严格取自本文件 §3 基线与 `11_2D美术与界面重构总方案.md` §3.2，不新增玩法语义。
+
+**验证（commit 前）**：批处理编译 0 error；EditMode 206/206、PlayMode 40/40 通过；`-aquaAutoStart -aquaPerfLog` 窗口化进入 `TestScene` 运行 22s 自退，日志出现 `S0_PERF autoStart -> TestScene` 与 `AQUA_PRESENT skinned_hud=S0`、无任何异常、Gameplay 态稳定采样，证据于 `Evidence/S0_S1_Repair/V5/s0_autostart.log` 与 `s0_perf.csv`。重建 `Build/V5/AquaV5.exe`（`S1_BUILD result=Succeeded errors=0`）后，S1 黄金路径 `ok=True failures=0 pathComplete=true deathCount=0 salvageCount=8`（56 张截图，`Evidence/S0_S1_Repair/V5/golden_s1/`）、S2 冒烟 `PASS checks=197 failures=0`（9 张截图含 `07_night_fire.png`，`Evidence/S0_S1_Repair/V5/smoke_s2/`）均通过。S0 世界皮肤的最终视觉正确性（立柱/箱体轮廓、海面木筏贴图、夜间可读性）需人工目视截图确认（本模型不读图）。
