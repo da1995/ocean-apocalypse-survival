@@ -36,3 +36,13 @@ S2 会话叠加层（天气/体温读出、控制按钮条、受击红闪）的�
 - S2 的制作/状态文案（如“雨衣已制作”“火堆需要木材 ×”）由共享的 S1 HUD 状态行显示，故 `AquaHudCanvas` 的字体图集预热集已补入这些字形，避免 S2 内首次出现时触发图集重建卡顿。
 
 **验证（commit 前）**：批处理编译 0 error；EditMode 206/206、PlayMode 40/40 通过；`-aquaSmokeS2` 窗口化冒烟 `result=PASS checks=197 failures=0 screenshots=9`（覆盖 combat/pause/rain/night_fire 等用到新画布的状态），证据于 `Evidence/S0_S1_Repair/V3/golden_s2_v3c/`；回归 S1 黄金路径 `result finished ok=true failures=0 deathCount=0`，确认共享基类重构未回退 S1，证据于 `Evidence/S0_S1_Repair/V3/golden_s1_v3c/`。中文文字最终视觉正确性需人工目视截图确认（本模型不读图）。
+
+### 视觉统一与暗罩整合（路线 A · V4 · 2026-10-02）
+
+V3 把 HUD 迁到 UGUI 叠加画布后，`S2VisionController` 的夜/雨暗罩仍用旧 `OnGUI`（`GUI.depth=100`）绘制——而 IMGUI 恒绘在 ScreenSpaceOverlay 画布之上，导致暗罩压在 HUD 文字上、夜间读数发暗难辨。V4 把暗罩的**绘制**也迁到表现层画布，层序落在 HUD 之下、世界之上，HUD 夜间保持清晰。**仍只调整 2D 美术/VFX/UI，不改玩法/数值/输入/存档/碰撞/阶段门**：
+
+- `S2VisionController` 的暗罩计算（96×96 `Texture2D`、`Darkness`、环境光/雾写入、篝火采样半径）一字未改；仅新增只读访问器 `OverlayTexture` 与开关 `ImguiSuppressed`，`OnGUI` 首行据此 `return`。
+- 新增表现层组件 `AquaVisionCanvas`（`Aqua.Presentation.Runtime`，`[RequireComponent(S2VisionController)]`），由 `AquaScenePresenter.SkinVision` 自安装到 S2 视野控制器所在对象；它建一个 `ScreenSpaceOverlay` 画布 `sortingOrder=40`（低于 S2 HUD 45、S1 HUD 50，高于世界），用一张全屏 `RawImage` 直接显示 `OverlayTexture`（暗罩的色/透明度本就编码在纹理里）。就绪即置 `ImguiSuppressed=true`，销毁复位。
+- 排序/遮挡修正：受击白闪 `AquaFlash` 原先 `sortingOrder` 固定为 1，而其母 Sprite 的 order 由 billboard 每帧按深度重算；V4 改为每帧令 `flash.sortingOrder = sprite.sortingOrder + 1`，白闪始终贴在自身 Sprite 前一层，不再穿到邻近实体之上。
+
+**验证（commit 前）**：批处理编译 0 error；EditMode 206/206、PlayMode 40/40 通过；用含 V4 改动的窗口化真机构建（`Build/V4/AquaV4.exe`）跑：S2 冒烟 `result=PASS checks=197 failures=0 screenshots=9`、日志含 `AQUA_PRESENT skinned_vision=S2`、`07_night_fire.png` 等 9 帧真实截图于 `Evidence/S0_S1_Repair/V4/golden_s2_v4/`、零异常；回归 S1 黄金路径 `result finished ok=True failures=0 pathComplete=true deathCount=0`、56 帧真实截图于 `Evidence/S0_S1_Repair/V4/golden_s1_v4/`，确认暗罩/排序改动未回退玩法。夜间 HUD 可读性与暗罩层序的最终视觉正确性需人工目视 `07_night_fire.png` 确认（本模型不读图）。

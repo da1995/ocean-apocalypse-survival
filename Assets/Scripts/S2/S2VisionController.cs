@@ -21,6 +21,11 @@ namespace Aqua.S2
         private FogMode originalFogMode;
         private float originalFogDensity;
         public float Darkness { get; private set; }
+        /// <summary>Set true by the presentation vision canvas so the legacy IMGUI mask stops drawing
+        /// over the UGUI HUD; the mask texture and darkness maths below stay fully gameplay-driven.</summary>
+        public bool ImguiSuppressed { get; set; }
+        /// <summary>The live darkness mask, exposed read-only for the presentation canvas to display.</summary>
+        public Texture2D OverlayTexture => overlay;
         public void Configure(S1GameManager owner, S0PlayerController actor, Camera camera, S2WeatherController conditions, S2VisionConfig config)
         {
             manager = owner; player = actor; cameraView = camera; weather = conditions; cfg = config;
@@ -60,6 +65,7 @@ namespace Aqua.S2
         }
         private void OnGUI()
         {
+            if (ImguiSuppressed) return;
             if (overlay == null || Darkness <= 0f || Event.current.type != EventType.Repaint) return;
             GUI.depth = 100; GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), overlay);
         }

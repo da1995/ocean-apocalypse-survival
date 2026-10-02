@@ -69,6 +69,7 @@ namespace Aqua.Presentation
             SkinNamed();
             SkinGround();
             SkinHud();
+            SkinVision();
         }
 
         private static bool Mark(GameObject go)
@@ -218,6 +219,16 @@ namespace Aqua.Presentation
             {
                 s2.gameObject.AddComponent<AquaS2HudCanvas>();
                 Debug.Log("AQUA_PRESENT skinned_hud=S2");
+            }
+        }
+
+        private void SkinVision()
+        {
+            var vision = FindFirstObjectByType<Aqua.S2.S2VisionController>(FindObjectsInactive.Include);
+            if (vision != null && vision.GetComponent<AquaVisionCanvas>() == null)
+            {
+                vision.gameObject.AddComponent<AquaVisionCanvas>();
+                Debug.Log("AQUA_PRESENT skinned_vision=S2");
             }
         }
 

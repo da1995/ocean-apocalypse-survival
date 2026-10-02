@@ -83,6 +83,9 @@ namespace Aqua.Presentation
                     flash.enabled = flashRemaining > 0f && sprite.enabled;
                     flash.sprite = sprite.sprite;
                     flash.transform.localScale = Vector3.one;
+                    // The parent sprite's order is re-sorted every frame by the billboard; keep the
+                    // flash one step in front of its own sprite so it never bleeds through neighbours.
+                    flash.sortingOrder = sprite.sortingOrder + 1;
                 }
             }
 
