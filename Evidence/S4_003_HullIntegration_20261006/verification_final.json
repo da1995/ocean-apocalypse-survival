@@ -1,0 +1,223 @@
+{
+  "checked_at": "2026-10-06T12:42:37.658478+08:00",
+  "phase": "S4-003 backend integration only",
+  "tests": [
+    {
+      "file": "editmode_all_final.xml",
+      "sha256": "6e6d2e7ea08c9fd6d4f42eb900686f4be5a6b7ab1e551674a2660c57574bd667",
+      "result": "Passed",
+      "total": "406",
+      "passed": "406",
+      "failed": "0",
+      "skipped": "0",
+      "duration": "3.9748424",
+      "s4_fixtures": [
+        {
+          "fullname": "Aqua.Tests.S4.S4ContractTests",
+          "result": "Passed",
+          "total": "5",
+          "passed": "5",
+          "failed": "0",
+          "skipped": "0"
+        },
+        {
+          "fullname": "Aqua.Tests.S4.S4GrayboxStructureTests",
+          "result": "Passed",
+          "total": "4",
+          "passed": "4",
+          "failed": "0",
+          "skipped": "0"
+        },
+        {
+          "fullname": "Aqua.Tests.S4.S4HullTideIntegrationTests",
+          "result": "Passed",
+          "total": "43",
+          "passed": "43",
+          "failed": "0",
+          "skipped": "0"
+        },
+        {
+          "fullname": "Aqua.Tests.S4.S4RegionContentTests",
+          "result": "Passed",
+          "total": "5",
+          "passed": "5",
+          "failed": "0",
+          "skipped": "0"
+        },
+        {
+          "fullname": "Aqua.Tests.S4.S4TideHazardTests",
+          "result": "Passed",
+          "total": "25",
+          "passed": "25",
+          "failed": "0",
+          "skipped": "0"
+        }
+      ]
+    },
+    {
+      "file": "playmode_all_final.xml",
+      "sha256": "a0f759a308614faf69dfd0a59877ffafcd6932389010ca89cd4b01e35df86cf2",
+      "result": "Passed",
+      "total": "76",
+      "passed": "76",
+      "failed": "0",
+      "skipped": "0",
+      "duration": "237.3320582",
+      "s4_fixtures": [
+        {
+          "fullname": "Aqua.Tests.S4.S4RealHullSceneIntegrationTests",
+          "result": "Passed",
+          "total": "5",
+          "passed": "5",
+          "failed": "0",
+          "skipped": "0"
+        },
+        {
+          "fullname": "Aqua.Tests.S4.S4ShallowsHazardGrayboxTests",
+          "result": "Passed",
+          "total": "6",
+          "passed": "6",
+          "failed": "0",
+          "skipped": "0"
+        }
+      ]
+    }
+  ],
+  "protected_files": [
+    {
+      "path": "Assets/Scenes/S0/Boot.unity",
+      "expected": "951f97d62ee57e304d55853b2f35a8c8ace3492c9a4df71f0fbc16d59fee9ee9",
+      "actual": "951f97d62ee57e304d55853b2f35a8c8ace3492c9a4df71f0fbc16d59fee9ee9",
+      "unchanged": true,
+      "baseline": "Evidence\\S4_003_PreChangeSceneHashes_20261006.json"
+    },
+    {
+      "path": "Assets/Scenes/S0/Error.unity",
+      "expected": "d3dac39d42b6c43ddc56fcb5aa39438eaa9502801643cb6eea6e6a9bf3fa5768",
+      "actual": "d3dac39d42b6c43ddc56fcb5aa39438eaa9502801643cb6eea6e6a9bf3fa5768",
+      "unchanged": true,
+      "baseline": "Evidence\\S4_003_PreChangeSceneHashes_20261006.json"
+    },
+    {
+      "path": "Assets/Scenes/S0/TestScene.unity",
+      "expected": "d7367ecadc7609ba05f7454a090631bc4fd9ef47ae651b4fe514eb593824bf7e",
+      "actual": "d7367ecadc7609ba05f7454a090631bc4fd9ef47ae651b4fe514eb593824bf7e",
+      "unchanged": true,
+      "baseline": "Evidence\\S4_003_PreChangeSceneHashes_20261006.json"
+    },
+    {
+      "path": "Assets/Scenes/S0/Title.unity",
+      "expected": "ec0917d2945b103c69bb2c607cd0a24a1a904dc4ce1b72035558fede93d84fda",
+      "actual": "ec0917d2945b103c69bb2c607cd0a24a1a904dc4ce1b72035558fede93d84fda",
+      "unchanged": true,
+      "baseline": "Evidence\\S4_003_PreChangeSceneHashes_20261006.json"
+    },
+    {
+      "path": "Assets/Scenes/S1/S1Gameplay.unity",
+      "expected": "959019f1e487dd295a75a43799c882b3cd81cb2b7395b520cefa8525cd323e96",
+      "actual": "959019f1e487dd295a75a43799c882b3cd81cb2b7395b520cefa8525cd323e96",
+      "unchanged": true,
+      "baseline": "Evidence\\S4_003_PreChangeSceneHashes_20261006.json"
+    },
+    {
+      "path": "Assets/Scenes/S4/S4RegionGraybox.unity",
+      "expected": "1172f4848be636d3eb0f754f4ac84f1f52b125df5bf56912598ed6b72b154c9a",
+      "actual": "1172f4848be636d3eb0f754f4ac84f1f52b125df5bf56912598ed6b72b154c9a",
+      "unchanged": true,
+      "baseline": "Evidence\\S4_003_PreChangeSceneHashes_20261006.json"
+    },
+    {
+      "path": "ProjectSettings/EditorBuildSettings.asset",
+      "expected": "5a46d4eee7749ea90ddc8a05eb2c4161ac94ae464a3d67f3534f5ca006a69c1b",
+      "actual": "5a46d4eee7749ea90ddc8a05eb2c4161ac94ae464a3d67f3534f5ca006a69c1b",
+      "unchanged": true,
+      "baseline": "Evidence\\S4_003_HullIntegration_20261006\\protected_before.json"
+    },
+    {
+      "path": "ProjectSettings/ProjectSettings.asset",
+      "expected": "51f40caf89e2242a8e499afdeeb683049eb9d2002ddfa75d746b0742b49c4735",
+      "actual": "51f40caf89e2242a8e499afdeeb683049eb9d2002ddfa75d746b0742b49c4735",
+      "unchanged": true,
+      "baseline": "Evidence\\S4_003_HullIntegration_20261006\\protected_before.json"
+    },
+    {
+      "path": "Assets/Scripts/S4/S4Interfaces.cs",
+      "expected": "aeb38b7783f63e8bef22b254b1fd2ef939d4a923b851f00b681e9ecbbceefbd0",
+      "actual": "aeb38b7783f63e8bef22b254b1fd2ef939d4a923b851f00b681e9ecbbceefbd0",
+      "unchanged": true,
+      "baseline": "Evidence\\S4_003_HullIntegration_20261006\\protected_before.json"
+    },
+    {
+      "path": "Assets/Scripts/S4/S4ContractTypes.cs",
+      "expected": "5ec002d27b1e2f1ce41be0f30ce771eb33739c879eabc5bc98fb2bd5be12c021",
+      "actual": "5ec002d27b1e2f1ce41be0f30ce771eb33739c879eabc5bc98fb2bd5be12c021",
+      "unchanged": true,
+      "baseline": "Evidence\\S4_003_HullIntegration_20261006\\protected_before.json"
+    },
+    {
+      "path": "Builds\\S3_Closeout_20261006\\AquaApocalypseS3.exe",
+      "expected": "6BC6B635407D73E61F0B74809039A899E18C73FD6D10CE41ED58FB275A03D7AB",
+      "actual": "6BC6B635407D73E61F0B74809039A899E18C73FD6D10CE41ED58FB275A03D7AB",
+      "unchanged": true,
+      "baseline": "S3 candidate freeze"
+    }
+  ],
+  "new_file_meta_checks": [
+    {
+      "path": "Assets/Scripts/S4/S4HullDamageAdapter.cs",
+      "file_exists": true,
+      "meta_exists": true
+    },
+    {
+      "path": "Assets/Scripts/S4/S4HullTideSession.cs",
+      "file_exists": true,
+      "meta_exists": true
+    },
+    {
+      "path": "Assets/Scripts/S4/S4HullTideSaveService.cs",
+      "file_exists": true,
+      "meta_exists": true
+    },
+    {
+      "path": "Assets/Tests/EditMode/S4/S4HullTideIntegrationTests.cs",
+      "file_exists": true,
+      "meta_exists": true
+    },
+    {
+      "path": "Assets/Tests/PlayMode/S4/S4RealHullSceneIntegrationTests.cs",
+      "file_exists": true,
+      "meta_exists": true
+    }
+  ],
+  "s4_yaml_script_scan": {
+    "assets": 8,
+    "script_references": 30,
+    "resolved_guids": 5,
+    "missing": [],
+    "null_script_references": [],
+    "duplicate_script_guids": {}
+  },
+  "failed_evidence_preserved": {
+    "playmode_real_hull_v1.xml": true,
+    "playmode_real_hull_v1.log": true,
+    "playmode_real_hull_v2.log": true
+  },
+  "not_accepted": [
+    "formal region flow",
+    "complete player save transaction and migration",
+    "independent build manual acceptance",
+    "actual expedition timing",
+    "target-device performance",
+    "final art chapter 43"
+  ],
+  "source_sha256": {
+    "Assets/Scripts/S3/S3HullRuntime.cs": "1a7cfcce6ffa4b7e3ba8250da7d6b5586884ec8408620d4371b62de41e20151a",
+    "Assets/Scripts/S4/S4HullDamageAdapter.cs": "5d50d72c462ebdc3996fe77703bda19caf1de0da1018a34b8b1d993440199d8f",
+    "Assets/Scripts/S4/S4HullTideSession.cs": "cfc8ac786b515042362ddf6f4c93ec3c21105af9a4d0efb402ac2262ae8da014",
+    "Assets/Scripts/S4/S4HullTideSaveService.cs": "06c4f451be8630b88ce15bf83446382ee063995863b5d70b3182c12270bef0f4",
+    "Assets/Tests/EditMode/S4/S4HullTideIntegrationTests.cs": "acde1a84c3177d3ddf4324ffeee099c27f13e467962c523389983489fe1d253d",
+    "Assets/Tests/PlayMode/S4/S4RealHullSceneIntegrationTests.cs": "dc8ba8463dba93e652aa749dc56b947ab7b644d66421388bc8be9b0a2f482072",
+    "Assets/Tests/EditMode/S4/Aqua.S4.EditModeTests.asmdef": "0c70cac9c4f9b59787563f34b74d6a0651c7a6faaa42e5bd52ad41707f19c851",
+    "Assets/Tests/PlayMode/S4/Aqua.S4.PlayModeTests.asmdef": "d9c09bbc9c27486aa57c50349ddbfc7415ff65ab4704450f9b40afb44cc16d76"
+  }
+}

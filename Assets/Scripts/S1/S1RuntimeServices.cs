@@ -10,11 +10,24 @@ namespace Aqua.S1
     {
         private readonly S1ConfigData config;
         public double GameSeconds { get; private set; }
+        /// <summary>Manual environment inspection only. Not serialized and never changes Unity's time scale.</summary>
+        public float InspectionRate { get; private set; } = 1f;
         public bool IsNight => GameSeconds % config.gameDaySeconds >= config.daySeconds;
         public float DayProgress => (float)(GameSeconds % config.gameDaySeconds / config.gameDaySeconds);
         public S1ClockRuntime(S1ConfigData config) { this.config = config; }
-        public void Tick(float seconds) { if (seconds > 0 && !float.IsInfinity(seconds)) GameSeconds += seconds; }
-        public void Restore(double seconds) { if (double.IsNaN(seconds) || double.IsInfinity(seconds) || seconds < 0) throw new ArgumentOutOfRangeException(nameof(seconds)); GameSeconds = seconds; }
+        public void Tick(float seconds) { if (seconds > 0 && !float.IsInfinity(seconds)) GameSeconds += (double)seconds * InspectionRate; }
+        public void SetInspectionRate(float rate)
+        {
+            if (rate != 0f && rate != 1f && rate != 5f && rate != 20f)
+                throw new ArgumentOutOfRangeException(nameof(rate));
+            InspectionRate = rate;
+        }
+        public void Restore(double seconds)
+        {
+            if (double.IsNaN(seconds) || double.IsInfinity(seconds) || seconds < 0) throw new ArgumentOutOfRangeException(nameof(seconds));
+            GameSeconds = seconds;
+            InspectionRate = 1f;
+        }
     }
 
     public sealed class S1SurvivalRuntime : IS1SurvivalState
@@ -23,6 +36,7 @@ namespace Aqua.S1
         private readonly S1Inventory inventory;
         private readonly Action<float, string> damaged;
         private readonly Func<bool> canAct;
+        public Func<float> FoodRecoveryMultiplier { get; set; }
         public S1VitalsData Data { get; private set; }
         public S1VitalsSnapshot Vitals => new S1VitalsSnapshot(Data);
         public S1SurvivalRuntime(S1ConfigData config, S1Inventory inventory, Action<float, string> damaged, Func<bool> canAct = null)
@@ -55,7 +69,7 @@ namespace Aqua.S1
             if (item.hpRestore <= 0 && item.hungerRestore <= 0 && item.thirstRestore <= 0) { error = "S1_ITEM_NOT_USABLE"; return false; }
             if (!inventory.TryRemove(id, 1, out error)) return false;
             Data.hp = Mathf.Min(config.hpMax, Data.hp + item.hpRestore);
-            Data.hunger = Mathf.Min(config.hungerMax, Data.hunger + item.hungerRestore);
+            Data.hunger = Mathf.Min(config.hungerMax, Data.hunger + item.hungerRestore * (FoodRecoveryMultiplier?.Invoke() ?? 1f));
             Data.thirst = Mathf.Min(config.thirstMax, Data.thirst + item.thirstRestore);
             return true;
         }
@@ -71,7 +85,8 @@ namespace Aqua.S1
         private readonly S1GameManager owner;
         private readonly S1ConfigData config;
         private readonly S1Inventory inventory;
-        public S1ProductionState State { get; private set; } = new S1ProductionState();
+        private S1ProductionState state = new S1ProductionState();
+        public S1ProductionState State { get => owner.BaseExtension?.ProductionState ?? state; private set => state = value; }
         public event Action<S1ProductionResult> Completed;
         public event Action<S1ProductionResult> Processed;
         public S1ProductionRuntime(S1GameManager owner, S1ConfigData config, S1Inventory inventory)
@@ -79,6 +94,7 @@ namespace Aqua.S1
 
         public bool TryBuild(string recipeId, Vector3 anchor, out string error)
         {
+            if (owner.BaseExtension != null) return owner.BaseExtension.TryProduce(recipeId, out error);
             error = null;
             if (!owner.CanAct) { error = "INPUT_IGNORED_STATE"; return false; }
             if (State.active) { error = "S1_PRODUCTION_BUSY"; return false; }
@@ -115,6 +131,7 @@ namespace Aqua.S1
         }
         public void Tick(float seconds)
         {
+            if (owner.BaseExtension != null) { owner.BaseExtension.TickProduction(seconds); return; }
             if (!State.active || !owner.CanAct || seconds < 0 || float.IsNaN(seconds) || float.IsInfinity(seconds)) return;
             var wasReady = State.readyToClaim;
             State.remainingSeconds = Mathf.Max(0, State.remainingSeconds - seconds);

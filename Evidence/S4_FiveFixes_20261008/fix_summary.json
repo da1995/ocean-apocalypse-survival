@@ -1,0 +1,111 @@
+{
+  "date": "2026-10-08",
+  "unity": "6000.0.84f1",
+  "workspace": "G:\\海上末日",
+  "gitHead": "b6a4a9ac0c52ad681ec8666f8f47ae6e07da09fc",
+  "sourceDirty": true,
+  "fixed": [
+    "AUD-01",
+    "AUD-02",
+    "AUD-03",
+    "AUD-04",
+    "AUD-05"
+  ],
+  "remainingAuditFindings": [
+    "AUD-06",
+    "AUD-07"
+  ],
+  "s4StageAccepted": false,
+  "s5Ready": false,
+  "tests": [
+    {
+      "path": "audit_recheck/audit_probes.xml",
+      "result": "Passed",
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "regression_playmode_final.xml",
+      "result": "Passed",
+      "total": 83,
+      "passed": 83,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "editmode_final.xml",
+      "result": "Passed",
+      "total": 410,
+      "passed": 410,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "build": {
+    "result": "Succeeded",
+    "errors": 0,
+    "exe": "Builds/S4_FiveFixes_20261008/AquaS4.exe",
+    "sha256": "6BC6B635407D73E61F0B74809039A899E18C73FD6D10CE41ED58FB275A03D7AB"
+  },
+  "sourceHashes": [
+    {
+      "path": "Assets/Scripts/S4/S4RegionExpeditionController.cs",
+      "sha256": "F28A5E54EBB8E3B943FE68BB08E590F318FB53B2B51805D22D06985D102B0A77"
+    },
+    {
+      "path": "Assets/Scripts/S3/S3SaveController.cs",
+      "sha256": "338AACF5939949D8B7D477F3EC895EEA4586BC611E6F3AA85FF21FA78B4E4C3D"
+    },
+    {
+      "path": "Assets/Scripts/S1/S1GameManager.cs",
+      "sha256": "8F96C7F7C3E59876C6D531E6DA392C6BBE0825BA69517F5C5F9FFCB6CEB5416F"
+    },
+    {
+      "path": "Assets/Tests/PlayMode/S4/S4FormalRegionPlayModeTests.cs",
+      "sha256": "A9F0922092AE93A5BF82E4E5C2E5EDBD21B429D385C29E0BB699973D981C4206"
+    },
+    {
+      "path": "Assets/Tests/PlayMode/S4/S4RegionRepairPlayModeTests.cs",
+      "sha256": "4799675345B37B4BB4D7BE858D1CACC3303AC46479D6C344A0F624736550E933"
+    },
+    {
+      "path": "Assets/Tests/PlayMode/S4/S4RegionRepairPlayModeTests.cs.meta",
+      "sha256": "6CC2943F7924FB033D9800DDA226945605584EDC9AB32BCBDA6E8A6D3A47C3DF"
+    },
+    {
+      "path": "Assets/Tests/PlayMode/S2/S2RegressionTests.cs",
+      "sha256": "99629B7BB62D9E84CD303E4D68A28D69D1D5F384E33976AF752E8C2C67230E9D"
+    },
+    {
+      "path": "Assets/Tests/PlayMode/S3/S3SceneRegressionTests.cs",
+      "sha256": "070FB7A2B9E8DA7FB41816F054178B2BB615B8A375EE6632D235D76520C2984D"
+    },
+    {
+      "path": "Tools/Run-S4StageAudit.ps1",
+      "sha256": "49C19FE9B781BC74A22C5E958A5D2DE270F510E484E9F13C5CD77C80EDDBDC18"
+    }
+  ],
+  "playerSavesTouched": false,
+  "humanGameplayAccepted": false,
+  "performanceAccepted": false,
+  "buildContentHashes": [
+    {
+      "path": "Builds/S4_FiveFixes_20261008/AquaS4_Data/Managed/Aqua.S4.Runtime.dll",
+      "sha256": "456AEB9C1B5A039E2F58155A8A1D1D75920676BC9A6FB32EAE90DAD678E7204F"
+    },
+    {
+      "path": "Builds/S4_FiveFixes_20261008/AquaS4_Data/Managed/Aqua.S3.Runtime.dll",
+      "sha256": "487C535AE0BF4ABFAEC24AFF29779C48A909C165C4B0D87BE6C81FA4AFE09000"
+    },
+    {
+      "path": "Builds/S4_FiveFixes_20261008/AquaS4_Data/Managed/Aqua.S1.Runtime.dll",
+      "sha256": "39B17D39F9B42CBD1AAE4E8D123FAC959262846B14600F2CA9826868192F5CDB"
+    },
+    {
+      "path": "Builds/S4_FiveFixes_20261008/source_manifest.json",
+      "sha256": "FA417C8F7D49570A4B654CA3837A4F2D4B6FD3BABA641A1291471C4FC2395D1D"
+    }
+  ]
+}

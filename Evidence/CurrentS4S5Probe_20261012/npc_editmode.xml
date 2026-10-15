@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Failed(Child)" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-12 12:37:56Z" end-time="2026-10-12 12:37:56Z" duration="0.0732703">
+  <test-suite type="TestSuite" id="1000" name="海上末日：孤单浮城" fullname="海上末日：孤单浮城" runstate="Runnable" testcasecount="480" result="Failed" site="Child" start-time="2026-10-12 12:37:56Z" end-time="2026-10-12 12:37:56Z" duration="0.073270" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1418" name="Aqua.S3.EditModeTests.dll" fullname="G:/海上末日/Library/ScriptAssemblies/Aqua.S3.EditModeTests.dll" runstate="Runnable" testcasecount="39" result="Failed" site="Child" start-time="2026-10-12 12:37:56Z" end-time="2026-10-12 12:37:56Z" duration="0.062359" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="37604" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1419" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="39" result="Failed" site="Child" start-time="2026-10-12 12:37:56Z" end-time="2026-10-12 12:37:56Z" duration="0.061439" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1420" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="39" result="Failed" site="Child" start-time="2026-10-12 12:37:56Z" end-time="2026-10-12 12:37:56Z" duration="0.060721" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1421" name="S3" fullname="Aqua.Tests.S3" runstate="Runnable" testcasecount="39" result="Failed" site="Child" start-time="2026-10-12 12:37:56Z" end-time="2026-10-12 12:37:56Z" duration="0.060043" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1398" name="S3NpcPrototypeTests" fullname="Aqua.Tests.S3.S3NpcPrototypeTests" classname="Aqua.Tests.S3.S3NpcPrototypeTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-10-12 12:37:56Z" end-time="2026-10-12 12:37:56Z" duration="0.058571" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1401" name="CrewSaveRoundTripAcceptsFourPrototypesAndRejectsUnknownOrDuplicate" fullname="Aqua.Tests.S3.S3NpcPrototypeTests.CrewSaveRoundTripAcceptsFourPrototypesAndRejectsUnknownOrDuplicate" methodname="CrewSaveRoundTripAcceptsFourPrototypesAndRejectsUnknownOrDuplicate" classname="Aqua.Tests.S3.S3NpcPrototypeTests" runstate="Runnable" seed="645939069" result="Failed" start-time="2026-10-12 12:37:56Z" end-time="2026-10-12 12:37:56Z" duration="0.044408" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  four whitelisted crew pass the 2->4 cap
+  Expected: null
+  But was:  "save.base.bounds"
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.S3.S3NpcPrototypeTests.CrewSaveRoundTripAcceptsFourPrototypesAndRejectsUnknownOrDuplicate () [0x000b8] in G:\海上末日\Assets\Tests\EditMode\S3\S3NpcPrototypeTests.cs:85
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1399" name="GuardMultiplierOnlyReducesCollisionDamageAndNeverAmplifies" fullname="Aqua.Tests.S3.S3NpcPrototypeTests.GuardMultiplierOnlyReducesCollisionDamageAndNeverAmplifies" methodname="GuardMultiplierOnlyReducesCollisionDamageAndNeverAmplifies" classname="Aqua.Tests.S3.S3NpcPrototypeTests" runstate="Runnable" seed="299241183" result="Passed" start-time="2026-10-12 12:37:56Z" end-time="2026-10-12 12:37:56Z" duration="0.003581" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1400" name="ScoutAndGuardAreRecruitableWhitelistedPrototypes" fullname="Aqua.Tests.S3.S3NpcPrototypeTests.ScoutAndGuardAreRecruitableWhitelistedPrototypes" methodname="ScoutAndGuardAreRecruitableWhitelistedPrototypes" classname="Aqua.Tests.S3.S3NpcPrototypeTests" runstate="Runnable" seed="1983252812" result="Passed" start-time="2026-10-12 12:37:56Z" end-time="2026-10-12 12:37:56Z" duration="0.000979" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/Administrator/AppData/LocalLow/Aqua Apocalypse Studio/海上末日：孤单浮城\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

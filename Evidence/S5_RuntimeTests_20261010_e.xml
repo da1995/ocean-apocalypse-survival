@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="14" result="Failed(Child)" total="14" passed="12" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-10 12:47:31Z" end-time="2026-10-10 12:47:32Z" duration="0.9237959">
+  <test-suite type="TestSuite" id="1000" name="海上末日：孤单浮城" fullname="海上末日：孤单浮城" runstate="Runnable" testcasecount="463" result="Failed" site="Child" start-time="2026-10-10 12:47:31Z" end-time="2026-10-10 12:47:32Z" duration="0.923796" total="14" passed="12" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1558" name="Aqua.S5.EditModeTests.dll" fullname="G:/海上末日/Library/ScriptAssemblies/Aqua.S5.EditModeTests.dll" runstate="Runnable" testcasecount="14" result="Failed" site="Child" start-time="2026-10-10 12:47:32Z" end-time="2026-10-10 12:47:32Z" duration="0.916847" total="14" passed="12" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="32668" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1559" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="14" result="Failed" site="Child" start-time="2026-10-10 12:47:32Z" end-time="2026-10-10 12:47:32Z" duration="0.916623" total="14" passed="12" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1560" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="14" result="Failed" site="Child" start-time="2026-10-10 12:47:32Z" end-time="2026-10-10 12:47:32Z" duration="0.916542" total="14" passed="12" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1561" name="S5" fullname="Aqua.Tests.S5" runstate="Runnable" testcasecount="14" result="Failed" site="Child" start-time="2026-10-10 12:47:32Z" end-time="2026-10-10 12:47:32Z" duration="0.916448" total="14" passed="12" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1541" name="S5BaseRuntimeTests" fullname="Aqua.Tests.S5.S5BaseRuntimeTests" classname="Aqua.Tests.S5.S5BaseRuntimeTests" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-10-10 12:47:32Z" end-time="2026-10-10 12:47:32Z" duration="0.060688" total="7" passed="5" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1547" name="BlueprintGateAndMonotonicClockRejectInvalidProgress" fullname="Aqua.Tests.S5.S5BaseRuntimeTests.BlueprintGateAndMonotonicClockRejectInvalidProgress" methodname="BlueprintGateAndMonotonicClockRejectInvalidProgress" classname="Aqua.Tests.S5.S5BaseRuntimeTests" runstate="Runnable" seed="982396526" result="Failed" start-time="2026-10-10 12:47:32Z" end-time="2026-10-10 12:47:32Z" duration="0.033942" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  材料不足：盐地香草种子 缺 1（0/1）
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.S5.S5BaseRuntimeTests.BlueprintGateAndMonotonicClockRejectInvalidProgress () [0x00087] in G:\海上末日\Assets\Tests\EditMode\S5\S5BaseRuntimeTests.cs:112
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1548" name="CookingCancelIsTransactionalWhenRefundCannotFit" fullname="Aqua.Tests.S5.S5BaseRuntimeTests.CookingCancelIsTransactionalWhenRefundCannotFit" methodname="CookingCancelIsTransactionalWhenRefundCannotFit" classname="Aqua.Tests.S5.S5BaseRuntimeTests" runstate="Runnable" seed="1034344663" result="Passed" start-time="2026-10-10 12:47:32Z" end-time="2026-10-10 12:47:32Z" duration="0.006312" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1545" name="FullBackpackHarvestAndCookingClaimKeepStateAndItemsAtomic" fullname="Aqua.Tests.S5.S5BaseRuntimeTests.FullBackpackHarvestAndCookingClaimKeepStateAndItemsAtomic" methodname="FullBackpackHarvestAndCookingClaimKeepStateAndItemsAtomic" classname="Aqua.Tests.S5.S5BaseRuntimeTests" runstate="Runnable" seed="757009356" result="Passed" start-time="2026-10-10 12:47:32Z" end-time="2026-10-10 12:47:32Z" duration="0.001188" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1544" name="PlotCellsReserveDeckAndSavePayloadRejectsMissingSupport" fullname="Aqua.Tests.S5.S5BaseRuntimeTests.PlotCellsReserveDeckAndSavePayloadRejectsMissingSupport" methodname="PlotCellsReserveDeckAndSavePayloadRejectsMissingSupport" classname="Aqua.Tests.S5.S5BaseRuntimeTests" runstate="Runnable" seed="890469289" result="Passed" start-time="2026-10-10 12:47:32Z" end-time="2026-10-10 12:47:32Z" duration="0.004404" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1542" name="PlotLifecycleUsesGameTimeAndAtomicInventory" fullname="Aqua.Tests.S5.S5BaseRuntimeTests.PlotLifecycleUsesGameTimeAndAtomicInventory" methodname="PlotLifecycleUsesGameTimeAndAtomicInventory" classname="Aqua.Tests.S5.S5BaseRuntimeTests" runstate="Runnable" seed="978370179" result="Passed" start-time="2026-10-10 12:47:32Z" end-time="2026-10-10 12:47:32Z" duration="0.001903" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1546" name="SaveRestoreMidGrowthAndCookingDoesNotAdvanceOffline" fullname="Aqua.Tests.S5.S5BaseRuntimeTests.SaveRestoreMidGrowthAndCookingDoesNotAdvanceOffline" methodname="SaveRestoreMidGrowthAndCookingDoesNotAdvanceOffline" classname="Aqua.Tests.S5.S5BaseRuntimeTests" runstate="Runnable" seed="250604356" result="Failed" start-time="2026-10-10 12:47:32Z" end-time="2026-10-10 12:47:32Z" duration="0.002319" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: 6.0f +/- 0.01d
+  But was:  8.0f
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.S5.S5BaseRuntimeTests.SaveRestoreMidGrowthAndCookingDoesNotAdvanceOffline () [0x001df] in G:\海上末日\Assets\Tests\EditMode\S5\S5BaseRuntimeTests.cs:102
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1543" name="TradingIsBoundedAndPriceDeterministic" fullname="Aqua.Tests.S5.S5BaseRuntimeTests.TradingIsBoundedAndPriceDeterministic" methodname="TradingIsBoundedAndPriceDeterministic" classname="Aqua.Tests.S5.S5BaseRuntimeTests" runstate="Runnable" seed="298225818" result="Passed" start-time="2026-10-10 12:47:32Z" end-time="2026-10-10 12:47:32Z" duration="0.001692" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1549" name="S5EconomyBaselineTests" fullname="Aqua.Tests.S5.S5EconomyBaselineTests" classname="Aqua.Tests.S5.S5EconomyBaselineTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-10 12:47:32Z" end-time="2026-10-10 12:47:32Z" duration="0.854991" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1551" name="DataAndResourceCopiesAreByteIdentical" fullname="Aqua.Tests.S5.S5EconomyBaselineTests.DataAndResourceCopiesAreByteIdentical" methodname="DataAndResourceCopiesAreByteIdentical" classname="Aqua.Tests.S5.S5EconomyBaselineTests" runstate="Runnable" seed="1821707786" result="Passed" start-time="2026-10-10 12:47:32Z" end-time="2026-10-10 12:47:32Z" duration="0.003082" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1555" name="FourProfilesKeepIntegerStockAndCoinSink" fullname="Aqua.Tests.S5.S5EconomyBaselineTests.FourProfilesKeepIntegerStockAndCoinSink" classname="Aqua.Tests.S5.S5EconomyBaselineTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-10 12:47:32Z" end-time="2026-10-10 12:47:32Z" duration="0.700204" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1553" name="FourProfilesKeepIntegerStockAndCoinSink(30)" fullname="Aqua.Tests.S5.S5EconomyBaselineTests.FourProfilesKeepIntegerStockAndCoinSink(30)" methodname="FourProfilesKeepIntegerStockAndCoinSink" classname="Aqua.Tests.S5.S5EconomyBaselineTests" runstate="Runnable" seed="2098878482" result="Passed" start-time="2026-10-10 12:47:32Z" end-time="2026-10-10 12:47:32Z" duration="0.148777" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1554" name="FourProfilesKeepIntegerStockAndCoinSink(100)" fullname="Aqua.Tests.S5.S5EconomyBaselineTests.FourProfilesKeepIntegerStockAndCoinSink(100)" methodname="FourProfilesKeepIntegerStockAndCoinSink" classname="Aqua.Tests.S5.S5EconomyBaselineTests" runstate="Runnable" seed="1565848179" result="Passed" start-time="2026-10-10 12:47:32Z" end-time="2026-10-10 12:47:32Z" duration="0.551007" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1557" name="NewerSchemaAndBadPriceAreRejected" fullname="Aqua.Tests.S5.S5EconomyBaselineTests.NewerSchemaAndBadPriceAreRejected" methodname="NewerSchemaAndBadPriceAreRejected" classname="Aqua.Tests.S5.S5EconomyBaselineTests" runstate="Runnable" seed="479334581" result="Passed" start-time="2026-10-10 12:47:32Z" end-time="2026-10-10 12:47:32Z" duration="0.000897" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1556" name="NormalProfileDoesNotUseCropFoodAsOnlyFoodSource" fullname="Aqua.Tests.S5.S5EconomyBaselineTests.NormalProfileDoesNotUseCropFoodAsOnlyFoodSource" methodname="NormalProfileDoesNotUseCropFoodAsOnlyFoodSource" classname="Aqua.Tests.S5.S5EconomyBaselineTests" runstate="Runnable" seed="1585158845" result="Passed" start-time="2026-10-10 12:47:32Z" end-time="2026-10-10 12:47:32Z" duration="0.148780" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1552" name="PricesAreDeterministicBoundedAndNoBuySellArbitrage" fullname="Aqua.Tests.S5.S5EconomyBaselineTests.PricesAreDeterministicBoundedAndNoBuySellArbitrage" methodname="PricesAreDeterministicBoundedAndNoBuySellArbitrage" classname="Aqua.Tests.S5.S5EconomyBaselineTests" runstate="Runnable" seed="1010905292" result="Passed" start-time="2026-10-10 12:47:32Z" end-time="2026-10-10 12:47:32Z" duration="0.000633" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1550" name="S5DataHasFourPlotsFourProfilesBoundedPricesAndRecipes" fullname="Aqua.Tests.S5.S5EconomyBaselineTests.S5DataHasFourPlotsFourProfilesBoundedPricesAndRecipes" methodname="S5DataHasFourPlotsFourProfilesBoundedPricesAndRecipes" classname="Aqua.Tests.S5.S5EconomyBaselineTests" runstate="Runnable" seed="1803314503" result="Passed" start-time="2026-10-10 12:47:32Z" end-time="2026-10-10 12:47:32Z" duration="0.000405" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/Administrator/AppData/LocalLow/Aqua Apocalypse Studio/海上末日：孤单浮城\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

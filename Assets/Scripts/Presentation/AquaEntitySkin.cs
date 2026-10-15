@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
 
 namespace Aqua.Presentation
@@ -18,6 +19,13 @@ namespace Aqua.Presentation
         private Color highlightColor = AquaArt.Interact;
         private float lastHealth = float.NaN;
         private float flashRemaining;
+        private string currentSpriteKey;
+        private Coroutine chestSequence;
+        private Aqua.S4.S4RegionExpeditionController chestRegion;
+        private string chestId;
+        private string chestTier;
+        private string sequenceFinalKey;
+        public bool IsPlayingSequence => chestSequence != null;
 
         public void Configure(string spriteKey, float worldHeight, float footOffset, bool flat,
             System.Func<float> health = null, System.Func<bool> highlight = null, Color? highlightTint = null)
@@ -26,15 +34,29 @@ namespace Aqua.Presentation
             highlightProbe = highlight;
             if (highlightTint.HasValue) highlightColor = highlightTint.Value;
 
+            currentSpriteKey = spriteKey;
+            ConfigureSprite(spriteKey, worldHeight, footOffset, flat);
+        }
+
+        public void ConfigureSprite(string spriteKey, float worldHeight, float footOffset, bool flat)
+        {
+            if (sprite != null) return;
+
             HideMeshes();
 
+            // Cancel the graybox scale BEFORE rotating the billboard. Dividing only by Y
+            // stretches boxes, boats and sharks, and rotating below that scale shears them.
+            var root = new GameObject("AquaVisualRoot");
+            root.transform.SetParent(transform, false);
+            var inherited = transform.lossyScale;
+            root.transform.localScale = new Vector3(Reciprocal(inherited.x), Reciprocal(inherited.y), Reciprocal(inherited.z));
+            root.transform.position = transform.position + Vector3.up * footOffset;
             var holder = new GameObject("AquaSprite");
-            holder.transform.SetParent(transform, false);
-            holder.transform.localPosition = new Vector3(0f, footOffset, 0f);
+            holder.transform.SetParent(root.transform, false);
             sprite = holder.AddComponent<SpriteRenderer>();
             sprite.sprite = AquaSpriteFactory.Get(spriteKey);
-            holder.AddComponent<AquaBillboardSprite>().SetFlat(flat);
             ScaleTo(holder.transform, worldHeight);
+            holder.AddComponent<AquaBillboardSprite>().SetFlat(flat);
 
             if (healthProbe != null)
             {
@@ -48,11 +70,48 @@ namespace Aqua.Presentation
             }
         }
 
+        public void SetSpriteKey(string spriteKey)
+        {
+            if (sprite != null && !IsPlayingSequence && spriteKey != currentSpriteKey)
+            {
+                currentSpriteKey = spriteKey;
+                sprite.sprite = AquaSpriteFactory.Get(spriteKey);
+            }
+        }
+
+        public void ConfigureChestAnimation(Aqua.S4.S4RegionExpeditionController region, string id, string tier)
+        {
+            if (region == null || string.IsNullOrWhiteSpace(id)) return;
+            if (chestRegion == region && chestId == id && chestTier == tier) return;
+            if (chestRegion != null) chestRegion.ChestInteractionStarted -= OnChestInteractionStarted;
+            chestRegion = region; chestId = id; chestTier = tier;
+            chestRegion.ChestInteractionStarted += OnChestInteractionStarted;
+        }
+
+        private void OnChestInteractionStarted(string id)
+        {
+            if (id != chestId || sprite == null) return;
+            if (chestSequence != null) StopCoroutine(chestSequence);
+            sequenceFinalKey = "chest_" + chestTier + "_open";
+            currentSpriteKey = sequenceFinalKey;
+            chestSequence = StartCoroutine(PlayChestSequence());
+        }
+
+        private IEnumerator PlayChestSequence()
+        {
+            sprite.sprite = AquaSpriteFactory.Get("chest_" + chestTier + "_closed");
+            yield return new WaitForSeconds(0.12f);
+            sprite.sprite = AquaSpriteFactory.Get("chest_" + chestTier + "_opening");
+            yield return new WaitForSeconds(0.24f);
+            sprite.sprite = AquaSpriteFactory.Get(sequenceFinalKey);
+            chestSequence = null;
+        }
+
         private void HideMeshes()
         {
             foreach (var r in GetComponentsInChildren<Renderer>(true))
             {
-                if (r is SpriteRenderer) continue;
+                if (!(r is MeshRenderer) && !(r is SkinnedMeshRenderer) || r.GetComponent<TextMesh>() != null) continue;
                 r.forceRenderingOff = true;
                 hiddenMeshes.Add(r);
             }
@@ -62,15 +121,22 @@ namespace Aqua.Presentation
         {
             var h = sprite.sprite.bounds.size.y;
             if (h <= 0.0001f) return;
-            // Compensate for the parent's own scale so sprite world size is predictable.
-            var parentY = transform.lossyScale.y;
-            var scale = worldHeight / h / Mathf.Max(0.0001f, parentY);
+            var scale = worldHeight / h;
             holder.localScale = new Vector3(scale, scale, scale);
         }
+
+        private static float Reciprocal(float value) => 1f / Mathf.Max(0.0001f, Mathf.Abs(value));
 
         private void LateUpdate()
         {
             if (sprite == null) return;
+
+            // Gameplay hides consumed/respawning objects through their original renderer.
+            // The presentation must follow that state even though those meshes are suppressed.
+            var visible = hiddenMeshes.Count == 0;
+            foreach (var mesh in hiddenMeshes)
+                if (mesh != null && mesh.enabled && mesh.gameObject.activeInHierarchy) { visible = true; break; }
+            sprite.enabled = visible;
 
             if (healthProbe != null)
             {
@@ -90,11 +156,12 @@ namespace Aqua.Presentation
             }
 
             if (highlightProbe != null)
-                sprite.color = highlightProbe() ? highlightColor : Color.white;
+                sprite.color = highlightProbe() ? Color.Lerp(Color.white, highlightColor, 0.16f) : Color.white;
         }
 
         private void OnDestroy()
         {
+            if (chestRegion != null) chestRegion.ChestInteractionStarted -= OnChestInteractionStarted;
             foreach (var r in hiddenMeshes)
                 if (r != null) r.forceRenderingOff = false;
         }

@@ -1,0 +1,83 @@
+{
+  "recordedAt": "2026-10-06T04:30:46.8453169+08:00",
+  "unityVersion": "6000.0.84f1",
+  "gitHead": "b6a4a9ac0c52ad681ec8666f8f47ae6e07da09fc",
+  "sourceDirty": true,
+  "editMode": {
+    "xml": "E:\\海上末日\\Evidence\\S3_S4_ReadinessAudit_20261006\\editmode.xml",
+    "result": "Passed",
+    "total": 288,
+    "passed": 288,
+    "failed": 0,
+    "skipped": 0,
+    "s3Fixtures": [
+      {
+        "name": "Aqua.Tests.S3.S3GrayboxTests",
+        "total": 22,
+        "passed": 22,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "name": "Aqua.Tests.S3.S3RuntimeRegressionTests",
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "playModeGraphics": {
+    "xml": "E:\\海上末日\\Evidence\\S3_S4_ReadinessAudit_20261006\\playmode_graphics.xml",
+    "result": "Passed",
+    "total": 65,
+    "passed": 65,
+    "failed": 0,
+    "skipped": 0,
+    "s3Fixtures": [
+      {
+        "name": "Aqua.Tests.S3.S3SceneRegressionTests",
+        "total": 25,
+        "passed": 25,
+        "failed": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "saveIntegrityFixturePresent": false,
+  "saveIntegrityStaticAnnotations": 36,
+  "standaloneBuild": {
+    "result": "Succeeded",
+    "errors": 0,
+    "logMarkerLine": 6439,
+    "exe": "E:\\海上末日\\Builds\\S3_ReadinessAudit_20261006\\AquaApocalypseS3.exe",
+    "manifest": "E:\\海上末日\\Builds\\S3_ReadinessAudit_20261006\\source_manifest.json",
+    "builtUtc": "2026-10-05T20:24:08.0419716Z",
+    "target": "StandaloneWindows64",
+    "sourceDirty": true,
+    "artifactHashes": [
+      {
+        "path": "E:\\海上末日\\Builds\\S3_ReadinessAudit_20261006\\AquaApocalypseS3.exe",
+        "sha256": "6bc6b635407d73e61f0b74809039a899e18c73fd6d10ce41ed58fb275a03d7ab"
+      },
+      {
+        "path": "E:\\海上末日\\Builds\\S3_ReadinessAudit_20261006\\UnityPlayer.dll",
+        "sha256": "be173b8bf3acecd85ac324a650e719caa8c97a7fd9b7720b912fb4eeb08ab432"
+      },
+      {
+        "path": "E:\\海上末日\\Builds\\S3_ReadinessAudit_20261006\\AquaApocalypseS3_Data\\Managed\\Aqua.S3.Runtime.dll",
+        "sha256": "5cb5add46d04f2ed9e6b8a2c1faf92be00708f826d39e9cd851650448e9d44c9"
+      },
+      {
+        "path": "E:\\海上末日\\Builds\\S3_ReadinessAudit_20261006\\AquaApocalypseS3_Data\\Managed\\Aqua.S1.Runtime.dll",
+        "sha256": "301746adaa75d560b69ba704d98dee41d9713b0e7fe17ab538616d6ccdc627fc"
+      }
+    ]
+  },
+  "smoke": {
+    "result": "PASS",
+    "mode": "input",
+    "log": "E:\\海上末日\\Evidence\\S3_S4_ReadinessAudit_20261006\\standalone_smoke.log",
+    "scope": "Title/input startup, S1Gameplay entry, HUD, synthetic WASD, pause/resume; not full S3 or manual acceptance"
+  }
+}

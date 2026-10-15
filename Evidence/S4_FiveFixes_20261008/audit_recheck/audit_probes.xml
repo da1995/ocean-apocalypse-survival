@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-08 06:36:52Z" end-time="2026-10-08 06:37:00Z" duration="8.2673375">
+  <test-suite type="TestSuite" id="1130" name="Aqua Apocalypse" fullname="Aqua Apocalypse" runstate="Runnable" testcasecount="94" result="Passed" start-time="2026-10-08 06:36:52Z" end-time="2026-10-08 06:37:00Z" duration="8.267338" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1123" name="Aqua.S4.PlayModeTests.dll" fullname="G:/海上末日/Library/ScriptAssemblies/Aqua.S4.PlayModeTests.dll" runstate="Runnable" testcasecount="29" result="Passed" start-time="2026-10-08 06:36:52Z" end-time="2026-10-08 06:37:00Z" duration="8.259324" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="45144" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1124" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="29" result="Passed" start-time="2026-10-08 06:36:52Z" end-time="2026-10-08 06:37:00Z" duration="8.258571" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1125" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="29" result="Passed" start-time="2026-10-08 06:36:52Z" end-time="2026-10-08 06:37:00Z" duration="8.257958" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1126" name="S4" fullname="Aqua.Tests.S4" runstate="Runnable" testcasecount="29" result="Passed" start-time="2026-10-08 06:36:52Z" end-time="2026-10-08 06:37:00Z" duration="8.257409" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1117" name="S4StageAuditProbes" fullname="Aqua.Tests.S4.S4StageAuditProbes" classname="Aqua.Tests.S4.S4StageAuditProbes" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-08 06:36:52Z" end-time="2026-10-08 06:37:00Z" duration="8.255949" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1119" name="Audit_BaseSpatialAdapterRejectsAnExternalSolidObstacle" fullname="Aqua.Tests.S4.S4StageAuditProbes.Audit_BaseSpatialAdapterRejectsAnExternalSolidObstacle" methodname="Audit_BaseSpatialAdapterRejectsAnExternalSolidObstacle" classname="Aqua.Tests.S4.S4StageAuditProbes" runstate="Runnable" seed="1385131943" result="Passed" start-time="2026-10-08 06:36:52Z" end-time="2026-10-08 06:36:54Z" duration="2.561062" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+AUDIT base external obstacle allowed=False reason=船体空间受阻：调整航向
+]]></output>
+              </test-case>
+              <test-case id="1121" name="Audit_ContradictoryHullCopiesAreRejectedDuringPrepare" fullname="Aqua.Tests.S4.S4StageAuditProbes.Audit_ContradictoryHullCopiesAreRejectedDuringPrepare" methodname="Audit_ContradictoryHullCopiesAreRejectedDuringPrepare" classname="Aqua.Tests.S4.S4StageAuditProbes" runstate="Runnable" seed="561731526" result="Passed" start-time="2026-10-08 06:36:54Z" end-time="2026-10-08 06:36:56Z" duration="1.448178" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+AUDIT contradictory hull S3=99 S4=83 prepareRejected=True
+]]></output>
+              </test-case>
+              <test-case id="1120" name="Audit_DestroyedHullSaveRestoresWithoutAPartialCommitException" fullname="Aqua.Tests.S4.S4StageAuditProbes.Audit_DestroyedHullSaveRestoresWithoutAPartialCommitException" methodname="Audit_DestroyedHullSaveRestoresWithoutAPartialCommitException" classname="Aqua.Tests.S4.S4StageAuditProbes" runstate="Runnable" seed="23421830" result="Passed" start-time="2026-10-08 06:36:56Z" end-time="2026-10-08 06:36:57Z" duration="1.407966" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+AUDIT restore error= replacedHull=True health=0 time=91.25 status=已停止驾驶 expedition=True
+]]></output>
+              </test-case>
+              <test-case id="1118" name="Audit_FreshEntryPermitsAnOrdinaryMovementStep" fullname="Aqua.Tests.S4.S4StageAuditProbes.Audit_FreshEntryPermitsAnOrdinaryMovementStep" methodname="Audit_FreshEntryPermitsAnOrdinaryMovementStep" classname="Aqua.Tests.S4.S4StageAuditProbes" runstate="Runnable" seed="701360337" result="Passed" start-time="2026-10-08 06:36:57Z" end-time="2026-10-08 06:36:59Z" duration="1.388939" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+AUDIT entry direction=(1.00, 0.00, 0.00) allowed=True reason=
+AUDIT entry direction=(-1.00, 0.00, 0.00) allowed=True reason=
+AUDIT entry direction=(0.00, 0.00, 1.00) allowed=True reason=
+AUDIT entry direction=(0.00, 0.00, -1.00) allowed=True reason=
+AUDIT entry root=(6.00, 0.00, -1.00) center=(6.00, 0.39, 0.00) extents=(2.00, 0.39, 3.00)
+]]></output>
+              </test-case>
+              <test-case id="1122" name="Audit_MissingGateEquipmentProducesVisibleFeedback" fullname="Aqua.Tests.S4.S4StageAuditProbes.Audit_MissingGateEquipmentProducesVisibleFeedback" methodname="Audit_MissingGateEquipmentProducesVisibleFeedback" classname="Aqua.Tests.S4.S4StageAuditProbes" runstate="Runnable" seed="754302728" result="Passed" start-time="2026-10-08 06:36:59Z" end-time="2026-10-08 06:37:00Z" duration="1.438332" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+AUDIT gate before=S4 新会话 · 区域入口已就绪 after=缺少抓钩：请携带抓钩后进入浅滩。 expedition=False
+Saving results to: C:/Users/Administrator/AppData/LocalLow/Aqua Apocalypse Studio/Aqua Apocalypse\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-04 02:46:34Z" end-time="2026-10-04 02:46:38Z" duration="3.6305936">
+  <test-suite type="TestSuite" id="1063" name="Aqua Apocalypse" fullname="Aqua Apocalypse" runstate="Runnable" testcasecount="40" result="Failed" site="Child" start-time="2026-10-04 02:46:34Z" end-time="2026-10-04 02:46:38Z" duration="3.630594" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1056" name="Aqua.S2.PlayModeTests.dll" fullname="E:/海上末日/Library/ScriptAssemblies/Aqua.S2.PlayModeTests.dll" runstate="Runnable" testcasecount="15" result="Failed" site="Child" start-time="2026-10-04 02:46:34Z" end-time="2026-10-04 02:46:38Z" duration="3.617186" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="2440" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1057" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="15" result="Failed" site="Child" start-time="2026-10-04 02:46:34Z" end-time="2026-10-04 02:46:38Z" duration="3.615569" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1058" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="15" result="Failed" site="Child" start-time="2026-10-04 02:46:34Z" end-time="2026-10-04 02:46:38Z" duration="3.613994" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1059" name="S2" fullname="Aqua.Tests.S2" runstate="Runnable" testcasecount="15" result="Failed" site="Child" start-time="2026-10-04 02:46:34Z" end-time="2026-10-04 02:46:38Z" duration="3.612442" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1042" name="S2RegressionTests" fullname="Aqua.Tests.S2.S2RegressionTests" classname="Aqua.Tests.S2.S2RegressionTests" runstate="Runnable" testcasecount="13" result="Failed" site="Child" start-time="2026-10-04 02:46:34Z" end-time="2026-10-04 02:46:38Z" duration="3.608450" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1053" name="RestorePreparationCanBeCancelledWithoutChangingLiveState" fullname="Aqua.Tests.S2.S2RegressionTests.RestorePreparationCanBeCancelledWithoutChangingLiveState" methodname="RestorePreparationCanBeCancelledWithoutChangingLiveState" classname="Aqua.Tests.S2.S2RegressionTests" runstate="Runnable" seed="47374615" result="Failed" start-time="2026-10-04 02:46:34Z" end-time="2026-10-04 02:46:38Z" duration="3.577588" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.S2.S2RegressionTests+<RestorePreparationCanBeCancelledWithoutChangingLiveState>d__23.MoveNext () [0x002c2] in E:\海上末日\Assets\Tests\PlayMode\S2\S2RegressionTests.cs:462
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@082c24152fd4\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Saving results to: C:/Users/xu/AppData/LocalLow/Aqua Apocalypse Studio/Aqua Apocalypse\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

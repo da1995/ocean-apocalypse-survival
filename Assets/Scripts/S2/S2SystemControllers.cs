@@ -9,6 +9,17 @@ using UnityEngine;
 
 namespace Aqua.S2
 {
+    public static class S2ShotTrajectory
+    {
+        public static Vector3 Sample(Vector3 start, Vector3 end, float progress)
+        {
+            var t = Mathf.Clamp01(progress);
+            var distance = Vector3.Distance(start, end);
+            var drop = Mathf.Clamp(distance * 0.025f, 0.12f, 0.4f);
+            return Vector3.Lerp(start, end, t) + Vector3.down * (4f * drop * t * (1f - t));
+        }
+    }
+
     /// <summary>体温：暴雨降温/雨衣减半/火堆恢复/阈值惩罚（S2_NumericSpec §1）。HP 死亡检测沿用 S1 TickVitals。</summary>
     public sealed class S2ColdController
     {
@@ -136,6 +147,7 @@ namespace Aqua.S2
 
         private void ReadWeaponSelection()
         {
+            if (manager?.BaseExtension?.BlocksWorldActions == true || manager?.InventoryPanelOpen == true) return;
             if (input == null || !S0WorldState.AcceptsWorldInput || !input.WasPressed(InputActionId.Weapon)) return;
             var slot = input.RequestedWeaponSlot;
             if (slot != 0) SelectSlot(slot);
@@ -149,12 +161,20 @@ namespace Aqua.S2
         /// <summary>统一拦截两类敌人的工具攻击，防止冷却/无工具时落回 S1 无条件伤害。</summary>
         public bool HandlePrimary()
         {
+            if (manager?.BaseExtension?.BlocksWorldActions == true || manager?.InventoryPanelOpen == true) return true;
             if (manager == null || manager.IsDead || manager.IsPaused) return true;
             // S1 的 Update 可能先于 S2，同帧切枪必须先于攻击。
             ReadWeaponSelection();
             if (Slot == 2)
             {
                 TryFirePistol();
+                return true;
+            }
+            if (input != null && input.Aim.HasScreenPosition && camera != null)
+            {
+                if (TryGetPointerEnemyPoint(camera.ScreenPointToRay(input.Aim.ScreenPosition), out _, out var pointedEnemy))
+                    return TryMelee(pointedEnemy);
+                manager.TrySalvageNearest();
                 return true;
             }
             return TryMelee();
@@ -199,22 +219,54 @@ namespace Aqua.S2
         {
             ray = default;
             if (manager.Player == null) return false;
-            // 灰盒敌人贴近水面；从玩家碰撞体半径高度发射，避开水面与自身碰撞体。
             var origin = manager.Player.Position + Vector3.up * S0NumericConstants.CharacterRadius;
             var direction = manager.Player.Facing;
             var aim = input != null ? input.Aim : default;
             if (aim.HasScreenPosition && camera != null)
             {
                 var pointerRay = camera.ScreenPointToRay(aim.ScreenPosition);
-                var plane = new Plane(Vector3.up, origin);
-                if (plane.Raycast(pointerRay, out var distance)) direction = pointerRay.GetPoint(distance) - origin;
+                if (TryGetPointerEnemyPoint(pointerRay, out var enemyPoint, out _)) direction = enemyPoint - origin;
+                else
+                {
+                    var plane = new Plane(Vector3.up, origin);
+                    if (plane.Raycast(pointerRay, out var distance)) direction = pointerRay.GetPoint(distance) - origin;
+                }
             }
             else if (aim.HasStickDirection)
                 direction = new Vector3(aim.StickDirection.x, 0f, aim.StickDirection.y);
-            direction.y = 0f;
             if (direction.sqrMagnitude < 0.0001f) return false;
             ray = new Ray(origin, direction.normalized);
             return true;
+        }
+
+        private static bool TryGetPointerEnemyPoint(Ray pointerRay, out Vector3 point, out Transform target)
+        {
+            point = default;
+            target = null;
+            var nearest = float.PositiveInfinity;
+            foreach (var hit in Physics.RaycastAll(pointerRay, 100f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            {
+                var shark = hit.collider.GetComponentInParent<S1Enemy>();
+                var ambusher = hit.collider.GetComponentInParent<S2Ambusher>();
+                if ((shark == null || shark.IsDead) && (ambusher == null || ambusher.IsDead)) continue;
+                if (hit.distance >= nearest) continue;
+                nearest = hit.distance;
+                point = hit.collider.bounds.center;
+                target = shark != null ? shark.transform : ambusher.transform;
+            }
+            foreach (var sprite in UnityEngine.Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None))
+            {
+                if (!sprite.enabled || !sprite.bounds.IntersectRay(pointerRay, out var distance) || distance >= nearest) continue;
+                var shark = sprite.GetComponentInParent<S1Enemy>();
+                var ambusher = sprite.GetComponentInParent<S2Ambusher>();
+                if ((shark == null || shark.IsDead) && (ambusher == null || ambusher.IsDead)) continue;
+                var collider = shark != null ? shark.GetComponentInChildren<Collider>() : ambusher.GetComponentInChildren<Collider>();
+                if (collider == null || !collider.enabled) continue;
+                nearest = distance;
+                point = collider.bounds.center;
+                target = shark != null ? shark.transform : ambusher.transform;
+            }
+            return nearest < float.PositiveInfinity;
         }
 
         private void StartReload()
@@ -229,12 +281,12 @@ namespace Aqua.S2
             manager.SetCombatStatus("换弹中 · " + cfg.reloadSeconds.ToString("0.0") + "s");
         }
 
-        private bool TryMelee()
+        private bool TryMelee(Transform pointedTarget = null)
         {
             if (manager.Player == null) return false;
             Transform target = null;
             S1Enemy sharkTarget = null;
-            var ambusher = findAmbusher?.Invoke();
+            var ambusher = pointedTarget != null ? pointedTarget.GetComponent<S2Ambusher>() : findAmbusher?.Invoke();
             var nearest = cfg.meleeRange;
             if (ambusher != null && !ambusher.IsDead)
             {
@@ -245,14 +297,16 @@ namespace Aqua.S2
             foreach (var shark in UnityEngine.Object.FindObjectsByType<S1Enemy>(FindObjectsSortMode.None))
             {
                 if (shark.IsDead) continue;
+                if (pointedTarget != null && shark.transform != pointedTarget) continue;
                 hasShark = true;
                 var distance = Vector3.Distance(manager.Player.Position, shark.transform.position);
                 if (distance <= nearest) { nearest = distance; target = shark.transform; sharkTarget = shark; }
             }
             if (target == null)
             {
-                if (hasShark) manager.SetCombatStatus("敌人超出攻击范围 · 靠近至 " + cfg.meleeRange.ToString("0.0") + " 米内后左键攻击");
-                return hasShark;
+                var hasEnemy = pointedTarget != null || hasShark || ambusher != null && !ambusher.IsDead;
+                if (hasEnemy) manager.SetCombatStatus("敌人超出近战范围 · 靠近至 " + cfg.meleeRange.ToString("0.0") + " 米内，或按 2 使用手枪");
+                return hasEnemy;
             }
             if (manager.Inventory.Count("basic_tool") == 0)
             {
@@ -328,6 +382,7 @@ namespace Aqua.S2
         public void Tick(float dt)
         {
             if (manager == null || manager.IsDead) { Reset(); return; }
+            if (manager.BaseExtension?.BlocksWorldActions == true || manager.InventoryPanelOpen) EndDash();
             if (manager.IsPaused || !S0WorldState.AcceptsWorldInput || !S2CombatPhysics.ValidDelta(dt)) return;
             CooldownRemaining = Mathf.Max(0f, CooldownRemaining - dt);
             if (manager.Vitals != null)
@@ -349,7 +404,7 @@ namespace Aqua.S2
                 if (input != null) dashPlayer.ApplyAim(input.Aim);
                 var stepTime = Mathf.Min(dt, dashRemaining);
                 var config = S0RuntimeConfig.Current;
-                var destination = dashPlayer.Position + dashDirection * (config.playerMoveSpeed * cfg.speedFactor * stepTime);
+                var destination = dashPlayer.Position + dashDirection * (config.playerMoveSpeed * dashPlayer.MovementSpeedMultiplier * cfg.speedFactor * stepTime);
                 destination.x = Mathf.Clamp(destination.x, config.minX + config.boundaryMargin, config.maxX - config.boundaryMargin);
                 destination.z = Mathf.Clamp(destination.z, config.minZ + config.boundaryMargin, config.maxZ - config.boundaryMargin);
                 controller.Move(destination - dashPlayer.Position);
@@ -371,6 +426,7 @@ namespace Aqua.S2
 
         public bool TryDodge(Vector2 move)
         {
+            if (manager?.BaseExtension?.BlocksWorldActions == true || manager?.InventoryPanelOpen == true) return false;
             if (manager == null || manager.Player == null || manager.Vitals == null || manager.IsDead || manager.IsPaused ||
                 !S0WorldState.AcceptsWorldInput || !S0RuntimeConfig.IsReady || IsDashing || CooldownRemaining > 0f ||
                 manager.Vitals.stamina < cfg.staminaCost || !manager.Player.enabled ||
@@ -435,7 +491,7 @@ namespace Aqua.S2
             if (!PoiDiscovered && Within(p, cfg.poiCenter, cfg.poiRadius))
             {
                 PoiDiscovered = true;
-                manager.SetCombatStatus("发现 · 危险兴趣点（半沉维修船）");
+                manager.SetCombatStatus("发现 · 半沉废船危险打捞点（不可维修）");
             }
         }
 
@@ -462,7 +518,8 @@ namespace Aqua.S2
             foreach (var hit in Physics.RaycastAll(ray, distance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
             {
                 if (hit.collider.transform.IsChildOf(ignoredRoot) ||
-                    (otherIgnoredRoot != null && hit.collider.transform.IsChildOf(otherIgnoredRoot))) continue;
+                    (otherIgnoredRoot != null && hit.collider.transform.IsChildOf(otherIgnoredRoot)) ||
+                    hit.collider.GetComponentInParent<S1SalvageTarget>() != null) continue;
                 if (hit.distance >= nearest) continue;
                 nearest = hit.distance;
                 first = hit;

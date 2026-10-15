@@ -1,0 +1,109 @@
+        // Audit-only probes. Inserted into a copy of the formal fixture by
+        // Tools/Run-S4StageAudit.ps1; no production saves or code are changed.
+        [UnityTest]
+        public IEnumerator Audit_FreshEntryPermitsAnOrdinaryMovementStep()
+        {
+            yield return LoadFormalGameplay();
+            PlaceAtPortal(new Vector3(8f, 0f, -4f));
+            Assert.That(s4.EnterRegion(S4RegionIds.Shallows, out var error), Is.True, error);
+            yield return null;
+            Physics.SyncTransforms();
+            var bounds = GetHullBounds(s3.RaftRoot);
+            var allowed = 0;
+            foreach (var direction in new[] { Vector3.right, Vector3.left, Vector3.forward, Vector3.back })
+            {
+                var valid = s3.HullSpatialAdapter.TryValidateMove(s3.RaftRoot.position, direction * 0.05f,
+                    s3.RaftRoot, manager.Player, out var reason);
+                Debug.Log($"AUDIT entry direction={direction} allowed={valid} reason={reason}");
+                if (valid) allowed++;
+            }
+            Debug.Log($"AUDIT entry root={s3.RaftRoot.position} center={bounds.center} extents={bounds.extents}");
+            Assert.That(allowed, Is.GreaterThan(0), "A newly entered real hull must have a legal ordinary movement step; do not relocate it in the test.");
+        }
+
+        [UnityTest]
+        public IEnumerator Audit_BaseSpatialAdapterRejectsAnExternalSolidObstacle()
+        {
+            yield return LoadFormalGameplay();
+            PlaceAtPortal(Vector3.zero);
+            var bounds = GetHullBounds(s3.RaftRoot);
+            var obstacle = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            obstacle.name = "S4_AUDIT_EXTERNAL_BASE_OBSTACLE";
+            obstacle.transform.localScale = Vector3.one * 0.2f;
+            obstacle.transform.position = bounds.center + Vector3.right * (bounds.extents.x + 0.2f);
+            try
+            {
+                Physics.SyncTransforms();
+                var hits = Physics.BoxCastAll(bounds.center, bounds.extents * 0.98f, Vector3.right,
+                    Quaternion.identity, 0.5f, ~0, QueryTriggerInteraction.Ignore);
+                Assert.That(hits.Any(hit => hit.collider == obstacle.GetComponent<Collider>()), Is.True,
+                    "Probe setup must actually intersect the external obstacle.");
+                var allowed = s3.HullSpatialAdapter.TryValidateMove(s3.RaftRoot.position, Vector3.right * 0.5f,
+                    s3.RaftRoot, manager.Player, out var reason);
+                Debug.Log($"AUDIT base external obstacle allowed={allowed} reason={reason}");
+                Assert.That(allowed, Is.False, "Installing S4 must preserve base collision rejection.");
+            }
+            finally { Object.Destroy(obstacle); }
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator Audit_DestroyedHullSaveRestoresWithoutAPartialCommitException()
+        {
+            yield return LoadFormalGameplay();
+            PlaceAtPortal(new Vector3(8f, 0f, -4f));
+            Assert.That(s4.EnterRegion(S4RegionIds.Shallows, out var error), Is.True, error);
+            Assert.That(s3.Hull.TryApplyDamage(100f), Is.True);
+            manager.SetGameSecondsForTest(91.25);
+            var saved = manager.Save();
+            Assert.That(saved.Succeeded, Is.True, saved.Code + ":" + saved.Message);
+            Assert.That(saves.Validate(saved.Data).Succeeded, Is.True);
+            var originalHull = s3.Hull;
+            originalHull.Restore(100f);
+            manager.SetGameSecondsForTest(212.5);
+            Exception failure = null;
+            try
+            {
+                typeof(S1GameManager).GetMethod("Restore", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .Invoke(manager, new object[] { saved.Data });
+            }
+            catch (TargetInvocationException exception) { failure = exception.InnerException; }
+            Debug.Log($"AUDIT restore error={failure?.Message} replacedHull={!ReferenceEquals(originalHull, s3.Hull)} " +
+                $"health={s3.Hull.Health} time={manager.GameSeconds} status={manager.Status} expedition={s4.InExpedition}");
+            Assert.That(failure, Is.Null, "A save produced by the game must restore or reject before any state is committed.");
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator Audit_ContradictoryHullCopiesAreRejectedDuringPrepare()
+        {
+            yield return LoadFormalGameplay();
+            PlaceAtPortal(new Vector3(8f, 0f, -4f));
+            Assert.That(s4.EnterRegion(S4RegionIds.Shallows, out var error), Is.True, error);
+            Assert.That(s3.Hull.TryApplyDamage(17f), Is.True);
+            var saved = manager.Save();
+            Assert.That(saved.Succeeded, Is.True, saved.Code + ":" + saved.Message);
+            var conflicting = JsonUtility.FromJson<S1SaveData>(JsonUtility.ToJson(saved.Data));
+            conflicting.baseWorld.hullHealth = 99f;
+            Assert.That(saves.Validate(conflicting).Succeeded, Is.True);
+            Exception failure = null;
+            try { s4.PrepareRestore(conflicting); }
+            catch (Exception exception) { failure = exception; }
+            Debug.Log($"AUDIT contradictory hull S3=99 S4=83 prepareRejected={failure != null}");
+            Assert.That(failure, Is.Not.Null, "S3 and S4 must not independently accept conflicting authoritative hull health.");
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator Audit_MissingGateEquipmentProducesVisibleFeedback()
+        {
+            yield return LoadFormalGameplay();
+            PlaceAtPortal(new Vector3(8f, 0f, -4f));
+            RemoveEquipment("hook");
+            var before = s4.Status;
+            S1GameManager.InteractOverride.Invoke();
+            Debug.Log($"AUDIT gate before={before} after={s4.Status} expedition={s4.InExpedition}");
+            Assert.That(s4.InExpedition, Is.False);
+            Assert.That(s4.Status, Is.Not.EqualTo(before), "A gate denial must explain missing equipment to the player.");
+            yield return null;
+        }

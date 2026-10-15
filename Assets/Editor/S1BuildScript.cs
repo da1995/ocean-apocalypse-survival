@@ -25,7 +25,12 @@ namespace Aqua.EditorTools
                 options = BuildOptions.None
             });
             Debug.Log("S1_BUILD result=" + report.summary.result + " errors=" + report.summary.totalErrors + " output=" + report.summary.outputPath);
-            if (report.summary.result == BuildResult.Succeeded) S1BuildIdentity.Write(output, sourceIdentity);
+            if (report.summary.result == BuildResult.Succeeded)
+            {
+                S1BuildIdentity.Write(output, sourceIdentity);
+                var fontLicense = Path.Combine(Application.dataPath, "Resources/Fonts/OFL.txt");
+                if (File.Exists(fontLicense)) File.Copy(fontLicense, Path.Combine(directory ?? ".", "NotoSansCJK_OFL.txt"), true);
+            }
             EditorApplication.Exit(report.summary.result == BuildResult.Succeeded ? 0 : 1);
         }
 

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Failed(Child)" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-05 09:02:16Z" end-time="2026-10-05 09:02:47Z" duration="31.1959466">
+  <test-suite type="TestSuite" id="1079" name="Aqua Apocalypse" fullname="Aqua Apocalypse" runstate="Runnable" testcasecount="51" result="Failed" site="Child" start-time="2026-10-05 09:02:16Z" end-time="2026-10-05 09:02:47Z" duration="31.195947" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1072" name="Aqua.S3.PlayModeTests.dll" fullname="E:/海上末日/Library/ScriptAssemblies/Aqua.S3.PlayModeTests.dll" runstate="Runnable" testcasecount="11" result="Failed" site="Child" start-time="2026-10-05 09:02:16Z" end-time="2026-10-05 09:02:47Z" duration="31.179548" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="30000" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1073" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="11" result="Failed" site="Child" start-time="2026-10-05 09:02:16Z" end-time="2026-10-05 09:02:47Z" duration="31.178628" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1074" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="11" result="Failed" site="Child" start-time="2026-10-05 09:02:16Z" end-time="2026-10-05 09:02:47Z" duration="31.177990" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1075" name="S3" fullname="Aqua.Tests.S3" runstate="Runnable" testcasecount="11" result="Failed" site="Child" start-time="2026-10-05 09:02:16Z" end-time="2026-10-05 09:02:47Z" duration="31.177274" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1060" name="S3SceneRegressionTests" fullname="Aqua.Tests.S3.S3SceneRegressionTests" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" testcasecount="11" result="Failed" site="Child" start-time="2026-10-05 09:02:16Z" end-time="2026-10-05 09:02:47Z" duration="31.175444" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1066" name="RealSalvageAmbusherWakesMovesAndDamagesNearbyPlayer" fullname="Aqua.Tests.S3.S3SceneRegressionTests.RealSalvageAmbusherWakesMovesAndDamagesNearbyPlayer" methodname="RealSalvageAmbusherWakesMovesAndDamagesNearbyPlayer" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="1161382266" result="Failed" start-time="2026-10-05 09:02:16Z" end-time="2026-10-05 09:02:41Z" duration="24.598967" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Salvage ambusher activation; blockers=S2_AmmoBox
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.S3.S3SceneRegressionTests+<Until>d__30.MoveNext () [0x0005b] in E:\海上末日\Assets\Tests\PlayMode\S3\S3SceneRegressionTests.cs:499
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@082c24152fd4\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1064" name="SharkRecoveryAppearsAtDefeatPositionAndCanBeCollectedWithInteract" fullname="Aqua.Tests.S3.S3SceneRegressionTests.SharkRecoveryAppearsAtDefeatPositionAndCanBeCollectedWithInteract" methodname="SharkRecoveryAppearsAtDefeatPositionAndCanBeCollectedWithInteract" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="1568565840" result="Failed" start-time="2026-10-05 09:02:41Z" end-time="2026-10-05 09:02:44Z" duration="2.937818" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: less than 0.00999999978f
+  But was:  30.0026665f
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.S3.S3SceneRegressionTests+<SharkRecoveryAppearsAtDefeatPositionAndCanBeCollectedWithInteract>d__9.MoveNext () [0x00120] in E:\海上末日\Assets\Tests\PlayMode\S3\S3SceneRegressionTests.cs:147
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@082c24152fd4\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1065" name="WarehouseAboveBasePanelOwnsQuantityDiscardAndUpgradeClicks" fullname="Aqua.Tests.S3.S3SceneRegressionTests.WarehouseAboveBasePanelOwnsQuantityDiscardAndUpgradeClicks" methodname="WarehouseAboveBasePanelOwnsQuantityDiscardAndUpgradeClicks" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="312300812" result="Passed" start-time="2026-10-05 09:02:44Z" end-time="2026-10-05 09:02:47Z" duration="3.617853" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+Saving results to: C:/Users/xu/AppData/LocalLow/Aqua Apocalypse Studio/Aqua Apocalypse\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -13,9 +13,16 @@ namespace Aqua.Presentation
         private Transform viewTransform;
         [SerializeField] private bool flat;
 
-        public void SetFlat(bool value) => flat = value;
+        public void SetFlat(bool value)
+        {
+            flat = value;
+            if (flat) transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            Synchronize();
+        }
 
-        private void LateUpdate()
+        private void LateUpdate() => Synchronize();
+
+        public void Synchronize()
         {
             if (view == null)
             {

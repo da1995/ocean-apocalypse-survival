@@ -1,0 +1,18 @@
+﻿AQUA_VISUAL_REVIEW scene=Boot
+AQUA_VISUAL_REVIEW mode=automated human_review=false fixture=public_gameplay_APIs input=InputSystem.QueueStateEvent
+AQUA_VISUAL_REVIEW check=required_paths ok=true step=startup 
+AQUA_VISUAL_REVIEW check=absolute_paths ok=true step=startup 
+AQUA_VISUAL_REVIEW check=isolated_json_path ok=true step=startup 
+AQUA_VISUAL_REVIEW check=fresh_save_path ok=true step=startup 
+AQUA_VISUAL_REVIEW check=exclusive_probe_switch ok=true step=startup 
+AQUA_VISUAL_REVIEW check=save_override_active ok=true step=startup 
+AQUA_VISUAL_REVIEW save_path=G:\海上末日\Evidence\PlayerLayout_20261010\Baseline_1280\isolated.json evidence_dir=G:\海上末日\Evidence\PlayerLayout_20261010\Baseline_1280\VisualReview_automated_20261010_001816_0c772bbab75449baa2368ee23c37be9d
+AQUA_VISUAL_REVIEW scene=Title
+AQUA_VISUAL_REVIEW check=boot_title ok=true step=boot_title scene=Title
+AQUA_VISUAL_REVIEW check=normal_boot_title_input ok=true step=boot_title 
+AQUA_VISUAL_REVIEW check=title_enter_new_game ok=false step=title_enter_new_game scene=Title
+AQUA_VISUAL_REVIEW check=exception ok=false step=title_enter_new_game System.InvalidOperationException: Required visual review check failed: title_enter_new_game    at Aqua.Presentation.AquaVisualReviewProbe.Require (System.Boolean ok, System.String id, System.String detail) [0x00016] in <5ab8cf83ba114a238c112b11d5c1d2a2>:0     at Aqua.Presentation.AquaVisualReviewProbe+<WaitFor>d__43.MoveNext () [0x00097] in <5ab8cf83ba114a238c112b11d5c1d2a2>:0     at Aqua.Presentation.AquaVisualReviewProbe+<Guard>d__49.MoveNext () [0x00054] in <5ab8cf83ba114a238c112b11d5c1d2a2>:0 
+AQUA_VISUAL_REVIEW check=normal_save_unchanged ok=true step=title_enter_new_game C:\Users\Administrator\AppData\LocalLow\Aqua Apocalypse Studio\海上末日：孤单浮城\s1_slot0.json
+AQUA_VISUAL_REVIEW check=normal_save_unchanged ok=true step=title_enter_new_game C:\Users\Administrator\AppData\LocalLow\Aqua Apocalypse Studio\海上末日：孤单浮城\s1_slot0.json.tmp
+AQUA_VISUAL_REVIEW check=normal_save_unchanged ok=true step=title_enter_new_game C:\Users\Administrator\AppData\LocalLow\Aqua Apocalypse Studio\海上末日：孤单浮城\s1_slot0.json.bak
+AQUA_VISUAL_REVIEW result=FAIL mode=automated human_review=false art_acceptance=false checks=13 failures=2 screenshots=0 elapsed=15.8 exit_code=1

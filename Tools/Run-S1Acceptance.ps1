@@ -74,9 +74,23 @@ function Invoke-AcceptancePlayer([int]$Scenario, [string]$Phase, [string]$CaseDi
         if ($process.MainWindowHandle -ne [IntPtr]::Zero) { $focusRequested = [bool]$shell.AppActivate($process.Id); if ($focusRequested) { break } }
         Start-Sleep -Milliseconds 100
     }
-    [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($shell)
     $timeoutSeconds = [int]([Math]::Ceiling(2240 / $Acceleration) + 180)
-    $timedOut = -not $process.WaitForExit($timeoutSeconds * 1000)
+    $finishBefore = [DateTime]::UtcNow.AddSeconds($timeoutSeconds)
+    $focusLog = Join-Path $CaseDirectory ($Phase + '_focus.jsonl')
+    while (-not $process.WaitForExit(250) -and [DateTime]::UtcNow -lt $finishBefore) {
+        # These are interactive input runs: request the actual window focus, never bypass
+        # production focus checks. Keep an external trace of all activation requests.
+        $activated = [bool]$shell.AppActivate($process.Id)
+        [ordered]@{ utc = [DateTime]::UtcNow.ToString('O'); pid = $process.Id; activated = $activated } |
+            ConvertTo-Json -Compress | Add-Content -LiteralPath $focusLog -Encoding utf8
+        if ($Performance) {
+            $process.Refresh()
+            [ordered]@{ utc = [DateTime]::UtcNow.ToString('O'); pid = $process.Id; workingSetBytes = $process.WorkingSet64; privateBytes = $process.PrivateMemorySize64 } |
+                ConvertTo-Json -Compress | Add-Content -LiteralPath (Join-Path $CaseDirectory ($Phase + '_memory.jsonl')) -Encoding utf8
+        }
+    }
+    $timedOut = -not $process.HasExited
+    [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($shell)
     if ($timedOut) {
         # Stop only this exact child process, never another Editor or Player instance.
         Stop-Process -Id $process.Id -ErrorAction SilentlyContinue

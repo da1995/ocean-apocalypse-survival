@@ -1,0 +1,280 @@
+Mono path[0] = 'E:/海上末日/Builds/S2_Final/AquaApocalypseS2_Data/Managed'
+Mono config path = 'E:/海上末日/Builds/S2_Final/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.84f1 (78ab6fc243d5)
+[Subsystems] Discovering subsystems at path E:/海上末日/Builds/S2_Final/AquaApocalypseS2_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.0]
+    Renderer: NVIDIA GeForce GTS 450 (ID=0x1245)
+    Vendor:   NVIDIA
+    VRAM:     969 MB
+    Driver:   23.21.13.9135
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.221 seconds
+- Finished resetting the current domain, in  0.004 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 1.133400 ms
+S2_SMOKE scene=Boot mode=automated
+S2_SMOKE mode=automated input=InputSystem.QueueStateEvent setup=public_gameplay_API human_review=false
+S2_SMOKE check=required_paths ok=true case=startup 
+S2_SMOKE check=absolute_paths ok=true case=startup 
+S2_SMOKE check=isolated_json_path ok=true case=startup 
+S2_SMOKE check=fresh_save_path ok=true case=startup use a new path per run
+S2_SMOKE check=single_probe ok=true case=startup do not combine S1 and S2 smoke switches
+S2_SMOKE check=save_service_uses_command_line_path ok=true case=startup 
+S2_SMOKE save_path=E:\海上末日\Temp\S2Acceptance\player-final-02.json evidence_dir=E:\海上末日\Evidence\S2\S2_automated_20260930_142429_04d2efd73dca4cf8bcf4aef7f91e0b34
+RenderGraph is now enabled.
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.046900 ms
+S2_SMOKE scene=Title mode=automated
+S2_SMOKE check=boot_to_title ok=true case=startup scene=Title state=Title
+S2_SMOKE check=boot_title_sequence ok=true case=startup 
+S2_SMOKE check=title_input_and_game_source ok=true case=startup 
+Unloading 5 unused Assets to reduce memory usage. Loaded Objects now: 1590.
+Total: 3.538800 ms (FindLiveObjects: 0.113600 ms CreateObjectMapping: 0.043600 ms MarkObjects: 3.359100 ms  DeleteObjects: 0.022300 ms)
+
+S2_SMOKE check=screenshot_written ok=true case=startup 01_title
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 1.412000 ms
+S2_SMOKE scene=S1Gameplay mode=automated
+Unloading 1 unused Assets to reduce memory usage. Loaded Objects now: 1772.
+Total: 5.013000 ms (FindLiveObjects: 0.151100 ms CreateObjectMapping: 0.044600 ms MarkObjects: 4.803700 ms  DeleteObjects: 0.013400 ms)
+
+S2_SMOKE check=title_enter_starts_new_game ok=true case=startup scene=S1Gameplay state=Gameplay
+S2_SMOKE check=gameplay_prerequisite ok=true case=startup 
+S2_SMOKE check=fresh_game ok=true case=startup 
+S2_SMOKE check=gameplay_hud ok=true case=startup 
+S2_SMOKE check=runtime_urp_material ok=true case=startup S2_ShotTrace
+S2_SMOKE check=runtime_urp_material ok=true case=startup S2_Ambusher
+S2_SMOKE check=runtime_urp_material ok=true case=startup S2_Pistol
+S2_SMOKE check=screenshot_written ok=true case=startup 02_new_game
+S2_SMOKE case=input_combat phase=begin
+S2_SMOKE check=setup_position ok=true case=input_combat (-4.00, 0.15, 2.00)
+S2_SMOKE check=wasd_moves_player ok=true case=input_combat 
+S2_SMOKE check=setup_position ok=true case=input_combat (-4.00, 0.15, 2.00)
+S2_SMOKE check=requested_weapon_slot ok=true case=input_combat expected=2
+S2_SMOKE check=weapon_key_selects_exact_slot ok=true case=input_combat expected=2 actual=2
+S2_SMOKE check=requested_weapon_slot ok=true case=input_combat expected=2
+S2_SMOKE check=weapon_key_selects_exact_slot ok=true case=input_combat expected=2 actual=2
+S2_SMOKE check=requested_weapon_slot ok=true case=input_combat expected=1
+S2_SMOKE check=weapon_key_selects_exact_slot ok=true case=input_combat expected=1 actual=1
+S2_SMOKE check=requested_weapon_slot ok=true case=input_combat expected=1
+S2_SMOKE check=weapon_key_selects_exact_slot ok=true case=input_combat expected=1 actual=1
+S2_SMOKE check=requested_weapon_slot ok=true case=input_combat expected=2
+S2_SMOKE check=weapon_key_selects_exact_slot ok=true case=input_combat expected=2 actual=2
+S2_SMOKE setup=automated_weapon_save slot=2 magazine=1 reserve=7
+S2_SMOKE check=setup_add ok=true case=input_combat ammo:
+S2_SMOKE check=save_isolated_slot ok=true case=input_combat OK
+S2_SMOKE check=weapon_setup_applied ok=true case=input_combat 
+S2_SMOKE check=last_shot_starts_reload ok=true case=input_combat 
+S2_SMOKE check=reload_blocks_shot ok=true case=input_combat 
+S2_SMOKE check=automatic_reload_completes ok=true case=input_combat scene=S1Gameplay state=Gameplay
+S2_SMOKE check=reload_conserves_ammo ok=true case=input_combat 
+S2_SMOKE check=space_starts_dodge ok=true case=input_combat 
+S2_SMOKE check=dodge_costs_stamina ok=true case=input_combat 
+S2_SMOKE check=screenshot_written ok=true case=input_combat 03_combat
+S2_SMOKE case=input_combat phase=end new_failures=0
+S2_SMOKE case=pause phase=begin
+S2_SMOKE check=dodge_settles ok=true case=pause scene=S1Gameplay state=Gameplay
+S2_SMOKE check=setup_position ok=true case=pause (-4.00, 0.15, 2.00)
+S2_SMOKE setup=automated_weapon_save slot=2 magazine=0 reserve=12
+S2_SMOKE check=setup_add ok=true case=pause ammo:
+S2_SMOKE check=save_isolated_slot ok=true case=pause OK
+S2_SMOKE check=weapon_setup_applied ok=true case=pause 
+S2_SMOKE check=pause_by_escape ok=true case=pause 
+S2_SMOKE check=save_isolated_slot ok=true case=pause OK
+S2_SMOKE check=save_isolated_slot ok=true case=pause OK
+S2_SMOKE check=pause_freezes_weather ok=true case=pause 
+S2_SMOKE check=pause_freezes_weapons ok=true case=pause 
+S2_SMOKE check=pause_freezes_combat_timers ok=true case=pause 
+S2_SMOKE check=pause_freezes_stamina_temperature ok=true case=pause 
+S2_SMOKE check=pause_blocks_move_dodge ok=true case=pause 
+S2_SMOKE check=screenshot_written ok=true case=pause 04_pause
+S2_SMOKE check=resume_by_escape ok=true case=pause 
+S2_SMOKE check=resume_advances_weather_reload ok=true case=pause 
+S2_SMOKE check=resume_stamina_recovers ok=true case=pause 
+S2_SMOKE check=resumed_reload_finishes ok=true case=pause scene=S1Gameplay state=Gameplay
+S2_SMOKE check=pause_reload_no_ammo_gain ok=true case=pause 
+S2_SMOKE case=pause phase=end new_failures=0
+S2_SMOKE case=save_reload phase=begin
+S2_SMOKE check=setup_position ok=true case=save_reload (-4.00, 0.15, 2.00)
+S2_SMOKE setup=automated_weapon_save slot=2 magazine=2 reserve=7
+S2_SMOKE check=setup_add ok=true case=save_reload ammo:
+S2_SMOKE check=save_isolated_slot ok=true case=save_reload OK
+S2_SMOKE check=weapon_setup_applied ok=true case=save_reload 
+S2_SMOKE check=partial_magazine_pause ok=true case=save_reload 
+S2_SMOKE check=save_isolated_slot ok=true case=save_reload OK
+S2_SMOKE check=save_serializes_partial_magazine_slot_temperature ok=true case=save_reload 
+S2_SMOKE check=load_menu_prerequisite ok=true case=save_reload 
+S2_SMOKE check=isolated_disk_load ok=true case=save_reload OK
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 1.870200 ms
+S2_SMOKE scene=S1Gameplay mode=automated
+Unloading 1 unused Assets to reduce memory usage. Loaded Objects now: 1773.
+Total: 5.036900 ms (FindLiveObjects: 0.120300 ms CreateObjectMapping: 0.050900 ms MarkObjects: 4.856500 ms  DeleteObjects: 0.008800 ms)
+
+S2_SMOKE check=pause_input_reloads_scene ok=true case=save_reload scene=S1Gameplay state=Gameplay
+S2_SMOKE check=new_manager_after_load ok=true case=save_reload 
+S2_SMOKE check=disk_reload_no_ammo_gain ok=true case=save_reload round=0
+S2_SMOKE check=disk_reload_temperature_idle ok=true case=save_reload 
+S2_SMOKE check=load_menu_prerequisite ok=true case=save_reload 
+S2_SMOKE check=isolated_disk_load ok=true case=save_reload OK
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.382100 ms
+S2_SMOKE scene=S1Gameplay mode=automated
+Unloading 1 unused Assets to reduce memory usage. Loaded Objects now: 1773.
+Total: 5.016300 ms (FindLiveObjects: 0.129400 ms CreateObjectMapping: 0.051700 ms MarkObjects: 4.826800 ms  DeleteObjects: 0.008200 ms)
+
+S2_SMOKE check=pause_input_reloads_scene ok=true case=save_reload scene=S1Gameplay state=Gameplay
+S2_SMOKE check=new_manager_after_load ok=true case=save_reload 
+S2_SMOKE check=disk_reload_no_ammo_gain ok=true case=save_reload round=1
+S2_SMOKE check=disk_reload_temperature_idle ok=true case=save_reload 
+S2_SMOKE setup=automated_weapon_save slot=2 magazine=0 reserve=9
+S2_SMOKE check=setup_add ok=true case=save_reload ammo:
+S2_SMOKE check=save_isolated_slot ok=true case=save_reload OK
+S2_SMOKE check=weapon_setup_applied ok=true case=save_reload 
+S2_SMOKE check=inflight_reload_pause ok=true case=save_reload 
+S2_SMOKE check=save_isolated_slot ok=true case=save_reload OK
+S2_SMOKE check=save_serializes_reload_timer ok=true case=save_reload 
+S2_SMOKE check=load_menu_prerequisite ok=true case=save_reload 
+S2_SMOKE check=isolated_disk_load ok=true case=save_reload OK
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.244200 ms
+S2_SMOKE scene=S1Gameplay mode=automated
+Unloading 1 unused Assets to reduce memory usage. Loaded Objects now: 1773.
+Total: 5.001400 ms (FindLiveObjects: 0.135700 ms CreateObjectMapping: 0.052000 ms MarkObjects: 4.803300 ms  DeleteObjects: 0.010200 ms)
+
+S2_SMOKE check=pause_input_reloads_scene ok=true case=save_reload scene=S1Gameplay state=Gameplay
+S2_SMOKE check=new_manager_after_load ok=true case=save_reload 
+S2_SMOKE check=disk_reload_preserves_inflight_reload ok=true case=save_reload 
+S2_SMOKE check=save_isolated_slot ok=true case=save_reload OK
+S2_SMOKE check=disk_reload_timer_not_reset ok=true case=save_reload 
+S2_SMOKE check=disk_reload_finishes ok=true case=save_reload scene=S1Gameplay state=Gameplay
+S2_SMOKE check=restored_reload_conserves_ammo ok=true case=save_reload 
+S2_SMOKE check=screenshot_written ok=true case=save_reload 05_restored
+S2_SMOKE case=save_reload phase=end new_failures=0
+S2_SMOKE case=craft_weather_fire phase=begin
+S2_SMOKE check=setup_position ok=true case=craft_weather_fire (-4.00, 0.15, 2.00)
+S2_SMOKE check=setup_add ok=true case=craft_weather_fire basic_tool:
+S2_SMOKE check=setup_add ok=true case=craft_weather_fire metal:
+S2_SMOKE check=setup_add ok=true case=craft_weather_fire fiber:
+S2_SMOKE check=setup_add ok=true case=craft_weather_fire plastic:
+S2_SMOKE check=craft_rejected ok=true case=craft_weather_fire ammo_pack:no_workbench
+S2_SMOKE check=failed_craft_keeps_all_materials ok=true case=craft_weather_fire ammo_pack:no_workbench
+S2_SMOKE check=craft_rejected ok=true case=craft_weather_fire raincoat:no_workbench
+S2_SMOKE check=failed_craft_keeps_all_materials ok=true case=craft_weather_fire raincoat:no_workbench
+S2_SMOKE check=setup_position ok=true case=craft_weather_fire (-4.00, 0.15, 2.00)
+S2_SMOKE check=setup_add ok=true case=craft_weather_fire wood:
+S2_SMOKE check=setup_add ok=true case=craft_weather_fire metal:
+S2_SMOKE check=setup_add ok=true case=craft_weather_fire plastic:
+S2_SMOKE check=setup_build_facility ok=true case=craft_weather_fire purifier_basic
+S2_SMOKE check=setup_add ok=true case=craft_weather_fire wood:
+S2_SMOKE check=setup_add ok=true case=craft_weather_fire metal:
+S2_SMOKE check=setup_build_facility ok=true case=craft_weather_fire workbench_basic
+S2_SMOKE check=setup_add ok=true case=craft_weather_fire metal:
+S2_SMOKE check=setup_add ok=true case=craft_weather_fire fiber:
+S2_SMOKE check=setup_add ok=true case=craft_weather_fire plastic:
+S2_SMOKE check=setup_position ok=true case=craft_weather_fire (-10.00, 0.15, -6.00)
+S2_SMOKE check=craft_rejected ok=true case=craft_weather_fire ammo_pack:away_from_raft
+S2_SMOKE check=failed_craft_keeps_all_materials ok=true case=craft_weather_fire ammo_pack:away_from_raft
+S2_SMOKE check=craft_rejected ok=true case=craft_weather_fire raincoat:away_from_raft
+S2_SMOKE check=failed_craft_keeps_all_materials ok=true case=craft_weather_fire raincoat:away_from_raft
+S2_SMOKE check=setup_position ok=true case=craft_weather_fire (-4.00, 0.15, 2.00)
+S2_SMOKE check=craft_ammo_at_workbench ok=true case=craft_weather_fire 
+S2_SMOKE check=ammo_recipe_accounting ok=true case=craft_weather_fire 
+S2_SMOKE check=craft_rejected ok=true case=craft_weather_fire ammo_pack:missing_material
+S2_SMOKE check=failed_craft_keeps_all_materials ok=true case=craft_weather_fire ammo_pack:missing_material
+S2_SMOKE check=craft_raincoat_at_workbench ok=true case=craft_weather_fire 
+S2_SMOKE check=raincoat_recipe_accounting ok=true case=craft_weather_fire 
+S2_SMOKE check=setup_add ok=true case=craft_weather_fire fiber:
+S2_SMOKE check=setup_add ok=true case=craft_weather_fire plastic:
+S2_SMOKE check=craft_rejected ok=true case=craft_weather_fire raincoat:full_output_stack
+S2_SMOKE check=failed_craft_keeps_all_materials ok=true case=craft_weather_fire raincoat:full_output_stack
+S2_SMOKE check=setup_add ok=true case=craft_weather_fire metal:
+S2_SMOKE check=setup_add ok=true case=craft_weather_fire ammo:
+S2_SMOKE check=craft_rejected ok=true case=craft_weather_fire ammo_pack:full_output_stack
+S2_SMOKE check=failed_craft_keeps_all_materials ok=true case=craft_weather_fire ammo_pack:full_output_stack
+S2_SMOKE check=craft_rejected ok=true case=craft_weather_fire unknown_recipe:unknown_recipe
+S2_SMOKE check=failed_craft_keeps_all_materials ok=true case=craft_weather_fire unknown_recipe:unknown_recipe
+S2_SMOKE check=clear_to_warning ok=true case=craft_weather_fire scene=S1Gameplay state=Gameplay
+S2_SMOKE check=warning_30_seconds ok=true case=craft_weather_fire 
+S2_SMOKE check=rain_duration_bounds ok=true case=craft_weather_fire 
+S2_SMOKE check=rain_changes_survival_and_vision ok=true case=craft_weather_fire 
+S2_SMOKE check=raincoat_reduces_cold ok=true case=craft_weather_fire 
+S2_SMOKE check=screenshot_written ok=true case=craft_weather_fire 06_rain
+S2_SMOKE check=setup_position ok=true case=craft_weather_fire (-4.00, 0.15, 2.00)
+S2_SMOKE check=setup_add ok=true case=craft_weather_fire wood:
+S2_SMOKE check=setup_add ok=true case=craft_weather_fire plastic:
+S2_SMOKE check=setup_build_facility ok=true case=craft_weather_fire storage_basic
+S2_SMOKE check=setup_add ok=true case=craft_weather_fire wood:
+S2_SMOKE check=build_campfire_by_input ok=true case=craft_weather_fire 
+S2_SMOKE check=campfire_cost ok=true case=craft_weather_fire 
+S2_SMOKE check=runtime_urp_material ok=true case=craft_weather_fire S2_ShotTrace
+S2_SMOKE check=runtime_urp_material ok=true case=craft_weather_fire S2_Ambusher
+S2_SMOKE check=runtime_urp_material ok=true case=craft_weather_fire S2_Campfire
+S2_SMOKE check=runtime_urp_material ok=true case=craft_weather_fire S2_Pistol
+S2_SMOKE check=setup_position ok=true case=craft_weather_fire (-0.50, 0.30, 3.00)
+S2_SMOKE check=campfire_warms_during_rain ok=true case=craft_weather_fire 
+S2_SMOKE check=night_vision_darkens ok=true case=craft_weather_fire scene=S1Gameplay state=Gameplay
+S2_SMOKE check=screenshot_written ok=true case=craft_weather_fire 07_night_fire
+S2_SMOKE check=clear_day_vision_recovers ok=true case=craft_weather_fire scene=S1Gameplay state=Gameplay
+S2_SMOKE case=craft_weather_fire phase=end new_failures=0
+S2_SMOKE case=death_recovery phase=begin
+S2_SMOKE check=setup_position ok=true case=death_recovery (-4.00, 0.15, 2.00)
+S2_SMOKE setup=automated_weapon_save slot=2 magazine=3 reserve=0
+S2_SMOKE check=save_isolated_slot ok=true case=death_recovery OK
+S2_SMOKE check=weapon_setup_applied ok=true case=death_recovery 
+S2_SMOKE check=setup_add ok=true case=death_recovery wood:
+S2_SMOKE check=death_gate_entered ok=true case=death_recovery empty=False
+S2_SMOKE check=death_resets_weapon ok=true case=death_recovery 
+S2_SMOKE check=recovery_restores_alive_state ok=true case=death_recovery empty=False
+S2_SMOKE check=recovery_returns_materials ok=true case=death_recovery 
+S2_SMOKE check=recovery_not_repeatable ok=true case=death_recovery 
+S2_SMOKE check=recovery_no_duplicate_materials ok=true case=death_recovery 
+S2_SMOKE check=magazine_recovered_as_reserve ok=true case=death_recovery 
+S2_SMOKE check=recovered_reserve_starts_reload ok=true case=death_recovery 
+S2_SMOKE check=recovered_reserve_reload_completes ok=true case=death_recovery scene=S1Gameplay state=Gameplay
+S2_SMOKE check=recovery_reload_no_ammo_gain ok=true case=death_recovery 
+S2_SMOKE check=recovery_restores_movement ok=true case=death_recovery empty=False
+S2_SMOKE check=recovery_restores_shooting ok=true case=death_recovery empty=False
+S2_SMOKE check=screenshot_written ok=true case=death_recovery 08_recovery
+S2_SMOKE case=death_recovery phase=end new_failures=0
+S2_SMOKE case=empty_recovery phase=begin
+S2_SMOKE check=setup_position ok=true case=empty_recovery (-4.00, 0.15, 2.00)
+S2_SMOKE setup=automated_weapon_save slot=1 magazine=0 reserve=0
+S2_SMOKE check=save_isolated_slot ok=true case=empty_recovery OK
+S2_SMOKE check=weapon_setup_applied ok=true case=empty_recovery 
+S2_SMOKE check=death_gate_entered ok=true case=empty_recovery empty=True
+S2_SMOKE check=death_resets_weapon ok=true case=empty_recovery 
+S2_SMOKE check=save_isolated_slot ok=true case=empty_recovery OK
+S2_SMOKE check=empty_recovery_fixture ok=true case=empty_recovery 
+S2_SMOKE check=recovery_restores_alive_state ok=true case=empty_recovery empty=True
+S2_SMOKE check=recovery_not_repeatable ok=true case=empty_recovery 
+S2_SMOKE check=empty_recovery_no_free_ammo ok=true case=empty_recovery 
+S2_SMOKE setup=automated_weapon_save slot=2 magazine=3 reserve=0
+S2_SMOKE check=save_isolated_slot ok=true case=empty_recovery OK
+S2_SMOKE check=weapon_setup_applied ok=true case=empty_recovery 
+S2_SMOKE check=recovery_restores_movement ok=true case=empty_recovery empty=True
+S2_SMOKE check=recovery_restores_shooting ok=true case=empty_recovery empty=True
+S2_SMOKE check=screenshot_written ok=true case=empty_recovery 09_empty_recovery
+S2_SMOKE case=empty_recovery phase=end new_failures=0
+S2_SMOKE check=all_cases_completed ok=true case=empty_recovery completed=6
+S2_SMOKE check=evidence_count ok=true case=empty_recovery screenshots=9
+S2_SMOKE check=normal_slot_unchanged ok=true case=empty_recovery 
+S2_SMOKE result=PASS mode=automated human_review=false checks=194 failures=0 screenshots=9 exit_code=0
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

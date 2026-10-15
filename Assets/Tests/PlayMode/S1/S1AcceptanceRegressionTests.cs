@@ -99,13 +99,16 @@ namespace Aqua.Tests.S1
             Move(location + Vector3.back * 1.2f);
             Assert.That(manager.TryTransferStorage("wood", 1, true), Is.True);
             Assert.That(manager.Inventory.Count("wood") + Stored("wood"), Is.EqualTo(3));
-            Add("wood", 18);
+            Add("wood", 97);
+            Add("wood", 99*(manager.InventorySlotCapacity-manager.InventoryUsedSlots));
+            var fullWood = manager.Inventory.Count("wood");
+            Assert.That(manager.InventoryUsedSlots, Is.EqualTo(manager.InventorySlotCapacity));
             Assert.That(manager.TryTransferStorage("wood", 1, false), Is.False);
-            Assert.That(manager.Inventory.Count("wood"), Is.EqualTo(20));
+            Assert.That(manager.Inventory.Count("wood"), Is.EqualTo(fullWood));
             Assert.That(Stored("wood"), Is.EqualTo(1));
             Assert.That(manager.Inventory.TryRemove("wood", 1, out _), Is.True);
             Assert.That(manager.TryTransferStorage("wood", 1, false), Is.True);
-            Assert.That(manager.Inventory.Count("wood"), Is.EqualTo(20));
+            Assert.That(manager.Inventory.Count("wood"), Is.EqualTo(fullWood));
             Assert.That(Stored("wood"), Is.Zero);
         }
 
@@ -137,7 +140,8 @@ namespace Aqua.Tests.S1
             var deathPoint = new Vector3(6f, .15f, 5f);
             Move(deathPoint);
             manager.ApplyEnemyDamage(1000f);
-            Add("wood", 16);
+            var fullWood = 99 * (manager.InventorySlotCapacity - manager.InventoryUsedSlots + 1);
+            Add("wood", fullWood - manager.Inventory.Count("wood"));
             Move(deathPoint);
             Assert.That(manager.TryClaimRecoveryForTest(), Is.True);
             Assert.That(manager.RecoveryItemCount, Is.EqualTo(4));
@@ -151,10 +155,10 @@ namespace Aqua.Tests.S1
             Assert.That(loaded.Succeeded, Is.True, loaded.Message);
             Restore(loaded.Data);
             Assert.That(manager.IsDead, Is.False);
-            Assert.That(manager.Inventory.Count("wood"), Is.EqualTo(20));
+            Assert.That(manager.Inventory.Count("wood"), Is.EqualTo(fullWood));
             Assert.That(manager.RecoveryItemCount, Is.EqualTo(3));
             Assert.That(manager.TryUseItem("wood").Succeeded, Is.False);
-            Assert.That(manager.Inventory.Count("wood"), Is.EqualTo(20), "Invalid use must not consume material.");
+            Assert.That(manager.Inventory.Count("wood"), Is.EqualTo(fullWood), "Invalid use must not consume material.");
         }
 
         [Test]
@@ -290,15 +294,16 @@ namespace Aqua.Tests.S1
             var results = new List<S1ProductionResult>();
             manager.ProductionService.Completed += results.Add;
             Assert.That(manager.ProductionService.TryStartPurification("purifier_basic", out var error), Is.True, error);
-            Add("wood", 20);
+            var waterLimit = 99*(manager.InventorySlotCapacity-manager.InventoryUsedSlots);
+            Add("clean_water", waterLimit);
             manager.AdvanceGameTimeForTest(Recipe("clean_water_batch").productionSeconds + .01f);
-            Assert.That(manager.Inventory.Count("clean_water"), Is.Zero);
+            Assert.That(manager.Inventory.Count("clean_water"), Is.EqualTo(waterLimit));
             Assert.That(manager.ProductionRemaining, Is.Zero);
             Assert.That(results, Is.Empty, "Completion event describes granted output, not a lost item.");
             var saved = manager.Save();
             Assert.That(saved.Succeeded, Is.True, saved.Message);
             Assert.That(saved.Data.production.active && saved.Data.production.readyToClaim, Is.True);
-            Assert.That(manager.Inventory.TryRemove("wood", 1, out _), Is.True);
+            Assert.That(manager.Inventory.TryRemove("clean_water", waterLimit, out _), Is.True);
             manager.AdvanceGameTimeForTest(.01f);
             Assert.That(manager.Inventory.Count("clean_water"), Is.EqualTo(1));
             Assert.That(manager.ProductionRemaining, Is.LessThan(0f));

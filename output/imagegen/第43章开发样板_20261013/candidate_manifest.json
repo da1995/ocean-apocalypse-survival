@@ -1,0 +1,48 @@
+{
+  "date": "2026-10-13",
+  "purpose": "第43章美术方向与资产整理候选，不代表Unity正式美术交付",
+  "generation": {
+    "provider": "user supplied local image service",
+    "base_url": "http://192.168.30.188:3060/",
+    "model": "gpt-image-2",
+    "api_key_recorded": false,
+    "notes": [
+      "第一批六张审核板生成成功。",
+      "第二批批量请求曾返回空data，原始响应含‘接口未接入公共站点，转发路由已关闭’；改为逐张低质量草稿请求后恢复成功。"
+    ]
+  },
+  "master_reference": "ArtDirection/References/01_用户指定全游戏画风基准.png",
+  "review_boards": [
+    {"id":"01","category":"environment","file":"01_environment_tiles_sample.png","size":"1536x1024","mode":"RGB","alpha":false,"status":"review_draft"},
+    {"id":"02","category":"landmarks_hazards","file":"02_landmarks_hazards_sample.png","size":"1536x1024","mode":"RGB","alpha":false,"status":"review_draft"},
+    {"id":"03","category":"characters_enemies","file":"03_characters_enemies_sample.png","size":"1536x1024","mode":"RGB","alpha":false,"status":"review_draft"},
+    {"id":"04","category":"salvage_items_icons","file":"04_salvage_items_icons_sample.png","size":"1536x1024","mode":"RGB","alpha":false,"status":"review_draft"},
+    {"id":"05","category":"base_facilities","file":"05_base_facilities_building_sample.png","size":"1536x1024","mode":"RGB","alpha":false,"status":"review_draft"},
+    {"id":"06","category":"vfx_ui_icons","file":"06_vfx_ui_icons_sample.png","size":"1536x1024","mode":"RGB","alpha":false,"status":"review_draft"}
+  ],
+  "v2_requests": [
+    {"file":"v2_01_region_modular_tiles.png","category":"environment","size":"1254x1254","mode":"RGB","alpha":false,"status":"review_draft"},
+    {"file":"v2_02_poi_navigation_markers.png","category":"landmarks_hazards","size":"1254x1254","mode":"RGB","alpha":false,"status":"review_draft"},
+    {"file":"v2_03_player_enemy_action_strip.png","category":"characters_enemies","size":"1254x1254","mode":"RGB","alpha":false,"status":"review_draft"},
+    {"file":"v2_04_s5_crops_food_icons.png","category":"salvage_items_icons","size":"1254x1254","mode":"RGB","alpha":false,"status":"review_draft"},
+    {"file":"v2_05_build_states_and_connections.png","category":"base_facilities","size":"1254x1254","mode":"RGB","alpha":false,"status":"review_draft"},
+    {"file":"v2_06_weather_lighting_ui_states.png","category":"vfx_ui_icons","size":"1254x1254","mode":"RGB","alpha":false,"status":"review_draft"}
+  ],
+  "derived_candidates": {
+    "folder":"派生候选_待拆分",
+    "source":"01–06审核板裁剪，不是独立重新生成素材",
+    "environment_rgb_count":7,
+    "object_rgba_count":22,
+    "status":"derived_review_only",
+    "alpha_method":"remove_chroma_key.py, auto-key corners, soft matte",
+    "blocking_checks":["裁剪边界与主体完整性","背景残留/边缘光晕","独立Sprite尺寸","PPU/轴点/占地","Unity实机排序与碰撞"]
+  },
+  "acceptance": {
+    "style_direction":"initially_consistent_pending_human_approval",
+    "transparent_single_sprites":"not_passed",
+    "tile_seam_test":"not_run",
+    "animation_frame_test":"not_run",
+    "unity_import_test":"not_run",
+    "chapter_43":"not_passed"
+  }
+}

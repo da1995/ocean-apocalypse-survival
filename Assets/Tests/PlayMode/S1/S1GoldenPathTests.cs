@@ -5,6 +5,7 @@ using System.Linq;
 using Aqua.Core;
 using Aqua.Data;
 using Aqua.S1;
+using Aqua.S3;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -49,6 +50,17 @@ namespace Aqua.Tests.S1
                 Assert.That(manager.Inventory.Count("polluted_water"), Is.GreaterThan(0));
                 Assert.That(manager.TryUseItem("polluted_water").Code, Is.EqualTo("S1_POLLUTED_WATER_UNSAFE"));
                 Move(manager, manager.PlayerBirthPosition);
+                var baseController = Object.FindFirstObjectByType<S3BuildController>();
+                if (baseController != null)
+                {
+                    var campfireRecipe = S3RuntimeConfig.Load().BuildRecipe(S3ModuleKind.Campfire);
+                    foreach (var amount in campfireRecipe.inputs)
+                        Assert.That(manager.Inventory.TryAdd(amount.itemId, amount.quantity, out var error), Is.True, error);
+                    Assert.That(baseController.TryBuildLegacyCampfire(out var fireError), Is.True, fireError);
+                    Assert.That(baseController.CampfireCompleted, Is.False);
+                    manager.AdvanceGameTimeForTest(campfireRecipe.productionSeconds + .01f);
+                    Assert.That(baseController.CampfireCompleted, Is.True);
+                }
                 Build(manager, "purifier_basic");
                 Assert.That(manager.ProductionService.TryStartPurification("purifier_basic", out var waterError), Is.True, waterError);
                 manager.AdvanceGameTimeForTest(Recipe("clean_water_batch").productionSeconds - .1f);

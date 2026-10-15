@@ -1,0 +1,529 @@
+{
+    "days": 100,
+    "seed": 41007,
+    "runsPerProfile": 1000,
+    "profiles": [
+        {
+            "profileId": "beginner",
+            "meanNetValue": 93.7064208984375,
+            "meanGrossValue": 185.81202697753907,
+            "meanCostValue": 92.10602569580078,
+            "meanDisposableNetValue": 92.21305847167969,
+            "meanFinalStockValue": 363.31268310546877,
+            "meanStartStockValue": 271.0973205566406,
+            "maxConservationError": 0.0,
+            "meanDeaths": 0.48899999260902407,
+            "meanRecoveryAttempts": 0.5699999928474426,
+            "meanRecoveredValue": 4.211673259735107,
+            "meanDroppedValue": 5.704996109008789,
+            "meanPendingRecoveryValue": 1.4933325052261353,
+            "recoveryRate": 0.7382429838180542,
+            "meanRareItems": 11.781999588012696,
+            "meanCompletedRoutes": 7.203000068664551,
+            "meanRepairJobs": 2.197000026702881,
+            "meanOutstandingHullDamage": 13.114999771118164,
+            "runsWithUnaffordableRoute": 945,
+            "runs": 1000
+        },
+        {
+            "profileId": "normal",
+            "meanNetValue": 112.44539642333985,
+            "meanGrossValue": 209.92662048339845,
+            "meanCostValue": 97.48129272460938,
+            "meanDisposableNetValue": 111.64038848876953,
+            "meanFinalStockValue": 382.73944091796877,
+            "meanStartStockValue": 271.0973205566406,
+            "maxConservationError": 0.0,
+            "meanDeaths": 0.3659999966621399,
+            "meanRecoveryAttempts": 0.36800000071525576,
+            "meanRecoveredValue": 3.465005874633789,
+            "meanDroppedValue": 4.2700066566467289,
+            "meanPendingRecoveryValue": 0.8050003051757813,
+            "recoveryRate": 0.8114755153656006,
+            "meanRareItems": 13.909000396728516,
+            "meanCompletedRoutes": 7.807000160217285,
+            "meanRepairJobs": 2.259999990463257,
+            "meanOutstandingHullDamage": 13.730999946594239,
+            "runsWithUnaffordableRoute": 877,
+            "runs": 1000
+        },
+        {
+            "profileId": "efficient",
+            "meanNetValue": 139.8551025390625,
+            "meanGrossValue": 252.157470703125,
+            "meanCostValue": 112.30168151855469,
+            "meanDisposableNetValue": 139.5284881591797,
+            "meanFinalStockValue": 410.6271667480469,
+            "meanStartStockValue": 271.0973205566406,
+            "maxConservationError": 0.0,
+            "meanDeaths": 0.2809999883174896,
+            "meanRecoveryAttempts": 0.26499998569488528,
+            "meanRecoveredValue": 2.951669454574585,
+            "meanDroppedValue": 3.2783381938934328,
+            "meanPendingRecoveryValue": 0.3266666531562805,
+            "recoveryRate": 0.9003553986549377,
+            "meanRareItems": 17.038999557495118,
+            "meanCompletedRoutes": 8.253000259399414,
+            "meanRepairJobs": 2.3970000743865969,
+            "meanOutstandingHullDamage": 14.116999626159668,
+            "runsWithUnaffordableRoute": 784,
+            "runs": 1000
+        },
+        {
+            "profileId": "hoarder",
+            "meanNetValue": 115.06744384765625,
+            "meanGrossValue": 236.85914611816407,
+            "meanCostValue": 121.7908935546875,
+            "meanDisposableNetValue": 114.3207778930664,
+            "meanFinalStockValue": 385.4201965332031,
+            "meanStartStockValue": 271.0973205566406,
+            "maxConservationError": 0.0,
+            "meanDeaths": 0.4399999976158142,
+            "meanRecoveryAttempts": 0.4909999966621399,
+            "meanRecoveredValue": 4.386672496795654,
+            "meanDroppedValue": 5.133332252502441,
+            "meanPendingRecoveryValue": 0.7466669082641602,
+            "recoveryRate": 0.8545467853546143,
+            "meanRareItems": 16.45599937438965,
+            "meanCompletedRoutes": 7.39900016784668,
+            "meanRepairJobs": 2.5269999504089357,
+            "meanOutstandingHullDamage": 12.680000305175782,
+            "runsWithUnaffordableRoute": 907,
+            "runs": 1000
+        }
+    ],
+    "repeatScenarios": [
+        {
+            "routeId": "s4.shallows.route_safe",
+            "horizonDays": 30,
+            "extraExpeditions": 1,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 3.819999933242798,
+            "expectedNetValue": -3.819999933242798
+        },
+        {
+            "routeId": "s4.shallows.route_safe",
+            "horizonDays": 30,
+            "extraExpeditions": 3,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 11.460000038146973,
+            "expectedNetValue": -11.460000038146973
+        },
+        {
+            "routeId": "s4.shallows.route_safe",
+            "horizonDays": 30,
+            "extraExpeditions": 10,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 38.20000076293945,
+            "expectedNetValue": -38.20000076293945
+        },
+        {
+            "routeId": "s4.shallows.route_safe",
+            "horizonDays": 100,
+            "extraExpeditions": 1,
+            "oneTimeRefreshesAvailable": 1,
+            "expectedGrossValue": 4.317559719085693,
+            "expectedCostValue": 3.819999933242798,
+            "expectedNetValue": 0.4975597858428955
+        },
+        {
+            "routeId": "s4.shallows.route_safe",
+            "horizonDays": 100,
+            "extraExpeditions": 3,
+            "oneTimeRefreshesAvailable": 1,
+            "expectedGrossValue": 4.317559719085693,
+            "expectedCostValue": 11.460000038146973,
+            "expectedNetValue": -7.142440319061279
+        },
+        {
+            "routeId": "s4.shallows.route_safe",
+            "horizonDays": 100,
+            "extraExpeditions": 10,
+            "oneTimeRefreshesAvailable": 1,
+            "expectedGrossValue": 4.317559719085693,
+            "expectedCostValue": 38.20000076293945,
+            "expectedNetValue": -33.882442474365237
+        },
+        {
+            "routeId": "s4.shallows.route_barge_hold",
+            "horizonDays": 30,
+            "extraExpeditions": 1,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 4.9666666984558109,
+            "expectedNetValue": -4.9666666984558109
+        },
+        {
+            "routeId": "s4.shallows.route_barge_hold",
+            "horizonDays": 30,
+            "extraExpeditions": 3,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 14.899999618530274,
+            "expectedNetValue": -14.899999618530274
+        },
+        {
+            "routeId": "s4.shallows.route_barge_hold",
+            "horizonDays": 30,
+            "extraExpeditions": 10,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 49.66666793823242,
+            "expectedNetValue": -49.66666793823242
+        },
+        {
+            "routeId": "s4.shallows.route_barge_hold",
+            "horizonDays": 100,
+            "extraExpeditions": 1,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 4.9666666984558109,
+            "expectedNetValue": -4.9666666984558109
+        },
+        {
+            "routeId": "s4.shallows.route_barge_hold",
+            "horizonDays": 100,
+            "extraExpeditions": 3,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 14.899999618530274,
+            "expectedNetValue": -14.899999618530274
+        },
+        {
+            "routeId": "s4.shallows.route_barge_hold",
+            "horizonDays": 100,
+            "extraExpeditions": 10,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 49.66666793823242,
+            "expectedNetValue": -49.66666793823242
+        },
+        {
+            "routeId": "s4.mangrove.route_safe",
+            "horizonDays": 30,
+            "extraExpeditions": 1,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 4.139999866485596,
+            "expectedNetValue": -4.139999866485596
+        },
+        {
+            "routeId": "s4.mangrove.route_safe",
+            "horizonDays": 30,
+            "extraExpeditions": 3,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 12.420000076293946,
+            "expectedNetValue": -12.420000076293946
+        },
+        {
+            "routeId": "s4.mangrove.route_safe",
+            "horizonDays": 30,
+            "extraExpeditions": 10,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 41.39999771118164,
+            "expectedNetValue": -41.39999771118164
+        },
+        {
+            "routeId": "s4.mangrove.route_safe",
+            "horizonDays": 100,
+            "extraExpeditions": 1,
+            "oneTimeRefreshesAvailable": 1,
+            "expectedGrossValue": 3.597749948501587,
+            "expectedCostValue": 4.139999866485596,
+            "expectedNetValue": -0.5422499179840088
+        },
+        {
+            "routeId": "s4.mangrove.route_safe",
+            "horizonDays": 100,
+            "extraExpeditions": 3,
+            "oneTimeRefreshesAvailable": 1,
+            "expectedGrossValue": 3.597749948501587,
+            "expectedCostValue": 12.420000076293946,
+            "expectedNetValue": -8.822250366210938
+        },
+        {
+            "routeId": "s4.mangrove.route_safe",
+            "horizonDays": 100,
+            "extraExpeditions": 10,
+            "oneTimeRefreshesAvailable": 1,
+            "expectedGrossValue": 3.597749948501587,
+            "expectedCostValue": 41.39999771118164,
+            "expectedNetValue": -37.80224609375
+        },
+        {
+            "routeId": "s4.mangrove.route_camp_store",
+            "horizonDays": 30,
+            "extraExpeditions": 1,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 16.780000686645509,
+            "expectedNetValue": -16.780000686645509
+        },
+        {
+            "routeId": "s4.mangrove.route_camp_store",
+            "horizonDays": 30,
+            "extraExpeditions": 3,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 50.340003967285159,
+            "expectedNetValue": -50.340003967285159
+        },
+        {
+            "routeId": "s4.mangrove.route_camp_store",
+            "horizonDays": 30,
+            "extraExpeditions": 10,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 167.8000030517578,
+            "expectedNetValue": -167.8000030517578
+        },
+        {
+            "routeId": "s4.mangrove.route_camp_store",
+            "horizonDays": 100,
+            "extraExpeditions": 1,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 16.780000686645509,
+            "expectedNetValue": -16.780000686645509
+        },
+        {
+            "routeId": "s4.mangrove.route_camp_store",
+            "horizonDays": 100,
+            "extraExpeditions": 3,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 50.340003967285159,
+            "expectedNetValue": -50.340003967285159
+        },
+        {
+            "routeId": "s4.mangrove.route_camp_store",
+            "horizonDays": 100,
+            "extraExpeditions": 10,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 167.8000030517578,
+            "expectedNetValue": -167.8000030517578
+        },
+        {
+            "routeId": "s4.garbage_current.route_safe",
+            "horizonDays": 30,
+            "extraExpeditions": 1,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 4.633333206176758,
+            "expectedNetValue": -4.633333206176758
+        },
+        {
+            "routeId": "s4.garbage_current.route_safe",
+            "horizonDays": 30,
+            "extraExpeditions": 3,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 13.899999618530274,
+            "expectedNetValue": -13.899999618530274
+        },
+        {
+            "routeId": "s4.garbage_current.route_safe",
+            "horizonDays": 30,
+            "extraExpeditions": 10,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 46.33333206176758,
+            "expectedNetValue": -46.33333206176758
+        },
+        {
+            "routeId": "s4.garbage_current.route_safe",
+            "horizonDays": 100,
+            "extraExpeditions": 1,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 4.633333206176758,
+            "expectedNetValue": -4.633333206176758
+        },
+        {
+            "routeId": "s4.garbage_current.route_safe",
+            "horizonDays": 100,
+            "extraExpeditions": 3,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 13.899999618530274,
+            "expectedNetValue": -13.899999618530274
+        },
+        {
+            "routeId": "s4.garbage_current.route_safe",
+            "horizonDays": 100,
+            "extraExpeditions": 10,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 46.33333206176758,
+            "expectedNetValue": -46.33333206176758
+        },
+        {
+            "routeId": "s4.garbage_current.route_container_wreck",
+            "horizonDays": 30,
+            "extraExpeditions": 1,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 17.766666412353517,
+            "expectedNetValue": -17.766666412353517
+        },
+        {
+            "routeId": "s4.garbage_current.route_container_wreck",
+            "horizonDays": 30,
+            "extraExpeditions": 3,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 53.29999923706055,
+            "expectedNetValue": -53.29999923706055
+        },
+        {
+            "routeId": "s4.garbage_current.route_container_wreck",
+            "horizonDays": 30,
+            "extraExpeditions": 10,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 177.66665649414063,
+            "expectedNetValue": -177.66665649414063
+        },
+        {
+            "routeId": "s4.garbage_current.route_container_wreck",
+            "horizonDays": 100,
+            "extraExpeditions": 1,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 17.766666412353517,
+            "expectedNetValue": -17.766666412353517
+        },
+        {
+            "routeId": "s4.garbage_current.route_container_wreck",
+            "horizonDays": 100,
+            "extraExpeditions": 3,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 53.29999923706055,
+            "expectedNetValue": -53.29999923706055
+        },
+        {
+            "routeId": "s4.garbage_current.route_container_wreck",
+            "horizonDays": 100,
+            "extraExpeditions": 10,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 177.66665649414063,
+            "expectedNetValue": -177.66665649414063
+        },
+        {
+            "routeId": "s4.skyline_ruins.route_safe",
+            "horizonDays": 30,
+            "extraExpeditions": 1,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 7.753333568572998,
+            "expectedNetValue": -7.753333568572998
+        },
+        {
+            "routeId": "s4.skyline_ruins.route_safe",
+            "horizonDays": 30,
+            "extraExpeditions": 3,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 23.260000228881837,
+            "expectedNetValue": -23.260000228881837
+        },
+        {
+            "routeId": "s4.skyline_ruins.route_safe",
+            "horizonDays": 30,
+            "extraExpeditions": 10,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 77.53333282470703,
+            "expectedNetValue": -77.53333282470703
+        },
+        {
+            "routeId": "s4.skyline_ruins.route_safe",
+            "horizonDays": 100,
+            "extraExpeditions": 1,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 7.753333568572998,
+            "expectedNetValue": -7.753333568572998
+        },
+        {
+            "routeId": "s4.skyline_ruins.route_safe",
+            "horizonDays": 100,
+            "extraExpeditions": 3,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 23.260000228881837,
+            "expectedNetValue": -23.260000228881837
+        },
+        {
+            "routeId": "s4.skyline_ruins.route_safe",
+            "horizonDays": 100,
+            "extraExpeditions": 10,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 77.53333282470703,
+            "expectedNetValue": -77.53333282470703
+        },
+        {
+            "routeId": "s4.skyline_ruins.route_archive_floor",
+            "horizonDays": 30,
+            "extraExpeditions": 1,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 33.71333312988281,
+            "expectedNetValue": -33.71333312988281
+        },
+        {
+            "routeId": "s4.skyline_ruins.route_archive_floor",
+            "horizonDays": 30,
+            "extraExpeditions": 3,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 101.13999938964844,
+            "expectedNetValue": -101.13999938964844
+        },
+        {
+            "routeId": "s4.skyline_ruins.route_archive_floor",
+            "horizonDays": 30,
+            "extraExpeditions": 10,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 337.1333312988281,
+            "expectedNetValue": -337.1333312988281
+        },
+        {
+            "routeId": "s4.skyline_ruins.route_archive_floor",
+            "horizonDays": 100,
+            "extraExpeditions": 1,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 33.71333312988281,
+            "expectedNetValue": -33.71333312988281
+        },
+        {
+            "routeId": "s4.skyline_ruins.route_archive_floor",
+            "horizonDays": 100,
+            "extraExpeditions": 3,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 101.13999938964844,
+            "expectedNetValue": -101.13999938964844
+        },
+        {
+            "routeId": "s4.skyline_ruins.route_archive_floor",
+            "horizonDays": 100,
+            "extraExpeditions": 10,
+            "oneTimeRefreshesAvailable": 0,
+            "expectedGrossValue": 0.0,
+            "expectedCostValue": 337.1333312988281,
+            "expectedNetValue": -337.1333312988281
+        }
+    ]
+}

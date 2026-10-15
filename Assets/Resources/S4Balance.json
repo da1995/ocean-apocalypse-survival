@@ -1,0 +1,765 @@
+{
+  "schemaVersion": 2,
+  "buildId": "S4-007-BALANCE-R2-20261010",
+  "simulationDays": 30,
+  "gameMinutesPerDay": 24,
+  "itemValues": [
+    {
+      "itemId": "wood",
+      "value": 1.0,
+      "rare": false
+    },
+    {
+      "itemId": "plastic",
+      "value": 0.8,
+      "rare": false
+    },
+    {
+      "itemId": "fiber",
+      "value": 0.7,
+      "rare": false
+    },
+    {
+      "itemId": "polluted_water",
+      "value": 0.6,
+      "rare": false
+    },
+    {
+      "itemId": "metal",
+      "value": 2.0,
+      "rare": false
+    },
+    {
+      "itemId": "ammo",
+      "value": 0.3333333333333333,
+      "rare": false
+    },
+    {
+      "itemId": "medkit_basic",
+      "value": 11,
+      "rare": false
+    },
+    {
+      "itemId": "mangrove_herb",
+      "value": 4,
+      "rare": true
+    },
+    {
+      "itemId": "copper_wire",
+      "value": 6.5,
+      "rare": true
+    },
+    {
+      "itemId": "battery_cell",
+      "value": 8,
+      "rare": true
+    },
+    {
+      "itemId": "alloy_plate",
+      "value": 11,
+      "rare": true
+    },
+    {
+      "itemId": "blueprint_fragment",
+      "value": 45,
+      "rare": true
+    },
+    {
+      "itemId": "canned_food",
+      "value": 2.0,
+      "rare": false
+    },
+    {
+      "itemId": "clean_water",
+      "value": 1.5,
+      "rare": false
+    },
+    {
+      "itemId": "hook",
+      "value": 0.1,
+      "rare": false
+    },
+    {
+      "itemId": "basic_tool",
+      "value": 6.0,
+      "rare": false
+    },
+    {
+      "itemId": "raincoat",
+      "value": 7.0,
+      "rare": false
+    },
+    {
+      "itemId": "enemy_scrap",
+      "value": 1.0,
+      "rare": false
+    }
+  ],
+  "routes": [
+    {
+      "id": "s4.shallows.route_safe",
+      "regionId": "shallows",
+      "routeType": "safe",
+      "expectedMinutes": 1,
+      "failureChance": 0.05,
+      "hazardDamage": 8,
+      "returnDamage": 2,
+      "bossFightSeconds": 0,
+      "bossRewardChance": 0,
+      "repeatCooldownDays": 30,
+      "entryCost": [
+        {
+          "quantity": 1,
+          "itemId": "clean_water"
+        }
+      ],
+      "returnCost": [
+        {
+          "quantity": 1,
+          "itemId": "canned_food"
+        }
+      ],
+      "combatCost": [],
+      "repeatableRewards": [
+        {
+          "quantity": 2,
+          "itemId": "plastic"
+        },
+        {
+          "quantity": 3,
+          "itemId": "wood"
+        }
+      ],
+      "oneTimeRewards": [
+        {
+          "quantity": 2,
+          "itemId": "fiber"
+        },
+        {
+          "quantity": 3,
+          "itemId": "plastic"
+        },
+        {
+          "quantity": 4,
+          "itemId": "wood"
+        }
+      ],
+      "requiredEquipmentIds": [
+        "hook"
+      ],
+      "maxRefreshes": 1,
+      "bossRewards": [],
+      "deathChance": 0.012,
+      "expectedSeconds": 55
+    },
+    {
+      "id": "s4.shallows.route_barge_hold",
+      "regionId": "shallows",
+      "routeType": "high_value",
+      "expectedMinutes": 1,
+      "failureChance": 0.12,
+      "hazardDamage": 18,
+      "returnDamage": 5,
+      "bossFightSeconds": 0,
+      "bossRewardChance": 0,
+      "repeatCooldownDays": 0,
+      "entryCost": [
+        {
+          "quantity": 1,
+          "itemId": "clean_water"
+        }
+      ],
+      "returnCost": [
+        {
+          "quantity": 1,
+          "itemId": "canned_food"
+        }
+      ],
+      "combatCost": [
+        {
+          "itemId": "ammo",
+          "quantity": 2
+        }
+      ],
+      "repeatableRewards": [],
+      "oneTimeRewards": [
+        {
+          "quantity": 2,
+          "itemId": "medkit_basic"
+        },
+        {
+          "quantity": 4,
+          "itemId": "metal"
+        }
+      ],
+      "requiredEquipmentIds": [
+        "hook"
+      ],
+      "maxRefreshes": 0,
+      "bossRewards": [],
+      "deathChance": 0.03,
+      "expectedSeconds": 60
+    },
+    {
+      "id": "s4.mangrove.route_safe",
+      "regionId": "mangrove",
+      "routeType": "safe",
+      "expectedMinutes": 1,
+      "failureChance": 0.1,
+      "hazardDamage": 12,
+      "returnDamage": 4,
+      "bossFightSeconds": 0,
+      "bossRewardChance": 0,
+      "repeatCooldownDays": 30,
+      "entryCost": [
+        {
+          "quantity": 1,
+          "itemId": "clean_water"
+        }
+      ],
+      "returnCost": [
+        {
+          "quantity": 1,
+          "itemId": "canned_food"
+        }
+      ],
+      "combatCost": [],
+      "repeatableRewards": [
+        {
+          "quantity": 3,
+          "itemId": "fiber"
+        },
+        {
+          "quantity": 2,
+          "itemId": "wood"
+        }
+      ],
+      "oneTimeRewards": [
+        {
+          "quantity": 4,
+          "itemId": "fiber"
+        },
+        {
+          "quantity": 2,
+          "itemId": "polluted_water"
+        },
+        {
+          "quantity": 3,
+          "itemId": "wood"
+        }
+      ],
+      "requiredEquipmentIds": [
+        "raincoat"
+      ],
+      "maxRefreshes": 1,
+      "bossRewards": [],
+      "deathChance": 0.025,
+      "expectedSeconds": 50
+    },
+    {
+      "id": "s4.mangrove.route_camp_store",
+      "regionId": "mangrove",
+      "routeType": "high_value",
+      "expectedMinutes": 1,
+      "failureChance": 0.2,
+      "hazardDamage": 28,
+      "returnDamage": 8,
+      "bossFightSeconds": 0,
+      "bossRewardChance": 0,
+      "repeatCooldownDays": 0,
+      "entryCost": [
+        {
+          "quantity": 1,
+          "itemId": "clean_water"
+        }
+      ],
+      "returnCost": [
+        {
+          "quantity": 1,
+          "itemId": "canned_food"
+        }
+      ],
+      "combatCost": [
+        {
+          "itemId": "ammo",
+          "quantity": 3
+        },
+        {
+          "itemId": "medkit_basic",
+          "quantity": 1
+        }
+      ],
+      "repeatableRewards": [],
+      "oneTimeRewards": [
+        {
+          "quantity": 5,
+          "itemId": "mangrove_herb"
+        },
+        {
+          "quantity": 2,
+          "itemId": "medkit_basic"
+        }
+      ],
+      "requiredEquipmentIds": [
+        "raincoat"
+      ],
+      "maxRefreshes": 0,
+      "bossRewards": [],
+      "deathChance": 0.05,
+      "expectedSeconds": 60
+    },
+    {
+      "id": "s4.garbage_current.route_safe",
+      "regionId": "garbage_current",
+      "routeType": "safe",
+      "expectedMinutes": 1,
+      "failureChance": 0.12,
+      "hazardDamage": 15,
+      "returnDamage": 5,
+      "bossFightSeconds": 0,
+      "bossRewardChance": 0,
+      "repeatCooldownDays": 0,
+      "entryCost": [
+        {
+          "quantity": 1,
+          "itemId": "clean_water"
+        }
+      ],
+      "returnCost": [
+        {
+          "quantity": 1,
+          "itemId": "canned_food"
+        }
+      ],
+      "combatCost": [
+        {
+          "itemId": "ammo",
+          "quantity": 1
+        }
+      ],
+      "repeatableRewards": [],
+      "oneTimeRewards": [
+        {
+          "quantity": 6,
+          "itemId": "ammo"
+        },
+        {
+          "quantity": 4,
+          "itemId": "metal"
+        },
+        {
+          "quantity": 6,
+          "itemId": "plastic"
+        }
+      ],
+      "requiredEquipmentIds": [
+        "basic_tool"
+      ],
+      "maxRefreshes": 0,
+      "bossRewards": [],
+      "deathChance": 0.03,
+      "expectedSeconds": 50
+    },
+    {
+      "id": "s4.garbage_current.route_container_wreck",
+      "regionId": "garbage_current",
+      "routeType": "high_value",
+      "expectedMinutes": 1,
+      "failureChance": 0.24,
+      "hazardDamage": 32,
+      "returnDamage": 10,
+      "bossFightSeconds": 0,
+      "bossRewardChance": 0,
+      "repeatCooldownDays": 0,
+      "entryCost": [
+        {
+          "quantity": 1,
+          "itemId": "clean_water"
+        }
+      ],
+      "returnCost": [
+        {
+          "quantity": 1,
+          "itemId": "canned_food"
+        }
+      ],
+      "combatCost": [
+        {
+          "itemId": "ammo",
+          "quantity": 5
+        },
+        {
+          "itemId": "medkit_basic",
+          "quantity": 1
+        }
+      ],
+      "repeatableRewards": [],
+      "oneTimeRewards": [
+        {
+          "quantity": 2,
+          "itemId": "battery_cell"
+        },
+        {
+          "quantity": 5,
+          "itemId": "copper_wire"
+        }
+      ],
+      "requiredEquipmentIds": [
+        "basic_tool"
+      ],
+      "maxRefreshes": 0,
+      "bossRewards": [],
+      "deathChance": 0.06,
+      "expectedSeconds": 60
+    },
+    {
+      "id": "s4.skyline_ruins.route_safe",
+      "regionId": "skyline_ruins",
+      "routeType": "safe",
+      "expectedMinutes": 1,
+      "failureChance": 0.22,
+      "hazardDamage": 36,
+      "returnDamage": 12,
+      "bossFightSeconds": 0,
+      "bossRewardChance": 0,
+      "repeatCooldownDays": 0,
+      "entryCost": [
+        {
+          "quantity": 1,
+          "itemId": "clean_water"
+        }
+      ],
+      "returnCost": [
+        {
+          "quantity": 1,
+          "itemId": "canned_food"
+        }
+      ],
+      "combatCost": [
+        {
+          "quantity": 1,
+          "itemId": "ammo"
+        }
+      ],
+      "repeatableRewards": [],
+      "oneTimeRewards": [
+        {
+          "quantity": 1,
+          "itemId": "alloy_plate"
+        },
+        {
+          "quantity": 6,
+          "itemId": "ammo"
+        },
+        {
+          "quantity": 4,
+          "itemId": "metal"
+        }
+      ],
+      "requiredEquipmentIds": [
+        "basic_tool",
+        "raincoat"
+      ],
+      "maxRefreshes": 0,
+      "bossRewards": [],
+      "deathChance": 0.055,
+      "expectedSeconds": 30
+    },
+    {
+      "id": "s4.skyline_ruins.route_archive_floor",
+      "regionId": "skyline_ruins",
+      "routeType": "high_value",
+      "expectedMinutes": 1,
+      "failureChance": 0.34,
+      "hazardDamage": 60,
+      "returnDamage": 18,
+      "bossFightSeconds": 90,
+      "bossRewardChance": 1,
+      "repeatCooldownDays": 0,
+      "entryCost": [
+        {
+          "quantity": 1,
+          "itemId": "clean_water"
+        }
+      ],
+      "returnCost": [
+        {
+          "quantity": 1,
+          "itemId": "canned_food"
+        }
+      ],
+      "combatCost": [
+        {
+          "itemId": "ammo",
+          "quantity": 10
+        },
+        {
+          "itemId": "medkit_basic",
+          "quantity": 2
+        }
+      ],
+      "repeatableRewards": [],
+      "oneTimeRewards": [
+        {
+          "quantity": 2,
+          "itemId": "alloy_plate"
+        },
+        {
+          "quantity": 4,
+          "itemId": "ammo"
+        },
+        {
+          "quantity": 1,
+          "itemId": "battery_cell"
+        }
+      ],
+      "requiredEquipmentIds": [
+        "basic_tool",
+        "raincoat"
+      ],
+      "maxRefreshes": 0,
+      "bossRewards": [
+        {
+          "quantity": 1,
+          "itemId": "alloy_plate"
+        },
+        {
+          "quantity": 1,
+          "itemId": "blueprint_fragment"
+        }
+      ],
+      "deathChance": 0.085,
+      "expectedSeconds": 40
+    }
+  ],
+  "profiles": [
+    {
+      "id": "beginner",
+      "routeSpeedMultiplier": 1.25,
+      "successMultiplier": 1.25,
+      "deathChanceMultiplier": 1.35,
+      "dailyMinutes": 24,
+      "prefersHighValue": false,
+      "hoardsRareItems": false,
+      "startingItems": [
+        {
+          "itemId": "clean_water",
+          "quantity": 12
+        },
+        {
+          "itemId": "canned_food",
+          "quantity": 12
+        },
+        {
+          "itemId": "metal",
+          "quantity": 22
+        },
+        {
+          "itemId": "ammo",
+          "quantity": 60
+        },
+        {
+          "itemId": "medkit_basic",
+          "quantity": 12
+        },
+        {
+          "itemId": "basic_tool",
+          "quantity": 1
+        },
+        {
+          "itemId": "raincoat",
+          "quantity": 1
+        },
+        {
+          "itemId": "wood",
+          "quantity": 20
+        },
+        {
+          "quantity": 1,
+          "itemId": "hook"
+        }
+      ],
+      "recoveryAttemptChance": 0.65
+    },
+    {
+      "id": "normal",
+      "routeSpeedMultiplier": 1.0,
+      "successMultiplier": 1.0,
+      "deathChanceMultiplier": 1.0,
+      "dailyMinutes": 24,
+      "prefersHighValue": false,
+      "hoardsRareItems": false,
+      "startingItems": [
+        {
+          "itemId": "clean_water",
+          "quantity": 12
+        },
+        {
+          "itemId": "canned_food",
+          "quantity": 12
+        },
+        {
+          "itemId": "metal",
+          "quantity": 22
+        },
+        {
+          "itemId": "ammo",
+          "quantity": 60
+        },
+        {
+          "itemId": "medkit_basic",
+          "quantity": 12
+        },
+        {
+          "itemId": "basic_tool",
+          "quantity": 1
+        },
+        {
+          "itemId": "raincoat",
+          "quantity": 1
+        },
+        {
+          "itemId": "wood",
+          "quantity": 20
+        },
+        {
+          "quantity": 1,
+          "itemId": "hook"
+        }
+      ],
+      "recoveryAttemptChance": 0.8
+    },
+    {
+      "id": "efficient",
+      "routeSpeedMultiplier": 0.82,
+      "successMultiplier": 0.72,
+      "deathChanceMultiplier": 0.7,
+      "dailyMinutes": 24,
+      "prefersHighValue": true,
+      "hoardsRareItems": false,
+      "startingItems": [
+        {
+          "itemId": "clean_water",
+          "quantity": 12
+        },
+        {
+          "itemId": "canned_food",
+          "quantity": 12
+        },
+        {
+          "itemId": "metal",
+          "quantity": 22
+        },
+        {
+          "itemId": "ammo",
+          "quantity": 60
+        },
+        {
+          "itemId": "medkit_basic",
+          "quantity": 12
+        },
+        {
+          "itemId": "basic_tool",
+          "quantity": 1
+        },
+        {
+          "itemId": "raincoat",
+          "quantity": 1
+        },
+        {
+          "itemId": "wood",
+          "quantity": 20
+        },
+        {
+          "quantity": 1,
+          "itemId": "hook"
+        }
+      ],
+      "recoveryAttemptChance": 0.95
+    },
+    {
+      "id": "hoarder",
+      "routeSpeedMultiplier": 1.1,
+      "successMultiplier": 1.05,
+      "deathChanceMultiplier": 1.05,
+      "dailyMinutes": 24,
+      "prefersHighValue": false,
+      "hoardsRareItems": true,
+      "startingItems": [
+        {
+          "itemId": "clean_water",
+          "quantity": 12
+        },
+        {
+          "itemId": "canned_food",
+          "quantity": 12
+        },
+        {
+          "itemId": "metal",
+          "quantity": 22
+        },
+        {
+          "itemId": "ammo",
+          "quantity": 60
+        },
+        {
+          "itemId": "medkit_basic",
+          "quantity": 12
+        },
+        {
+          "itemId": "basic_tool",
+          "quantity": 1
+        },
+        {
+          "itemId": "raincoat",
+          "quantity": 1
+        },
+        {
+          "itemId": "wood",
+          "quantity": 20
+        },
+        {
+          "quantity": 1,
+          "itemId": "hook"
+        }
+      ],
+      "recoveryAttemptChance": 0.75
+    }
+  ],
+  "foodHungerRestore": 20,
+  "waterThirstRestore": 30,
+  "recoveryTripMinutes": 6,
+  "hullRepairInputs": [
+    {
+      "quantity": 2,
+      "itemId": "wood"
+    },
+    {
+      "quantity": 1,
+      "itemId": "metal"
+    }
+  ],
+  "defaultRecoveryAttemptChance": 0.75,
+  "hullRepairAmount": 25,
+  "dailyNeedsDrain": 35,
+  "carriedReserve": [
+    {
+      "quantity": 4,
+      "itemId": "ammo"
+    },
+    {
+      "quantity": 2,
+      "itemId": "medkit_basic"
+    }
+  ],
+  "recoveryTripCosts": [
+    {
+      "quantity": 1,
+      "itemId": "clean_water"
+    },
+    {
+      "quantity": 1,
+      "itemId": "canned_food"
+    }
+  ]
+}

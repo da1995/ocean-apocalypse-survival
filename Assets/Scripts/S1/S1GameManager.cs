@@ -8,6 +8,7 @@ using Aqua.Input;
 using Aqua.Player;
 using Aqua.SceneFlow;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Aqua.S1
 {
@@ -31,6 +32,7 @@ namespace Aqua.S1
         private Color bodyColor;
         private float hitFlashRemaining;
         public bool IsDead => dead;
+        public bool IsAttacking => attacking;
         public float Health => health;
         public void Configure(S1GameManager owner)
         {
@@ -109,14 +111,61 @@ namespace Aqua.S1
         public void Configure(string id) { FacilityId = id; }
     }
 
-    public sealed class S1GameManager : MonoBehaviour
+    public sealed partial class S1GameManager : MonoBehaviour
     {
-        public static Func<bool> PrimaryActionOverride, InteractOverride, BuildActionOverride, WorldPointerBlocked;
+        public IS1BaseExtension BaseExtension { get; set; }
+        public static Func<bool> PrimaryActionOverride, InteractOverride, BuildActionOverride, WorldPointerBlocked, EncounterReadyOverride;
+        /// <summary>
+        /// Navigation-only interaction route. While the hull is being steered the
+        /// base blocks world actions (salvage, facilities, build); region entry/exit
+        /// and in-region hotspots still need E. This hook is consulted only when
+        /// steering is the sole blocker so inventory, build, panels and pause keep
+        /// their existing shielding.
+        /// </summary>
+        public static Func<bool> NavigationInteractOverride;
+        private static readonly List<Func<bool>> panelClosers = new List<Func<bool>>();
+        private static readonly List<Func<bool>> pointerBlockers = new List<Func<bool>>();
+        private static int pointerConsumedFrame = -1;
+        public static bool PointerActionConsumed => pointerConsumedFrame == Time.frameCount;
+        public static void ConsumePointerAction() => pointerConsumedFrame = Time.frameCount;
         public static Action<S1SaveData> SaveExtender, RestoreNotifier;
         public static Func<S1SaveData, Action> PrepareRestoreExtension;
         public static Action CancelPreparedRestore;
         public static Func<bool> SaveReady;
+        public static IS1SaveParticipant SaveParticipant;
+        private static readonly List<IS1SaveParticipant> additionalSaveParticipants = new List<IS1SaveParticipant>();
+        private static readonly List<Func<bool>> additionalWorldActionBlockers = new List<Func<bool>>();
+        public static void RegisterWorldActionBlocker(Func<bool> blocker)
+        { if (blocker != null && !additionalWorldActionBlockers.Contains(blocker)) additionalWorldActionBlockers.Add(blocker); }
+        public static void UnregisterWorldActionBlocker(Func<bool> blocker) => additionalWorldActionBlockers.Remove(blocker);
+        public static bool AdditionalWorldActionsBlocked => additionalWorldActionBlockers.Any(blocker => blocker());
+        public static void RegisterSaveParticipant(IS1SaveParticipant participant)
+        { if (participant != null && !additionalSaveParticipants.Contains(participant)) additionalSaveParticipants.Add(participant); }
+        public static void UnregisterSaveParticipant(IS1SaveParticipant participant) => additionalSaveParticipants.Remove(participant);
+        private static IS1SaveParticipant[] SaveParticipants() => additionalSaveParticipants
+            .Concat(SaveParticipant == null ? Array.Empty<IS1SaveParticipant>() : new[] { SaveParticipant }).Distinct().ToArray();
         public static Action<List<S1InventoryEntry>> DeathExtender;
+        /// <summary>Raised inside Die() with the death position, before the raft respawn.</summary>
+        public static Action<Vector3> PlayerDied;
+        public static void RegisterPanelCloser(Func<bool> closer)
+        {
+            if (closer == null) return;
+            panelClosers.Remove(closer);
+            panelClosers.Add(closer);
+        }
+        public static void UnregisterPanelCloser(Func<bool> closer) => panelClosers.Remove(closer);
+        public static void RegisterPointerBlocker(Func<bool> blocker)
+        {
+            if (blocker != null && !pointerBlockers.Contains(blocker)) pointerBlockers.Add(blocker);
+        }
+        public static void UnregisterPointerBlocker(Func<bool> blocker) => pointerBlockers.Remove(blocker);
+        public static bool IsWorldPointerBlocked(Func<bool> ignoredBlocker = null)
+        {
+            if (WorldPointerBlocked?.Invoke() == true) return true;
+            foreach (var blocker in pointerBlockers)
+                if (blocker != ignoredBlocker && blocker()) return true;
+            return false;
+        }
         [SerializeField] private TextAsset configAsset;
         [SerializeField] private S0PlayerController player;
         [SerializeField] private Camera targetCamera;
@@ -138,9 +187,18 @@ namespace Aqua.S1
         private int salvageCount, returnCount, deathCount, nightDeaths;
         private bool dead, paused, restoreRejected, firstNightSurvived, enemySpawned, enemyResolved, returnedAtCurrentBase, observedNight, hasObtainedPollutedWater;
         private bool nightEncountered;
+        private bool testResourcesFilled;
+        private int inventorySlotCapacity;
+        private float inventoryWeightCapacity;
+        private bool skipSaveOnQuit;
+        private int storageSlotCapacity;
         private string status = "S1 初始化";
         private float attackCooldown;
         private LineRenderer hookLine;
+        private GameObject hookTip;
+        private Vector3 hookTargetPosition;
+        private float hookVisualRemaining;
+        private bool hookReturning;
         private S1ConfigData Config => S1ConfigRuntime.Current;
         public IS1Inventory InventoryService => inventory;
         public IS1SurvivalState SurvivalService => survival;
@@ -150,6 +208,13 @@ namespace Aqua.S1
         public IS1SaveService SaveService => saveService;
         public S0PlayerController Player => player;
         public S1Inventory Inventory => inventory;
+        public int InventorySlotCapacity => inventory?.SlotCapacity ?? inventorySlotCapacity;
+        public float InventoryWeightCapacity => inventory?.Capacity ?? inventoryWeightCapacity;
+        public int StorageSlotCapacity => storage?.SlotCapacity ?? storageSlotCapacity;
+        public int InventoryUsedSlots => inventory?.UsedSlots ?? 0;
+        public int StorageUsedSlots => storage?.UsedSlots ?? 0;
+        public int StorageLevel => StorageSlotCapacity < 50 ? 1 : StorageSlotCapacity < 100 ? 2 : 3;
+        public List<S1InventoryEntry> StorageGridSlots => storage?.ToBackpackSlots() ?? new List<S1InventoryEntry>();
         public S1VitalsData Vitals => survival?.Data;
         public double GameSeconds => clock?.GameSeconds ?? 0;
         public bool IsNight => clock != null && clock.IsNight;
@@ -162,8 +227,11 @@ namespace Aqua.S1
         public int ReturnCount => returnCount;
         public int DeathCount => deathCount;
         public int RecoveryItemCount => recoveryItems.Sum(x => x.quantity);
+        public string RecoveryContents => string.Join("、", recoveryItems.Select(entry =>
+            AquaPlayerText.ItemName(entry.itemId) + " ×" + entry.quantity));
+        public long StoredItemCount => storage?.ToEntries().Sum(entry => (long)entry.quantity) ?? 0;
         public Vector3 RecoveryPosition => recoveryPosition;
-        public Vector3 PlayerBirthPosition => Config.playerSpawnPosition;
+        public Vector3 PlayerBirthPosition => BaseExtension?.RespawnPosition ?? Config.playerSpawnPosition;
         public bool FirstNightSurvived => firstNightSurvived;
         public bool EnemyEncountered => enemySpawned;
         public bool EnemyResolved => enemyResolved;
@@ -176,6 +244,9 @@ namespace Aqua.S1
         public string ChannelTargetId => salvage?.TargetId ?? string.Empty;
         public IReadOnlyList<S1InventoryEntry> StorageEntries => storage?.ToEntries() ?? new List<S1InventoryEntry>();
         public bool InventoryPanelOpen { get; private set; }
+        public float DebugMovementMultiplier { get; set; } = 1f;
+        private bool storagePanelMode;
+        public bool StoragePanelOpen => InventoryPanelOpen && storagePanelMode;
         public string CurrentObjective => recoveryItems.Count > 0 ? "返回回收标记按 E；背包满时先在仓库存放物资" :
             production?.State.active == true ? (production.State.readyToClaim ? "产物已就绪：靠近设施并留出背包空间领取" : "正在生产：可在设施附近等待完成") :
             salvageCount < 3 ? "指向漂浮物并左键，完成三次打捞，获得木材、金属、塑料和污染水" :
@@ -183,7 +254,7 @@ namespace Aqua.S1
             !HasFacility("workbench_basic") ? "净水器旁按 E 净水；补充木材和金属，返回按 B 建工作台" :
             inventory.Count("basic_tool") == 0 ? "靠近工作台按 E 制作工具，需要木材、金属、纤维" :
             !enemyResolved ? "带工具离开木筏探索；左键攻击鲨鱼或拉开距离脱离追击" :
-            !HasFacility("storage_basic") ? "收集木材和塑料，返回木筏按 B 建仓库；Tab 打开存取面板" :
+            !HasFacility("storage_basic") ? "收集木材和塑料，返回木筏按 B 建储物箱；靠近按 E 存取，Tab 查看随身背包" :
             !firstNightSurvived ? "夜间视野缩小，基地灯提供照明；备好食物和净水，等待天亮" :
             "首夜已度过：Esc 保存并退出，可在标题继续游戏";
         public int ActiveEnemyCount => enemy != null && !enemy.IsDead ? 1 : 0;
@@ -199,9 +270,14 @@ namespace Aqua.S1
         {
             if (!S1ConfigRuntime.IsReady && !S1ConfigRuntime.Initialize(configAsset, out var error))
             { status = "S1_CONFIG_ERROR · " + error; enabled = false; return; }
-            inventory = new S1Inventory(Config); storage = new S1Inventory(Config, Config.storageCapacity);
+            inventorySlotCapacity = 30;
+            inventoryWeightCapacity = 50f;
+            storageSlotCapacity = Config.storageSlotCapacity;
+            inventory = new S1Inventory(Config, inventoryWeightCapacity, inventorySlotCapacity, false, true, true);
+            storage = new S1Inventory(Config, Config.storageCapacity, storageSlotCapacity, false, false, true);
             clock = new S1ClockRuntime(Config); survival = new S1SurvivalRuntime(Config, inventory, OnDamage, () => CanAct);
             production = new S1ProductionRuntime(this, Config, inventory); salvage = new S1SalvageRuntime(this, Config);
+            survival.FoodRecoveryMultiplier = () => BaseExtension?.FoodRecoveryMultiplier ?? 1f;
             production.Completed += OnProductionCompleted; salvage.Completed += OnSalvageCompleted;
             saveService ??= new S1SaveService(); input = S0InputService.Instance ?? FindFirstObjectByType<S0InputService>();
         }
@@ -212,25 +288,43 @@ namespace Aqua.S1
             InventoryService.TryAdd("hook", 1, out _);
             if (S1Session.TryTake(out var restore)) { Restore(restore); if (restoreRejected) restore = null; }
             else { player?.SetSpawnState(Config.playerSpawnPosition, Vector3.forward); status = "新游戏 · 指向漂浮物并左键打捞"; }
-            if (restore == null && !restoreRejected) RestoreNotifier?.Invoke(null);
+            if (restore == null && !restoreRejected) { RestoreNotifier?.Invoke(null); BaseExtension?.ReceiveSession(null); foreach (var participant in SaveParticipants()) participant.ReceiveSession(null); }
             returnedAtCurrentBase = IsNearBase();
             if (S1StageOptions.OnlyS1)
                 gameObject.AddComponent<S1VisionController>().Configure(this, player, targetCamera != null ? targetCamera : Camera.main, raftRoot, Config);
             if (hud != null) { hud.Configure(this); hud.ConfigurePauseActions(Resume, SaveFromPause, LoadFromPause, ReturnToTitle, QuitGame); }
-            hookLine = gameObject.AddComponent<LineRenderer>(); hookLine.positionCount = 2; hookLine.startWidth = .045f; hookLine.endWidth = .045f;
+            var cameraInput = (targetCamera != null ? targetCamera : Camera.main)?.GetComponent<S0IsoCamera>();
+            if (cameraInput != null) cameraInput.InterfacePointerBlocked = () => InventoryPanelOpen || IsWorldPointerBlocked();
+            hookLine = gameObject.AddComponent<LineRenderer>(); hookLine.positionCount = 9; hookLine.startWidth = .055f; hookLine.endWidth = .028f;
+            hookLine.numCapVertices = 4; hookLine.numCornerVertices = 3;
             hookLine.sharedMaterial = facilityMaterial; hookLine.enabled = false;
+            hookTip = GameObject.CreatePrimitive(PrimitiveType.Sphere); hookTip.name = "S1_HookTip";
+            hookTip.transform.SetParent(transform, false); hookTip.transform.localScale = Vector3.one * .12f;
+            Destroy(hookTip.GetComponent<Collider>());
+            if (facilityMaterial != null) hookTip.GetComponent<Renderer>().sharedMaterial = facilityMaterial;
+            hookTip.SetActive(false);
         }
         private void Update()
         {
             if (input == null || clock == null) return;
-            if (input.WasPressed(InputActionId.Pause)) { if (paused) Resume(); else Pause(); return; }
+            if (input.WasPressed(InputActionId.Pause))
+            {
+                if (TryCloseTopmostPanel()) return;
+                if (paused) Resume(); else Pause();
+                return;
+            }
             if (paused || S0WorldState.Current != GameStateId.Gameplay || restoreRejected) return;
             if (Vitals.hp <= 0 && !dead) Die();
             if (!IsNearBase()) returnedAtCurrentBase = false;
             clock.Tick(Time.deltaTime); SurvivalService.Tick(Time.deltaTime); production.Tick(Time.deltaTime); salvage.Tick(Time.deltaTime);
             attackCooldown = Mathf.Max(0, attackCooldown - Time.deltaTime);
-            if (input.WasPressed(InputActionId.Inventory)) InventoryPanelOpen = !InventoryPanelOpen;
-            player.InputSuppressed = InventoryPanelOpen;
+            if (input.WasPressed(InputActionId.Inventory))
+            {
+                if (InventoryPanelOpen && !StoragePanelOpen) CloseInventoryPanel();
+                else OpenInventoryPanel();
+            }
+            player.InputSuppressed = InventoryPanelOpen || BaseExtension?.BlocksWorldActions == true || AdditionalWorldActionsBlocked;
+            player.MovementSpeedMultiplier = inventory.MovementMultiplier * Mathf.Clamp(DebugMovementMultiplier, 1f, 5f);
             if (input.WasPressed(InputActionId.UseFood)) TryUseItem("canned_food");
             if (input.WasPressed(InputActionId.UseWater)) TryUseItem("clean_water");
             if (input.WasPressed(InputActionId.UseMedicine)) TryUseItem("medkit_basic");
@@ -239,10 +333,17 @@ namespace Aqua.S1
         }
         private void HandleActions()
         {
-            if (!CanAct) return;
-            player.ApplyAim(input.Aim);
-            if (input.WasPressed(InputActionId.PrimaryAction) && !(WorldPointerBlocked?.Invoke() ?? false))
+            if (!CanAct || AdditionalWorldActionsBlocked) return;
+            if (BaseExtension?.BlocksWorldActions == true || (BaseExtension?.OwnsBuildInput == true && input.WasPressed(InputActionId.Build)))
             {
+                if (!InventoryPanelOpen && BaseExtension.IsSteeringOnlyBlock && input.WasPressed(InputActionId.Interact))
+                    NavigationInteractOverride?.Invoke();
+                return;
+            }
+            player.ApplyAim(input.Aim);
+            if (input.WasPressed(InputActionId.PrimaryAction) && !PointerActionConsumed && !IsWorldPointerBlocked())
+            {
+                if (TryInteractRecoveryAtPointer()) return;
                 if (PrimaryActionOverride?.Invoke() != true)
                 {
                     var delta = enemy == null ? Vector3.zero : enemy.transform.position - player.Position; delta.y = 0;
@@ -251,12 +352,19 @@ namespace Aqua.S1
                         if (InventoryService.Count("basic_tool") == 0) status = "需要先制作基础工具";
                         else if (attackCooldown <= 0) { enemy.ApplyDamage(Config.weaponDamage); attackCooldown = Config.weaponCooldown; }
                     }
-                    else TrySalvageNearest();
+                    else if (!TrySalvageNearest())
+                        TrySetClickDestination();
                 }
             }
+            if (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame &&
+                !PointerActionConsumed && !IsWorldPointerBlocked())
+                TrySetClickDestination();
             if (input.WasPressed(InputActionId.Interact))
             {
+                if (TryInteractRecoveryAtPointer()) return;
+                if (BaseExtension?.TryInteract() == true) return;
                 if (TryClaimRecoveryForTest()) return;
+                if (IsNearFacility("storage_basic")) { OpenStoragePanel(); return; }
                 if (IsNearFacility("purifier_basic") && InventoryService.Count("polluted_water") > 0 && TryStartPurification()) return;
                 if (IsNearFacility("workbench_basic") && InventoryService.Count("basic_tool") == 0 && TryCraftTool()) return;
                 if (IsNearFacility("workbench_basic") && InventoryService.Count("enemy_scrap") > 0 && TryCraftRecipe("scrap_metal")) return;
@@ -264,28 +372,96 @@ namespace Aqua.S1
                 if (TryReturnToRaft()) return;
                 TrySalvageNearest();
             }
-            if (input.WasPressed(InputActionId.Build) && BuildActionOverride?.Invoke() != true) TryBuildNextFacility();
+            if (input.WasPressed(InputActionId.Build) && BaseExtension?.OwnsBuildInput != true && BuildActionOverride?.Invoke() != true) TryBuildNextFacility();
+        }
+
+        private bool TrySetClickDestination()
+        {
+            var camera = targetCamera != null ? targetCamera : Camera.main;
+            if (player == null || input == null || !input.Aim.HasScreenPosition || camera == null) return false;
+            var point = input.Aim.ScreenPosition;
+            if (!camera.pixelRect.Contains(point)) return false;
+            var ray = camera.ScreenPointToRay(point);
+            var plane = new Plane(Vector3.up, new Vector3(0f, player.Position.y, 0f));
+            if (!plane.Raycast(ray, out var distance) || distance < 0f) return false;
+            player.SetClickDestination(ray.GetPoint(distance));
+            status = "已设定移动目标";
+            return true;
         }
         public bool TrySalvageNearest()
         {
             string pointedTarget = null;
+            Vector3 pointedPosition = Vector3.zero;
             var camera = targetCamera != null ? targetCamera : Camera.main;
-            if (input != null && input.Aim.HasScreenPosition && camera != null)
+            var mouseTargeting = input != null && input.Aim.HasScreenPosition && camera != null;
+            if (mouseTargeting)
             {
                 var ray = camera.ScreenPointToRay(input.Aim.ScreenPosition);
                 foreach (var hit in Physics.RaycastAll(ray, 100f, ~0, QueryTriggerInteraction.Ignore).OrderBy(x => x.distance))
                 {
                     if (hit.transform == player.transform || hit.transform.IsChildOf(player.transform)) continue;
                     var target = hit.transform.GetComponentInParent<S1SalvageTarget>();
-                    if (target != null && target.IsAvailable) pointedTarget = target.TargetId;
-                    break;
+                    if (target != null && target.IsAvailable)
+                    {
+                        pointedTarget = target.TargetId;
+                        pointedPosition = target.transform.position;
+                    }
+                    if (pointedTarget != null) break;
+                }
+                if (pointedTarget == null)
+                {
+                    var plane = new Plane(Vector3.up, new Vector3(0f, player.Position.y, 0f));
+                    if (plane.Raycast(ray, out var distance))
+                    {
+                        var clickPoint = ray.GetPoint(distance);
+                        var nearest = S1SalvageRuntime.Targets
+                            .Where(target => target.IsAvailable &&
+                                S1ProductionRuntime.FlatDistance(player.Position, target.transform.position) <= Config.salvageRange)
+                            .Select(target => new
+                            {
+                                Target = target,
+                                Distance = Vector2.Distance(new Vector2(clickPoint.x, clickPoint.z),
+                                    new Vector2(target.transform.position.x, target.transform.position.z))
+                            })
+                            .Where(candidate => candidate.Distance <= 1.15f)
+                            .OrderBy(candidate => candidate.Distance)
+                            .FirstOrDefault();
+                        if (nearest != null)
+                        {
+                            pointedTarget = nearest.Target.TargetId;
+                            pointedPosition = nearest.Target.transform.position;
+                        }
+                    }
                 }
             }
-            var ok = SalvageService.TryStartSalvage(pointedTarget, player.Position, player.Facing, out var error);
+            if (mouseTargeting && pointedTarget == null)
+            {
+                status = "鼠标点击位置没有可打捞物";
+                return false;
+            }
+            var facing = player.Facing;
+            if (!string.IsNullOrEmpty(pointedTarget))
+            {
+                var targetDirection = pointedPosition - player.Position;
+                targetDirection.y = 0f;
+                if (targetDirection.sqrMagnitude > 0.0001f) facing = targetDirection.normalized;
+            }
+            var ok = SalvageService.TryStartSalvage(pointedTarget, player.Position, facing, out var error);
+            if (ok)
+            {
+                var target = S1SalvageRuntime.Targets.FirstOrDefault(candidate => candidate.TargetId == pointedTarget);
+                if (target != null) hookTargetPosition = target.transform.position;
+                hookReturning = false;
+                hookVisualRemaining = Config.salvageDuration;
+            }
             status = ok ? "抓钩命中 · 拉回中" : error; return ok;
         }
         private void OnSalvageCompleted(S1SalvageResult result)
         {
+            var target = S1SalvageRuntime.Targets.FirstOrDefault(candidate => candidate.TargetId == result.TargetId);
+            if (target != null) hookTargetPosition = target.transform.position;
+            hookReturning = true;
+            hookVisualRemaining = .32f;
             if (result.Succeeded) { salvageCount++; status = "打捞完成 · " + string.Join(" ", result.Granted.Select(x => x.itemId + "×" + x.quantity)); }
             else status = result.Code;
         }
@@ -304,6 +480,13 @@ namespace Aqua.S1
             foreach (var definition in Config.facilities)
             {
                 if (HasFacility(definition.id)) continue;
+                if (BaseExtension != null)
+                {
+                    var legacyOk = BaseExtension.TryBuildLegacyFacility(definition.id, out var legacyError);
+                    var legacyRecipe = Config.recipes.First(x => x.id == definition.recipeId);
+                    status = legacyOk ? definition.displayName + " 建造中" : "材料/位置不可用 · " + definition.displayName + "（" + string.Join(" ", legacyRecipe.inputs.Select(x => x.itemId + "×" + x.quantity)) + "） · " + legacyError;
+                    return legacyOk;
+                }
                 var ok = ProductionService.TryBuild(definition.recipeId, definition.localAnchor, out var error);
                 var recipe = Config.recipes.First(x => x.id == definition.recipeId);
                 status = ok ? definition.displayName + " 建造中" : "材料/位置不可用 · " + definition.displayName + "（" + string.Join(" ", recipe.inputs.Select(x => x.itemId + "×" + x.quantity)) + "） · " + error;
@@ -335,20 +518,146 @@ namespace Aqua.S1
         }
         public bool TryTransferStorage(string id, int quantity, bool deposit)
         {
-            if (!CanAct || !IsNearFacility("storage_basic")) { status = "靠近储物箱才能存取"; return false; }
+            if (!CanAct || !EnsureStorageAccess()) { status = "靠近当前储物箱才能存取"; return false; }
+            var available = deposit ? inventory.Count(id) : storage.Count(id);
+            if (quantity > available)
+            { status = AquaPlayerText.ItemName(id) + " 数量不足：当前 " + available + "，需要 " + quantity; return false; }
             var ok = deposit ? inventory.TryTransferTo(storage, id, quantity, out var error) : storage.TryTransferTo(inventory, id, quantity, out error);
-            status = ok ? (deposit ? "存入 " : "取出 ") + id : error; return ok;
+            status = ok ? (deposit ? "存入 " : "取出 ") + AquaPlayerText.ItemName(id) + " ×" + quantity : error; return ok;
+        }
+        public bool TryUpgradeInventorySlots(int newCapacity, out string error)
+        {
+            error = null;
+            if (!CanAct) { error = "INPUT_IGNORED_STATE"; return false; }
+            if (!inventory.TrySetSlotCapacity(newCapacity, out error)) return false;
+            inventorySlotCapacity = inventory.SlotCapacity;
+            inventoryWeightCapacity = S1Inventory.BackpackWeightForSlots(inventorySlotCapacity);
+            inventory.TrySetWeightCapacity(inventoryWeightCapacity, out _);
+            status = "背包格数已扩展至 " + inventory.SlotCapacity;
+            return true;
+        }
+        public bool TryUpgradeStorageSlots(int newCapacity, out string error)
+        {
+            error = null;
+            if (!CanAct) { error = "INPUT_IGNORED_STATE"; return false; }
+            if (!storage.TrySetSlotCapacity(newCapacity, out error)) return false;
+            storageSlotCapacity = storage.SlotCapacity;
+            status = "仓库格数已扩展至 " + storage.SlotCapacity;
+            return true;
+        }
+        public bool OpenInventoryPanel()
+        {
+            if (!CanAct) return false;
+            storagePanelMode = false;
+            InventoryPanelOpen = true;
+            RegisterPanelCloser(CloseInventoryLayer);
+            player.InputSuppressed = true;
+            status = "随身背包已打开 · Tab / Esc 关闭";
+            return true;
+        }
+        public bool OpenStoragePanel(string containerId = null)
+        {
+            if (!CanAct || !SelectStorageContainer(containerId))
+            {
+                status = "靠近储物箱才能存取";
+                return false;
+            }
+            InventoryPanelOpen = true;
+            storagePanelMode = true;
+            RegisterPanelCloser(CloseInventoryLayer);
+            player.InputSuppressed = true;
+            status = "储物箱已打开 · Esc 关闭 · Tab 查看随身背包";
+            return true;
+        }
+        private bool TryCloseTopmostPanel()
+        {
+            for (var index = panelClosers.Count - 1; index >= 0; index--)
+            {
+                var closer = panelClosers[index];
+                panelClosers.RemoveAt(index);
+                if (closer != null && closer()) return true;
+            }
+            return BaseExtension?.TryCloseTopmostPanel() == true;
+        }
+        private bool CloseInventoryLayer()
+        {
+            if (!InventoryPanelOpen) return false;
+            CloseInventoryPanel();
+            return true;
+        }
+        public bool TryExpandStorageWithMaterials()
+        {
+            if (!CanAct || !EnsureStorageAccess())
+            { status = "靠近储物箱才能扩容"; return false; }
+            if (StorageSlotCapacity >= 100) { status = "储物箱已升至最高等级"; return false; }
+            var next = StorageSlotCapacity < 50 ? 50 : 100;
+            var cost = StorageUpgradeCost;
+            var missing = S1MaterialFeedback.Missing(inventory, cost);
+            if (missing.Length > 0) { status = missing; return false; }
+            if (!storage.TryExpandStorage(inventory, next - StorageSlotCapacity, cost, out var error))
+            { status = error; return false; }
+            storageSlotCapacity = storage.SlotCapacity;
+            status = "储物箱升级成功：等级 " + StorageLevel + " · " + storageSlotCapacity + " 格";
+            return true;
+        }
+        public S1Amount[] StorageUpgradeCost => StorageSlotCapacity < 50
+            ? new[] { new S1Amount { itemId = "enemy_scrap", quantity = 3 }, new S1Amount { itemId = "metal", quantity = 5 } }
+            : new[] { new S1Amount { itemId = "wood", quantity = 20 }, new S1Amount { itemId = "enemy_scrap", quantity = 6 }, new S1Amount { itemId = "metal", quantity = 10 } };
+        public string StorageUpgradeLabel => StorageSlotCapacity >= 100 ? "储物箱已升至最高等级 · " + StorageSlotCapacity + " 格" :
+            "升级至等级 " + (StorageLevel + 1) + " · " + (StorageSlotCapacity < 50 ? 50 : 100) + " 格 · " +
+            string.Join("  ", StorageUpgradeCost.Select(x => AquaPlayerText.ItemName(x.itemId) + "×" + x.quantity));
+        public string BackpackUpgradeLabel => InventorySlotCapacity >= 100 ? "背包已全部解锁 · 300 kg" :
+            InventorySlotCapacity < 50 ? "扩容至50格 · 100 kg · 木材×20 塑料×10 纤维×10" : "扩容至100格 · 300 kg · 木材×40 金属×20 纤维×20";
+        public bool TryExpandBackpackWithMaterials()
+        {
+            if (!CanAct) return false;
+            if (inventory.SlotCapacity >= 100) { status = "背包已升至最高等级 · 300 kg"; return false; }
+            var next = inventory.SlotCapacity < 50 ? 50 : 100;
+            var cost = next == 50 ? new[] { new S1Amount { itemId = "wood", quantity = 20 }, new S1Amount { itemId = "plastic", quantity = 10 }, new S1Amount { itemId = "fiber", quantity = 10 } } :
+                new[] { new S1Amount { itemId = "wood", quantity = 40 }, new S1Amount { itemId = "metal", quantity = 20 }, new S1Amount { itemId = "fiber", quantity = 20 } };
+            var missing = S1MaterialFeedback.Missing(inventory, cost);
+            if (missing.Length > 0) { status = missing; return false; }
+            if (!inventory.TryExchange(cost, null, out var error)) { status = error; return false; }
+            inventory.TrySetSlotCapacity(next, out _);
+            var nextWeight = next < 100 ? 100f : 300f;
+            if (!inventory.TrySetWeightCapacity(nextWeight, out error)) { status = error; return false; }
+            inventorySlotCapacity = next; inventoryWeightCapacity = nextWeight;
+            status = "背包扩容成功：" + nextWeight.ToString("0") + " kg · " + next + "/100 格"; return true;
+        }
+        public bool TryDiscardStored(string id, int quantity)
+        {
+            if (!CanAct || !EnsureStorageAccess())
+            { status = "靠近储物箱才能丢弃仓库物品"; return false; }
+            var success = storage.TryRemove(id, quantity, out var error);
+            status = success ? "已丢弃储物箱中的 " + AquaPlayerText.ItemName(id) + " ×" + quantity : error;
+            return success;
+        }
+        public void CloseInventoryPanel()
+        {
+            if (!InventoryPanelOpen) return;
+            var wasStorage = StoragePanelOpen;
+            InventoryPanelOpen = false;
+            UnregisterPanelCloser(CloseInventoryLayer);
+            if (player != null) player.InputSuppressed = BaseExtension?.BlocksWorldActions == true;
+            status = wasStorage ? "储物箱已关闭" : "随身背包已关闭";
         }
         public bool TryDiscard(string id)
         {
-            if (!CanAct || id == "hook" || id == "basic_tool") return false;
-            return inventory.TryRemove(id, 1, out _);
+            return TryDiscard(id, 1);
+        }
+        public bool TryDiscard(string id, int quantity)
+        {
+            if (!CanAct) return false;
+            if (id == "hook" || id == "basic_tool") { status = "抓钩和基础工具不可丢弃"; return false; }
+            var ok = inventory.TryRemove(id, quantity, out var error);
+            status = ok ? "已丢弃背包中的 " + AquaPlayerText.ItemName(id) + " ×" + quantity : error;
+            return ok;
         }
         public bool IsNearFacility(string id)
         {
-            var f = facilities.FirstOrDefault(x => x.facilityId == id && x.active);
             var d = Config.facilities.FirstOrDefault(x => x.id == id);
-            return player != null && f != null && d != null && S1ProductionRuntime.FlatDistance(player.Position, f.position) <= d.interactionRadius;
+            return player != null && d != null && facilities.Any(f => f.facilityId == id && f.active &&
+                S1ProductionRuntime.FlatDistance(player.Position, f.position) <= d.interactionRadius);
         }
         private bool IsNearBase() => player != null && raftRoot != null && S1ProductionRuntime.FlatDistance(player.Position, raftRoot.position) <= Config.baseRadius;
         public bool TryReturnToRaft()
@@ -365,7 +674,7 @@ namespace Aqua.S1
         {
             if (IsNight && !IsNearBase() && enemyResolved && !nightEncountered)
             { enemySpawned = false; enemyResolved = false; nightEncountered = true; }
-            if (!enemySpawned && inventory.Count("basic_tool") > 0 && (!IsNearBase() || IsNight)) SpawnEnemy();
+            if (!enemySpawned && (inventory.Count("basic_tool") > 0 || EncounterReadyOverride?.Invoke() == true) && (!IsNearBase() || IsNight)) SpawnEnemy();
             if (enemy != null && !enemy.IsDead && S1ProductionRuntime.FlatDistance(player.Position, enemy.transform.position) > Config.retreatRange)
             { enemyResolved = true; Destroy(enemy.gameObject); enemy = null; status = "已脱离追击 · 可以返航"; }
         }
@@ -391,8 +700,10 @@ namespace Aqua.S1
             enemyResolved = true;
             if (!inventory.TryAdd("enemy_scrap", 1, out _))
             {
-                if (recoveryItems.Count == 0) recoveryPosition = player.Position;
+                if (recoveryItems.Count == 0) recoveryPosition = defeated != null ? defeated.transform.position : player.Position;
                 AddRecovery("enemy_scrap", 1); RefreshRecoveryMarker();
+                status = "敌人已击败 · 战利品保留在回收宝箱中 · 靠近后按 E 或左键拾取";
+                return;
             }
             status = "敌人已击败 · 废料可在工作台回收为金属";
         }
@@ -401,6 +712,7 @@ namespace Aqua.S1
         {
             dead = true; deathCount++; if (FirstDeathTime < 0) FirstDeathTime = GameSeconds;
             salvage.Cancel(); recoveryPosition = player.Position;
+            PlayerDied?.Invoke(player.Position);
             foreach (var entry in inventory.ToEntries())
             {
                 if (entry.itemId == "hook" || entry.itemId == "basic_tool" || entry.itemId == "raincoat") continue;
@@ -411,7 +723,7 @@ namespace Aqua.S1
             foreach (var entry in extensions) AddRecovery(entry.itemId, entry.quantity);
             survival.Restore(new S1VitalsData { hp = Config.respawnHp, hunger = Config.respawnHunger, thirst = Config.respawnThirst,
                 stamina = Config.respawnStamina, temperature = Config.respawnTemperature });
-            player.SetSpawnState(Config.playerSpawnPosition, Vector3.forward); dead = false;
+            player.SetSpawnState(PlayerBirthPosition, Vector3.forward); dead = false;
             returnedAtCurrentBase = IsNearBase(); InventoryPanelOpen = false; player.InputSuppressed = false;
             status = "已在木筏复活 · 返回标记位置按 E 回收"; RefreshRecoveryMarker();
         }
@@ -423,19 +735,66 @@ namespace Aqua.S1
         public bool TryClaimRecoveryForTest()
         {
             if (!CanAct || recoveryItems.Count == 0 || S1ProductionRuntime.FlatDistance(player.Position, recoveryPosition) > Config.baseRadius) return false;
+            var claimed = new List<string>();
+            var blocked = new List<string>();
             for (int i = recoveryItems.Count - 1; i >= 0; i--)
             {
                 var entry = recoveryItems[i];
-                while (entry.quantity > 0 && inventory.TryAdd(entry.itemId, 1, out _)) entry.quantity--;
+                var received = 0;
+                while (entry.quantity > 0)
+                {
+                    if (!inventory.TryAdd(entry.itemId, 1, out var error))
+                    {
+                        var name = AquaPlayerText.ItemName(entry.itemId);
+                        blocked.Add(error == "S1_STACK_LIMIT"
+                            ? name + "堆叠已满（上限 " + Config.items.First(item => item.id == entry.itemId).maxStack + "）· 请存放或丢弃该物品"
+                            : error == "S1_INVENTORY_SLOTS_FULL"
+                                ? "随身背包格已满（" + inventory.UsedSlots + "/" + inventory.SlotCapacity + "）· 存放或丢弃一整格物品即可"
+                                : AquaPlayerText.Localize(error));
+                        break;
+                    }
+                    entry.quantity--;
+                    received++;
+                }
+                if (received > 0) claimed.Add(AquaPlayerText.ItemName(entry.itemId) + " ×" + received);
                 if (entry.quantity == 0) recoveryItems.RemoveAt(i);
             }
-            status = recoveryItems.Count == 0 ? "回收完成" : "背包已满 · 剩余物资保留"; RefreshRecoveryMarker(); return true;
+            status = claimed.Count > 0 ? "已拾取到随身背包：" + string.Join("、", claimed) : "未拾取";
+            if (recoveryItems.Count > 0) status += " · 宝箱剩余：" + RecoveryContents + " · " + string.Join("；", blocked.Distinct());
+            RefreshRecoveryMarker();
+            return true;
+        }
+        private bool TryInteractRecoveryAtPointer()
+        {
+            if (recoveryMarker == null || recoveryItems.Count == 0 || input == null || !input.Aim.HasScreenPosition) return false;
+            var camera = targetCamera != null ? targetCamera : Camera.main;
+            if (camera == null) return false;
+            var ray = camera.ScreenPointToRay(input.Aim.ScreenPosition);
+            var collider = recoveryMarker.GetComponent<Collider>();
+            var pointed = collider != null && collider.Raycast(ray, out _, 100f);
+            if (!pointed)
+                pointed = recoveryMarker.GetComponentsInChildren<SpriteRenderer>()
+                    .Any(renderer => renderer.enabled && renderer.bounds.IntersectRay(ray));
+            if (!pointed) return false;
+            if (S1ProductionRuntime.FlatDistance(player.Position, recoveryPosition) > Config.baseRadius)
+                status = "靠近回收宝箱后按 E 或左键拾取";
+            else TryClaimRecoveryForTest();
+            ConsumePointerAction();
+            return true;
         }
         private void RefreshRecoveryMarker()
         {
-            if (recoveryMarker != null) Destroy(recoveryMarker);
-            if (recoveryItems.Count == 0) return;
-            recoveryMarker = GameObject.CreatePrimitive(PrimitiveType.Cube); recoveryMarker.name = "S1_RecoveryCrate";
+            if (recoveryItems.Count == 0)
+            {
+                if (recoveryMarker != null) Destroy(recoveryMarker);
+                recoveryMarker = null;
+                return;
+            }
+            if (recoveryMarker == null)
+            {
+                recoveryMarker = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                recoveryMarker.name = "S1_RecoveryCrate";
+            }
             recoveryMarker.transform.position = recoveryPosition + Vector3.up * .3f; recoveryMarker.transform.localScale = Vector3.one * .5f;
             if (facilityMaterial != null) recoveryMarker.GetComponent<Renderer>().sharedMaterial = facilityMaterial;
             recoveryMarker.GetComponent<Collider>().isTrigger = true;
@@ -445,6 +804,11 @@ namespace Aqua.S1
             if (HasFacility(id)) return;
             CreateFacilityView(id, position, facilityRoot);
             facilities.Add(new S1FacilityState { facilityId = id, position = position, active = true });
+        }
+        public void SyncBaseFacilities(IEnumerable<S1FacilityState> states)
+        {
+            facilities = states.Select(state => new S1FacilityState { facilityId = state.facilityId,
+                position = state.position, active = state.active }).ToList();
         }
         private GameObject CreateFacilityView(string id, Vector3 position, Transform parent)
         {
@@ -456,12 +820,43 @@ namespace Aqua.S1
         private void UpdateHook()
         {
             if (hookLine == null) return;
-            hookLine.enabled = salvage.IsBusy;
-            if (!salvage.IsBusy) return;
-            var target = S1SalvageRuntime.Targets.FirstOrDefault(x => x.TargetId == salvage.TargetId);
-            if (target == null) return;
-            hookLine.SetPosition(0, player.Position + Vector3.up * .7f);
-            hookLine.SetPosition(1, Vector3.Lerp(player.Position + Vector3.up * .7f, target.transform.position, Mathf.Clamp01(salvage.Remaining / Config.salvageDuration)));
+            var start = player.Position + Vector3.up * .7f;
+            var endpoint = hookTargetPosition;
+            var reach = 0f;
+            if (salvage.IsBusy)
+            {
+                var target = S1SalvageRuntime.Targets.FirstOrDefault(x => x.TargetId == salvage.TargetId);
+                if (target != null) endpoint = target.transform.position;
+                hookTargetPosition = endpoint;
+                var elapsed = Config.salvageDuration - salvage.Remaining;
+                const float extendSeconds = .85f;
+                const float retractSeconds = .7f;
+                reach = elapsed < extendSeconds ? elapsed / extendSeconds :
+                    salvage.Remaining < retractSeconds ? salvage.Remaining / retractSeconds : 1f;
+            }
+            else if (hookReturning)
+            {
+                hookVisualRemaining -= Time.deltaTime;
+                reach = Mathf.Clamp01(hookVisualRemaining / .32f);
+                if (hookVisualRemaining <= 0f) hookReturning = false;
+            }
+
+            var visible = salvage.IsBusy || hookReturning;
+            hookLine.enabled = visible;
+            if (hookTip != null) hookTip.SetActive(visible);
+            if (!visible) return;
+            endpoint = Vector3.Lerp(start, endpoint, Mathf.Clamp01(reach));
+            var span = endpoint - start;
+            var side = Vector3.Cross(Vector3.up, span).normalized;
+            for (var index = 0; index < hookLine.positionCount; index++)
+            {
+                var t = index / (float)(hookLine.positionCount - 1);
+                var point = Vector3.Lerp(start, endpoint, t);
+                point += Vector3.up * (Mathf.Sin(t * Mathf.PI) * .32f);
+                point += side * (Mathf.Sin(t * Mathf.PI) * .06f);
+                hookLine.SetPosition(index, point);
+            }
+            if (hookTip != null) hookTip.transform.position = endpoint;
         }
         public void AdvanceGameTimeForTest(float seconds)
         {
@@ -470,36 +865,71 @@ namespace Aqua.S1
         }
         public void SpawnEnemyForTest() => SpawnEnemy();
         public void SetGameSecondsForTest(double seconds) { clock.Restore(Math.Max(0, seconds)); HandleNightTransition(); }
+        public bool FillResourcesForTest()
+        {
+            if (!CanAct || inventory == null) return false;
+            var filled = inventory.FillForTest(new[] { "wood", "plastic", "metal", "fiber", "canned_food",
+                "polluted_water", "clean_water", "medkit_basic", "enemy_scrap", "ammo" });
+            testResourcesFilled = filled > 0;
+            if (testResourcesFilled) SetCombatStatus("测试资源已补满 · 仅当前测试会话");
+            return testResourcesFilled;
+        }
         public void SetPausedForTest(bool value) { if (value) Pause(); else Resume(); }
         private void Pause()
         {
             if (paused) return; salvage.Cancel(); paused = true; S0WorldState.Current = GameStateId.PauseMenu;
             input?.SetWorldInputEnabled(false); Time.timeScale = 0; InventoryPanelOpen = false;
             if (player != null) player.InputSuppressed = false;
-            var result = Save(); status = result.Succeeded ? "已暂停 · 已保存" : "已暂停 · 保存失败 · " + result.Code + " · " + result.Message; hud?.SetPaused(true);
+            status = "已暂停 · 可选择保存或不保存退出"; hud?.SetPaused(true);
         }
         private void Resume()
-        { if (!paused) return; paused = false; Time.timeScale = 1; input?.SetWorldInputEnabled(true); S0WorldState.Current = GameStateId.Gameplay; hud?.SetPaused(false); }
-        private void SaveFromPause() { if (paused) { var r = Save(); status = r.Succeeded ? "已保存" : r.Message; } }
+        { if (!paused) return; paused = false; Time.timeScale = 1; input?.SetWorldInputEnabled(true); S0WorldState.Current = GameStateId.Gameplay; hud?.SetPaused(false); status = "游戏已继续"; }
+        private void SaveFromPause() { if (paused) { var r = Save(); status = r.Succeeded ? "游戏已保存 · 进度已写入存档" : "保存失败 · " + r.Message; } }
         private void LoadFromPause()
         {
             var result = SaveService.Load(); if (!result.Succeeded) { status = result.Message; return; }
             if (S0Bootstrap.Instance == null || S0Bootstrap.Instance.IsLoading) return;
-            S1Session.PrepareContinue(result.Data); Time.timeScale = 1; S0Bootstrap.Instance.LoadScene("S1Gameplay");
+            S1Session.PrepareContinue(result.Data); PrepareSceneTransition(); S0Bootstrap.Instance.LoadScene("S1Gameplay");
         }
         private void ReturnToTitle()
         {
             var result = Save(); if (!result.Succeeded && !restoreRejected) { status = result.Message; return; }
-            Time.timeScale = 1; S0Bootstrap.Instance?.LoadScene("Title");
+            PrepareSceneTransition(); S0Bootstrap.Instance?.LoadScene("Title");
         }
         private void QuitGame()
         {
             var result = Save(); if (!result.Succeeded && !restoreRejected) { status = result.Message; return; }
             Time.timeScale = 1; Application.Quit();
         }
+        public void ReturnToTitleWithoutSaving()
+        {
+            S1Session.PrepareNewGame();
+            PrepareSceneTransition(); S0Bootstrap.Instance?.LoadScene("Title");
+        }
+        private void PrepareSceneTransition()
+        {
+            paused = false;
+            InventoryPanelOpen = false;
+            hud?.SetPaused(false);
+            player?.StopImmediate();
+            if (player != null) player.InputSuppressed = true;
+            input?.SetWorldInputEnabled(false);
+            Time.timeScale = 1f;
+            S0WorldState.Current = GameStateId.Loading;
+        }
+        public void QuitWithoutSaving() { skipSaveOnQuit = true; Time.timeScale = 1; Application.Quit(); }
         public S1SaveResult Save()
         {
-            if (restoreRejected || player == null || inventory == null || (SaveReady != null && !SaveReady())) return new S1SaveResult(false, "S1_SAVE_REJECTED", "原存档已保护或场景未就绪");
+            if (restoreRejected || player == null || inventory == null || (SaveReady != null && !SaveReady()) ||
+                SaveParticipants().Any(participant => !participant.IsReadyToSave))
+            {
+                var blocker = restoreRejected ? "restoreRejected" : player == null ? "player==null" : inventory == null ? "inventory==null"
+                    : (SaveReady != null && !SaveReady()) ? "SaveReady==false"
+                    : "participant:" + string.Join(",", SaveParticipants().Where(p => !p.IsReadyToSave).Select(p => p.GetType().Name));
+                var rejected = new S1SaveResult(false, "S1_SAVE_REJECTED", "原存档已保护或场景未就绪");
+                LogSaveFailure("gate.pre", rejected, blocker);
+                return rejected;
+            }
             var savedTargets = S1SaveData.CreateDefaultSalvageStates();
             foreach (var target in S1SalvageRuntime.Targets)
             {
@@ -515,7 +945,15 @@ namespace Aqua.S1
                 salvageTargets = savedTargets,
                 recoveryClaimed = recoveryItems.Count == 0, vitals = new S1VitalsData { hp = Vitals.hp, hunger = Vitals.hunger,
                     thirst = Vitals.thirst, stamina = Vitals.stamina, temperature = Vitals.temperature },
-                inventory = inventory.ToEntries(), storage = storage.ToEntries(),
+                inventory = inventory.ToPersistentEntries(),
+                storage = storage.ToPersistentEntries(),
+                inventorySlotCapacity = inventory.SlotCapacity,
+                inventoryWeightCapacity = inventory.Capacity,
+                storageSlotCapacity = storageSlotCapacity,
+                storageGridVersion = 1,
+                storageContainersVersion = containerStorages.Count > 0 ? 1 : 0,
+                selectedStorageContainerId = selectedStorageContainerId,
+                storageContainers = CaptureStorageContainers(),
                 facilities = facilities.Select(x => new S1FacilityState { facilityId = x.facilityId, position = x.position, active = x.active }).ToList(),
                 recoveryItems = recoveryItems.Select(x => new S1InventoryEntry(x.itemId, x.quantity)).ToList(),
                 production = new S1ProductionState { active = production.State.active, productionId = production.State.productionId,
@@ -527,13 +965,36 @@ namespace Aqua.S1
                     storageBuilt = HasFacility("storage_basic"), toolCrafted = inventory.Count("basic_tool") > 0,
                     enemyEncountered = enemySpawned, enemyResolved = enemyResolved, nightEncountered = nightEncountered, returnedToRaft = returnCount > 0, firstNightSurvived = firstNightSurvived }
             };
-            SaveExtender?.Invoke(data); return SaveService.Save(data);
+            if (BaseExtension != null && !BaseExtension.IsReadyToSave)
+            {
+                var rejected = new S1SaveResult(false, "S1_SAVE_REJECTED", "基地系统未就绪");
+                LogSaveFailure("gate.base", rejected, "BaseExtension.IsReadyToSave==false");
+                return rejected;
+            }
+            SaveExtender?.Invoke(data); BaseExtension?.ExtendSave(data);
+            foreach (var participant in SaveParticipants()) participant.ExtendSave(data);
+            var saveResult = SaveService.Save(data);
+            if (!saveResult.Succeeded) LogSaveFailure("service", saveResult, null);
+            return saveResult;
         }
         private void Restore(S1SaveData data)
         {
-            if (data == null || !saveService.Validate(data).Succeeded || player == null)
+            if (data != null && data.schemaVersion < S1SaveService.BaseSchemaVersion && data.baseWorld != null)
+            {
+                data = JsonUtility.FromJson<S1SaveData>(JsonUtility.ToJson(data));
+                data.baseWorld = null;
+            }
+            var initialValidation = data == null ? new S1SaveResult(false, "S1_SAVE_REJECTED", "data.null") : saveService.Validate(data);
+            if (data == null || !initialValidation.Succeeded || player == null)
             { RejectRestore("原文件已保护"); return; }
-            var candidateInventory = new S1Inventory(Config); var candidateStorage = new S1Inventory(Config, Config.storageCapacity);
+            var candidateInventoryCapacity = data.inventorySlotCapacity <= 30 ? 30 : data.inventorySlotCapacity <= 50 ? 50 : 100;
+            var candidateWeightCapacity = S1Inventory.BackpackWeightForSlots(candidateInventoryCapacity);
+            // Old unlimited stacks are split without losing any cargo; preserve larger legacy upgrades.
+            var legacyStorageSlots = data.storageGridVersion == 0 ? data.storage.Sum(entry => ((long)entry.quantity + 98) / 99) : 0;
+            var candidateStorageCapacity = Math.Max(Math.Max(Config.storageSlotCapacity, data.storageSlotCapacity), (int)legacyStorageSlots);
+            var candidateInventory = new S1Inventory(Config, candidateWeightCapacity, candidateInventoryCapacity, false, true, true);
+            var candidateStorage = new S1Inventory(Config, Config.storageCapacity, candidateStorageCapacity, false, false, true);
+            var candidateContainers = new Dictionary<string, S1Inventory>(StringComparer.Ordinal);
             GameObject prepared = null;
             S1SurvivalRuntime candidateSurvival;
             S1ProductionRuntime candidateProduction;
@@ -548,7 +1009,19 @@ namespace Aqua.S1
             try
             {
                 candidateInventory.Restore(data.inventory); candidateStorage.Restore(data.storage);
+                if (data.storageContainersVersion == 1)
+                {
+                    foreach (var container in data.storageContainers)
+                    {
+                        var contents = new S1Inventory(Config, Config.storageCapacity, container.slotCapacity, false, false, true);
+                        contents.Restore(container.items);
+                        candidateContainers.Add(container.id, contents);
+                    }
+                    candidateStorage = candidateContainers[data.selectedStorageContainerId];
+                    candidateStorageCapacity = candidateStorage.SlotCapacity;
+                }
                 candidateSurvival = new S1SurvivalRuntime(Config, candidateInventory, OnDamage, () => CanAct); candidateSurvival.Restore(data.vitals);
+                candidateSurvival.FoodRecoveryMultiplier = () => BaseExtension?.FoodRecoveryMultiplier ?? 1f;
                 candidateProduction = new S1ProductionRuntime(this, Config, candidateInventory); candidateProduction.Restore(data.production);
                 candidateProduction.Completed += OnProductionCompleted;
                 candidateSalvage = new S1SalvageRuntime(this, Config); candidateSalvage.Completed += OnSalvageCompleted;
@@ -557,7 +1030,9 @@ namespace Aqua.S1
                 candidateRecovery = data.recoveryItems.Select(x => new S1InventoryEntry(x.itemId, x.quantity)).ToList();
                 targets = S1SalvageRuntime.Targets.ToArray();
                 prepared = new GameObject("S1_RestorePrepared"); prepared.SetActive(false);
-                foreach (var facility in candidateFacilities.Where(x => x.active)) CreateFacilityView(facility.facilityId, facility.position, prepared.transform);
+                if (data.baseWorld != null && BaseExtension == null) throw new InvalidOperationException("S3_BASE_REQUIRED");
+                if (BaseExtension == null)
+                    foreach (var facility in candidateFacilities.Where(x => x.active)) CreateFacilityView(facility.facilityId, facility.position, prepared.transform);
                 if (candidateRecovery.Count > 0)
                 {
                     candidateMarker = GameObject.CreatePrimitive(PrimitiveType.Cube); candidateMarker.transform.SetParent(prepared.transform);
@@ -572,18 +1047,28 @@ namespace Aqua.S1
                     if (enemyMaterial != null) go.GetComponent<Renderer>().sharedMaterial = enemyMaterial;
                     candidateEnemy = go.AddComponent<S1Enemy>(); candidateEnemy.Configure(this);
                 }
-                commitExtension = PrepareRestoreExtension?.Invoke(data);
+                var legacyCommit = PrepareRestoreExtension?.Invoke(data);
+                var baseCommit = BaseExtension?.PrepareRestore(data);
+                var participantCommits = SaveParticipants().Select(participant => participant.PrepareRestore(data)).ToArray();
+                commitExtension = () => { legacyCommit?.Invoke(); baseCommit?.Invoke(); };
+                var existingCommit = commitExtension;
+                commitExtension = () => { existingCommit?.Invoke(); foreach (var commit in participantCommits) commit?.Invoke(); };
                 if (!player.SetSpawnState(data.position, data.facing)) throw new InvalidOperationException("S1_POSITION_INVALID");
             }
             catch (Exception ex)
             {
                 CancelPreparedRestore?.Invoke();
+                BaseExtension?.CancelRestore();
+                foreach (var participant in SaveParticipants()) participant.CancelPreparedRestore();
                 if (prepared != null) Destroy(prepared);
                 RejectRestore("运行状态未改变 · " + ex.Message); return;
             }
             // Candidate state and inactive scene views are prepared before this single-frame commit.
             salvage.Cancel();
+            inventorySlotCapacity = candidateInventoryCapacity; inventoryWeightCapacity = candidateWeightCapacity; storageSlotCapacity = candidateStorageCapacity;
             inventory = candidateInventory; storage = candidateStorage; survival = candidateSurvival;
+            containerStorages = candidateContainers;
+            selectedStorageContainerId = data.storageContainersVersion == 1 ? data.selectedStorageContainerId : null;
             production = candidateProduction; clock = candidateClock; salvage = candidateSalvage;
             if (facilityRoot != null) foreach (var old in facilityRoot.GetComponentsInChildren<S1Facility>(true)) { old.gameObject.SetActive(false); Destroy(old.gameObject); }
             if (recoveryMarker != null) { recoveryMarker.SetActive(false); Destroy(recoveryMarker); }
@@ -602,15 +1087,31 @@ namespace Aqua.S1
             foreach (var target in targets) target.RestoreState(data.salvageTargets.FirstOrDefault(x => x.targetId == target.TargetId));
             observedNight = data.observedNight; nightDeaths = data.nightDeaths;
             returnedAtCurrentBase = IsNearBase(); InventoryPanelOpen = false; player.InputSuppressed = false;
+            DebugMovementMultiplier = 1f;
             restoreRejected = false; status = "S1_LOAD OK";
             commitExtension?.Invoke();
         }
         private void RejectRestore(string reason)
         {
             restoreRejected = true; status = "S1_SAVE_REJECTED · " + reason;
+            // A rejected restore poisons CanAct and every Save() for the rest of the
+            // session, so surface it loudly: this is the one event that turns into the
+            // player-visible "读档回到新游戏 + 之后保存全部失败" chain. Warning (not error)
+            // so the many tests that intentionally exercise rejection stay green while
+            // the cause still lands in Player.log.
+            Debug.LogWarning("[S1Restore] REJECTED reason=" + reason +
+                " | subsequent Save()/CanAct are now blocked for this session");
             if (player != null) { player.InputSuppressed = true; player.StopImmediate(); }
             input?.SetWorldInputEnabled(false);
         }
-        private void OnApplicationQuit() { if (enabled && inventory != null) Save(); }
+        private void LogSaveFailure(string stage, S1SaveResult result, string blocker)
+        {
+            Debug.LogWarning("[S1Save] REJECTED @" + stage + " code=" + result.Code + " msg=" + result.Message +
+                (string.IsNullOrEmpty(blocker) ? string.Empty : " blocker=" + blocker) +
+                " | restoreRejected=" + restoreRejected + " player=" + (player != null) +
+                " oceanWorld=" + Aqua.Core.AquaOceanWorld.Enabled);
+        }
+        private void OnDestroy() => UnregisterPanelCloser(CloseInventoryLayer);
+        private void OnApplicationQuit() { if (!skipSaveOnQuit && enabled && inventory != null) Save(); }
     }
 }

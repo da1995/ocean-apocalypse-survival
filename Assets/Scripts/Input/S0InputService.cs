@@ -17,11 +17,25 @@ namespace Aqua.Input
         private InputAction dodgeAction;
         private InputAction inventoryAction;
         private InputAction buildAction;
+        private InputAction buildRotateAction;
+        private InputAction buildNextAction;
+        private InputAction buildRemoveAction;
         private InputAction pauseAction;
         private InputAction weaponAction;
         private InputAction foodAction, waterAction, medicineAction;
         private bool worldInputEnabled = true;
         private bool applicationFocused = true;
+        /// <summary>
+        /// Automated acceptance fixtures can run without window focus. When set,
+        /// the service treats itself as focused so injected devices reach actions.
+        /// It is opt-in and never changed during normal play.
+        /// </summary>
+        public static bool ForceFocusedForTest;
+        public static void SetForceFocusedForTest(bool value)
+        {
+            ForceFocusedForTest = value;
+            if (Instance != null && value) Instance.applicationFocused = true;
+        }
         private bool requireMoveRelease;
         private bool awakeCompleted;
         private bool deviceChangeSubscribed;
@@ -88,6 +102,9 @@ namespace Aqua.Input
         }
 
         public InputDeviceKind Device => lastDevice;
+        // Menu pointer coordinates remain available while gameplay aim is suppressed.
+        public Vector2 PointerPosition => applicationFocused && Mouse.current != null
+            ? Mouse.current.position.ReadValue() : Vector2.zero;
         public bool PrimaryActionFromPointer => primaryAction?.WasPressedThisFrame() == true &&
                                                 primaryAction.activeControl?.device is Mouse;
         public event Action<InputActionId, InputDeviceKind> ActionObserved;
@@ -162,6 +179,9 @@ namespace Aqua.Input
             dodgeAction = actionMap.FindAction("Dodge", false);
             inventoryAction = actionMap.FindAction("Inventory", false);
             buildAction = actionMap.FindAction("Build", false);
+            buildRotateAction = actionMap.FindAction("BuildRotate", false);
+            buildNextAction = actionMap.FindAction("BuildNext", false);
+            buildRemoveAction = actionMap.FindAction("BuildRemove", false);
             pauseAction = actionMap.FindAction("Pause", false);
             weaponAction = actionMap.FindAction("Weapon", false);
             foodAction = actionMap.FindAction("UseFood", false);
@@ -214,6 +234,9 @@ namespace Aqua.Input
             dodgeAction = null;
             inventoryAction = null;
             buildAction = null;
+            buildRotateAction = null;
+            buildNextAction = null;
+            buildRemoveAction = null;
             pauseAction = null;
             weaponAction = null;
         }
@@ -253,6 +276,9 @@ namespace Aqua.Input
                 "Dodge" => InputActionId.Dodge,
                 "Inventory" => InputActionId.Inventory,
                 "Build" => InputActionId.Build,
+                "BuildRotate" => InputActionId.BuildRotate,
+                "BuildNext" => InputActionId.BuildNext,
+                "BuildRemove" => InputActionId.BuildRemove,
                 "Pause" => InputActionId.Pause,
                 "Weapon" => InputActionId.Weapon,
                 "UseFood" => InputActionId.UseFood,
@@ -299,6 +325,9 @@ namespace Aqua.Input
                 InputActionId.Dodge => dodgeAction,
                 InputActionId.Inventory => inventoryAction,
                 InputActionId.Build => buildAction,
+                InputActionId.BuildRotate => buildRotateAction,
+                InputActionId.BuildNext => buildNextAction,
+                InputActionId.BuildRemove => buildRemoveAction,
                 InputActionId.Pause => pauseAction,
                 InputActionId.Weapon => weaponAction,
                 InputActionId.UseFood => foodAction,
@@ -310,6 +339,7 @@ namespace Aqua.Input
 
         private void OnApplicationFocus(bool hasFocus)
         {
+            if (ForceFocusedForTest) hasFocus = true;
             applicationFocused = hasFocus;
             if (!hasFocus)
             {

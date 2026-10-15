@@ -46,6 +46,7 @@ namespace Aqua.S1
     {
         S1SaveResult Save(S1SaveData data, string path = null);
         S1SaveResult Load(string path = null);
+        S1SaveResult Delete(string path = null);
     }
 
     public readonly struct S1VitalsSnapshot

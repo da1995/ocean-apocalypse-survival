@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-08 22:36:04Z" end-time="2026-10-08 22:36:06Z" duration="2.1373423">
+  <test-suite type="TestSuite" id="1132" name="Aqua Apocalypse" fullname="Aqua Apocalypse" runstate="Runnable" testcasecount="97" result="Failed" site="Child" start-time="2026-10-08 22:36:04Z" end-time="2026-10-08 22:36:06Z" duration="2.137342" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1125" name="Aqua.S4.PlayModeTests.dll" fullname="G:/海上末日/Library/ScriptAssemblies/Aqua.S4.PlayModeTests.dll" runstate="Runnable" testcasecount="32" result="Failed" site="Child" start-time="2026-10-08 22:36:04Z" end-time="2026-10-08 22:36:06Z" duration="2.129757" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="3120" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1126" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="32" result="Failed" site="Child" start-time="2026-10-08 22:36:04Z" end-time="2026-10-08 22:36:06Z" duration="2.129319" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1127" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="32" result="Failed" site="Child" start-time="2026-10-08 22:36:04Z" end-time="2026-10-08 22:36:06Z" duration="2.129080" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1128" name="S4" fullname="Aqua.Tests.S4" runstate="Runnable" testcasecount="32" result="Failed" site="Child" start-time="2026-10-08 22:36:04Z" end-time="2026-10-08 22:36:06Z" duration="2.128839" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1090" name="S4FormalRegionPlayModeTests" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" testcasecount="21" result="Failed" site="Child" start-time="2026-10-08 22:36:04Z" end-time="2026-10-08 22:36:06Z" duration="2.127786" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1097" name="BossProgressPersistsAcrossSaveAndRetreatIsPossible" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.BossProgressPersistsAcrossSaveAndRetreatIsPossible" methodname="BossProgressPersistsAcrossSaveAndRetreatIsPossible" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="1680038960" result="Failed" start-time="2026-10-08 22:36:04Z" end-time="2026-10-08 22:36:06Z" duration="2.118102" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  phase=0 health=0 elite=False status=已撤离区域 · 船体状态已保留并可继续存档 encounter=废墟精英 · 装甲冲撞 · 可拉开距离撤退
+  Expected: 2
+  But was:  0
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.S4.S4FormalRegionPlayModeTests+<BossProgressPersistsAcrossSaveAndRetreatIsPossible>d__7.MoveNext () [0x001e6] in G:\海上末日\Assets\Tests\PlayMode\S4\S4ContentCompletionPlayModeTests.cs:345
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@082c24152fd4\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Saving results to: C:/Users/Administrator/AppData/LocalLow/Aqua Apocalypse Studio/Aqua Apocalypse\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -8,10 +8,12 @@ namespace Aqua.Presentation
     /// </summary>
     public static class AquaArt
     {
-        // Semantic colors frozen in the GrayboxVisualSpec "2D 最终美术覆盖" sections.
-        public static readonly Color Sea = Hex(0x1B5964);
-        public static readonly Color SeaDeep = Hex(0x123E47);
-        public static readonly Color SeaFoam = Hex(0x3E8A93);
+        // Ocean surface colors follow art direction v2: blue water, restrained teal
+        // transitions and pale reflected sky. These are material colors, not UI state colors.
+        public static readonly Color Sea = Hex(0x286F8A);
+        public static readonly Color SeaDeep = Hex(0x194C70);
+        public static readonly Color SeaShallow = Hex(0x388B93);
+        public static readonly Color SeaFoam = Hex(0xAACCD2);
         public static readonly Color Raft = Hex(0x8C6844);
         public static readonly Color RaftDark = Hex(0x6B4E31);
         public static readonly Color Player = Hex(0xF6A623);

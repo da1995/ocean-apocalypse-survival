@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "collectedUtc": "2026-10-05T21:24:58.010Z",
+  "scope": "S3 startup, combat balance, campfire prerequisite, build time visibility, recovery and persistent inventory repair",
+  "build": {
+    "result": "Succeeded",
+    "errors": 0,
+    "exitCode": 0,
+    "builtUtc": "2026-10-05T21:13:06.2950043Z",
+    "builtChinaStandardTime": "2026-10-06T05:13:06.2950043+08:00",
+    "unityVersion": "6000.0.84f1",
+    "target": "StandaloneWindows64",
+    "sourceCommit": "b6a4a9ac0c52ad681ec8666f8f47ae6e07da09fc",
+    "sourceDirty": true,
+    "configSha256": "42c2081653179315ddd190d81068933d5b5102a696a37fa10acb72d6ecb9ae8d",
+    "currentConfigMatchesBuild": true,
+    "logFile": "E:/海上末日/Evidence/StartupBalanceRepair_20261005/windows_build_acceptance.log",
+    "executable": "E:/海上末日/Builds/StartupBalanceRepair_20261005/AquaApocalypseS3.exe",
+    "manualAcceptanceLauncher": "E:/海上末日/Builds/StartupBalanceRepair_20261005/人工验收_独立存档.cmd"
+  },
+  "tests": {
+    "editMode": {
+      "result": "Passed",
+      "total": 288,
+      "passed": 288,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 3.2438004,
+      "resultFile": "E:/海上末日/Evidence/StartupBalanceRepair_20261005/final_v2_editmode.xml",
+      "logFile": "E:/海上末日/Evidence/StartupBalanceRepair_20261005/final_v2_editmode.log",
+      "exitCode": 0
+    },
+    "playMode": {
+      "result": "Passed",
+      "total": 65,
+      "passed": 65,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 216.25233,
+      "resultFile": "E:/海上末日/Evidence/StartupBalanceRepair_20261005/final_v2_playmode.xml",
+      "logFile": "E:/海上末日/Evidence/StartupBalanceRepair_20261005/final_v2_playmode.log",
+      "exitCode": 0,
+      "s3SceneSubset": {
+        "classname": "Aqua.Tests.S3.S3SceneRegressionTests",
+        "total": 25,
+        "passed": 25,
+        "failed": 0,
+        "includedInPlayModeTotal": true
+      }
+    },
+    "discoveredTestCountOnly": true,
+    "knownDiscoveryGap": {
+      "asset": "Assets/Tests/EditMode/S1/S1SaveIntegrityTests.cs.meta",
+      "reason": "invalid GUID; Unity ignored the corresponding test asset",
+      "discoveredCases": 0,
+      "fixedInThisRepair": false
+    }
+  },
+  "standaloneSmoke": {
+    "result": "PASS",
+    "mode": "input",
+    "exitCode": 0,
+    "logFile": "E:/海上末日/Evidence/StartupBalanceRepair_20261005/standalone_smoke_acceptance.log",
+    "savePath": "E:/海上末日/Evidence/StartupBalanceRepair_20261005/standalone_smoke_acceptance_save.json",
+    "checks": [
+      {
+        "name": "title",
+        "passed": true
+      },
+      {
+        "name": "input_ready",
+        "passed": true
+      },
+      {
+        "name": "enter_s1",
+        "passed": true
+      },
+      {
+        "name": "state",
+        "passed": true
+      },
+      {
+        "name": "hud",
+        "passed": true
+      },
+      {
+        "name": "wasd",
+        "passed": true
+      },
+      {
+        "name": "pause_enter",
+        "passed": true
+      },
+      {
+        "name": "pause_resume",
+        "passed": true
+      }
+    ]
+  },
+  "visualProbe": {
+    "result": "PASS",
+    "mode": "automated",
+    "exitCode": 0,
+    "checks": 187,
+    "failures": 0,
+    "screenshots": 8,
+    "durationSeconds": 19.3,
+    "captureMode": "offscreen_camera_and_canvas",
+    "imguiIncluded": false,
+    "actualEngineCameraAndUGUI": true,
+    "automatedFixture": true,
+    "screenshotDirectory": "E:/海上末日/Evidence/StartupBalanceRepair_20261005/StandaloneVisual/VisualReview_automated_20261005_211606_785157fa076a431ba30a10bbd499586c",
+    "logFile": "E:/海上末日/Evidence/StartupBalanceRepair_20261005/standalone_visual_acceptance.log",
+    "savePath": "E:/海上末日/Evidence/StartupBalanceRepair_20261005/standalone_visual_acceptance_save.json",
+    "nonCombatSharkFixturePaused": true,
+    "productionEnemyAIUnchangedByProbe": true
+  },
+  "normalSave": {
+    "unchanged": true,
+    "filesChecked": 3,
+    "before": "E:/海上末日/Evidence/StartupBalanceRepair_20261005/player_save_before.json",
+    "after": "E:/海上末日/Evidence/StartupBalanceRepair_20261005/player_save_after.json"
+  },
+  "acceptance": {
+    "automatedEngineeringVerificationPassed": true,
+    "humanAcceptanceComplete": false,
+    "artAcceptanceComplete": false,
+    "stageFrozen": false
+  },
+  "limitations": [
+    "Automated evidence does not replace human keyboard/mouse, physical controller or target-device acceptance.",
+    "Screenshots are offscreen camera plus UGUI captures, not human screen recordings; the IMGUI S3 side panel is not captured.",
+    "Procedural and greybox art has not passed the locked hand-painted art standard.",
+    "The existing invalid S1SaveIntegrityTests.cs.meta remains a test-discovery gap."
+  ],
+  "hashes": "E:/海上末日/Evidence/StartupBalanceRepair_20261005/artifact_hashes.json"
+}

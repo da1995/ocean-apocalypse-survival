@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-07 22:03:51Z" end-time="2026-10-07 22:03:53Z" duration="2.1747901">
+  <test-suite type="TestSuite" id="1115" name="Aqua Apocalypse" fullname="Aqua Apocalypse" runstate="Runnable" testcasecount="80" result="Failed" site="Child" start-time="2026-10-07 22:03:51Z" end-time="2026-10-07 22:03:53Z" duration="2.174790" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1108" name="Aqua.S4.PlayModeTests.dll" fullname="G:/海上末日/Library/ScriptAssemblies/Aqua.S4.PlayModeTests.dll" runstate="Runnable" testcasecount="15" result="Failed" site="Child" start-time="2026-10-07 22:03:51Z" end-time="2026-10-07 22:03:53Z" duration="2.166863" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="37652" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1109" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="15" result="Failed" site="Child" start-time="2026-10-07 22:03:51Z" end-time="2026-10-07 22:03:53Z" duration="2.166145" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1110" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="15" result="Failed" site="Child" start-time="2026-10-07 22:03:51Z" end-time="2026-10-07 22:03:53Z" duration="2.165821" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1111" name="S4" fullname="Aqua.Tests.S4" runstate="Runnable" testcasecount="15" result="Failed" site="Child" start-time="2026-10-07 22:03:51Z" end-time="2026-10-07 22:03:53Z" duration="2.165538" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1090" name="S4FormalRegionPlayModeTests" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-10-07 22:03:51Z" end-time="2026-10-07 22:03:53Z" duration="2.164288" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1092" name="LiveS3SpatialAdapterRejectsRegionBoundaryAndReefCollision" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.LiveS3SpatialAdapterRejectsRegionBoundaryAndReefCollision" methodname="LiveS3SpatialAdapterRejectsRegionBoundaryAndReefCollision" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="57540549" result="Failed" start-time="2026-10-07 22:03:51Z" end-time="2026-10-07 22:03:53Z" duration="2.154671" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: String containing "船体空间受阻"
+  But was:  "区域边界：请沿入口/出口水道航行"
+]]></message>
+                  <stack-trace><![CDATA[at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual, System.String message, System.Object[] args) [0x00007] in <f577cd9686154d6ab10efd7e65e64366>:0
+at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual) [0x00000] in <f577cd9686154d6ab10efd7e65e64366>:0
+at Aqua.Tests.S4.S4FormalRegionPlayModeTests+<LiveS3SpatialAdapterRejectsRegionBoundaryAndReefCollision>d__9.MoveNext () [0x002b0] in G:\海上末日\Assets\Tests\PlayMode\S4\S4FormalRegionPlayModeTests.cs:166
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@082c24152fd4\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Saving results to: C:/Users/Administrator/AppData/LocalLow/Aqua Apocalypse Studio/Aqua Apocalypse\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

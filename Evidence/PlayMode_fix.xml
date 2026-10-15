@@ -1,0 +1,1653 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="126" result="Passed" total="126" passed="126" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-11 15:40:15Z" end-time="2026-10-11 15:42:57Z" duration="162.6638224">
+  <test-suite type="TestSuite" id="1167" name="海上末日：孤单浮城" fullname="海上末日：孤单浮城" runstate="Runnable" testcasecount="126" result="Passed" start-time="2026-10-11 15:40:15Z" end-time="2026-10-11 15:42:57Z" duration="162.663822" total="126" passed="126" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1009" name="Aqua.S0.PlayModeTests.dll" fullname="G:/海上末日/Library/ScriptAssemblies/Aqua.S0.PlayModeTests.dll" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-11 15:40:15Z" end-time="2026-10-11 15:40:18Z" duration="3.533486" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="13576" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1010" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-11 15:40:15Z" end-time="2026-10-11 15:40:18Z" duration="3.533143" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1011" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-11 15:40:15Z" end-time="2026-10-11 15:40:18Z" duration="3.532962" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="S0RuntimeIntegrationTests" fullname="Aqua.Tests.S0RuntimeIntegrationTests" classname="Aqua.Tests.S0RuntimeIntegrationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-11 15:40:15Z" end-time="2026-10-11 15:40:18Z" duration="3.069527" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1005" name="BootTitleStartsCurrentGameplayAndPauseReturnsToTitle" fullname="Aqua.Tests.S0RuntimeIntegrationTests.BootTitleStartsCurrentGameplayAndPauseReturnsToTitle" methodname="BootTitleStartsCurrentGameplayAndPauseReturnsToTitle" classname="Aqua.Tests.S0RuntimeIntegrationTests" runstate="Runnable" seed="817084512" result="Passed" start-time="2026-10-11 15:40:15Z" end-time="2026-10-11 15:40:17Z" duration="2.671940" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+            </test-case>
+            <test-case id="1002" name="InputServiceAcceptsActionAssetAssignedAfterAwake" fullname="Aqua.Tests.S0RuntimeIntegrationTests.InputServiceAcceptsActionAssetAssignedAfterAwake" methodname="InputServiceAcceptsActionAssetAssignedAfterAwake" classname="Aqua.Tests.S0RuntimeIntegrationTests" runstate="Runnable" seed="2017559311" result="Passed" start-time="2026-10-11 15:40:17Z" end-time="2026-10-11 15:40:17Z" duration="0.113660" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="RestoredPlayerPositionRespectsConfiguredSafetyMargin" fullname="Aqua.Tests.S0RuntimeIntegrationTests.RestoredPlayerPositionRespectsConfiguredSafetyMargin" methodname="RestoredPlayerPositionRespectsConfiguredSafetyMargin" classname="Aqua.Tests.S0RuntimeIntegrationTests" runstate="Runnable" seed="507091565" result="Passed" start-time="2026-10-11 15:40:17Z" end-time="2026-10-11 15:40:17Z" duration="0.083259" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="VirtualGamepadDrivesMoveAndDeviceDetection" fullname="Aqua.Tests.S0RuntimeIntegrationTests.VirtualGamepadDrivesMoveAndDeviceDetection" methodname="VirtualGamepadDrivesMoveAndDeviceDetection" classname="Aqua.Tests.S0RuntimeIntegrationTests" runstate="Runnable" seed="323442566" result="Passed" start-time="2026-10-11 15:40:17Z" end-time="2026-10-11 15:40:18Z" duration="0.190995" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1006" name="S0SceneFailureTests" fullname="Aqua.Tests.S0SceneFailureTests" classname="Aqua.Tests.S0SceneFailureTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:18Z" duration="0.462507" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1008" name="MissingErrorSceneDoesNotRecurseOrLeaveLoadingStuck" fullname="Aqua.Tests.S0SceneFailureTests.MissingErrorSceneDoesNotRecurseOrLeaveLoadingStuck" methodname="MissingErrorSceneDoesNotRecurseOrLeaveLoadingStuck" classname="Aqua.Tests.S0SceneFailureTests" runstate="Runnable" seed="421463148" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:18Z" duration="0.083273" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[SCENE_LOAD_FAILED · Missing_S0_Audit_Scene · scene.unavailable
+SCENE_LOAD_FAILED · Missing_S0_Error_Scene · scene.unavailable
+]]></output>
+            </test-case>
+            <test-case id="1007" name="MissingSceneReachesErrorThenAllowsAValidLoad" fullname="Aqua.Tests.S0SceneFailureTests.MissingSceneReachesErrorThenAllowsAValidLoad" methodname="MissingSceneReachesErrorThenAllowsAValidLoad" classname="Aqua.Tests.S0SceneFailureTests" runstate="Runnable" seed="964958714" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:18Z" duration="0.363777" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[SCENE_LOAD_FAILED · Missing_S0_Audit_Scene · scene.unavailable
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1034" name="Aqua.S1.PlayModeTests.dll" fullname="G:/海上末日/Library/ScriptAssemblies/Aqua.S1.PlayModeTests.dll" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:19Z" duration="1.063212" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="13576" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1035" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:19Z" duration="1.052268" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1036" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:19Z" duration="1.035606" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1037" name="S1" fullname="Aqua.Tests.S1" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:19Z" duration="1.018909" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1012" name="S1AcceptanceRegressionTests" fullname="Aqua.Tests.S1.S1AcceptanceRegressionTests" classname="Aqua.Tests.S1.S1AcceptanceRegressionTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:18Z" duration="0.151732" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1021" name="AimedSalvageIgnoresCloserTargetBehindPlayer" fullname="Aqua.Tests.S1.S1AcceptanceRegressionTests.AimedSalvageIgnoresCloserTargetBehindPlayer" methodname="AimedSalvageIgnoresCloserTargetBehindPlayer" classname="Aqua.Tests.S1.S1AcceptanceRegressionTests" runstate="Runnable" seed="1815762614" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:18Z" duration="0.018715" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1025" name="ConfiguredRecipeInputsOutputsAndDurationDriveProductionInterface" fullname="Aqua.Tests.S1.S1AcceptanceRegressionTests.ConfiguredRecipeInputsOutputsAndDurationDriveProductionInterface" methodname="ConfiguredRecipeInputsOutputsAndDurationDriveProductionInterface" classname="Aqua.Tests.S1.S1AcceptanceRegressionTests" runstate="Runnable" seed="574237445" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:18Z" duration="0.004856" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1016" name="EmptyInventoryDeathNeedsNoRecoveryClickToResume" fullname="Aqua.Tests.S1.S1AcceptanceRegressionTests.EmptyInventoryDeathNeedsNoRecoveryClickToResume" methodname="EmptyInventoryDeathNeedsNoRecoveryClickToResume" classname="Aqua.Tests.S1.S1AcceptanceRegressionTests" runstate="Runnable" seed="627308782" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:18Z" duration="0.019349" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1029" name="FailingRestoreExtensionLeavesWorldUnchangedAndLocksPlayerAndSlot" fullname="Aqua.Tests.S1.S1AcceptanceRegressionTests.FailingRestoreExtensionLeavesWorldUnchangedAndLocksPlayerAndSlot" methodname="FailingRestoreExtensionLeavesWorldUnchangedAndLocksPlayerAndSlot" classname="Aqua.Tests.S1.S1AcceptanceRegressionTests" runstate="Runnable" seed="803987149" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:18Z" duration="0.015769" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[S1Restore] REJECTED reason=运行状态未改变 · QA_EXTENSION_PREPARE_FAILURE | subsequent Save()/CanAct are now blocked for this session
+[S1Save] REJECTED @gate.pre code=S1_SAVE_REJECTED msg=原存档已保护或场景未就绪 blocker=restoreRejected | restoreRejected=True player=True oceanWorld=False
+]]></output>
+              </test-case>
+              <test-case id="1015" name="FullAndPartialRecoverySurviveLoadWithoutChangingAliveState" fullname="Aqua.Tests.S1.S1AcceptanceRegressionTests.FullAndPartialRecoverySurviveLoadWithoutChangingAliveState" methodname="FullAndPartialRecoverySurviveLoadWithoutChangingAliveState" classname="Aqua.Tests.S1.S1AcceptanceRegressionTests" runstate="Runnable" seed="1156927164" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:18Z" duration="0.010603" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1023" name="FullInventoryKeepsCompletedWaterUntilCapacityBecomesAvailable" fullname="Aqua.Tests.S1.S1AcceptanceRegressionTests.FullInventoryKeepsCompletedWaterUntilCapacityBecomesAvailable" methodname="FullInventoryKeepsCompletedWaterUntilCapacityBecomesAvailable" classname="Aqua.Tests.S1.S1AcceptanceRegressionTests" runstate="Runnable" seed="650153102" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:18Z" duration="0.006424" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1028" name="LoadingAfterNightDeathCannotCountThatNightAsSurvived" fullname="Aqua.Tests.S1.S1AcceptanceRegressionTests.LoadingAfterNightDeathCannotCountThatNightAsSurvived" methodname="LoadingAfterNightDeathCannotCountThatNightAsSurvived" classname="Aqua.Tests.S1.S1AcceptanceRegressionTests" runstate="Runnable" seed="1700306844" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:18Z" duration="0.005540" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1020" name="OutOfOrderSalvageAndRefreshedWaterUseRealServiceAndCompletionEvents" fullname="Aqua.Tests.S1.S1AcceptanceRegressionTests.OutOfOrderSalvageAndRefreshedWaterUseRealServiceAndCompletionEvents" methodname="OutOfOrderSalvageAndRefreshedWaterUseRealServiceAndCompletionEvents" classname="Aqua.Tests.S1.S1AcceptanceRegressionTests" runstate="Runnable" seed="239149417" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:18Z" duration="0.004355" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1018" name="PauseCancelsSalvageAndReleasesTargetWithoutGrantingLoot" fullname="Aqua.Tests.S1.S1AcceptanceRegressionTests.PauseCancelsSalvageAndReleasesTargetWithoutGrantingLoot" methodname="PauseCancelsSalvageAndReleasesTargetWithoutGrantingLoot" classname="Aqua.Tests.S1.S1AcceptanceRegressionTests" runstate="Runnable" seed="1099113099" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:18Z" duration="0.002612" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1024" name="ProductionReadyAwayFromFacilityRemainsPendingUntilPlayerReturns" fullname="Aqua.Tests.S1.S1AcceptanceRegressionTests.ProductionReadyAwayFromFacilityRemainsPendingUntilPlayerReturns" methodname="ProductionReadyAwayFromFacilityRemainsPendingUntilPlayerReturns" classname="Aqua.Tests.S1.S1AcceptanceRegressionTests" runstate="Runnable" seed="2064868705" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:18Z" duration="0.004882" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1022" name="RaisedPlayerSelectsTheTargetUnderPlanarAimRatherThanFartherLowAngleTarget" fullname="Aqua.Tests.S1.S1AcceptanceRegressionTests.RaisedPlayerSelectsTheTargetUnderPlanarAimRatherThanFartherLowAngleTarget" methodname="RaisedPlayerSelectsTheTargetUnderPlanarAimRatherThanFartherLowAngleTarget" classname="Aqua.Tests.S1.S1AcceptanceRegressionTests" runstate="Runnable" seed="236112900" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:18Z" duration="0.002449" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1017" name="RejectedRestoreIsAtomicAndDoesNotOverwriteExistingSlot" fullname="Aqua.Tests.S1.S1AcceptanceRegressionTests.RejectedRestoreIsAtomicAndDoesNotOverwriteExistingSlot" methodname="RejectedRestoreIsAtomicAndDoesNotOverwriteExistingSlot" classname="Aqua.Tests.S1.S1AcceptanceRegressionTests" runstate="Runnable" seed="1722673584" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:18Z" duration="0.007972" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[S1Restore] REJECTED reason=原文件已保护 | subsequent Save()/CanAct are now blocked for this session
+[S1Save] REJECTED @gate.pre code=S1_SAVE_REJECTED msg=原存档已保护或场景未就绪 blocker=restoreRejected | restoreRejected=True player=True oceanWorld=False
+]]></output>
+              </test-case>
+              <test-case id="1014" name="RepeatedDeathsMergeCargoAndRespawnWithoutDeadLock" fullname="Aqua.Tests.S1.S1AcceptanceRegressionTests.RepeatedDeathsMergeCargoAndRespawnWithoutDeadLock" methodname="RepeatedDeathsMergeCargoAndRespawnWithoutDeadLock" classname="Aqua.Tests.S1.S1AcceptanceRegressionTests" runstate="Runnable" seed="1878396240" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:18Z" duration="0.005560" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1026" name="RepeatingNonWaterSecondNodeThreeTimesStillGuaranteesFirstWater" fullname="Aqua.Tests.S1.S1AcceptanceRegressionTests.RepeatingNonWaterSecondNodeThreeTimesStillGuaranteesFirstWater" methodname="RepeatingNonWaterSecondNodeThreeTimesStillGuaranteesFirstWater" classname="Aqua.Tests.S1.S1AcceptanceRegressionTests" runstate="Runnable" seed="662187628" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:18Z" duration="0.004948" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1019" name="RuntimeInterfacesExecuteInventorySurvivalClockAndSaveContracts" fullname="Aqua.Tests.S1.S1AcceptanceRegressionTests.RuntimeInterfacesExecuteInventorySurvivalClockAndSaveContracts" methodname="RuntimeInterfacesExecuteInventorySurvivalClockAndSaveContracts" classname="Aqua.Tests.S1.S1AcceptanceRegressionTests" runstate="Runnable" seed="1170251438" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:18Z" duration="0.010221" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1027" name="SaveRestorePreservesClaimedNodeCooldownInsteadOfRefreshingLoot" fullname="Aqua.Tests.S1.S1AcceptanceRegressionTests.SaveRestorePreservesClaimedNodeCooldownInsteadOfRefreshingLoot" methodname="SaveRestorePreservesClaimedNodeCooldownInsteadOfRefreshingLoot" classname="Aqua.Tests.S1.S1AcceptanceRegressionTests" runstate="Runnable" seed="722342380" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:18Z" duration="0.006403" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1013" name="StorageRejectsRemoteAndFullDestinationWithoutLosingItems" fullname="Aqua.Tests.S1.S1AcceptanceRegressionTests.StorageRejectsRemoteAndFullDestinationWithoutLosingItems" methodname="StorageRejectsRemoteAndFullDestinationWithoutLosingItems" classname="Aqua.Tests.S1.S1AcceptanceRegressionTests" runstate="Runnable" seed="2004899714" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:18Z" duration="0.003138" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1030" name="S1GoldenPathTests" fullname="Aqua.Tests.S1.S1GoldenPathTests" classname="Aqua.Tests.S1.S1GoldenPathTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:19Z" duration="0.283938" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1031" name="ConfiguredS1SystemsIntegrateAndPersistInScene" fullname="Aqua.Tests.S1.S1GoldenPathTests.ConfiguredS1SystemsIntegrateAndPersistInScene" methodname="ConfiguredS1SystemsIntegrateAndPersistInScene" classname="Aqua.Tests.S1.S1GoldenPathTests" runstate="Runnable" seed="1572766502" result="Passed" start-time="2026-10-11 15:40:18Z" end-time="2026-10-11 15:40:19Z" duration="0.265856" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1032" name="S1TitleFlowPlayModeTests" fullname="Aqua.Tests.S1.S1TitleFlowPlayModeTests" classname="Aqua.Tests.S1.S1TitleFlowPlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-11 15:40:19Z" end-time="2026-10-11 15:40:19Z" duration="0.566343" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1033" name="TitlePrimaryStartLoadsS1GameplayThroughRealInput" fullname="Aqua.Tests.S1.S1TitleFlowPlayModeTests.TitlePrimaryStartLoadsS1GameplayThroughRealInput" methodname="TitlePrimaryStartLoadsS1GameplayThroughRealInput" classname="Aqua.Tests.S1.S1TitleFlowPlayModeTests" runstate="Runnable" seed="1994300564" result="Passed" start-time="2026-10-11 15:40:19Z" end-time="2026-10-11 15:40:19Z" duration="0.532292" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1056" name="Aqua.S2.PlayModeTests.dll" fullname="G:/海上末日/Library/ScriptAssemblies/Aqua.S2.PlayModeTests.dll" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-10-11 15:40:19Z" end-time="2026-10-11 15:40:46Z" duration="26.479401" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="13576" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+      <test-suite type="TestSuite" id="1057" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-10-11 15:40:19Z" end-time="2026-10-11 15:40:46Z" duration="26.448127" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1058" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-10-11 15:40:19Z" end-time="2026-10-11 15:40:46Z" duration="26.439712" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1059" name="S2" fullname="Aqua.Tests.S2" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-10-11 15:40:19Z" end-time="2026-10-11 15:40:46Z" duration="26.420342" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1038" name="S2ColdDeathIntegrationTests" fullname="Aqua.Tests.S2.S2ColdDeathIntegrationTests" classname="Aqua.Tests.S2.S2ColdDeathIntegrationTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-11 15:40:19Z" end-time="2026-10-11 15:40:19Z" duration="0.020706" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1039" name="SevereColdHpZeroUsesSharedDeathRecoveryAndRespawn" fullname="Aqua.Tests.S2.S2ColdDeathIntegrationTests.SevereColdHpZeroUsesSharedDeathRecoveryAndRespawn" methodname="SevereColdHpZeroUsesSharedDeathRecoveryAndRespawn" classname="Aqua.Tests.S2.S2ColdDeathIntegrationTests" runstate="Runnable" seed="1659990942" result="Passed" start-time="2026-10-11 15:40:19Z" end-time="2026-10-11 15:40:19Z" duration="0.003766" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1040" name="S2GameplaySmokeTests" fullname="Aqua.Tests.S2.S2GameplaySmokeTests" classname="Aqua.Tests.S2.S2GameplaySmokeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-11 15:40:19Z" end-time="2026-10-11 15:40:20Z" duration="0.299102" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1041" name="S2SystemsRunWeatherVisionDiscoveryAndWeaponsInScene" fullname="Aqua.Tests.S2.S2GameplaySmokeTests.S2SystemsRunWeatherVisionDiscoveryAndWeaponsInScene" methodname="S2SystemsRunWeatherVisionDiscoveryAndWeaponsInScene" classname="Aqua.Tests.S2.S2GameplaySmokeTests" runstate="Runnable" seed="1430863658" result="Passed" start-time="2026-10-11 15:40:19Z" end-time="2026-10-11 15:40:20Z" duration="0.286249" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1042" name="S2RegressionTests" fullname="Aqua.Tests.S2.S2RegressionTests" classname="Aqua.Tests.S2.S2RegressionTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-10-11 15:40:20Z" end-time="2026-10-11 15:40:46Z" duration="26.083690" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1051" name="CraftingRequiresRaftWorkbenchAndRejectsMissingOrFullOutputAtomically" fullname="Aqua.Tests.S2.S2RegressionTests.CraftingRequiresRaftWorkbenchAndRejectsMissingOrFullOutputAtomically" methodname="CraftingRequiresRaftWorkbenchAndRejectsMissingOrFullOutputAtomically" classname="Aqua.Tests.S2.S2RegressionTests" runstate="Runnable" seed="1527672945" result="Passed" start-time="2026-10-11 15:40:20Z" end-time="2026-10-11 15:40:20Z" duration="0.672093" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1047" name="DeathRecoveryReturnsMaterialsAndRestoresMovementAndShooting" fullname="Aqua.Tests.S2.S2RegressionTests.DeathRecoveryReturnsMaterialsAndRestoresMovementAndShooting" methodname="DeathRecoveryReturnsMaterialsAndRestoresMovementAndShooting" classname="Aqua.Tests.S2.S2RegressionTests" runstate="Runnable" seed="77197516" result="Passed" start-time="2026-10-11 15:40:20Z" end-time="2026-10-11 15:40:24Z" duration="3.327514" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1050" name="DiskReloadResumesInFlightReloadWithoutAddingStartingAmmo" fullname="Aqua.Tests.S2.S2RegressionTests.DiskReloadResumesInFlightReloadWithoutAddingStartingAmmo" methodname="DiskReloadResumesInFlightReloadWithoutAddingStartingAmmo" classname="Aqua.Tests.S2.S2RegressionTests" runstate="Runnable" seed="1200901352" result="Passed" start-time="2026-10-11 15:40:24Z" end-time="2026-10-11 15:40:26Z" duration="2.868802" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1049" name="DiskSaveAndSessionReloadPreservePartialMagazineSlotAndTemperature" fullname="Aqua.Tests.S2.S2RegressionTests.DiskSaveAndSessionReloadPreservePartialMagazineSlotAndTemperature" methodname="DiskSaveAndSessionReloadPreservePartialMagazineSlotAndTemperature" classname="Aqua.Tests.S2.S2RegressionTests" runstate="Runnable" seed="1355377996" result="Passed" start-time="2026-10-11 15:40:26Z" end-time="2026-10-11 15:40:28Z" duration="1.276154" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1048" name="EmptyRecoveryStillExitsDeathAndRestoresActions" fullname="Aqua.Tests.S2.S2RegressionTests.EmptyRecoveryStillExitsDeathAndRestoresActions" methodname="EmptyRecoveryStillExitsDeathAndRestoresActions" classname="Aqua.Tests.S2.S2RegressionTests" runstate="Runnable" seed="859091667" result="Passed" start-time="2026-10-11 15:40:28Z" end-time="2026-10-11 15:40:29Z" duration="1.247439" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1044" name="NumberKeysSelectExactSlotsIncludingRepeatedSelection" fullname="Aqua.Tests.S2.S2RegressionTests.NumberKeysSelectExactSlotsIncludingRepeatedSelection" methodname="NumberKeysSelectExactSlotsIncludingRepeatedSelection" classname="Aqua.Tests.S2.S2RegressionTests" runstate="Runnable" seed="1565004086" result="Passed" start-time="2026-10-11 15:40:29Z" end-time="2026-10-11 15:40:30Z" duration="1.042909" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1045" name="PauseFreezesWeatherReloadAmmoTemperatureStaminaAndMovement" fullname="Aqua.Tests.S2.S2RegressionTests.PauseFreezesWeatherReloadAmmoTemperatureStaminaAndMovement" methodname="PauseFreezesWeatherReloadAmmoTemperatureStaminaAndMovement" classname="Aqua.Tests.S2.S2RegressionTests" runstate="Runnable" seed="1336252786" result="Passed" start-time="2026-10-11 15:40:30Z" end-time="2026-10-11 15:40:33Z" duration="3.284417" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1052" name="RainWarningRaincoatCampfireAndDayNightVisionAreIntegrated" fullname="Aqua.Tests.S2.S2RegressionTests.RainWarningRaincoatCampfireAndDayNightVisionAreIntegrated" methodname="RainWarningRaincoatCampfireAndDayNightVisionAreIntegrated" classname="Aqua.Tests.S2.S2RegressionTests" runstate="Runnable" seed="663289980" result="Passed" start-time="2026-10-11 15:40:33Z" end-time="2026-10-11 15:40:40Z" duration="7.013999" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1055" name="RejectedSessionDisablesS2TicksAndCraftEntrypoints" fullname="Aqua.Tests.S2.S2RegressionTests.RejectedSessionDisablesS2TicksAndCraftEntrypoints" methodname="RejectedSessionDisablesS2TicksAndCraftEntrypoints" classname="Aqua.Tests.S2.S2RegressionTests" runstate="Runnable" seed="1320727995" result="Passed" start-time="2026-10-11 15:40:40Z" end-time="2026-10-11 15:40:41Z" duration="0.682187" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1053" name="RestorePreparationCanBeCancelledWithoutChangingLiveState" fullname="Aqua.Tests.S2.S2RegressionTests.RestorePreparationCanBeCancelledWithoutChangingLiveState" methodname="RestorePreparationCanBeCancelledWithoutChangingLiveState" classname="Aqua.Tests.S2.S2RegressionTests" runstate="Runnable" seed="153339157" result="Passed" start-time="2026-10-11 15:40:41Z" end-time="2026-10-11 15:40:42Z" duration="0.663807" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1054" name="RestoreRejectsValuesThatWouldOtherwiseBeSilentlyClamped" fullname="Aqua.Tests.S2.S2RegressionTests.RestoreRejectsValuesThatWouldOtherwiseBeSilentlyClamped" methodname="RestoreRejectsValuesThatWouldOtherwiseBeSilentlyClamped" classname="Aqua.Tests.S2.S2RegressionTests" runstate="Runnable" seed="1038333467" result="Passed" start-time="2026-10-11 15:40:42Z" end-time="2026-10-11 15:40:42Z" duration="0.646154" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+[S1Save] REJECTED @gate.pre code=S1_SAVE_REJECTED msg=原存档已保护或场景未就绪 blocker=SaveReady==false | restoreRejected=False player=True oceanWorld=True
+]]></output>
+              </test-case>
+              <test-case id="1043" name="RuntimePrimitivesUseSerializedUrpMaterialsIncludingFire" fullname="Aqua.Tests.S2.S2RegressionTests.RuntimePrimitivesUseSerializedUrpMaterialsIncludingFire" methodname="RuntimePrimitivesUseSerializedUrpMaterialsIncludingFire" classname="Aqua.Tests.S2.S2RegressionTests" runstate="Runnable" seed="196591104" result="Passed" start-time="2026-10-11 15:40:42Z" end-time="2026-10-11 15:40:43Z" duration="0.640986" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1046" name="ShootingAndAutomaticReloadConserveAmmoThroughRealInput" fullname="Aqua.Tests.S2.S2RegressionTests.ShootingAndAutomaticReloadConserveAmmoThroughRealInput" methodname="ShootingAndAutomaticReloadConserveAmmoThroughRealInput" classname="Aqua.Tests.S2.S2RegressionTests" runstate="Runnable" seed="50086621" result="Passed" start-time="2026-10-11 15:40:43Z" end-time="2026-10-11 15:40:46Z" duration="2.699136" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1096" name="Aqua.S3.PlayModeTests.dll" fullname="G:/海上末日/Library/ScriptAssemblies/Aqua.S3.PlayModeTests.dll" runstate="Runnable" testcasecount="35" result="Passed" start-time="2026-10-11 15:40:46Z" end-time="2026-10-11 15:42:17Z" duration="91.446888" total="35" passed="35" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="13576" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1097" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="35" result="Passed" start-time="2026-10-11 15:40:46Z" end-time="2026-10-11 15:42:17Z" duration="91.431127" total="35" passed="35" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1098" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="35" result="Passed" start-time="2026-10-11 15:40:46Z" end-time="2026-10-11 15:42:17Z" duration="91.414396" total="35" passed="35" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1099" name="S3" fullname="Aqua.Tests.S3" runstate="Runnable" testcasecount="35" result="Passed" start-time="2026-10-11 15:40:46Z" end-time="2026-10-11 15:42:17Z" duration="91.397664" total="35" passed="35" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1060" name="S3SceneRegressionTests" fullname="Aqua.Tests.S3.S3SceneRegressionTests" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" testcasecount="35" result="Passed" start-time="2026-10-11 15:40:46Z" end-time="2026-10-11 15:42:17Z" duration="91.380863" total="35" passed="35" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1064" name="BackpackShows25CellsPerPageUnlocksWithMaterialsAndRestoresWeight" fullname="Aqua.Tests.S3.S3SceneRegressionTests.BackpackShows25CellsPerPageUnlocksWithMaterialsAndRestoresWeight" methodname="BackpackShows25CellsPerPageUnlocksWithMaterialsAndRestoresWeight" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="1291942342" result="Passed" start-time="2026-10-11 15:40:46Z" end-time="2026-10-11 15:40:47Z" duration="1.681899" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1081" name="BuildPreviewAndOngoingConstructionExposeConfiguredTiming" fullname="Aqua.Tests.S3.S3SceneRegressionTests.BuildPreviewAndOngoingConstructionExposeConfiguredTiming" methodname="BuildPreviewAndOngoingConstructionExposeConfiguredTiming" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="1662507634" result="Passed" start-time="2026-10-11 15:40:47Z" end-time="2026-10-11 15:40:49Z" duration="1.317342" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1068" name="CampfireIsSelectableAndOtherBuildingsWaitForItsCompletedConstruction" fullname="Aqua.Tests.S3.S3SceneRegressionTests.CampfireIsSelectableAndOtherBuildingsWaitForItsCompletedConstruction" methodname="CampfireIsSelectableAndOtherBuildingsWaitForItsCompletedConstruction" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="156899379" result="Passed" start-time="2026-10-11 15:40:49Z" end-time="2026-10-11 15:40:50Z" duration="1.252961" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1063" name="ClickingSelectedBuildingAgainClearsSelection" fullname="Aqua.Tests.S3.S3SceneRegressionTests.ClickingSelectedBuildingAgainClearsSelection" methodname="ClickingSelectedBuildingAgainClearsSelection" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="1318346223" result="Passed" start-time="2026-10-11 15:40:50Z" end-time="2026-10-11 15:40:53Z" duration="2.772189" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1095" name="ConstructionAndPurificationBarsTrackRealJobsAndBundledFontHasDeckGlyphs" fullname="Aqua.Tests.S3.S3SceneRegressionTests.ConstructionAndPurificationBarsTrackRealJobsAndBundledFontHasDeckGlyphs" methodname="ConstructionAndPurificationBarsTrackRealJobsAndBundledFontHasDeckGlyphs" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="542297677" result="Passed" start-time="2026-10-11 15:40:53Z" end-time="2026-10-11 15:40:54Z" duration="1.297997" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1089" name="DragReleasedOverUiStillWaitsForConfirmationAndCanCancel" fullname="Aqua.Tests.S3.S3SceneRegressionTests.DragReleasedOverUiStillWaitsForConfirmationAndCanCancel" methodname="DragReleasedOverUiStillWaitsForConfirmationAndCanCancel" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="472028085" result="Passed" start-time="2026-10-11 15:40:54Z" end-time="2026-10-11 15:40:57Z" duration="2.887375" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1072" name="EscapeClosesOneLayerWithoutPausingOrDoubleCancelling" fullname="Aqua.Tests.S3.S3SceneRegressionTests.EscapeClosesOneLayerWithoutPausingOrDoubleCancelling" methodname="EscapeClosesOneLayerWithoutPausingOrDoubleCancelling" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="642732330" result="Passed" start-time="2026-10-11 15:40:57Z" end-time="2026-10-11 15:41:00Z" duration="3.000569" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1067" name="FirstGameplayRenderAndLaterSpawnNeverExposeActorGrayboxes" fullname="Aqua.Tests.S3.S3SceneRegressionTests.FirstGameplayRenderAndLaterSpawnNeverExposeActorGrayboxes" methodname="FirstGameplayRenderAndLaterSpawnNeverExposeActorGrayboxes" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="1109467419" result="Passed" start-time="2026-10-11 15:41:00Z" end-time="2026-10-11 15:41:01Z" duration="1.517237" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1075" name="InteractOpensChestAndTabSwitchesToBackpackWithoutTouchingStoredCargo" fullname="Aqua.Tests.S3.S3SceneRegressionTests.InteractOpensChestAndTabSwitchesToBackpackWithoutTouchingStoredCargo" methodname="InteractOpensChestAndTabSwitchesToBackpackWithoutTouchingStoredCargo" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="316189440" result="Passed" start-time="2026-10-11 15:41:01Z" end-time="2026-10-11 15:41:05Z" duration="3.155495" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1088" name="InvalidMoveRotationAndRecyclePreserveAtomicBuildingState" fullname="Aqua.Tests.S3.S3SceneRegressionTests.InvalidMoveRotationAndRecyclePreserveAtomicBuildingState" methodname="InvalidMoveRotationAndRecyclePreserveAtomicBuildingState" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="157291853" result="Passed" start-time="2026-10-11 15:41:05Z" end-time="2026-10-11 15:41:09Z" duration="4.585660" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1093" name="LegacyTwentySlotBoxMigratesWithoutDroppingOversizedStacks" fullname="Aqua.Tests.S3.S3SceneRegressionTests.LegacyTwentySlotBoxMigratesWithoutDroppingOversizedStacks" methodname="LegacyTwentySlotBoxMigratesWithoutDroppingOversizedStacks" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="1508848840" result="Passed" start-time="2026-10-11 15:41:09Z" end-time="2026-10-11 15:41:11Z" duration="1.299031" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1079" name="LoadedPistolCanTriggerSharkEncounterWithoutCraftingMeleeTool" fullname="Aqua.Tests.S3.S3SceneRegressionTests.LoadedPistolCanTriggerSharkEncounterWithoutCraftingMeleeTool" methodname="LoadedPistolCanTriggerSharkEncounterWithoutCraftingMeleeTool" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="1748421825" result="Passed" start-time="2026-10-11 15:41:11Z" end-time="2026-10-11 15:41:12Z" duration="1.281443" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1087" name="MiddleMousePanTranslatesCameraWithoutChangingFrozenAngle" fullname="Aqua.Tests.S3.S3SceneRegressionTests.MiddleMousePanTranslatesCameraWithoutChangingFrozenAngle" methodname="MiddleMousePanTranslatesCameraWithoutChangingFrozenAngle" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="227269024" result="Passed" start-time="2026-10-11 15:41:12Z" end-time="2026-10-11 15:41:13Z" duration="1.365155" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1078" name="NearbyCrewDoesNotStealExplicitChestInteraction" fullname="Aqua.Tests.S3.S3SceneRegressionTests.NearbyCrewDoesNotStealExplicitChestInteraction" methodname="NearbyCrewDoesNotStealExplicitChestInteraction" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="1147961243" result="Passed" start-time="2026-10-11 15:41:13Z" end-time="2026-10-11 15:41:16Z" duration="2.631779" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1062" name="PauseMouseWorksWithoutSavingAndDiscardReturnsToTitle" fullname="Aqua.Tests.S3.S3SceneRegressionTests.PauseMouseWorksWithoutSavingAndDiscardReturnsToTitle" methodname="PauseMouseWorksWithoutSavingAndDiscardReturnsToTitle" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="1544661027" result="Passed" start-time="2026-10-11 15:41:16Z" end-time="2026-10-11 15:41:17Z" duration="1.617434" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1061" name="PauseQuitWithoutSavingSkipsApplicationQuitAutosave" fullname="Aqua.Tests.S3.S3SceneRegressionTests.PauseQuitWithoutSavingSkipsApplicationQuitAutosave" methodname="PauseQuitWithoutSavingSkipsApplicationQuitAutosave" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="1510926710" result="Passed" start-time="2026-10-11 15:41:17Z" end-time="2026-10-11 15:41:19Z" duration="1.320159" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1071" name="PointerMoveWaitsForConfirmationAndCancelRestoresOriginal" fullname="Aqua.Tests.S3.S3SceneRegressionTests.PointerMoveWaitsForConfirmationAndCancelRestoresOriginal" methodname="PointerMoveWaitsForConfirmationAndCancelRestoresOriginal" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="1349628934" result="Passed" start-time="2026-10-11 15:41:19Z" end-time="2026-10-11 15:41:25Z" duration="5.871294" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1080" name="RealDormantAndDisengagedAmbusherCanBeShotWithoutBeingHitFirst" fullname="Aqua.Tests.S3.S3SceneRegressionTests.RealDormantAndDisengagedAmbusherCanBeShotWithoutBeingHitFirst" methodname="RealDormantAndDisengagedAmbusherCanBeShotWithoutBeingHitFirst" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="1210714670" result="Passed" start-time="2026-10-11 15:41:25Z" end-time="2026-10-11 15:41:30Z" duration="5.721771" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1086" name="RealSalvageAmbusherWakesMovesAndDamagesNearbyPlayer" fullname="Aqua.Tests.S3.S3SceneRegressionTests.RealSalvageAmbusherWakesMovesAndDamagesNearbyPlayer" methodname="RealSalvageAmbusherWakesMovesAndDamagesNearbyPlayer" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="239665732" result="Passed" start-time="2026-10-11 15:41:30Z" end-time="2026-10-11 15:41:34Z" duration="3.268511" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1070" name="RecoveryDistinguishesFullKindSlotsAndKeepsPartiallyClaimedContents" fullname="Aqua.Tests.S3.S3SceneRegressionTests.RecoveryDistinguishesFullKindSlotsAndKeepsPartiallyClaimedContents" methodname="RecoveryDistinguishesFullKindSlotsAndKeepsPartiallyClaimedContents" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="512674255" result="Passed" start-time="2026-10-11 15:41:34Z" end-time="2026-10-11 15:41:35Z" duration="1.258632" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1084" name="RecoveryPointerAndInteractSelectChestInsteadOfNearbyStorage" fullname="Aqua.Tests.S3.S3SceneRegressionTests.RecoveryPointerAndInteractSelectChestInsteadOfNearbyStorage" methodname="RecoveryPointerAndInteractSelectChestInsteadOfNearbyStorage" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="834376637" result="Passed" start-time="2026-10-11 15:41:35Z" end-time="2026-10-11 15:41:38Z" duration="2.744382" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+Recovery fixture before physics sync: position=(-3.50, 0.60, 3.50) bounds=(-3.50, 0.60, 3.50) camera=(-7.37, 10.13, -2.37)
+Recovery fixture after physics sync: position=(-3.50, 0.60, 3.50) bounds=(-3.50, 0.60, 3.50) camera=(-7.37, 10.13, -2.37)
+Recovery fixture after click: position=(-3.50, 0.60, 3.50) bounds=(-3.50, 0.60, 3.50) camera=(-7.37, 10.13, -2.37) middleButton=False
+]]></output>
+              </test-case>
+              <test-case id="1077" name="RepairExpertAndCookCanBeRescuedByWorldInteractAndPointer" fullname="Aqua.Tests.S3.S3SceneRegressionTests.RepairExpertAndCookCanBeRescuedByWorldInteractAndPointer" methodname="RepairExpertAndCookCanBeRescuedByWorldInteractAndPointer" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="85134713" result="Passed" start-time="2026-10-11 15:41:38Z" end-time="2026-10-11 15:41:43Z" duration="5.309053" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1066" name="RestoredDeckKeepsItsOwnOpaqueMaterialAcrossRepeatedLoads" fullname="Aqua.Tests.S3.S3SceneRegressionTests.RestoredDeckKeepsItsOwnOpaqueMaterialAcrossRepeatedLoads" methodname="RestoredDeckKeepsItsOwnOpaqueMaterialAcrossRepeatedLoads" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="2026785173" result="Passed" start-time="2026-10-11 15:41:43Z" end-time="2026-10-11 15:41:44Z" duration="1.320655" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1065" name="RightClickWalksOnFreeDeckAndZoomReturnsToDefault" fullname="Aqua.Tests.S3.S3SceneRegressionTests.RightClickWalksOnFreeDeckAndZoomReturnsToDefault" methodname="RightClickWalksOnFreeDeckAndZoomReturnsToDefault" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="1408895885" result="Passed" start-time="2026-10-11 15:41:44Z" end-time="2026-10-11 15:41:48Z" duration="3.316938" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1090" name="SalvageLabelsIdentifyContentsAndFollowClaimRestoreRefreshVisibility" fullname="Aqua.Tests.S3.S3SceneRegressionTests.SalvageLabelsIdentifyContentsAndFollowClaimRestoreRefreshVisibility" methodname="SalvageLabelsIdentifyContentsAndFollowClaimRestoreRefreshVisibility" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="1289289817" result="Passed" start-time="2026-10-11 15:41:48Z" end-time="2026-10-11 15:41:49Z" duration="1.309074" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1091" name="SceneConstructionQueueAndRestoreUseS3Authority" fullname="Aqua.Tests.S3.S3SceneRegressionTests.SceneConstructionQueueAndRestoreUseS3Authority" methodname="SceneConstructionQueueAndRestoreUseS3Authority" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="1244933941" result="Passed" start-time="2026-10-11 15:41:49Z" end-time="2026-10-11 15:41:50Z" duration="1.266125" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1082" name="SharkRecoveryAppearsAtDefeatPositionAndCanBeCollectedWithInteract" fullname="Aqua.Tests.S3.S3SceneRegressionTests.SharkRecoveryAppearsAtDefeatPositionAndCanBeCollectedWithInteract" methodname="SharkRecoveryAppearsAtDefeatPositionAndCanBeCollectedWithInteract" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="643496109" result="Passed" start-time="2026-10-11 15:41:50Z" end-time="2026-10-11 15:41:52Z" duration="1.400403" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1092" name="StorageGridHasRealStackLimitsUpgradesTwiceAndKeepsFeedbackVisible" fullname="Aqua.Tests.S3.S3SceneRegressionTests.StorageGridHasRealStackLimitsUpgradesTwiceAndKeepsFeedbackVisible" methodname="StorageGridHasRealStackLimitsUpgradesTwiceAndKeepsFeedbackVisible" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="444891694" result="Passed" start-time="2026-10-11 15:41:52Z" end-time="2026-10-11 15:41:53Z" duration="1.470286" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1074" name="TabOpensOnlyCarriedInventoryAwayFromRaftAndDiscardUsesThatInventory" fullname="Aqua.Tests.S3.S3SceneRegressionTests.TabOpensOnlyCarriedInventoryAwayFromRaftAndDiscardUsesThatInventory" methodname="TabOpensOnlyCarriedInventoryAwayFromRaftAndDiscardUsesThatInventory" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="1559861934" result="Passed" start-time="2026-10-11 15:41:53Z" end-time="2026-10-11 15:41:55Z" duration="1.693315" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1069" name="TestFilledRecoveryShowsEarnedLootInBackpackAndPersistsIt" fullname="Aqua.Tests.S3.S3SceneRegressionTests.TestFilledRecoveryShowsEarnedLootInBackpackAndPersistsIt" methodname="TestFilledRecoveryShowsEarnedLootInBackpackAndPersistsIt" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="1654450392" result="Passed" start-time="2026-10-11 15:41:55Z" end-time="2026-10-11 15:41:56Z" duration="1.357219" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1094" name="TwoStorageBoxesKeepSeparateItemsLevelsAndSaveIdentity" fullname="Aqua.Tests.S3.S3SceneRegressionTests.TwoStorageBoxesKeepSeparateItemsLevelsAndSaveIdentity" methodname="TwoStorageBoxesKeepSeparateItemsLevelsAndSaveIdentity" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="784478058" result="Passed" start-time="2026-10-11 15:41:56Z" end-time="2026-10-11 15:41:58Z" duration="1.494540" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1083" name="WarehouseAboveBasePanelOwnsQuantityDiscardAndUpgradeClicks" fullname="Aqua.Tests.S3.S3SceneRegressionTests.WarehouseAboveBasePanelOwnsQuantityDiscardAndUpgradeClicks" methodname="WarehouseAboveBasePanelOwnsQuantityDiscardAndUpgradeClicks" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="1306324065" result="Passed" start-time="2026-10-11 15:41:58Z" end-time="2026-10-11 15:42:00Z" duration="2.018249" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1076" name="WarehouseQuantitiesRememberEachRowReplaceOnTypingAndRejectZero" fullname="Aqua.Tests.S3.S3SceneRegressionTests.WarehouseQuantitiesRememberEachRowReplaceOnTypingAndRejectZero" methodname="WarehouseQuantitiesRememberEachRowReplaceOnTypingAndRejectZero" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="327717546" result="Passed" start-time="2026-10-11 15:42:00Z" end-time="2026-10-11 15:42:02Z" duration="2.485309" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1073" name="WarehouseQuantityButtonsDiscardStoredCargoAndExpandWithMaterials" fullname="Aqua.Tests.S3.S3SceneRegressionTests.WarehouseQuantityButtonsDiscardStoredCargoAndExpandWithMaterials" methodname="WarehouseQuantityButtonsDiscardStoredCargoAndExpandWithMaterials" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="2092463581" result="Passed" start-time="2026-10-11 15:42:02Z" end-time="2026-10-11 15:42:04Z" duration="2.134046" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+              <test-case id="1085" name="WreckExplainsItsRoleAndPlayerRaftRepairActuallyCompletes" fullname="Aqua.Tests.S3.S3SceneRegressionTests.WreckExplainsItsRoleAndPlayerRaftRepairActuallyCompletes" methodname="WreckExplainsItsRoleAndPlayerRaftRepairActuallyCompletes" classname="Aqua.Tests.S3.S3SceneRegressionTests" runstate="Runnable" seed="1749573224" result="Passed" start-time="2026-10-11 15:42:04Z" end-time="2026-10-11 15:42:17Z" duration="12.936759" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Pointer test viewport: 640x480
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1150" name="Aqua.S4.PlayModeTests.dll" fullname="G:/海上末日/Library/ScriptAssemblies/Aqua.S4.PlayModeTests.dll" runstate="Runnable" testcasecount="46" result="Passed" start-time="2026-10-11 15:42:17Z" end-time="2026-10-11 15:42:53Z" duration="36.122813" total="46" passed="46" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="13576" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1151" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="46" result="Passed" start-time="2026-10-11 15:42:17Z" end-time="2026-10-11 15:42:53Z" duration="36.106727" total="46" passed="46" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1152" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="46" result="Passed" start-time="2026-10-11 15:42:17Z" end-time="2026-10-11 15:42:53Z" duration="36.090039" total="46" passed="46" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1153" name="S4" fullname="Aqua.Tests.S4" runstate="Runnable" testcasecount="46" result="Passed" start-time="2026-10-11 15:42:17Z" end-time="2026-10-11 15:42:53Z" duration="36.073385" total="46" passed="46" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1100" name="S4FormalRegionPlayModeTests" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" testcasecount="32" result="Passed" start-time="2026-10-11 15:42:17Z" end-time="2026-10-11 15:42:47Z" duration="29.626580" total="32" passed="32" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1130" name="BaseAndNonShallowsDiskSavesAcceptUnitysEmptyInlineTideObject" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.BaseAndNonShallowsDiskSavesAcceptUnitysEmptyInlineTideObject" methodname="BaseAndNonShallowsDiskSavesAcceptUnitysEmptyInlineTideObject" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="1975034424" result="Passed" start-time="2026-10-11 15:42:17Z" end-time="2026-10-11 15:42:18Z" duration="0.634086" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1126" name="BaseCollisionRejectsExternalSolidsButAllowsTriggersAndOpenWater" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.BaseCollisionRejectsExternalSolidsButAllowsTriggersAndOpenWater" methodname="BaseCollisionRejectsExternalSolidsButAllowsTriggersAndOpenWater" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="1552834392" result="Passed" start-time="2026-10-11 15:42:18Z" end-time="2026-10-11 15:42:18Z" duration="0.607265" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1109" name="BossProgressPersistsAcrossSaveAndRetreatIsPossible" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.BossProgressPersistsAcrossSaveAndRetreatIsPossible" methodname="BossProgressPersistsAcrossSaveAndRetreatIsPossible" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="810422317" result="Passed" start-time="2026-10-11 15:42:18Z" end-time="2026-10-11 15:42:19Z" duration="0.649897" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1113" name="CaptureFourRegionEngineViewsAndBackpackPauseUi" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.CaptureFourRegionEngineViewsAndBackpackPauseUi" methodname="CaptureFourRegionEngineViewsAndBackpackPauseUi" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="541427625" result="Passed" start-time="2026-10-11 15:42:19Z" end-time="2026-10-11 15:42:27Z" duration="7.993386" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1105" name="ChestsGrantConfiguredLootOnceAndSurviveSaveReload" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.ChestsGrantConfiguredLootOnceAndSurviveSaveReload" methodname="ChestsGrantConfiguredLootOnceAndSurviveSaveReload" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="1261284557" result="Passed" start-time="2026-10-11 15:42:27Z" end-time="2026-10-11 15:42:28Z" duration="0.646876" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1103" name="ConfiguredHazardWarnsBeforePenaltyAndDisruptsHullMovement" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.ConfiguredHazardWarnsBeforePenaltyAndDisruptsHullMovement" methodname="ConfiguredHazardWarnsBeforePenaltyAndDisruptsHullMovement" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="1607108424" result="Passed" start-time="2026-10-11 15:42:28Z" end-time="2026-10-11 15:42:28Z" duration="0.608737" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1128" name="ConflictingEnvelopeCopiesRejectTheWholeRestoreBeforeLiveMutation" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.ConflictingEnvelopeCopiesRejectTheWholeRestoreBeforeLiveMutation" methodname="ConflictingEnvelopeCopiesRejectTheWholeRestoreBeforeLiveMutation" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="460402940" result="Passed" start-time="2026-10-11 15:42:28Z" end-time="2026-10-11 15:42:29Z" duration="0.625765" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+[S1Restore] REJECTED reason=运行状态未改变 · S4_SAVE_HULL_HEALTH_CONFLICT | subsequent Save()/CanAct are now blocked for this session
+[S1Save] REJECTED @gate.pre code=S1_SAVE_REJECTED msg=原存档已保护或场景未就绪 blocker=restoreRejected | restoreRejected=True player=True oceanWorld=True
+]]></output>
+              </test-case>
+              <test-case id="1110" name="DeathInsideRegionMarksDeathLocationAndSurvivesSave" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.DeathInsideRegionMarksDeathLocationAndSurvivesSave" methodname="DeathInsideRegionMarksDeathLocationAndSurvivesSave" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="1604950835" result="Passed" start-time="2026-10-11 15:42:29Z" end-time="2026-10-11 15:42:30Z" duration="0.662756" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1127" name="DestroyedHullSaveRestoresAsStoppedExpeditionAndCanSaveAgain" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.DestroyedHullSaveRestoresAsStoppedExpeditionAndCanSaveAgain" methodname="DestroyedHullSaveRestoresAsStoppedExpeditionAndCanSaveAgain" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="733899114" result="Passed" start-time="2026-10-11 15:42:30Z" end-time="2026-10-11 15:42:30Z" duration="0.795289" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1119" name="EscapingOneReefAllowsNeutralContactWithAnotherReef" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.EscapingOneReefAllowsNeutralContactWithAnotherReef" methodname="EscapingOneReefAllowsNeutralContactWithAnotherReef" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="1091838383" result="Passed" start-time="2026-10-11 15:42:30Z" end-time="2026-10-11 15:42:31Z" duration="0.630139" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1104" name="EveryRegionHasAWarnedHazardAndNoneDamagesWithoutWarning" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.EveryRegionHasAWarnedHazardAndNoneDamagesWithoutWarning" methodname="EveryRegionHasAWarnedHazardAndNoneDamagesWithoutWarning" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="1918617473" result="Passed" start-time="2026-10-11 15:42:31Z" end-time="2026-10-11 15:42:32Z" duration="0.652028" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1124" name="ExpandedHullCanMoveInAllFourDirectionsFromActualEntry" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.ExpandedHullCanMoveInAllFourDirectionsFromActualEntry" methodname="ExpandedHullCanMoveInAllFourDirectionsFromActualEntry" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="1243594427" result="Passed" start-time="2026-10-11 15:42:32Z" end-time="2026-10-11 15:42:32Z" duration="0.601607" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1106" name="FixedResourceNodesGrantOnceRetainPartialLootAndSurviveSaveReload" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.FixedResourceNodesGrantOnceRetainPartialLootAndSurviveSaveReload" methodname="FixedResourceNodesGrantOnceRetainPartialLootAndSurviveSaveReload" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="1593703953" result="Passed" start-time="2026-10-11 15:42:32Z" end-time="2026-10-11 15:42:33Z" duration="0.650664" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1114" name="FormalControllerEnforcesGatesAndCompletesAllRegionEntryExitRoutes" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.FormalControllerEnforcesGatesAndCompletesAllRegionEntryExitRoutes" methodname="FormalControllerEnforcesGatesAndCompletesAllRegionEntryExitRoutes" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="785089008" result="Passed" start-time="2026-10-11 15:42:33Z" end-time="2026-10-11 15:42:34Z" duration="0.615001" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1117" name="FormalControllerSaveReloadRebindsActiveRegionAndPreservesPairedHullState" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.FormalControllerSaveReloadRebindsActiveRegionAndPreservesPairedHullState" methodname="FormalControllerSaveReloadRebindsActiveRegionAndPreservesPairedHullState" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="1754720055" result="Passed" start-time="2026-10-11 15:42:34Z" end-time="2026-10-11 15:42:34Z" duration="0.818257" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1111" name="FourRegionsCoexistAndCrossingBoundaryDoesNotTeleportTheHull" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.FourRegionsCoexistAndCrossingBoundaryDoesNotTeleportTheHull" methodname="FourRegionsCoexistAndCrossingBoundaryDoesNotTeleportTheHull" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="630712730" result="Passed" start-time="2026-10-11 15:42:34Z" end-time="2026-10-11 15:42:37Z" duration="2.126871" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1122" name="FullyBlockedShallowOverlapRecoversHullAndPlayerTogetherWithinOneAndHalfMeters" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.FullyBlockedShallowOverlapRecoversHullAndPlayerTogetherWithinOneAndHalfMeters" methodname="FullyBlockedShallowOverlapRecoversHullAndPlayerTogetherWithinOneAndHalfMeters" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="128018260" result="Passed" start-time="2026-10-11 15:42:37Z" end-time="2026-10-11 15:42:37Z" duration="0.637767" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1108" name="HighTierChestsAreGatedByEliteAndBossAndRewardsSettleOnce" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.HighTierChestsAreGatedByEliteAndBossAndRewardsSettleOnce" methodname="HighTierChestsAreGatedByEliteAndBossAndRewardsSettleOnce" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="1827743831" result="Passed" start-time="2026-10-11 15:42:37Z" end-time="2026-10-11 15:42:38Z" duration="0.628965" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1112" name="HullCanBackOutOfAnExistingCollisionAfterDamageAndRepair" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.HullCanBackOutOfAnExistingCollisionAfterDamageAndRepair" methodname="HullCanBackOutOfAnExistingCollisionAfterDamageAndRepair" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="378893607" result="Passed" start-time="2026-10-11 15:42:38Z" end-time="2026-10-11 15:42:38Z" duration="0.602485" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1116" name="InvalidS4PayloadRejectsTheWholePlayerRestoreWithoutChangingTheLiveSessionOrSlot" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.InvalidS4PayloadRejectsTheWholePlayerRestoreWithoutChangingTheLiveSessionOrSlot" methodname="InvalidS4PayloadRejectsTheWholePlayerRestoreWithoutChangingTheLiveSessionOrSlot" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="863965958" result="Passed" start-time="2026-10-11 15:42:38Z" end-time="2026-10-11 15:42:39Z" duration="0.618043" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+[S1Restore] REJECTED reason=运行状态未改变 · S4_SAVE_ACTIVE_REGION_INVALID | subsequent Save()/CanAct are now blocked for this session
+[S1Save] REJECTED @gate.pre code=S1_SAVE_REJECTED msg=原存档已保护或场景未就绪 blocker=restoreRejected | restoreRejected=True player=True oceanWorld=True
+]]></output>
+              </test-case>
+              <test-case id="1131" name="InvalidTideProfileRejectsBeforeReplacingTheLiveSession" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.InvalidTideProfileRejectsBeforeReplacingTheLiveSession" methodname="InvalidTideProfileRejectsBeforeReplacingTheLiveSession" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="1936722784" result="Passed" start-time="2026-10-11 15:42:39Z" end-time="2026-10-11 15:42:40Z" duration="0.607961" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+[S1Restore] REJECTED reason=运行状态未改变 · S4_HULL_TIDE_SNAPSHOT_INVALID | subsequent Save()/CanAct are now blocked for this session
+]]></output>
+              </test-case>
+              <test-case id="1115" name="LiveS3SpatialAdapterRejectsWorldBoundaryAndReefCollision" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.LiveS3SpatialAdapterRejectsWorldBoundaryAndReefCollision" methodname="LiveS3SpatialAdapterRejectsWorldBoundaryAndReefCollision" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="1865616125" result="Passed" start-time="2026-10-11 15:42:40Z" end-time="2026-10-11 15:42:40Z" duration="0.605648" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1132" name="MissingGateEquipmentShowsPreparationFeedbackAndConsumesTheInteraction" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.MissingGateEquipmentShowsPreparationFeedbackAndConsumesTheInteraction" methodname="MissingGateEquipmentShowsPreparationFeedbackAndConsumesTheInteraction" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="867789751" result="Passed" start-time="2026-10-11 15:42:40Z" end-time="2026-10-11 15:42:41Z" duration="0.610682" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1125" name="OversizedHullIsRejectedBeforeEntryChangesSessionOrPosition" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.OversizedHullIsRejectedBeforeEntryChangesSessionOrPosition" methodname="OversizedHullIsRejectedBeforeEntryChangesSessionOrPosition" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="1204302913" result="Passed" start-time="2026-10-11 15:42:41Z" end-time="2026-10-11 15:42:41Z" duration="0.606048" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1129" name="PreparedSessionCanBeCancelledWithoutChangingTheLiveHullOrTide" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.PreparedSessionCanBeCancelledWithoutChangingTheLiveHullOrTide" methodname="PreparedSessionCanBeCancelledWithoutChangingTheLiveHullOrTide" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="310344070" result="Passed" start-time="2026-10-11 15:42:41Z" end-time="2026-10-11 15:42:42Z" duration="0.619965" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1101" name="RealInteractKeyEntersAndExitsRegionWhileSteering" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.RealInteractKeyEntersAndExitsRegionWhileSteering" methodname="RealInteractKeyEntersAndExitsRegionWhileSteering" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="86106414" result="Passed" start-time="2026-10-11 15:42:42Z" end-time="2026-10-11 15:42:43Z" duration="0.605098" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1123" name="ReefInitiallyInsideHullAllowsEscapeAndRejectsDeeperPenetration" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.ReefInitiallyInsideHullAllowsEscapeAndRejectsDeeperPenetration" methodname="ReefInitiallyInsideHullAllowsEscapeAndRejectsDeeperPenetration" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="337765774" result="Passed" start-time="2026-10-11 15:42:43Z" end-time="2026-10-11 15:42:43Z" duration="0.602162" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1121" name="RepairRecoveryIsSmallAndDoesNotRelocateNavigableOrDeeplyTrappedHull" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.RepairRecoveryIsSmallAndDoesNotRelocateNavigableOrDeeplyTrappedHull" methodname="RepairRecoveryIsSmallAndDoesNotRelocateNavigableOrDeeplyTrappedHull" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="1833273491" result="Passed" start-time="2026-10-11 15:42:43Z" end-time="2026-10-11 15:42:44Z" duration="0.601922" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1107" name="ResourceNodeKeepsUnclaimedItemsWhenInventoryCannotHoldFullReward" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.ResourceNodeKeepsUnclaimedItemsWhenInventoryCannotHoldFullReward" methodname="ResourceNodeKeepsUnclaimedItemsWhenInventoryCannotHoldFullReward" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="567565004" result="Passed" start-time="2026-10-11 15:42:44Z" end-time="2026-10-11 15:42:44Z" duration="0.598834" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1118" name="SaveClockRoundTripAcceptsPrecisionNoiseButRejectsChangedTime" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.SaveClockRoundTripAcceptsPrecisionNoiseButRejectsChangedTime" methodname="SaveClockRoundTripAcceptsPrecisionNoiseButRejectsChangedTime" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="372718222" result="Passed" start-time="2026-10-11 15:42:44Z" end-time="2026-10-11 15:42:45Z" duration="0.621148" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+[S1Restore] REJECTED reason=运行状态未改变 · S4_SAVE_CLOCK_CONFLICT | subsequent Save()/CanAct are now blocked for this session
+]]></output>
+              </test-case>
+              <test-case id="1120" name="ShallowsReefContactCanReverseAfterTwoCompletedRepairs" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.ShallowsReefContactCanReverseAfterTwoCompletedRepairs" methodname="ShallowsReefContactCanReverseAfterTwoCompletedRepairs" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="1610109240" result="Passed" start-time="2026-10-11 15:42:45Z" end-time="2026-10-11 15:42:46Z" duration="0.988745" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1102" name="SteeringInteractRouteKeepsInventoryAndPanelShielding" fullname="Aqua.Tests.S4.S4FormalRegionPlayModeTests.SteeringInteractRouteKeepsInventoryAndPanelShielding" methodname="SteeringInteractRouteKeepsInventoryAndPanelShielding" classname="Aqua.Tests.S4.S4FormalRegionPlayModeTests" runstate="Runnable" seed="245901277" result="Passed" start-time="2026-10-11 15:42:46Z" end-time="2026-10-11 15:42:47Z" duration="0.732276" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1133" name="S4RealHullSceneIntegrationTests" fullname="Aqua.Tests.S4.S4RealHullSceneIntegrationTests" classname="Aqua.Tests.S4.S4RealHullSceneIntegrationTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-11 15:42:47Z" end-time="2026-10-11 15:42:50Z" duration="2.959061" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1136" name="FullS3RestoreRequiresExplicitRebindingAndPairedRestoreDoesNotLoseModules" fullname="Aqua.Tests.S4.S4RealHullSceneIntegrationTests.FullS3RestoreRequiresExplicitRebindingAndPairedRestoreDoesNotLoseModules" methodname="FullS3RestoreRequiresExplicitRebindingAndPairedRestoreDoesNotLoseModules" classname="Aqua.Tests.S4.S4RealHullSceneIntegrationTests" runstate="Runnable" seed="262335131" result="Passed" start-time="2026-10-11 15:42:47Z" end-time="2026-10-11 15:42:47Z" duration="0.592428" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1134" name="HazardDamageAndMovementUseTheLiveControllerHullAndS3SaveCapture" fullname="Aqua.Tests.S4.S4RealHullSceneIntegrationTests.HazardDamageAndMovementUseTheLiveControllerHullAndS3SaveCapture" methodname="HazardDamageAndMovementUseTheLiveControllerHullAndS3SaveCapture" classname="Aqua.Tests.S4.S4RealHullSceneIntegrationTests" runstate="Runnable" seed="2073158898" result="Passed" start-time="2026-10-11 15:42:47Z" end-time="2026-10-11 15:42:48Z" duration="0.582484" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1138" name="LiveHullDeathStopsMovementAndDoesNotRepeatSettlementAfterRestore" fullname="Aqua.Tests.S4.S4RealHullSceneIntegrationTests.LiveHullDeathStopsMovementAndDoesNotRepeatSettlementAfterRestore" methodname="LiveHullDeathStopsMovementAndDoesNotRepeatSettlementAfterRestore" classname="Aqua.Tests.S4.S4RealHullSceneIntegrationTests" runstate="Runnable" seed="2007359205" result="Passed" start-time="2026-10-11 15:42:48Z" end-time="2026-10-11 15:42:49Z" duration="0.590840" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1137" name="PairedDiskRestoreOnTheLiveHullIsAtomicAndCorruptionCannotRepairIt" fullname="Aqua.Tests.S4.S4RealHullSceneIntegrationTests.PairedDiskRestoreOnTheLiveHullIsAtomicAndCorruptionCannotRepairIt" methodname="PairedDiskRestoreOnTheLiveHullIsAtomicAndCorruptionCannotRepairIt" classname="Aqua.Tests.S4.S4RealHullSceneIntegrationTests" runstate="Runnable" seed="1984148860" result="Passed" start-time="2026-10-11 15:42:49Z" end-time="2026-10-11 15:42:49Z" duration="0.589965" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1135" name="RealManagerPauseDoesNotSaveAndExplicitSaveUsesOnlyTheIsolatedSlot" fullname="Aqua.Tests.S4.S4RealHullSceneIntegrationTests.RealManagerPauseDoesNotSaveAndExplicitSaveUsesOnlyTheIsolatedSlot" methodname="RealManagerPauseDoesNotSaveAndExplicitSaveUsesOnlyTheIsolatedSlot" classname="Aqua.Tests.S4.S4RealHullSceneIntegrationTests" runstate="Runnable" seed="309960372" result="Passed" start-time="2026-10-11 15:42:49Z" end-time="2026-10-11 15:42:50Z" duration="0.586535" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1139" name="S4SaveFailureDiagnosticTests" fullname="Aqua.Tests.S4.S4SaveFailureDiagnosticTests" classname="Aqua.Tests.S4.S4SaveFailureDiagnosticTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-11 15:42:50Z" end-time="2026-10-11 15:42:52Z" duration="2.161511" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1140" name="CaptureSaveCodesAcrossBaseAndEveryRegion" fullname="Aqua.Tests.S4.S4SaveFailureDiagnosticTests.CaptureSaveCodesAcrossBaseAndEveryRegion" methodname="CaptureSaveCodesAcrossBaseAndEveryRegion" classname="Aqua.Tests.S4.S4SaveFailureDiagnosticTests" runstate="Runnable" seed="1284028329" result="Passed" start-time="2026-10-11 15:42:50Z" end-time="2026-10-11 15:42:50Z" duration="0.701029" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <reason>
+                  <message><![CDATA[base/fresh => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+base/with-extra-deck => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+base/at-entry/shallows => OK OK / save.ok  [raft=(39.00, 0.00, 0.00) oceanWorldEnabled=True inExp=False]
+expedition/entered/shallows => OK OK / save.ok  [raft=(39.00, 0.00, 0.00) oceanWorldEnabled=True inExp=True]
+expedition/moved/shallows => OK OK / save.ok  [raft=(72.00, 0.00, 14.00) oceanWorldEnabled=True inExp=True]
+base/at-entry/mangrove => OK OK / save.ok  [raft=(-34.00, 0.00, 0.00) oceanWorldEnabled=True inExp=False]
+expedition/entered/mangrove => OK OK / save.ok  [raft=(-34.00, 0.00, 0.00) oceanWorldEnabled=True inExp=True]
+expedition/moved/mangrove => OK OK / save.ok  [raft=(-72.00, 0.00, 14.00) oceanWorldEnabled=True inExp=True]
+base/at-entry/garbage_current => OK OK / save.ok  [raft=(0.00, 0.00, 38.00) oceanWorldEnabled=True inExp=False]
+expedition/entered/garbage_current => OK OK / save.ok  [raft=(0.00, 0.00, 38.00) oceanWorldEnabled=True inExp=True]
+expedition/moved/garbage_current => OK OK / save.ok  [raft=(18.00, 0.00, 66.00) oceanWorldEnabled=True inExp=True]
+base/at-entry/skyline_ruins => OK OK / save.ok  [raft=(0.00, 0.00, -43.00) oceanWorldEnabled=True inExp=False]
+expedition/entered/skyline_ruins => OK OK / save.ok  [raft=(0.00, 0.00, -43.00) oceanWorldEnabled=True inExp=True]
+expedition/moved/skyline_ruins => OK OK / save.ok  [raft=(14.00, 0.00, -62.00) oceanWorldEnabled=True inExp=True]
+workbench-build-fail:材料/位置不可用 · 净水器（wood×6 metal×2 plastic×2） · INPUT_IGNORED_STATE
+roundtrip/save => OK OK / save.ok
+roundtrip/load => OK OK / load.ok]]></message>
+                </reason>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+SAVEDIAG base/fresh => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG base/with-extra-deck => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG base/at-entry/shallows => OK OK / save.ok  [raft=(39.00, 0.00, 0.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG expedition/entered/shallows => OK OK / save.ok  [raft=(39.00, 0.00, 0.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG expedition/moved/shallows => OK OK / save.ok  [raft=(72.00, 0.00, 14.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG base/at-entry/mangrove => OK OK / save.ok  [raft=(-34.00, 0.00, 0.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG expedition/entered/mangrove => OK OK / save.ok  [raft=(-34.00, 0.00, 0.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG expedition/moved/mangrove => OK OK / save.ok  [raft=(-72.00, 0.00, 14.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG base/at-entry/garbage_current => OK OK / save.ok  [raft=(0.00, 0.00, 38.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG expedition/entered/garbage_current => OK OK / save.ok  [raft=(0.00, 0.00, 38.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG expedition/moved/garbage_current => OK OK / save.ok  [raft=(18.00, 0.00, 66.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG base/at-entry/skyline_ruins => OK OK / save.ok  [raft=(0.00, 0.00, -43.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG expedition/entered/skyline_ruins => OK OK / save.ok  [raft=(0.00, 0.00, -43.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG expedition/moved/skyline_ruins => OK OK / save.ok  [raft=(14.00, 0.00, -62.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG workbench-build-fail:材料/位置不可用 · 净水器（wood×6 metal×2 plastic×2） · INPUT_IGNORED_STATE
+SAVEDIAG roundtrip/save => OK OK / save.ok
+SAVEDIAG roundtrip/load => OK OK / load.ok
+]]></output>
+              </test-case>
+              <test-case id="1141" name="CaptureSaveCodesAcrossBaseProgression" fullname="Aqua.Tests.S4.S4SaveFailureDiagnosticTests.CaptureSaveCodesAcrossBaseProgression" methodname="CaptureSaveCodesAcrossBaseProgression" classname="Aqua.Tests.S4.S4SaveFailureDiagnosticTests" runstate="Runnable" seed="2141759318" result="Passed" start-time="2026-10-11 15:42:50Z" end-time="2026-10-11 15:42:51Z" duration="0.653298" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <reason>
+                  <message><![CDATA[base/fresh => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+base/with-extra-deck => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+base/at-entry/shallows => OK OK / save.ok  [raft=(39.00, 0.00, 0.00) oceanWorldEnabled=True inExp=False]
+expedition/entered/shallows => OK OK / save.ok  [raft=(39.00, 0.00, 0.00) oceanWorldEnabled=True inExp=True]
+expedition/moved/shallows => OK OK / save.ok  [raft=(72.00, 0.00, 14.00) oceanWorldEnabled=True inExp=True]
+base/at-entry/mangrove => OK OK / save.ok  [raft=(-34.00, 0.00, 0.00) oceanWorldEnabled=True inExp=False]
+expedition/entered/mangrove => OK OK / save.ok  [raft=(-34.00, 0.00, 0.00) oceanWorldEnabled=True inExp=True]
+expedition/moved/mangrove => OK OK / save.ok  [raft=(-72.00, 0.00, 14.00) oceanWorldEnabled=True inExp=True]
+base/at-entry/garbage_current => OK OK / save.ok  [raft=(0.00, 0.00, 38.00) oceanWorldEnabled=True inExp=False]
+expedition/entered/garbage_current => OK OK / save.ok  [raft=(0.00, 0.00, 38.00) oceanWorldEnabled=True inExp=True]
+expedition/moved/garbage_current => OK OK / save.ok  [raft=(18.00, 0.00, 66.00) oceanWorldEnabled=True inExp=True]
+base/at-entry/skyline_ruins => OK OK / save.ok  [raft=(0.00, 0.00, -43.00) oceanWorldEnabled=True inExp=False]
+expedition/entered/skyline_ruins => OK OK / save.ok  [raft=(0.00, 0.00, -43.00) oceanWorldEnabled=True inExp=True]
+expedition/moved/skyline_ruins => OK OK / save.ok  [raft=(14.00, 0.00, -62.00) oceanWorldEnabled=True inExp=True]
+workbench-build-fail:材料/位置不可用 · 净水器（wood×6 metal×2 plastic×2） · INPUT_IGNORED_STATE
+roundtrip/save => OK OK / save.ok
+roundtrip/load => OK OK / load.ok
+prog/fresh => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+prog/campfire-queued => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+prog/campfire-built => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+prog/purifier_basic-queued => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+prog/purifier_basic-built => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+prog/workbench_basic-queued => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+prog/workbench_basic-built => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+prog/storage_basic-queued => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+prog/storage_basic-built => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+prog/ammo-job-active => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+prog/ammo-job-midway => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+prog/ammo-job-done => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]]]></message>
+                </reason>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+SAVEDIAG base/fresh => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG base/with-extra-deck => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG base/at-entry/shallows => OK OK / save.ok  [raft=(39.00, 0.00, 0.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG expedition/entered/shallows => OK OK / save.ok  [raft=(39.00, 0.00, 0.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG expedition/moved/shallows => OK OK / save.ok  [raft=(72.00, 0.00, 14.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG base/at-entry/mangrove => OK OK / save.ok  [raft=(-34.00, 0.00, 0.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG expedition/entered/mangrove => OK OK / save.ok  [raft=(-34.00, 0.00, 0.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG expedition/moved/mangrove => OK OK / save.ok  [raft=(-72.00, 0.00, 14.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG base/at-entry/garbage_current => OK OK / save.ok  [raft=(0.00, 0.00, 38.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG expedition/entered/garbage_current => OK OK / save.ok  [raft=(0.00, 0.00, 38.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG expedition/moved/garbage_current => OK OK / save.ok  [raft=(18.00, 0.00, 66.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG base/at-entry/skyline_ruins => OK OK / save.ok  [raft=(0.00, 0.00, -43.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG expedition/entered/skyline_ruins => OK OK / save.ok  [raft=(0.00, 0.00, -43.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG expedition/moved/skyline_ruins => OK OK / save.ok  [raft=(14.00, 0.00, -62.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG workbench-build-fail:材料/位置不可用 · 净水器（wood×6 metal×2 plastic×2） · INPUT_IGNORED_STATE
+SAVEDIAG roundtrip/save => OK OK / save.ok
+SAVEDIAG roundtrip/load => OK OK / load.ok
+SAVEDIAG prog/fresh => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG prog/campfire-queued => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG prog/campfire-built => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG prog/purifier_basic-queued => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG prog/purifier_basic-built => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG prog/workbench_basic-queued => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG prog/workbench_basic-built => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG prog/storage_basic-queued => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG prog/storage_basic-built => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG prog/ammo-job-active => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG prog/ammo-job-midway => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG prog/ammo-job-done => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+]]></output>
+              </test-case>
+              <test-case id="1142" name="RestoreRealBuildSaveFileAndResave" fullname="Aqua.Tests.S4.S4SaveFailureDiagnosticTests.RestoreRealBuildSaveFileAndResave" methodname="RestoreRealBuildSaveFileAndResave" classname="Aqua.Tests.S4.S4SaveFailureDiagnosticTests" runstate="Runnable" seed="1821338854" result="Passed" start-time="2026-10-11 15:42:51Z" end-time="2026-10-11 15:42:52Z" duration="0.790229" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <reason>
+                  <message><![CDATA[base/fresh => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+base/with-extra-deck => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+base/at-entry/shallows => OK OK / save.ok  [raft=(39.00, 0.00, 0.00) oceanWorldEnabled=True inExp=False]
+expedition/entered/shallows => OK OK / save.ok  [raft=(39.00, 0.00, 0.00) oceanWorldEnabled=True inExp=True]
+expedition/moved/shallows => OK OK / save.ok  [raft=(72.00, 0.00, 14.00) oceanWorldEnabled=True inExp=True]
+base/at-entry/mangrove => OK OK / save.ok  [raft=(-34.00, 0.00, 0.00) oceanWorldEnabled=True inExp=False]
+expedition/entered/mangrove => OK OK / save.ok  [raft=(-34.00, 0.00, 0.00) oceanWorldEnabled=True inExp=True]
+expedition/moved/mangrove => OK OK / save.ok  [raft=(-72.00, 0.00, 14.00) oceanWorldEnabled=True inExp=True]
+base/at-entry/garbage_current => OK OK / save.ok  [raft=(0.00, 0.00, 38.00) oceanWorldEnabled=True inExp=False]
+expedition/entered/garbage_current => OK OK / save.ok  [raft=(0.00, 0.00, 38.00) oceanWorldEnabled=True inExp=True]
+expedition/moved/garbage_current => OK OK / save.ok  [raft=(18.00, 0.00, 66.00) oceanWorldEnabled=True inExp=True]
+base/at-entry/skyline_ruins => OK OK / save.ok  [raft=(0.00, 0.00, -43.00) oceanWorldEnabled=True inExp=False]
+expedition/entered/skyline_ruins => OK OK / save.ok  [raft=(0.00, 0.00, -43.00) oceanWorldEnabled=True inExp=True]
+expedition/moved/skyline_ruins => OK OK / save.ok  [raft=(14.00, 0.00, -62.00) oceanWorldEnabled=True inExp=True]
+workbench-build-fail:材料/位置不可用 · 净水器（wood×6 metal×2 plastic×2） · INPUT_IGNORED_STATE
+roundtrip/save => OK OK / save.ok
+roundtrip/load => OK OK / load.ok
+prog/fresh => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+prog/campfire-queued => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+prog/campfire-built => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+prog/purifier_basic-queued => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+prog/purifier_basic-built => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+prog/workbench_basic-queued => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+prog/workbench_basic-built => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+prog/storage_basic-queued => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+prog/storage_basic-built => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+prog/ammo-job-active => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+prog/ammo-job-midway => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+prog/ammo-job-done => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+real-path=C:/Users/Administrator/AppData/LocalLow/Aqua Apocalypse Studio/海上末日：孤单浮城\s1_slot0.json exists=True
+real/load => OK OK / load.ok
+real/validate => OK OK / save.valid
+restore/status => 已停止驾驶
+restore/canAct => True
+restore/resave => OK OK / save.ok]]></message>
+                </reason>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+SAVEDIAG base/fresh => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG base/with-extra-deck => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG base/at-entry/shallows => OK OK / save.ok  [raft=(39.00, 0.00, 0.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG expedition/entered/shallows => OK OK / save.ok  [raft=(39.00, 0.00, 0.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG expedition/moved/shallows => OK OK / save.ok  [raft=(72.00, 0.00, 14.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG base/at-entry/mangrove => OK OK / save.ok  [raft=(-34.00, 0.00, 0.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG expedition/entered/mangrove => OK OK / save.ok  [raft=(-34.00, 0.00, 0.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG expedition/moved/mangrove => OK OK / save.ok  [raft=(-72.00, 0.00, 14.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG base/at-entry/garbage_current => OK OK / save.ok  [raft=(0.00, 0.00, 38.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG expedition/entered/garbage_current => OK OK / save.ok  [raft=(0.00, 0.00, 38.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG expedition/moved/garbage_current => OK OK / save.ok  [raft=(18.00, 0.00, 66.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG base/at-entry/skyline_ruins => OK OK / save.ok  [raft=(0.00, 0.00, -43.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG expedition/entered/skyline_ruins => OK OK / save.ok  [raft=(0.00, 0.00, -43.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG expedition/moved/skyline_ruins => OK OK / save.ok  [raft=(14.00, 0.00, -62.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG workbench-build-fail:材料/位置不可用 · 净水器（wood×6 metal×2 plastic×2） · INPUT_IGNORED_STATE
+SAVEDIAG roundtrip/save => OK OK / save.ok
+SAVEDIAG roundtrip/load => OK OK / load.ok
+SAVEDIAG prog/fresh => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG prog/campfire-queued => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG prog/campfire-built => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG prog/purifier_basic-queued => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG prog/purifier_basic-built => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG prog/workbench_basic-queued => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG prog/workbench_basic-built => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG prog/storage_basic-queued => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG prog/storage_basic-built => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG prog/ammo-job-active => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG prog/ammo-job-midway => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG prog/ammo-job-done => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG real-path=C:/Users/Administrator/AppData/LocalLow/Aqua Apocalypse Studio/海上末日：孤单浮城\s1_slot0.json exists=True
+SAVEDIAG real/load => OK OK / load.ok
+SAVEDIAG real/validate => OK OK / save.valid
+SAVEDIAG restore/status => 已停止驾驶
+SAVEDIAG restore/canAct => True
+SAVEDIAG restore/resave => OK OK / save.ok
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1143" name="S4ShallowsHazardGrayboxTests" fullname="Aqua.Tests.S4.S4ShallowsHazardGrayboxTests" classname="Aqua.Tests.S4.S4ShallowsHazardGrayboxTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-11 15:42:52Z" end-time="2026-10-11 15:42:53Z" duration="1.309094" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1146" name="ContactWarningPrecedesSlowdownAndRealContractDamage" fullname="Aqua.Tests.S4.S4ShallowsHazardGrayboxTests.ContactWarningPrecedesSlowdownAndRealContractDamage" methodname="ContactWarningPrecedesSlowdownAndRealContractDamage" classname="Aqua.Tests.S4.S4ShallowsHazardGrayboxTests" runstate="Runnable" seed="1758594392" result="Passed" start-time="2026-10-11 15:42:52Z" end-time="2026-10-11 15:42:52Z" duration="0.199785" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1147" name="EvacuationRequiresExitProximityAndStopsTheRegion" fullname="Aqua.Tests.S4.S4ShallowsHazardGrayboxTests.EvacuationRequiresExitProximityAndStopsTheRegion" methodname="EvacuationRequiresExitProximityAndStopsTheRegion" classname="Aqua.Tests.S4.S4ShallowsHazardGrayboxTests" runstate="Runnable" seed="1967324128" result="Passed" start-time="2026-10-11 15:42:52Z" end-time="2026-10-11 15:42:52Z" duration="0.186577" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1148" name="FocusLossFreezesTheHarnessWithoutChangingGlobalTimeScale" fullname="Aqua.Tests.S4.S4ShallowsHazardGrayboxTests.FocusLossFreezesTheHarnessWithoutChangingGlobalTimeScale" methodname="FocusLossFreezesTheHarnessWithoutChangingGlobalTimeScale" classname="Aqua.Tests.S4.S4ShallowsHazardGrayboxTests" runstate="Runnable" seed="680493191" result="Passed" start-time="2026-10-11 15:42:52Z" end-time="2026-10-11 15:42:53Z" duration="0.181324" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1144" name="InputBindingMovesTheIndependentTestHull" fullname="Aqua.Tests.S4.S4ShallowsHazardGrayboxTests.InputBindingMovesTheIndependentTestHull" methodname="InputBindingMovesTheIndependentTestHull" classname="Aqua.Tests.S4.S4ShallowsHazardGrayboxTests" runstate="Runnable" seed="71653197" result="Passed" start-time="2026-10-11 15:42:53Z" end-time="2026-10-11 15:42:53Z" duration="0.327690" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1145" name="PauseStopsMovementClockAndDamage" fullname="Aqua.Tests.S4.S4ShallowsHazardGrayboxTests.PauseStopsMovementClockAndDamage" methodname="PauseStopsMovementClockAndDamage" classname="Aqua.Tests.S4.S4ShallowsHazardGrayboxTests" runstate="Runnable" seed="1129780374" result="Passed" start-time="2026-10-11 15:42:53Z" end-time="2026-10-11 15:42:53Z" duration="0.203624" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1149" name="TechnicalRestartDoesNotDuplicateInputConsumers" fullname="Aqua.Tests.S4.S4ShallowsHazardGrayboxTests.TechnicalRestartDoesNotDuplicateInputConsumers" methodname="TechnicalRestartDoesNotDuplicateInputConsumers" classname="Aqua.Tests.S4.S4ShallowsHazardGrayboxTests" runstate="Runnable" seed="1717302745" result="Passed" start-time="2026-10-11 15:42:53Z" end-time="2026-10-11 15:42:53Z" duration="0.193565" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1160" name="Aqua.S5.PlayModeTests.dll" fullname="G:/海上末日/Library/ScriptAssemblies/Aqua.S5.PlayModeTests.dll" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-11 15:42:53Z" end-time="2026-10-11 15:42:57Z" duration="4.012067" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="13576" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1161" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-11 15:42:53Z" end-time="2026-10-11 15:42:57Z" duration="4.003384" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1162" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-11 15:42:53Z" end-time="2026-10-11 15:42:57Z" duration="3.986841" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1163" name="S5" fullname="Aqua.Tests.S5" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-11 15:42:53Z" end-time="2026-10-11 15:42:57Z" duration="3.970031" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1154" name="S5SceneRegressionTests" fullname="Aqua.Tests.S5.S5SceneRegressionTests" classname="Aqua.Tests.S5.S5SceneRegressionTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-11 15:42:53Z" end-time="2026-10-11 15:42:57Z" duration="3.953152" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1159" name="CookedFoodCanBeUsedFromActualBackpackButton" fullname="Aqua.Tests.S5.S5SceneRegressionTests.CookedFoodCanBeUsedFromActualBackpackButton" methodname="CookedFoodCanBeUsedFromActualBackpackButton" classname="Aqua.Tests.S5.S5SceneRegressionTests" runstate="Runnable" seed="629789318" result="Passed" start-time="2026-10-11 15:42:53Z" end-time="2026-10-11 15:42:54Z" duration="0.838877" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1158" name="CrewSkillsStopWhenTheirStationIsUnavailable" fullname="Aqua.Tests.S5.S5SceneRegressionTests.CrewSkillsStopWhenTheirStationIsUnavailable" methodname="CrewSkillsStopWhenTheirStationIsUnavailable" classname="Aqua.Tests.S5.S5SceneRegressionTests" runstate="Runnable" seed="360020764" result="Passed" start-time="2026-10-11 15:42:54Z" end-time="2026-10-11 15:42:55Z" duration="0.594750" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1155" name="GrowingPlotCookingMarketAndCrewSurviveWholeSceneReload" fullname="Aqua.Tests.S5.S5SceneRegressionTests.GrowingPlotCookingMarketAndCrewSurviveWholeSceneReload" methodname="GrowingPlotCookingMarketAndCrewSurviveWholeSceneReload" classname="Aqua.Tests.S5.S5SceneRegressionTests" runstate="Runnable" seed="450281108" result="Passed" start-time="2026-10-11 15:42:55Z" end-time="2026-10-11 15:42:56Z" duration="1.011329" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1157" name="LauncherClickBlocksBuildInputAndEscapeClosesBeforePause" fullname="Aqua.Tests.S5.S5SceneRegressionTests.LauncherClickBlocksBuildInputAndEscapeClosesBeforePause" methodname="LauncherClickBlocksBuildInputAndEscapeClosesBeforePause" classname="Aqua.Tests.S5.S5SceneRegressionTests" runstate="Runnable" seed="1294543486" result="Passed" start-time="2026-10-11 15:42:56Z" end-time="2026-10-11 15:42:57Z" duration="0.851888" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1156" name="ReservedDeckAndCookingFireCannotBeMovedOrRemovedAndBadPayloadIsRejected" fullname="Aqua.Tests.S5.S5SceneRegressionTests.ReservedDeckAndCookingFireCannotBeMovedOrRemovedAndBadPayloadIsRejected" methodname="ReservedDeckAndCookingFireCannotBeMovedOrRemovedAndBadPayloadIsRejected" classname="Aqua.Tests.S5.S5SceneRegressionTests" runstate="Runnable" seed="1348955656" result="Passed" start-time="2026-10-11 15:42:57Z" end-time="2026-10-11 15:42:57Z" duration="0.639086" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Saving results to: C:/Users/Administrator/AppData/LocalLow/Aqua Apocalypse Studio/海上末日：孤单浮城\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

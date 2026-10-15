@@ -1,0 +1,148 @@
+{
+  "date": "2026-10-08",
+  "workspace": "G:\\海上末日",
+  "unity": "6000.0.84f1",
+  "graphics": "NVIDIA GeForce RTX 2080 Ti / Direct3D 11",
+  "head": "b6a4a9ac0c52ad681ec8666f8f47ae6e07da09fc",
+  "sourceDirty": true,
+  "s4Accepted": false,
+  "s5Ready": false,
+  "runtimeBugsFixedInThisAudit": false,
+  "playerPerformanceSignedOff": false,
+  "manualGameplaySignedOff": false,
+  "confirmedRuntimeDefects": [
+    "AUD-01",
+    "AUD-02",
+    "AUD-03",
+    "AUD-04",
+    "AUD-05"
+  ],
+  "codeReviewFindings": [
+    "AUD-06",
+    "AUD-07"
+  ],
+  "missingS4InventoryItems": [
+    "mangrove_herb",
+    "copper_wire",
+    "battery_cell",
+    "alloy_plate",
+    "blueprint_fragment"
+  ],
+  "runs": [
+    {
+      "file": "baseline_playmode.xml",
+      "result": "Passed",
+      "total": 40,
+      "passed": 40,
+      "failed": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "file": "confirmed/audit_probes.xml",
+      "result": "Failed(Child)",
+      "total": 5,
+      "passed": 0,
+      "failed": 5,
+      "skipped": 0,
+      "failures": [
+        {
+          "name": "Audit_BaseSpatialAdapterRejectsAnExternalSolidObstacle",
+          "message": "  Installing S4 must preserve base collision rejection.\n  Expected: False\n  But was:  True\n"
+        },
+        {
+          "name": "Audit_ContradictoryHullCopiesAreRejectedDuringPrepare",
+          "message": "  S3 and S4 must not independently accept conflicting authoritative hull health.\n  Expected: not null\n  But was:  null\n"
+        },
+        {
+          "name": "Audit_DestroyedHullSaveRestoresWithoutAPartialCommitException",
+          "message": "  A save produced by the game must restore or reject before any state is committed.\n  Expected: null\n  But was:  <System.InvalidOperationException: S4_REGION_STEERING_REBIND_FAILED\n  at Aqua.S4.S4RegionExpeditionController.CommitRestore (Aqua.S4.S4ExpeditionSavePayload payload) [0x0009f] in G:\\海上末日\\Assets\\Scripts\\S4\\S4RegionExpeditionController.cs:403 \n  at Aqua.S4.S4RegionExpeditionController+<>c__DisplayClass60_0.<PrepareRestore>b__0 () [0x00000] in G:\\海上末日\\Assets\\Scripts\\S4\\S4RegionExpeditionController.cs:374 \n  at Aqua.S1.S1GameManager+<>c__DisplayClass228_0.<Restore>b__5 () [0x00011] in G:\\海上末日\\Assets\\Scripts\\S1\\S1GameManager.cs:912 \n  at Aqua.S1.S1GameManager.Restore (Aqua.S1.S1SaveData data) [0x007ef] in G:\\海上末日\\Assets\\Scripts\\S1\\S1GameManager.cs:945 \n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <0bf5fd6723884ebdacdfd1f46b78d44f>:0 >\n"
+        },
+        {
+          "name": "Audit_FreshEntryPermitsAnOrdinaryMovementStep",
+          "message": "  A newly entered real hull must have a legal ordinary movement step; do not relocate it in the test.\n  Expected: greater than 0\n  But was:  0\n"
+        },
+        {
+          "name": "Audit_MissingGateEquipmentProducesVisibleFeedback",
+          "message": "  A gate denial must explain missing equipment to the player.\n  Expected: not equal to \"S4 新会话 · 区域入口已就绪\"\n  But was:  \"S4 新会话 · 区域入口已就绪\"\n"
+        }
+      ]
+    },
+    {
+      "file": "final_editmode.xml",
+      "result": "Passed",
+      "total": 410,
+      "passed": 410,
+      "failed": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "file": "final_s4_playmode.xml",
+      "result": "Passed",
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "failures": []
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "Assets/Scripts/S4/S4RegionExpeditionController.cs",
+      "sha256": "AA650A3E7797E7FB45153655523DC609FED55FC884935F956C8107ABC1836377"
+    },
+    {
+      "path": "Assets/Scripts/S4/S4HullTideSession.cs",
+      "sha256": "A1DFEB2D1DA2DEFC98C38C0254D1DBDC101ADCD47C46B40D6DD6B3F493292359"
+    },
+    {
+      "path": "Assets/Scripts/S4/S4HullDamageAdapter.cs",
+      "sha256": "5D50D72C462EBDC3996FE77703BDA19CAF1DE0DA1018A34B8B1D993440199D8F"
+    },
+    {
+      "path": "Assets/Scripts/S1/S1GameManager.cs",
+      "sha256": "734D629D4C6D88860F1E4303D0865FAC91EE85D831E6BF6A8820AF7408AE9C1B"
+    },
+    {
+      "path": "Assets/Scripts/S3/S3BaseController.cs",
+      "sha256": "DF1E699A49368D3E988D99AFD947FE09CADB4AFE627688E03D12DD60AF652469"
+    },
+    {
+      "path": "Assets/Scripts/S3/S3SaveController.cs",
+      "sha256": "33448E18D850BFC789A208B43D2E0347AA9302B361AD04052636BA78AC3DA2A9"
+    },
+    {
+      "path": "Assets/Tests/PlayMode/S4/S4FormalRegionPlayModeTests.cs",
+      "sha256": "CE5DA1CD7EF0253EA3FA6127A83C23D152CCCF702C8B5719C461BE0912694171"
+    },
+    {
+      "path": "Assets/Data/S4/S4RegionContent.json",
+      "sha256": "FE27A0D1594497EE975E43A9295EF09B340500EBF2FEE20034FC1681546FD0A9"
+    },
+    {
+      "path": "Assets/Resources/S4RegionContent.json",
+      "sha256": "FE27A0D1594497EE975E43A9295EF09B340500EBF2FEE20034FC1681546FD0A9"
+    },
+    {
+      "path": "Assets/Data/S4/S4ShallowsHazard.json",
+      "sha256": "4CDC401E9108977E36FC95E56B467F1EB46CBD718BF0088BD7F2B4F3295E66F5"
+    },
+    {
+      "path": "Assets/Resources/S4ShallowsHazard.json",
+      "sha256": "4CDC401E9108977E36FC95E56B467F1EB46CBD718BF0088BD7F2B4F3295E66F5"
+    },
+    {
+      "path": "ProjectSettings/EditorBuildSettings.asset",
+      "sha256": "5A46D4EEE7749EA90DDC8A05EB2C4161AC94AE464A3D67F3534F5CA006A69C1B"
+    },
+    {
+      "path": "Tools/Run-S4StageAudit.ps1",
+      "sha256": "32B01F43DBB779453B7BF7D512488E599967B0322FBA261C5C614F2DBA2CC541"
+    },
+    {
+      "path": "Evidence/S4_Audit_20261008/probes.fragment.cs.txt",
+      "sha256": "594558FB89B7E9C2B3529F00D4FBEE2A2ABC09B8472E0A91D6BC7C5552079CF4"
+    }
+  ]
+}

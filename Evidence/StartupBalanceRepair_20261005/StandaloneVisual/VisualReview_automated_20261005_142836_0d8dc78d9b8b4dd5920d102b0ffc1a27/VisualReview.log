@@ -1,0 +1,83 @@
+﻿AQUA_VISUAL_REVIEW scene=Boot
+AQUA_VISUAL_REVIEW mode=automated human_review=false fixture=public_gameplay_APIs input=InputSystem.QueueStateEvent
+AQUA_VISUAL_REVIEW check=required_paths ok=true step=startup 
+AQUA_VISUAL_REVIEW check=absolute_paths ok=true step=startup 
+AQUA_VISUAL_REVIEW check=isolated_json_path ok=true step=startup 
+AQUA_VISUAL_REVIEW check=fresh_save_path ok=true step=startup 
+AQUA_VISUAL_REVIEW check=exclusive_probe_switch ok=true step=startup 
+AQUA_VISUAL_REVIEW check=save_override_active ok=true step=startup 
+AQUA_VISUAL_REVIEW save_path=E:\海上末日\Evidence\StartupBalanceRepair_20261005\standalone_visual_batch_save.json evidence_dir=E:\海上末日\Evidence\StartupBalanceRepair_20261005\StandaloneVisual\VisualReview_automated_20261005_142836_0d8dc78d9b8b4dd5920d102b0ffc1a27
+AQUA_VISUAL_REVIEW scene=Title
+AQUA_VISUAL_REVIEW check=boot_title ok=true step=boot_title scene=Title
+AQUA_VISUAL_REVIEW check=normal_boot_title_input ok=true step=boot_title 
+AQUA_VISUAL_REVIEW scene=S1Gameplay
+AQUA_VISUAL_REVIEW check=title_enter_new_game ok=true step=title_enter_new_game scene=S1Gameplay
+AQUA_VISUAL_REVIEW check=bind_gameplay ok=true step=title_enter_new_game 
+AQUA_VISUAL_REVIEW check=fresh_game ok=true step=title_enter_new_game 
+AQUA_VISUAL_REVIEW check=screenshot_written ok=true step=00_新游戏2D开场_自动化实机 00_新游戏2D开场_自动化实机
+AQUA_VISUAL_REVIEW capture=E:\海上末日\Evidence\StartupBalanceRepair_20261005\StandaloneVisual\VisualReview_automated_20261005_142836_0d8dc78d9b8b4dd5920d102b0ffc1a27\00_新游戏2D开场_自动化实机.png actual_engine_frame=true automated_fixture=true art_acceptance=false
+AQUA_VISUAL_REVIEW fixture=raft_3_facilities_campfire seeded_materials_are_automated_setup_not_earned_progress
+AQUA_VISUAL_REVIEW check=raft_exists ok=true step=fixture 
+AQUA_VISUAL_REVIEW check=fixture_player_at_raft ok=true step=fixture 
+AQUA_VISUAL_REVIEW check=fixture_add_wood ok=true step=fixture 
+AQUA_VISUAL_REVIEW check=fixture_add_metal ok=true step=fixture 
+AQUA_VISUAL_REVIEW check=b_defaults_to_campfire ok=true step=fixture 
+AQUA_VISUAL_REVIEW check=build_seconds_visible_on_canvas ok=true step=fixture 
+AQUA_VISUAL_REVIEW check=screenshot_written ok=true step=00a_火堆建造预览_自动化实机 00a_火堆建造预览_自动化实机
+AQUA_VISUAL_REVIEW capture=E:\海上末日\Evidence\StartupBalanceRepair_20261005\StandaloneVisual\VisualReview_automated_20261005_142836_0d8dc78d9b8b4dd5920d102b0ffc1a27\00a_火堆建造预览_自动化实机.png actual_engine_frame=true automated_fixture=true art_acceptance=false
+AQUA_VISUAL_REVIEW check=fixture_start_campfire ok=true step=00a_火堆建造预览_自动化实机 
+AQUA_VISUAL_REVIEW check=construction_countdown_visible_on_canvas ok=true step=00a_火堆建造预览_自动化实机 
+AQUA_VISUAL_REVIEW check=screenshot_written ok=true step=00b_火堆施工倒计时_自动化实机 00b_火堆施工倒计时_自动化实机
+AQUA_VISUAL_REVIEW capture=E:\海上末日\Evidence\StartupBalanceRepair_20261005\StandaloneVisual\VisualReview_automated_20261005_142836_0d8dc78d9b8b4dd5920d102b0ffc1a27\00b_火堆施工倒计时_自动化实机.png actual_engine_frame=true automated_fixture=true art_acceptance=false
+AQUA_VISUAL_REVIEW check=fixture_campfire_complete ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_wood ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_metal ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_plastic ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_build_purifier_basic ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_complete_purifier_basic ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_wood ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_metal ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_build_workbench_basic ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_complete_workbench_basic ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_wood ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_plastic ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_build_storage_basic ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_complete_storage_basic ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_hook ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_wood ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_metal ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_plastic ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_fiber ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_canned_food ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_clean_water ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_polluted_water ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_medkit_basic ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW fixture=loaded_pistol magazine=6 source=public_runtime_restore_for_click_through_check
+AQUA_VISUAL_REVIEW check=f6_opens_panel ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=panel_open_before_click ok=true step=00b_火堆施工倒计时_自动化实机 button=2
+AQUA_VISUAL_REVIEW check=panel_blocks_world_pointer ok=true step=00b_火堆施工倒计时_自动化实机 button=2
+AQUA_VISUAL_REVIEW check=panel_click_keeps_ammo ok=true step=00b_火堆施工倒计时_自动化实机 button=2
+AQUA_VISUAL_REVIEW check=mouse_selects_5x ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=panel_open_before_click ok=true step=00b_火堆施工倒计时_自动化实机 button=1
+AQUA_VISUAL_REVIEW check=panel_blocks_world_pointer ok=true step=00b_火堆施工倒计时_自动化实机 button=1
+AQUA_VISUAL_REVIEW check=panel_click_keeps_ammo ok=true step=00b_火堆施工倒计时_自动化实机 button=1
+AQUA_VISUAL_REVIEW check=mouse_selects_normal_rate ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=panel_open_before_click ok=true step=00b_火堆施工倒计时_自动化实机 button=3
+AQUA_VISUAL_REVIEW check=panel_blocks_world_pointer ok=true step=00b_火堆施工倒计时_自动化实机 button=3
+AQUA_VISUAL_REVIEW check=panel_click_keeps_ammo ok=true step=00b_火堆施工倒计时_自动化实机 button=3
+AQUA_VISUAL_REVIEW check=mouse_selects_20x ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=clock_accelerates_without_global_scale ok=true step=00b_火堆施工倒计时_自动化实机 ratio=20.00
+AQUA_VISUAL_REVIEW check=panel_open_before_click ok=true step=00b_火堆施工倒计时_自动化实机 button=0
+AQUA_VISUAL_REVIEW check=panel_blocks_world_pointer ok=true step=00b_火堆施工倒计时_自动化实机 button=0
+AQUA_VISUAL_REVIEW check=panel_click_keeps_ammo ok=true step=00b_火堆施工倒计时_自动化实机 button=0
+AQUA_VISUAL_REVIEW check=mouse_freezes_clock ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=clock_only_pause_keeps_weather_running ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=panel_open_before_click ok=true step=00b_火堆施工倒计时_自动化实机 button=3
+AQUA_VISUAL_REVIEW check=panel_blocks_world_pointer ok=true step=00b_火堆施工倒计时_自动化实机 button=3
+AQUA_VISUAL_REVIEW check=panel_click_keeps_ammo ok=true step=00b_火堆施工倒计时_自动化实机 button=3
+AQUA_VISUAL_REVIEW check=escape_pauses_game ok=false step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=exception ok=false step=00b_火堆施工倒计时_自动化实机 System.InvalidOperationException: Required visual review check failed: escape_pauses_game    at Aqua.Presentation.AquaVisualReviewProbe.Require (System.Boolean ok, System.String id, System.String detail) [0x00016] in <2fc1ed42fff64244a67100bf1903c302>:0     at Aqua.Presentation.AquaVisualReviewProbe+<Run>d__32.MoveNext () [0x005c9] in <2fc1ed42fff64244a67100bf1903c302>:0     at Aqua.Presentation.AquaVisualReviewProbe+<Guard>d__47.MoveNext () [0x00054] in <2fc1ed42fff64244a67100bf1903c302>:0 
+AQUA_VISUAL_REVIEW check=normal_save_unchanged ok=true step=00b_火堆施工倒计时_自动化实机 C:\Users\xu\AppData\LocalLow\Aqua Apocalypse Studio\Aqua Apocalypse\s1_slot0.json
+AQUA_VISUAL_REVIEW check=normal_save_unchanged ok=true step=00b_火堆施工倒计时_自动化实机 C:\Users\xu\AppData\LocalLow\Aqua Apocalypse Studio\Aqua Apocalypse\s1_slot0.json.tmp
+AQUA_VISUAL_REVIEW check=normal_save_unchanged ok=true step=00b_火堆施工倒计时_自动化实机 C:\Users\xu\AppData\LocalLow\Aqua Apocalypse Studio\Aqua Apocalypse\s1_slot0.json.bak
+AQUA_VISUAL_REVIEW result=FAIL mode=automated human_review=false art_acceptance=false checks=72 failures=2 screenshots=3 elapsed=5.8 exit_code=1

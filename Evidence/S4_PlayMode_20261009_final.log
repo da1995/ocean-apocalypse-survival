@@ -1,0 +1,2712 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.0/staging' branch; Version is '6000.0.84f1 (78ab6fc243d5) revision 7908207'; Using compiler version '193933523'; Build Type 'Release'
+[Licensing::IpcConnector] Channel LicenseClient-Administrator doesn't exist
+OS: 'Windows 10  (10.0.19045) 64bit Professional' Language: 'zh' Physical Memory: 32600 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-10-08T22:24:25Z
+[Licensing::Module] Successfully launched the LicensingClient (PId: 49144)
+
+COMMAND LINE ARGUMENTS:
+D:\software\Unity\6000.0.84f1\Editor\Unity.exe
+-batchmode
+-projectPath
+G:\海上末日
+-runTests
+-testPlatform
+PlayMode
+-testFilter
+Aqua.Tests.S4
+-testResults
+Evidence/S4_PlayMode_20261009_final.xml
+-logFile
+Evidence/S4_PlayMode_20261009_final.log
+Successfully changed project path to: G:\海上末日
+G:/海上末日
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+Player connection [10748]  Target information:
+
+Player connection [10748]  * "[IP] 192.168.30.246 [Port] 55504 [Flags] 2 [Guid] 2266091851 [EditorId] 2266091851 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-9GDL4KG) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [10748] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [10748] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-21808" after 0.3 seconds.
+Library Redirect Path: Library/
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Administrator" at "2026-10-08T22:24:25.6088741Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 49144, path: "D:/software/Unity/6000.0.84f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Refreshing native plugins compatible for Editor in 0.06 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Initialize engine version: 6000.0.84f1 (78ab6fc243d5)
+[Subsystems] Discovering subsystems at path D:/software/Unity/6000.0.84f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path G:/海上末日/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              344da95721e34c5ebc9b73496a643b09
+  Correlation Id:          1d1a8877ce3d03a7b2c22c57ed7adb9b
+  External correlation Id: 3050057679272914411
+  Machine Id:              ranZsZUyymNHqPSrbg07mwCSWt4=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-Administrator" (connect: 0.37s, validation: 0.18s, handshake: 0.06s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Administrator-notifications" at "2026-10-08T22:24:25.8517689Z"
+[Licensing::Module] Connected to LicensingClient (PId: 49144, launch time: 0.00, total connection time: 0.62s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: ewogICJzdWJzR3JvdXAiIDogInVuaXR5IGVkaXRvciIsCiAgIm5hbWVzcGFjZSIgOiAidW5pdHlfZWRpdG9yIiwKICAidHlwZSIgOiAiRURJVE9SIiwKICAidGFnIiA6ICJVbml0eVBlcnNvbmFsXXXX
+  Product: Unity Personal Version
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.01
+[Licensing::Module] Licensing Background thread has ended after 0.65s
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 2080 Ti (ID=0x1e07)
+    Vendor:   NVIDIA
+    VRAM:     11027 MB
+    Driver:   32.0.15.9186
+Initialize mono
+Mono path[0] = 'D:/software/Unity/6000.0.84f1/Editor/Data/Managed'
+Mono path[1] = 'D:/software/Unity/6000.0.84f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'D:/software/Unity/6000.0.84f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56808
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: D:/software/Unity/6000.0.84f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.003203 seconds.
+- Loaded All Assemblies, in  0.306 seconds
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.252 seconds
+Domain Reload Profiling: 555ms
+	BeginReloadAssembly (104ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (0ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (1ms)
+	RebuildCommonClasses (26ms)
+	RebuildNativeTypeToScriptingClass (8ms)
+	initialDomainReloadingComplete (38ms)
+	LoadAllAssembliesAndSetupDomain (127ms)
+		LoadAssemblies (101ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (124ms)
+			TypeCache.Refresh (123ms)
+				TypeCache.ScanAssembly (113ms)
+			BuildScriptInfoCaches (0ms)
+			ResolveRequiredComponents (0ms)
+	FinalizeReload (252ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (226ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (18ms)
+			SetLoadedEditorAssemblies (4ms)
+			BeforeProcessingInitializeOnLoad (44ms)
+			ProcessInitializeOnLoadAttributes (112ms)
+			ProcessInitializeOnLoadMethodAttributes (49ms)
+			AfterProcessingInitializeOnLoad (0ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (0ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 26 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.inputsystem@1.8.1 (location: G:\海上末日\Library\PackageCache\com.unity.inputsystem@4e7a2600d63c)
+    com.unity.searcher@4.9.3 (location: G:\海上末日\Library\PackageCache\com.unity.searcher@1e17ce91558d)
+    com.unity.burst@1.8.30 (location: G:\海上末日\Library\PackageCache\com.unity.burst@2f3d916873ea)
+    com.unity.mathematics@1.3.2 (location: G:\海上末日\Library\PackageCache\com.unity.mathematics@8017b507cc74)
+    com.unity.collections@2.6.8 (location: G:\海上末日\Library\PackageCache\com.unity.collections@84e8eb3fc12e)
+    com.unity.nuget.mono-cecil@1.11.6 (location: G:\海上末日\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.test-framework.performance@3.5.0 (location: G:\海上末日\Library\PackageCache\com.unity.test-framework.performance@8b56083ec0f0)
+  Built-in packages:
+    com.unity.2d.sprite@1.0.0 (location: G:\海上末日\Library\PackageCache\com.unity.2d.sprite@0eb6ea2c7181)
+    com.unity.render-pipelines.universal@17.0.4 (location: G:\海上末日\Library\PackageCache\com.unity.render-pipelines.universal@ab605b8cbe5e)
+    com.unity.test-framework@1.6.0 (location: G:\海上末日\Library\PackageCache\com.unity.test-framework@082c24152fd4)
+    com.unity.ugui@2.0.0 (location: G:\海上末日\Library\PackageCache\com.unity.ugui@5d6a93c81cc4)
+    com.unity.modules.audio@1.0.0 (location: G:\海上末日\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.screencapture@1.0.0 (location: G:\海上末日\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.imageconversion@1.0.0 (location: G:\海上末日\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.ui@1.0.0 (location: G:\海上末日\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.imgui@1.0.0 (location: G:\海上末日\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.ext.nunit@2.0.5 (location: G:\海上末日\Library\PackageCache\com.unity.ext.nunit@031a54704bff)
+    com.unity.modules.jsonserialize@1.0.0 (location: G:\海上末日\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.render-pipelines.core@17.0.4 (location: G:\海上末日\Library\PackageCache\com.unity.render-pipelines.core@36dd213002aa)
+    com.unity.shadergraph@17.0.4 (location: G:\海上末日\Library\PackageCache\com.unity.shadergraph@867249b1c940)
+    com.unity.render-pipelines.universal-config@17.0.3 (location: G:\海上末日\Library\PackageCache\com.unity.render-pipelines.universal-config@dd206bf35d04)
+    com.unity.modules.uielements@1.0.0 (location: G:\海上末日\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.physics@1.0.0 (location: G:\海上末日\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.terrain@1.0.0 (location: G:\海上末日\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.rendering.light-transport@1.0.1 (location: G:\海上末日\Library\PackageCache\com.unity.rendering.light-transport@9bd588f963c0)
+    com.unity.modules.hierarchycore@1.0.0 (location: G:\海上末日\Library\PackageCache\com.unity.modules.hierarchycore)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.01 seconds
+Starting: D:\software\Unity\6000.0.84f1\Editor\Data\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: G:/海上末日
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 0s373ms
+[579/742    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (0.33 seconds), 1 items updated, 742 evaluated
+AssetDatabase: script compilation time: 0.836269s
+Begin MonoManager ReloadAssembly
+Total cache size 36487720
+Total cache size after purge 36487720, took 00:00:00.0451299
+- Loaded All Assemblies, in  0.487 seconds
+Refreshing native plugins compatible for Editor in 0.23 ms, found 0 plugins.
+Native extension for WindowsStandalone target not found
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  1.856 seconds
+Domain Reload Profiling: 2339ms
+	BeginReloadAssembly (158ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (12ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (26ms)
+	RebuildCommonClasses (27ms)
+	RebuildNativeTypeToScriptingClass (9ms)
+	initialDomainReloadingComplete (24ms)
+	LoadAllAssembliesAndSetupDomain (263ms)
+		LoadAssemblies (255ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (98ms)
+			TypeCache.Refresh (69ms)
+				TypeCache.ScanAssembly (64ms)
+			BuildScriptInfoCaches (21ms)
+			ResolveRequiredComponents (7ms)
+	FinalizeReload (1857ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (1646ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (11ms)
+			SetLoadedEditorAssemblies (4ms)
+			BeforeProcessingInitializeOnLoad (97ms)
+			ProcessInitializeOnLoadAttributes (1493ms)
+			ProcessInitializeOnLoadMethodAttributes (36ms)
+			AfterProcessingInitializeOnLoad (6ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (17ms)
+Asset Pipeline Refresh (id=cba68fb1fd3e8b54dbff2edd33007500): Total: 3.618 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=2217 ms
+		Asset DB Callback time: managed=28 ms, native=12 ms
+		Scripting: domain reloads=1, domain reload time=487 ms, compile time=837 ms, other=34 ms
+		Project Asset Count: scripts=811, non-scripts=1590
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeCustomDependenciesCallbacks: 0.001ms
+	InvokePackagesCallback: 13.653ms
+	ApplyChangesToAssetFolders: 0.447ms
+	Scan: 154.076ms
+	OnSourceAssetsModified: 0.001ms
+	CategorizeAssetsWithTransientArtifact: 22.696ms
+	ProcessAssetsWithTransientArtifactChanges: 33.632ms
+	CategorizeAssets: 24.734ms
+	ImportOutOfDateAssets: 1860.844ms (1022.260ms without children)
+		CompileScripts: 837.390ms
+		ReloadNativeAssets: 0.015ms
+		UnloadImportedAssets: 0.671ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.268ms
+		InitializingProgressBar: 0.000ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.000ms
+		OnDemandSchedulerStart: 0.239ms
+	PostProcessAllAssets: 28.507ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.000ms
+	UnloadStreamsBegin: 0.204ms
+	PersistCurrentRevisions: 0.067ms
+	UnloadStreamsEnd: 0.001ms
+	GenerateScriptTypeHashes: 3.162ms
+	Untracked: 1478.984ms
+
+Application.AssetDatabase Initial Refresh End
+Scanning for USB devices : 2.372ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Aqua Apocalypse
+Unloading 50 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 3677 unused Assets / (9.3 MB). Loaded Objects now: 4337.
+Memory consumption went from 171.7 MB to 162.5 MB.
+Total: 7.779400 ms (FindLiveObjects: 0.255800 ms CreateObjectMapping: 0.221500 ms MarkObjects: 4.080600 ms  DeleteObjects: 3.220600 ms)
+
+[Project] Loading completed in 5.483 seconds
+	Project init time: 				5.171 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		0.270 seconds
+		Asset Database init time: 		0.211 seconds
+		Global illumination init time: 	0.002 seconds
+		Assemblies load time: 			0.574 seconds
+		Unity extensions init time: 	0.014 seconds
+		Asset Database refresh time: 	3.618 seconds
+	Scene opening time: 			0.263 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1791498270701,"processId":21808,"projectLoad":5.482873700000001,"projectInit":5.1714691,"templateInit":0.0,"packageManagerInit":0.2701575,"assetDatabaseInit":0.210727,"globalIlluminationInit":0.0024862,"assembliesLoad":0.5740353,"unityExtensionsInit":0.0141776,"assetDatabaseRefresh":3.6179574,"sceneOpening":0.262551}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1791498270701,"processId":21808,"editorVersion":"6000.0.84f1 (78ab6fc243d5)","branch":"6000.0/staging","buildType":"Release","platform":"Windows"}
+Asset Pipeline Refresh (id=13c0877187cf58542b20fda9f6a0d81f): Total: 0.037 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Running tests for ExecutionSettings with details:
+targetPlatform = 
+playerHeartbeatTimeout = 600
+filters[0] = 
+   Filter with settings:
+   testMode = PlayMode
+   targetPlatform = 
+   testNames = null
+   groupNames = Aqua.Tests.S4
+   categoryNames = null
+   assemblyNames = null
+ignoreTests = {}
+featureFlags = null
+
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:InitializeAndExecuteRun (string[]) (at ./Library/PackageCache/com.unity.test-framework@082c24152fd4/UnityEditor.TestRunner/CommandLineTest/Executer.cs:53)
+UnityEditor.TestTools.TestRunner.CommandLineTest.TestStarter:InitializeAndExecuteRun () (at ./Library/PackageCache/com.unity.test-framework@082c24152fd4/UnityEditor.TestRunner/CommandLineTest/TestStarter.cs:64)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@082c24152fd4/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 53)
+
+[UnityConnectServicesConfig] config is NOT valid, switching to default
+Created GICache directory at C:/Users/Administrator/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.021s, timestamps: [5.494 - 5.515]
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4372.
+Memory consumption went from 143.8 MB to 143.8 MB.
+Total: 4.691500 ms (FindLiveObjects: 0.142200 ms CreateObjectMapping: 0.082400 ms MarkObjects: 4.458600 ms  DeleteObjects: 0.007500 ms)
+
+Start importing Assets/InitTestSceneec373292-5a3e-4ef6-ac90-79fb2dbd7d7c.unity using Guid(392c8848f311c8f40a819516e33ccdfc) (DefaultImporter) -> (artifact id: '03bd4df15a09c48d9457b4f77fd012f9') in 0.0050355 seconds
+Refreshing native plugins compatible for Editor in 0.33 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=e32380a1b18bf5e4e876e94b881081f6): Total: 0.104 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Executing IPrebuildSetup for: Unity.PerformanceTesting.Editor.TestRunBuilder.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<ExecuteMethods>d__8<UnityEngine.TestTools.IPrebuildSetup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@082c24152fd4/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:48)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<Execute>d__7<UnityEngine.TestTools.IPrebuildSetup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@082c24152fd4/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:34)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework@082c24152fd4/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:173)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteCallback () (at ./Library/PackageCache/com.unity.test-framework@082c24152fd4/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:108)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@082c24152fd4/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs Line: 48)
+
+Reloading assemblies for play mode.
+Reloading assemblies after forced synchronous recompile.
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.439 seconds
+Refreshing native plugins compatible for Editor in 0.23 ms, found 0 plugins.
+Native extension for WindowsStandalone target not found
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.582 seconds
+Domain Reload Profiling: 1018ms
+	BeginReloadAssembly (283ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (23ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (142ms)
+	RebuildCommonClasses (25ms)
+	RebuildNativeTypeToScriptingClass (9ms)
+	initialDomainReloadingComplete (21ms)
+	LoadAllAssembliesAndSetupDomain (97ms)
+		LoadAssemblies (111ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (71ms)
+			TypeCache.Refresh (4ms)
+				TypeCache.ScanAssembly (0ms)
+			BuildScriptInfoCaches (59ms)
+			ResolveRequiredComponents (7ms)
+	FinalizeReload (582ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (392ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (11ms)
+			SetLoadedEditorAssemblies (2ms)
+			BeforeProcessingInitializeOnLoad (104ms)
+			ProcessInitializeOnLoadAttributes (157ms)
+			ProcessInitializeOnLoadMethodAttributes (112ms)
+			AfterProcessingInitializeOnLoad (6ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (18ms)
+Asset Pipeline Refresh (id=44eea7c91c698ee408d494a4fb97a062): Total: 1.124 seconds - Initiated by StopAssetImportingV2(ForceSynchronousImport | ForceDomainReload)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=651 ms
+		Asset DB Callback time: managed=21 ms, native=0 ms
+		Scripting: domain reloads=1, domain reload time=449 ms, compile time=1 ms, other=0 ms
+		Project Asset Count: scripts=811, non-scripts=1591
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeCustomDependenciesCallbacks: 0.001ms
+	InvokePackagesCallback: 1.900ms
+	ApplyChangesToAssetFolders: 0.117ms
+	Scan: 0.000ms
+	OnSourceAssetsModified: 0.001ms
+	CategorizeAssetsWithTransientArtifact: 0.003ms
+	ProcessAssetsWithTransientArtifactChanges: 1.585ms
+	CategorizeAssets: 26.758ms
+	ImportOutOfDateAssets: 585.999ms (580.859ms without children)
+		CompileScripts: 1.002ms
+		CollectScriptTypesHashes: 2.152ms
+		ReloadNativeAssets: 1.486ms
+		UnloadImportedAssets: 0.046ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.287ms
+		InitializingProgressBar: 0.000ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.000ms
+		OnDemandSchedulerStart: 0.166ms
+	PostProcessAllAssets: 21.715ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.077ms
+	UnloadStreamsBegin: 0.043ms
+	PersistCurrentRevisions: 0.071ms
+	UnloadStreamsEnd: 0.001ms
+	GenerateScriptTypeHashes: 5.726ms
+	Untracked: 485.856ms
+
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.751 ms
+	Integration:            133.462 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.005 ms
+	Total Operation Time:   134.219 ms
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.027000 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            1.971 ms
+	Integration:            108.914 ms
+	Integration of assets:  0.012 ms
+	Thread Wait Time:       0.107 ms
+	Total Operation Time:   111.003 ms
+Unloading 22 unused Assets / (308.1 KB). Loaded Objects now: 4394.
+Memory consumption went from 152.1 MB to 151.8 MB.
+Total: 5.130800 ms (FindLiveObjects: 0.166700 ms CreateObjectMapping: 0.084400 ms MarkObjects: 4.235900 ms  DeleteObjects: 0.643000 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.031900 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            0.940 ms
+	Integration:            262.655 ms
+	Integration of assets:  0.007 ms
+	Thread Wait Time:       26.177 ms
+	Total Operation Time:   289.779 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4405.
+Memory consumption went from 151.2 MB to 151.2 MB.
+Total: 4.832100 ms (FindLiveObjects: 0.143700 ms CreateObjectMapping: 0.079200 ms MarkObjects: 4.591100 ms  DeleteObjects: 0.017100 ms)
+
+Unloading 36 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 1.869600 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            13.415 ms
+	Integration:            138.039 ms
+	Integration of assets:  0.645 ms
+	Thread Wait Time:       20.050 ms
+	Total Operation Time:   172.148 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 10 unused Assets / (9.5 KB). Loaded Objects now: 5071.
+Memory consumption went from 174.6 MB to 174.6 MB.
+Total: 5.009300 ms (FindLiveObjects: 0.169600 ms CreateObjectMapping: 0.090600 ms MarkObjects: 4.689300 ms  DeleteObjects: 0.058700 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.037000 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.588 ms
+	Integration:            113.762 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       31.842 ms
+	Total Operation Time:   146.195 ms
+Unloading 74 unused Assets / (12.3 MB). Loaded Objects now: 4604.
+Memory consumption went from 173.6 MB to 161.4 MB.
+Total: 4.898100 ms (FindLiveObjects: 0.152500 ms CreateObjectMapping: 0.082800 ms MarkObjects: 4.179800 ms  DeleteObjects: 0.482500 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.049300 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            0.660 ms
+	Integration:            121.536 ms
+	Integration of assets:  0.010 ms
+	Thread Wait Time:       27.375 ms
+	Total Operation Time:   149.582 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4614.
+Memory consumption went from 154.1 MB to 154.1 MB.
+Total: 4.824100 ms (FindLiveObjects: 0.153600 ms CreateObjectMapping: 0.084600 ms MarkObjects: 4.571000 ms  DeleteObjects: 0.014100 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.061100 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            3.616 ms
+	Integration:            116.485 ms
+	Integration of assets:  0.043 ms
+	Thread Wait Time:       23.391 ms
+	Total Operation Time:   143.535 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 9 unused Assets / (9.5 KB). Loaded Objects now: 5076.
+Memory consumption went from 174.3 MB to 174.3 MB.
+Total: 4.741400 ms (FindLiveObjects: 0.171500 ms CreateObjectMapping: 0.092700 ms MarkObjects: 4.433400 ms  DeleteObjects: 0.043200 ms)
+
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.039000 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.600 ms
+	Integration:            112.270 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       32.132 ms
+	Total Operation Time:   145.005 ms
+Unloading 58 unused Assets / (12.1 MB). Loaded Objects now: 4604.
+Memory consumption went from 173.4 MB to 161.3 MB.
+Total: 5.746100 ms (FindLiveObjects: 0.160200 ms CreateObjectMapping: 0.086200 ms MarkObjects: 5.012600 ms  DeleteObjects: 0.486200 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.035600 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            1.164 ms
+	Integration:            122.483 ms
+	Integration of assets:  0.007 ms
+	Thread Wait Time:       25.992 ms
+	Total Operation Time:   149.645 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4614.
+Memory consumption went from 154.1 MB to 154.1 MB.
+Total: 4.482700 ms (FindLiveObjects: 0.219500 ms CreateObjectMapping: 0.093300 ms MarkObjects: 4.155600 ms  DeleteObjects: 0.013700 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.057500 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            3.764 ms
+	Integration:            115.155 ms
+	Integration of assets:  0.052 ms
+	Thread Wait Time:       23.734 ms
+	Total Operation Time:   142.705 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 9 unused Assets / (4.7 KB). Loaded Objects now: 5076.
+Memory consumption went from 174.3 MB to 174.3 MB.
+Total: 5.320600 ms (FindLiveObjects: 0.172000 ms CreateObjectMapping: 0.085300 ms MarkObjects: 5.007100 ms  DeleteObjects: 0.055400 ms)
+
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.036900 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.601 ms
+	Integration:            114.036 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       32.124 ms
+	Total Operation Time:   146.763 ms
+Unloading 71 unused Assets / (12.1 MB). Loaded Objects now: 4604.
+Memory consumption went from 173.6 MB to 161.4 MB.
+Total: 6.058500 ms (FindLiveObjects: 0.175100 ms CreateObjectMapping: 0.082900 ms MarkObjects: 5.328600 ms  DeleteObjects: 0.470700 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.052100 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            1.139 ms
+	Integration:            122.768 ms
+	Integration of assets:  0.011 ms
+	Thread Wait Time:       23.396 ms
+	Total Operation Time:   147.314 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4614.
+Memory consumption went from 154.2 MB to 154.2 MB.
+Total: 4.483800 ms (FindLiveObjects: 0.168400 ms CreateObjectMapping: 0.085700 ms MarkObjects: 4.216600 ms  DeleteObjects: 0.012500 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.059900 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            3.635 ms
+	Integration:            109.094 ms
+	Integration of assets:  0.053 ms
+	Thread Wait Time:       22.858 ms
+	Total Operation Time:   135.640 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 9 unused Assets / (9.5 KB). Loaded Objects now: 5076.
+Memory consumption went from 174.4 MB to 174.4 MB.
+Total: 4.633600 ms (FindLiveObjects: 0.174000 ms CreateObjectMapping: 0.084900 ms MarkObjects: 4.331800 ms  DeleteObjects: 0.042300 ms)
+
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.036500 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.598 ms
+	Integration:            110.860 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       32.053 ms
+	Total Operation Time:   143.512 ms
+Unloading 74 unused Assets / (12.1 MB). Loaded Objects now: 4604.
+Memory consumption went from 173.6 MB to 161.5 MB.
+Total: 6.439400 ms (FindLiveObjects: 0.162200 ms CreateObjectMapping: 0.088200 ms MarkObjects: 5.685800 ms  DeleteObjects: 0.502000 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.034800 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            1.526 ms
+	Integration:            120.688 ms
+	Integration of assets:  0.009 ms
+	Thread Wait Time:       21.337 ms
+	Total Operation Time:   143.561 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4614.
+Memory consumption went from 154.2 MB to 154.2 MB.
+Total: 4.468400 ms (FindLiveObjects: 0.156900 ms CreateObjectMapping: 0.084000 ms MarkObjects: 4.214700 ms  DeleteObjects: 0.012400 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.056400 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            3.814 ms
+	Integration:            117.513 ms
+	Integration of assets:  0.048 ms
+	Thread Wait Time:       23.243 ms
+	Total Operation Time:   144.618 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 9 unused Assets / (4.7 KB). Loaded Objects now: 5076.
+Memory consumption went from 174.4 MB to 174.4 MB.
+Total: 4.605700 ms (FindLiveObjects: 0.174000 ms CreateObjectMapping: 0.093600 ms MarkObjects: 4.297100 ms  DeleteObjects: 0.040400 ms)
+
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.035600 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.599 ms
+	Integration:            114.870 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       32.045 ms
+	Total Operation Time:   147.516 ms
+Unloading 67 unused Assets / (12.1 MB). Loaded Objects now: 4604.
+Memory consumption went from 173.5 MB to 161.4 MB.
+Total: 5.456200 ms (FindLiveObjects: 0.166400 ms CreateObjectMapping: 0.091600 ms MarkObjects: 4.656600 ms  DeleteObjects: 0.540400 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.037700 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            0.742 ms
+	Integration:            127.720 ms
+	Integration of assets:  0.009 ms
+	Thread Wait Time:       26.659 ms
+	Total Operation Time:   155.131 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4614.
+Memory consumption went from 154.2 MB to 154.2 MB.
+Total: 5.165300 ms (FindLiveObjects: 0.170900 ms CreateObjectMapping: 0.091000 ms MarkObjects: 4.884000 ms  DeleteObjects: 0.018500 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.060000 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            3.660 ms
+	Integration:            109.370 ms
+	Integration of assets:  0.043 ms
+	Thread Wait Time:       22.438 ms
+	Total Operation Time:   135.511 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 9 unused Assets / (4.7 KB). Loaded Objects now: 5076.
+Memory consumption went from 174.4 MB to 174.4 MB.
+Total: 5.144900 ms (FindLiveObjects: 0.171100 ms CreateObjectMapping: 0.095600 ms MarkObjects: 4.825500 ms  DeleteObjects: 0.052000 ms)
+
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.040000 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.587 ms
+	Integration:            112.906 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       32.036 ms
+	Total Operation Time:   145.532 ms
+Unloading 68 unused Assets / (12.1 MB). Loaded Objects now: 4604.
+Memory consumption went from 173.6 MB to 161.5 MB.
+Total: 5.144900 ms (FindLiveObjects: 0.155400 ms CreateObjectMapping: 0.086000 ms MarkObjects: 4.437500 ms  DeleteObjects: 0.465200 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.034700 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            1.148 ms
+	Integration:            123.940 ms
+	Integration of assets:  0.007 ms
+	Thread Wait Time:       26.303 ms
+	Total Operation Time:   151.398 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4614.
+Memory consumption went from 154.2 MB to 154.2 MB.
+Total: 4.826900 ms (FindLiveObjects: 0.204400 ms CreateObjectMapping: 0.085700 ms MarkObjects: 4.521600 ms  DeleteObjects: 0.014600 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.061500 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            4.010 ms
+	Integration:            115.648 ms
+	Integration of assets:  0.048 ms
+	Thread Wait Time:       22.312 ms
+	Total Operation Time:   142.018 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 9 unused Assets / (4.7 KB). Loaded Objects now: 5076.
+Memory consumption went from 174.4 MB to 174.4 MB.
+Total: 4.694400 ms (FindLiveObjects: 0.170800 ms CreateObjectMapping: 0.078300 ms MarkObjects: 4.388500 ms  DeleteObjects: 0.055900 ms)
+
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.147100 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.586 ms
+	Integration:            112.592 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       31.931 ms
+	Total Operation Time:   145.111 ms
+Unloading 73 unused Assets / (13.6 MB). Loaded Objects now: 4606.
+Memory consumption went from 175.4 MB to 161.9 MB.
+Total: 6.444000 ms (FindLiveObjects: 0.154200 ms CreateObjectMapping: 0.082700 ms MarkObjects: 5.664400 ms  DeleteObjects: 0.541800 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.035800 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            0.680 ms
+	Integration:            123.339 ms
+	Integration of assets:  0.008 ms
+	Thread Wait Time:       25.555 ms
+	Total Operation Time:   149.581 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4616.
+Memory consumption went from 154.3 MB to 154.3 MB.
+Total: 5.515300 ms (FindLiveObjects: 0.200800 ms CreateObjectMapping: 0.088600 ms MarkObjects: 5.207700 ms  DeleteObjects: 0.017300 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.062900 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            6.926 ms
+	Integration:            115.361 ms
+	Integration of assets:  0.046 ms
+	Thread Wait Time:       17.654 ms
+	Total Operation Time:   139.987 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 9 unused Assets / (4.7 KB). Loaded Objects now: 5078.
+Memory consumption went from 174.6 MB to 174.6 MB.
+Total: 4.681600 ms (FindLiveObjects: 0.170300 ms CreateObjectMapping: 0.089300 ms MarkObjects: 4.372600 ms  DeleteObjects: 0.048600 ms)
+
+Unloading 7 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.704100 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            2.923 ms
+	Integration:            116.691 ms
+	Integration of assets:  0.011 ms
+	Thread Wait Time:       32.465 ms
+	Total Operation Time:   152.090 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 69 unused Assets / (12.1 MB). Loaded Objects now: 5183.
+Memory consumption went from 195.3 MB to 183.2 MB.
+Total: 5.440000 ms (FindLiveObjects: 0.174100 ms CreateObjectMapping: 0.083500 ms MarkObjects: 4.667400 ms  DeleteObjects: 0.514200 ms)
+
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.039600 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.829 ms
+	Integration:            115.229 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       31.802 ms
+	Total Operation Time:   147.862 ms
+Unloading 65 unused Assets / (12.1 MB). Loaded Objects now: 4606.
+Memory consumption went from 173.7 MB to 161.6 MB.
+Total: 6.328400 ms (FindLiveObjects: 0.153100 ms CreateObjectMapping: 0.082800 ms MarkObjects: 5.601300 ms  DeleteObjects: 0.490500 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.036400 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            1.150 ms
+	Integration:            122.063 ms
+	Integration of assets:  0.007 ms
+	Thread Wait Time:       25.393 ms
+	Total Operation Time:   148.613 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4616.
+Memory consumption went from 154.4 MB to 154.4 MB.
+Total: 4.794900 ms (FindLiveObjects: 0.155600 ms CreateObjectMapping: 0.087300 ms MarkObjects: 4.536800 ms  DeleteObjects: 0.014700 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.058000 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            4.113 ms
+	Integration:            114.543 ms
+	Integration of assets:  0.051 ms
+	Thread Wait Time:       20.939 ms
+	Total Operation Time:   139.647 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 9 unused Assets / (4.7 KB). Loaded Objects now: 5078.
+Memory consumption went from 174.6 MB to 174.6 MB.
+Total: 4.673200 ms (FindLiveObjects: 0.176400 ms CreateObjectMapping: 0.082400 ms MarkObjects: 4.370700 ms  DeleteObjects: 0.043100 ms)
+
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.037700 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.595 ms
+	Integration:            113.362 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       31.777 ms
+	Total Operation Time:   145.736 ms
+Unloading 92 unused Assets / (12.2 MB). Loaded Objects now: 4606.
+Memory consumption went from 173.9 MB to 161.7 MB.
+Total: 4.883200 ms (FindLiveObjects: 0.167300 ms CreateObjectMapping: 0.086600 ms MarkObjects: 4.108500 ms  DeleteObjects: 0.520200 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.035900 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            0.679 ms
+	Integration:            122.340 ms
+	Integration of assets:  0.011 ms
+	Thread Wait Time:       27.370 ms
+	Total Operation Time:   150.399 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4616.
+Memory consumption went from 154.4 MB to 154.4 MB.
+Total: 4.537200 ms (FindLiveObjects: 0.153300 ms CreateObjectMapping: 0.081100 ms MarkObjects: 4.289900 ms  DeleteObjects: 0.012100 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.056100 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            3.725 ms
+	Integration:            114.567 ms
+	Integration of assets:  0.048 ms
+	Thread Wait Time:       21.965 ms
+	Total Operation Time:   140.305 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 9 unused Assets / (9.5 KB). Loaded Objects now: 5078.
+Memory consumption went from 174.6 MB to 174.6 MB.
+Total: 4.996900 ms (FindLiveObjects: 0.171500 ms CreateObjectMapping: 0.083000 ms MarkObjects: 4.696000 ms  DeleteObjects: 0.045900 ms)
+
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.037900 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.577 ms
+	Integration:            114.962 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       31.758 ms
+	Total Operation Time:   147.299 ms
+Unloading 67 unused Assets / (12.1 MB). Loaded Objects now: 4606.
+Memory consumption went from 173.7 MB to 161.6 MB.
+Total: 5.772100 ms (FindLiveObjects: 0.192100 ms CreateObjectMapping: 0.101800 ms MarkObjects: 5.014400 ms  DeleteObjects: 0.462900 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.037000 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            1.122 ms
+	Integration:            122.647 ms
+	Integration of assets:  0.007 ms
+	Thread Wait Time:       25.920 ms
+	Total Operation Time:   149.696 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4616.
+Memory consumption went from 154.4 MB to 154.4 MB.
+Total: 5.226300 ms (FindLiveObjects: 0.153500 ms CreateObjectMapping: 0.085300 ms MarkObjects: 4.968500 ms  DeleteObjects: 0.017900 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.059000 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            3.578 ms
+	Integration:            113.046 ms
+	Integration of assets:  0.046 ms
+	Thread Wait Time:       21.339 ms
+	Total Operation Time:   138.009 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 9 unused Assets / (9.5 KB). Loaded Objects now: 5078.
+Memory consumption went from 174.6 MB to 174.6 MB.
+Total: 4.668600 ms (FindLiveObjects: 0.178500 ms CreateObjectMapping: 0.086700 ms MarkObjects: 4.360600 ms  DeleteObjects: 0.042200 ms)
+
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.039700 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.583 ms
+	Integration:            112.071 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       31.879 ms
+	Total Operation Time:   144.535 ms
+Unloading 92 unused Assets / (12.2 MB). Loaded Objects now: 4606.
+Memory consumption went from 173.9 MB to 161.7 MB.
+Total: 5.210200 ms (FindLiveObjects: 0.159900 ms CreateObjectMapping: 0.087300 ms MarkObjects: 4.427400 ms  DeleteObjects: 0.534700 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.035700 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            0.704 ms
+	Integration:            126.122 ms
+	Integration of assets:  0.010 ms
+	Thread Wait Time:       26.978 ms
+	Total Operation Time:   153.814 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4616.
+Memory consumption went from 154.4 MB to 154.4 MB.
+Total: 4.507700 ms (FindLiveObjects: 0.155200 ms CreateObjectMapping: 0.083800 ms MarkObjects: 4.255500 ms  DeleteObjects: 0.012300 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.054900 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            3.620 ms
+	Integration:            114.027 ms
+	Integration of assets:  0.044 ms
+	Thread Wait Time:       21.757 ms
+	Total Operation Time:   139.449 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 9 unused Assets / (9.5 KB). Loaded Objects now: 5078.
+Memory consumption went from 174.6 MB to 174.6 MB.
+Total: 4.796600 ms (FindLiveObjects: 0.168700 ms CreateObjectMapping: 0.114300 ms MarkObjects: 4.465900 ms  DeleteObjects: 0.047000 ms)
+
+Unloading 7 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.720600 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            2.458 ms
+	Integration:            114.549 ms
+	Integration of assets:  0.011 ms
+	Thread Wait Time:       24.800 ms
+	Total Operation Time:   141.818 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 62 unused Assets / (12.1 MB). Loaded Objects now: 5183.
+Memory consumption went from 195.2 MB to 183.2 MB.
+Total: 5.076800 ms (FindLiveObjects: 0.210100 ms CreateObjectMapping: 0.086800 ms MarkObjects: 4.344700 ms  DeleteObjects: 0.434500 ms)
+
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.035500 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.580 ms
+	Integration:            115.047 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       31.474 ms
+	Total Operation Time:   147.103 ms
+Unloading 65 unused Assets / (12.1 MB). Loaded Objects now: 4606.
+Memory consumption went from 173.7 MB to 161.6 MB.
+Total: 5.171200 ms (FindLiveObjects: 0.154100 ms CreateObjectMapping: 0.082400 ms MarkObjects: 4.480700 ms  DeleteObjects: 0.453200 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.039100 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            0.830 ms
+	Integration:            123.932 ms
+	Integration of assets:  0.011 ms
+	Thread Wait Time:       27.011 ms
+	Total Operation Time:   151.783 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4616.
+Memory consumption went from 154.4 MB to 154.4 MB.
+Total: 4.526700 ms (FindLiveObjects: 0.152100 ms CreateObjectMapping: 0.088100 ms MarkObjects: 4.272000 ms  DeleteObjects: 0.014100 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.062100 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            4.475 ms
+	Integration:            111.932 ms
+	Integration of assets:  0.044 ms
+	Thread Wait Time:       20.790 ms
+	Total Operation Time:   137.241 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 9 unused Assets / (4.7 KB). Loaded Objects now: 5078.
+Memory consumption went from 174.6 MB to 174.6 MB.
+Total: 4.666600 ms (FindLiveObjects: 0.171000 ms CreateObjectMapping: 0.087000 ms MarkObjects: 4.366300 ms  DeleteObjects: 0.041800 ms)
+
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.036900 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.583 ms
+	Integration:            115.904 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       31.551 ms
+	Total Operation Time:   148.041 ms
+Unloading 71 unused Assets / (12.1 MB). Loaded Objects now: 4606.
+Memory consumption went from 173.8 MB to 161.7 MB.
+Total: 5.750800 ms (FindLiveObjects: 0.160200 ms CreateObjectMapping: 0.090500 ms MarkObjects: 5.016900 ms  DeleteObjects: 0.482300 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.037500 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            0.708 ms
+	Integration:            123.899 ms
+	Integration of assets:  0.013 ms
+	Thread Wait Time:       26.436 ms
+	Total Operation Time:   151.057 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4616.
+Memory consumption went from 154.4 MB to 154.4 MB.
+Total: 4.745300 ms (FindLiveObjects: 0.148300 ms CreateObjectMapping: 0.081200 ms MarkObjects: 4.503200 ms  DeleteObjects: 0.012000 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.060500 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            4.356 ms
+	Integration:            114.222 ms
+	Integration of assets:  0.047 ms
+	Thread Wait Time:       20.268 ms
+	Total Operation Time:   138.892 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 9 unused Assets / (4.7 KB). Loaded Objects now: 5078.
+Memory consumption went from 174.5 MB to 174.5 MB.
+Total: 4.944700 ms (FindLiveObjects: 0.174800 ms CreateObjectMapping: 0.090300 ms MarkObjects: 4.624500 ms  DeleteObjects: 0.054200 ms)
+
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.035600 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.569 ms
+	Integration:            115.455 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       31.552 ms
+	Total Operation Time:   147.578 ms
+Unloading 68 unused Assets / (12.1 MB). Loaded Objects now: 4606.
+Memory consumption went from 173.8 MB to 161.7 MB.
+Total: 5.237300 ms (FindLiveObjects: 0.161700 ms CreateObjectMapping: 0.087700 ms MarkObjects: 4.532100 ms  DeleteObjects: 0.455200 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.035500 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            0.709 ms
+	Integration:            121.723 ms
+	Integration of assets:  0.010 ms
+	Thread Wait Time:       26.842 ms
+	Total Operation Time:   149.284 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4616.
+Memory consumption went from 154.4 MB to 154.4 MB.
+Total: 5.267200 ms (FindLiveObjects: 0.211400 ms CreateObjectMapping: 0.155900 ms MarkObjects: 4.884400 ms  DeleteObjects: 0.014900 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.058400 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            3.744 ms
+	Integration:            111.603 ms
+	Integration of assets:  0.047 ms
+	Thread Wait Time:       20.239 ms
+	Total Operation Time:   135.633 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 9 unused Assets / (9.5 KB). Loaded Objects now: 5078.
+Memory consumption went from 174.7 MB to 174.6 MB.
+Total: 5.212800 ms (FindLiveObjects: 0.191100 ms CreateObjectMapping: 0.095100 ms MarkObjects: 4.873900 ms  DeleteObjects: 0.052100 ms)
+
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.037800 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.571 ms
+	Integration:            115.105 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       31.470 ms
+	Total Operation Time:   147.148 ms
+Unloading 68 unused Assets / (12.1 MB). Loaded Objects now: 4606.
+Memory consumption went from 173.8 MB to 161.7 MB.
+Total: 5.516100 ms (FindLiveObjects: 0.152700 ms CreateObjectMapping: 0.085000 ms MarkObjects: 4.813600 ms  DeleteObjects: 0.463900 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.037500 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            1.110 ms
+	Integration:            121.403 ms
+	Integration of assets:  0.013 ms
+	Thread Wait Time:       26.275 ms
+	Total Operation Time:   148.800 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4616.
+Memory consumption went from 154.4 MB to 154.4 MB.
+Total: 4.846000 ms (FindLiveObjects: 0.151800 ms CreateObjectMapping: 0.083500 ms MarkObjects: 4.597100 ms  DeleteObjects: 0.012900 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.060500 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            3.776 ms
+	Integration:            111.218 ms
+	Integration of assets:  0.045 ms
+	Thread Wait Time:       20.516 ms
+	Total Operation Time:   135.555 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 9 unused Assets / (4.7 KB). Loaded Objects now: 5078.
+Memory consumption went from 174.7 MB to 174.7 MB.
+Total: 4.701900 ms (FindLiveObjects: 0.172500 ms CreateObjectMapping: 0.092400 ms MarkObjects: 4.374400 ms  DeleteObjects: 0.061300 ms)
+
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.036800 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.550 ms
+	Integration:            110.962 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       31.549 ms
+	Total Operation Time:   143.063 ms
+Unloading 67 unused Assets / (12.1 MB). Loaded Objects now: 4606.
+Memory consumption went from 173.8 MB to 161.7 MB.
+Total: 5.341300 ms (FindLiveObjects: 0.161100 ms CreateObjectMapping: 0.080800 ms MarkObjects: 4.635400 ms  DeleteObjects: 0.463400 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.033500 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            0.690 ms
+	Integration:            124.811 ms
+	Integration of assets:  0.008 ms
+	Thread Wait Time:       26.760 ms
+	Total Operation Time:   152.268 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4616.
+Memory consumption went from 154.4 MB to 154.4 MB.
+Total: 5.598400 ms (FindLiveObjects: 0.162800 ms CreateObjectMapping: 0.083500 ms MarkObjects: 5.336000 ms  DeleteObjects: 0.015100 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.058200 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            3.644 ms
+	Integration:            115.252 ms
+	Integration of assets:  0.051 ms
+	Thread Wait Time:       19.560 ms
+	Total Operation Time:   138.507 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 9 unused Assets / (4.7 KB). Loaded Objects now: 5078.
+Memory consumption went from 174.7 MB to 174.7 MB.
+Total: 5.332100 ms (FindLiveObjects: 0.172300 ms CreateObjectMapping: 0.082300 ms MarkObjects: 5.023900 ms  DeleteObjects: 0.052700 ms)
+
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.036400 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.564 ms
+	Integration:            114.301 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       31.492 ms
+	Total Operation Time:   146.359 ms
+Unloading 58 unused Assets / (12.1 MB). Loaded Objects now: 4606.
+Memory consumption went from 173.7 MB to 161.6 MB.
+Total: 5.030300 ms (FindLiveObjects: 0.157000 ms CreateObjectMapping: 0.080000 ms MarkObjects: 4.353500 ms  DeleteObjects: 0.439100 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.036000 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            1.102 ms
+	Integration:            122.127 ms
+	Integration of assets:  0.008 ms
+	Thread Wait Time:       26.451 ms
+	Total Operation Time:   149.688 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4616.
+Memory consumption went from 154.4 MB to 154.4 MB.
+Total: 5.875800 ms (FindLiveObjects: 0.205200 ms CreateObjectMapping: 0.104400 ms MarkObjects: 5.548700 ms  DeleteObjects: 0.016700 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.058200 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            3.672 ms
+	Integration:            111.579 ms
+	Integration of assets:  0.046 ms
+	Thread Wait Time:       18.860 ms
+	Total Operation Time:   134.157 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 9 unused Assets / (9.5 KB). Loaded Objects now: 5078.
+Memory consumption went from 174.7 MB to 174.6 MB.
+Total: 4.616000 ms (FindLiveObjects: 0.181300 ms CreateObjectMapping: 0.092300 ms MarkObjects: 4.294200 ms  DeleteObjects: 0.047500 ms)
+
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.035600 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.573 ms
+	Integration:            115.353 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       31.373 ms
+	Total Operation Time:   147.301 ms
+Unloading 58 unused Assets / (12.1 MB). Loaded Objects now: 4606.
+Memory consumption went from 173.7 MB to 161.6 MB.
+Total: 8.017400 ms (FindLiveObjects: 0.150900 ms CreateObjectMapping: 0.081400 ms MarkObjects: 7.218300 ms  DeleteObjects: 0.565500 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.035000 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            1.356 ms
+	Integration:            124.703 ms
+	Integration of assets:  0.015 ms
+	Thread Wait Time:       23.337 ms
+	Total Operation Time:   149.410 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4616.
+Memory consumption went from 154.4 MB to 154.4 MB.
+Total: 4.620800 ms (FindLiveObjects: 0.151700 ms CreateObjectMapping: 0.085700 ms MarkObjects: 4.368100 ms  DeleteObjects: 0.014300 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.060900 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            3.875 ms
+	Integration:            114.773 ms
+	Integration of assets:  0.047 ms
+	Thread Wait Time:       19.117 ms
+	Total Operation Time:   137.813 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 9 unused Assets / (4.7 KB). Loaded Objects now: 5078.
+Memory consumption went from 174.7 MB to 174.7 MB.
+Total: 4.677300 ms (FindLiveObjects: 0.175500 ms CreateObjectMapping: 0.088000 ms MarkObjects: 4.367000 ms  DeleteObjects: 0.046200 ms)
+
+TrimDiskCacheJob: Current cache size 0mb
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.036700 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.575 ms
+	Integration:            114.150 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       31.216 ms
+	Total Operation Time:   145.943 ms
+Unloading 81 unused Assets / (12.2 MB). Loaded Objects now: 4606.
+Memory consumption went from 173.9 MB to 161.7 MB.
+Total: 6.067100 ms (FindLiveObjects: 0.154200 ms CreateObjectMapping: 0.084900 ms MarkObjects: 5.330300 ms  DeleteObjects: 0.497100 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.034500 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            1.824 ms
+	Integration:            122.187 ms
+	Integration of assets:  0.009 ms
+	Thread Wait Time:       24.954 ms
+	Total Operation Time:   148.973 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4616.
+Memory consumption went from 154.4 MB to 154.4 MB.
+Total: 4.386400 ms (FindLiveObjects: 0.154400 ms CreateObjectMapping: 0.089000 ms MarkObjects: 4.128900 ms  DeleteObjects: 0.013700 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.057800 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            4.272 ms
+	Integration:            116.919 ms
+	Integration of assets:  0.047 ms
+	Thread Wait Time:       19.506 ms
+	Total Operation Time:   140.744 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 9 unused Assets / (4.7 KB). Loaded Objects now: 5078.
+Memory consumption went from 174.7 MB to 174.7 MB.
+Total: 5.229200 ms (FindLiveObjects: 0.169300 ms CreateObjectMapping: 0.090000 ms MarkObjects: 4.884700 ms  DeleteObjects: 0.084000 ms)
+
+Unloading 7 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.035600 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.567 ms
+	Integration:            114.553 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       31.345 ms
+	Total Operation Time:   146.467 ms
+Unloading 69 unused Assets / (12.1 MB). Loaded Objects now: 4609.
+Memory consumption went from 173.9 MB to 161.8 MB.
+Total: 5.489000 ms (FindLiveObjects: 0.158800 ms CreateObjectMapping: 0.085700 ms MarkObjects: 4.787500 ms  DeleteObjects: 0.456200 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.034000 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            0.684 ms
+	Integration:            122.186 ms
+	Integration of assets:  0.009 ms
+	Thread Wait Time:       26.591 ms
+	Total Operation Time:   149.470 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4619.
+Memory consumption went from 154.5 MB to 154.5 MB.
+Total: 5.598700 ms (FindLiveObjects: 0.165300 ms CreateObjectMapping: 0.090800 ms MarkObjects: 5.326900 ms  DeleteObjects: 0.014800 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.054400 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            3.602 ms
+	Integration:            106.554 ms
+	Integration of assets:  0.047 ms
+	Thread Wait Time:       18.550 ms
+	Total Operation Time:   128.753 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 9 unused Assets / (9.5 KB). Loaded Objects now: 5081.
+Memory consumption went from 174.7 MB to 174.7 MB.
+Total: 4.900700 ms (FindLiveObjects: 0.176300 ms CreateObjectMapping: 0.092700 ms MarkObjects: 4.571400 ms  DeleteObjects: 0.059000 ms)
+
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.035300 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.572 ms
+	Integration:            115.177 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       32.111 ms
+	Total Operation Time:   147.861 ms
+Unloading 58 unused Assets / (12.1 MB). Loaded Objects now: 4609.
+Memory consumption went from 173.8 MB to 161.7 MB.
+Total: 6.305200 ms (FindLiveObjects: 0.152000 ms CreateObjectMapping: 0.083400 ms MarkObjects: 5.333200 ms  DeleteObjects: 0.735000 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.035200 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            1.120 ms
+	Integration:            124.188 ms
+	Integration of assets:  0.007 ms
+	Thread Wait Time:       25.203 ms
+	Total Operation Time:   150.518 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4619.
+Memory consumption went from 154.5 MB to 154.5 MB.
+Total: 5.257600 ms (FindLiveObjects: 0.170400 ms CreateObjectMapping: 0.084600 ms MarkObjects: 4.989300 ms  DeleteObjects: 0.012600 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.059100 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            4.164 ms
+	Integration:            112.038 ms
+	Integration of assets:  0.047 ms
+	Thread Wait Time:       23.151 ms
+	Total Operation Time:   139.400 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 10 unused Assets / (5.2 KB). Loaded Objects now: 5082.
+Memory consumption went from 175.3 MB to 175.3 MB.
+Total: 4.705300 ms (FindLiveObjects: 0.171900 ms CreateObjectMapping: 0.086600 ms MarkObjects: 4.402500 ms  DeleteObjects: 0.043700 ms)
+
+Unloading 7 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.036800 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.572 ms
+	Integration:            114.536 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       32.369 ms
+	Total Operation Time:   147.478 ms
+Unloading 58 unused Assets / (12.1 MB). Loaded Objects now: 4609.
+Memory consumption went from 173.8 MB to 161.7 MB.
+Total: 5.810900 ms (FindLiveObjects: 0.156100 ms CreateObjectMapping: 0.085200 ms MarkObjects: 5.120500 ms  DeleteObjects: 0.448500 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.033300 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            0.703 ms
+	Integration:            122.220 ms
+	Integration of assets:  0.010 ms
+	Thread Wait Time:       26.292 ms
+	Total Operation Time:   149.226 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4619.
+Memory consumption went from 154.5 MB to 154.5 MB.
+Total: 5.370400 ms (FindLiveObjects: 0.162900 ms CreateObjectMapping: 0.086900 ms MarkObjects: 5.104600 ms  DeleteObjects: 0.015300 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.060500 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            3.641 ms
+	Integration:            113.960 ms
+	Integration of assets:  0.047 ms
+	Thread Wait Time:       23.561 ms
+	Total Operation Time:   141.208 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 10 unused Assets / (5.2 KB). Loaded Objects now: 5082.
+Memory consumption went from 175.2 MB to 175.2 MB.
+Total: 4.787900 ms (FindLiveObjects: 0.175500 ms CreateObjectMapping: 0.087700 ms MarkObjects: 4.474700 ms  DeleteObjects: 0.049300 ms)
+
+Unloading 7 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.039600 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.530 ms
+	Integration:            113.623 ms
+	Integration of assets:  0.003 ms
+	Thread Wait Time:       32.329 ms
+	Total Operation Time:   146.485 ms
+Unloading 58 unused Assets / (12.1 MB). Loaded Objects now: 4609.
+Memory consumption went from 173.8 MB to 161.7 MB.
+Total: 5.541100 ms (FindLiveObjects: 0.180100 ms CreateObjectMapping: 0.086500 ms MarkObjects: 4.835800 ms  DeleteObjects: 0.437600 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.036900 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            0.655 ms
+	Integration:            126.118 ms
+	Integration of assets:  0.007 ms
+	Thread Wait Time:       26.634 ms
+	Total Operation Time:   153.415 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4619.
+Memory consumption went from 154.5 MB to 154.5 MB.
+Total: 4.749700 ms (FindLiveObjects: 0.197200 ms CreateObjectMapping: 0.086000 ms MarkObjects: 4.451100 ms  DeleteObjects: 0.014600 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.062300 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            3.658 ms
+	Integration:            114.358 ms
+	Integration of assets:  0.052 ms
+	Thread Wait Time:       24.145 ms
+	Total Operation Time:   142.212 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 10 unused Assets / (10.0 KB). Loaded Objects now: 5082.
+Memory consumption went from 175.3 MB to 175.3 MB.
+Total: 4.472100 ms (FindLiveObjects: 0.183900 ms CreateObjectMapping: 0.087900 ms MarkObjects: 4.151400 ms  DeleteObjects: 0.047900 ms)
+
+Unloading 7 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.037200 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.581 ms
+	Integration:            114.642 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       32.474 ms
+	Total Operation Time:   147.699 ms
+Unloading 57 unused Assets / (12.1 MB). Loaded Objects now: 4609.
+Memory consumption went from 173.8 MB to 161.7 MB.
+Total: 5.579300 ms (FindLiveObjects: 0.160900 ms CreateObjectMapping: 0.085100 ms MarkObjects: 4.861100 ms  DeleteObjects: 0.471200 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.038700 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            1.067 ms
+	Integration:            124.174 ms
+	Integration of assets:  0.011 ms
+	Thread Wait Time:       26.086 ms
+	Total Operation Time:   151.338 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4619.
+Memory consumption went from 154.5 MB to 154.5 MB.
+Total: 4.992500 ms (FindLiveObjects: 0.149900 ms CreateObjectMapping: 0.080200 ms MarkObjects: 4.747800 ms  DeleteObjects: 0.013900 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.057600 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            4.194 ms
+	Integration:            108.019 ms
+	Integration of assets:  0.052 ms
+	Thread Wait Time:       23.530 ms
+	Total Operation Time:   135.794 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 10 unused Assets / (5.2 KB). Loaded Objects now: 5082.
+Memory consumption went from 175.3 MB to 175.3 MB.
+Total: 4.606900 ms (FindLiveObjects: 0.170600 ms CreateObjectMapping: 0.088800 ms MarkObjects: 4.300600 ms  DeleteObjects: 0.046000 ms)
+
+Unloading 7 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.037300 ms
+Loaded scene 'Assets/Scenes/S0/Boot.unity'
+	Deserialize:            0.578 ms
+	Integration:            115.009 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       32.468 ms
+	Total Operation Time:   148.056 ms
+Unloading 57 unused Assets / (12.1 MB). Loaded Objects now: 4609.
+Memory consumption went from 173.8 MB to 161.7 MB.
+Total: 5.236100 ms (FindLiveObjects: 0.159500 ms CreateObjectMapping: 0.085800 ms MarkObjects: 4.540400 ms  DeleteObjects: 0.449500 ms)
+
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.033600 ms
+Loaded scene 'Assets/Scenes/S0/Title.unity'
+	Deserialize:            0.682 ms
+	Integration:            124.196 ms
+	Integration of assets:  0.011 ms
+	Thread Wait Time:       26.821 ms
+	Total Operation Time:   151.709 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 4619.
+Memory consumption went from 154.5 MB to 154.5 MB.
+Total: 5.884900 ms (FindLiveObjects: 0.164700 ms CreateObjectMapping: 0.087500 ms MarkObjects: 5.615500 ms  DeleteObjects: 0.016300 ms)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.056200 ms
+Loaded scene 'Assets/Scenes/S1/S1Gameplay.unity'
+	Deserialize:            3.627 ms
+	Integration:            115.319 ms
+	Integration of assets:  0.050 ms
+	Thread Wait Time:       23.338 ms
+	Total Operation Time:   142.334 ms
+AQUA_PRESENT skinned_hud=S1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:287)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 287)
+
+AQUA_PRESENT skinned_hud=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinHud () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:301)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:96)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 301)
+
+AQUA_PRESENT skinned_vision=S2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Aqua.Presentation.AquaScenePresenter:SkinVision () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:313)
+Aqua.Presentation.AquaScenePresenter:Scan () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:97)
+Aqua.Presentation.AquaScenePresenter:PrepareScene () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:79)
+Aqua.Presentation.AquaScenePresenter:LateUpdate () (at Assets/Scripts/Presentation/AquaScenePresenter.cs:61)
+
+(Filename: Assets/Scripts/Presentation/AquaScenePresenter.cs Line: 313)
+
+Unloading 10 unused Assets / (5.2 KB). Loaded Objects now: 5082.
+Memory consumption went from 175.2 MB to 175.2 MB.
+Total: 5.132100 ms (FindLiveObjects: 0.168300 ms CreateObjectMapping: 0.095800 ms MarkObjects: 4.810600 ms  DeleteObjects: 0.056500 ms)
+
+Unloading 21 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.040100 ms
+Loaded scene 'Assets/Scenes/S4/S4ShallowsHazardGraybox.unity'
+	Deserialize:            8.243 ms
+	Integration:            119.692 ms
+	Integration of assets:  0.194 ms
+	Thread Wait Time:       23.690 ms
+	Total Operation Time:   151.819 ms
+Unloading 59 unused Assets / (12.1 MB). Loaded Objects now: 4851.
+Memory consumption went from 176.4 MB to 164.4 MB.
+Total: 5.653300 ms (FindLiveObjects: 0.169700 ms CreateObjectMapping: 0.093800 ms MarkObjects: 4.949800 ms  DeleteObjects: 0.439200 ms)
+
+Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.608800 ms
+Loaded scene 'Assets/Scenes/S4/S4ShallowsHazardGraybox.unity'
+	Deserialize:            3.828 ms
+	Integration:            114.763 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       28.828 ms
+	Total Operation Time:   147.421 ms
+Unloading 3 unused Assets / (1.6 KB). Loaded Objects now: 4851.
+Memory consumption went from 156.2 MB to 156.2 MB.
+Total: 5.179700 ms (FindLiveObjects: 0.158600 ms CreateObjectMapping: 0.082800 ms MarkObjects: 4.893900 ms  DeleteObjects: 0.043400 ms)
+
+Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.211600 ms
+Loaded scene 'Assets/Scenes/S4/S4ShallowsHazardGraybox.unity'
+	Deserialize:            3.317 ms
+	Integration:            115.930 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       29.244 ms
+	Total Operation Time:   148.493 ms
+Unloading 3 unused Assets / (1.6 KB). Loaded Objects now: 4851.
+Memory consumption went from 156.2 MB to 156.2 MB.
+Total: 5.607700 ms (FindLiveObjects: 0.169000 ms CreateObjectMapping: 0.086200 ms MarkObjects: 5.312500 ms  DeleteObjects: 0.039200 ms)
+
+Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.201900 ms
+Loaded scene 'Assets/Scenes/S4/S4ShallowsHazardGraybox.unity'
+	Deserialize:            3.547 ms
+	Integration:            113.722 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       27.968 ms
+	Total Operation Time:   145.240 ms
+Unloading 3 unused Assets / (1.6 KB). Loaded Objects now: 4851.
+Memory consumption went from 156.2 MB to 156.2 MB.
+Total: 4.719600 ms (FindLiveObjects: 0.160100 ms CreateObjectMapping: 0.083700 ms MarkObjects: 4.438400 ms  DeleteObjects: 0.036500 ms)
+
+Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.207400 ms
+Loaded scene 'Assets/Scenes/S4/S4ShallowsHazardGraybox.unity'
+	Deserialize:            3.606 ms
+	Integration:            120.673 ms
+	Integration of assets:  0.003 ms
+	Thread Wait Time:       28.979 ms
+	Total Operation Time:   153.260 ms
+Unloading 3 unused Assets / (1.6 KB). Loaded Objects now: 4851.
+Memory consumption went from 156.2 MB to 156.2 MB.
+Total: 5.396800 ms (FindLiveObjects: 0.166700 ms CreateObjectMapping: 0.091000 ms MarkObjects: 5.083300 ms  DeleteObjects: 0.054600 ms)
+
+Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.209200 ms
+Loaded scene 'Assets/Scenes/S4/S4ShallowsHazardGraybox.unity'
+	Deserialize:            2.958 ms
+	Integration:            116.954 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       29.685 ms
+	Total Operation Time:   149.599 ms
+Unloading 3 unused Assets / (1.6 KB). Loaded Objects now: 4851.
+Memory consumption went from 156.2 MB to 156.2 MB.
+Total: 5.387300 ms (FindLiveObjects: 0.165300 ms CreateObjectMapping: 0.085400 ms MarkObjects: 5.085300 ms  DeleteObjects: 0.050300 ms)
+
+Saving results to: C:/Users/Administrator/AppData/LocalLow/Aqua Apocalypse Studio/Aqua Apocalypse\TestResults.xml
+Saving results to: Evidence/S4_PlayMode_20261009_final.xml
+Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.469 ms
+	Integration:            110.588 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.005 ms
+	Total Operation Time:   111.063 ms
+Unloading 13 unused Assets / (31.2 KB). Loaded Objects now: 4573.
+Memory consumption went from 152.6 MB to 152.6 MB.
+Total: 4.958500 ms (FindLiveObjects: 0.155400 ms CreateObjectMapping: 0.090500 ms MarkObjects: 4.653000 ms  DeleteObjects: 0.059000 ms)
+
+Executing IPostBuildCleanup for: Unity.PerformanceTesting.Editor.TestRunBuilder.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<ExecuteMethods>d__8<UnityEngine.TestTools.IPostBuildCleanup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@082c24152fd4/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:48)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<Execute>d__7<UnityEngine.TestTools.IPostBuildCleanup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@082c24152fd4/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:34)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework@082c24152fd4/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:173)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteCallback () (at ./Library/PackageCache/com.unity.test-framework@082c24152fd4/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:108)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@082c24152fd4/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs Line: 48)
+
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4578.
+Memory consumption went from 152.5 MB to 152.5 MB.
+Total: 4.460400 ms (FindLiveObjects: 0.132800 ms CreateObjectMapping: 0.075300 ms MarkObjects: 4.246000 ms  DeleteObjects: 0.005600 ms)
+
+Refreshing native plugins compatible for Editor in 0.28 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=9503c08a77d32bd4aa6328305afba993): Total: 0.063 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+DisplayProgressbar: Undo
+Test run completed. Exiting with code 2 (Failed). One or more tests failed.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitApplication (UnityEditor.TestTools.TestRunner.CommandLineTest.Executer/ReturnCodes,string) (at ./Library/PackageCache/com.unity.test-framework@082c24152fd4/UnityEditor.TestRunner/CommandLineTest/Executer.cs:81)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitIfRunIsCompleted () (at ./Library/PackageCache/com.unity.test-framework@082c24152fd4/UnityEditor.TestRunner/CommandLineTest/Executer.cs:74)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@082c24152fd4/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 81)
+
+Start importing ProjectSettings/ProjectSettings.asset using Guid(00000000000000004000000000000000) (LibraryAssetImporter) -> (artifact id: '8692fb3a4e8481cc0a314b277eb4ce9c') in 0.0064806 seconds
+Refreshing native plugins compatible for Editor in 0.23 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=686c9f1d943fac44686c4cfa868124b4): Total: 0.019 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-Administrator-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-Administrator channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1791498312594,"processId":21808,"allocatedMemory":12261115,"memoryLabels":[{"Default":14269},{"Permanent":15356},{"NewDelete":70977},{"Thread":4230344},{"Manager":31322},{"VertexData":8},{"Geometry":816},{"VFX":-104},{"Texture":296},{"Shader":78763},{"Material":24},{"GfxDevice":55784},{"Animation":392},{"Audio":4040},{"FontEngine":256},{"Physics":2081},{"Serialization":816},{"Input":14824},{"JobScheduler":33024},{"TextLib":160},{"Mono":32},{"MonoCode":64},{"ScriptingNativeRuntime":155060},{"BaseObject":1624688},{"Resource":1304},{"Renderer":2928},{"Transform":4646},{"File":18558},{"WebCam":616},{"Culling":32},{"Terrain":11394},{"Wind":24},{"STL":40},{"String":9300},{"DynamicArray":94266},{"HashMap":72441},{"Utility":2660622},{"Curl":48},{"PoolAlloc":1864},{"AI":104},{"TypeTree":5005},{"ScriptManager":512},{"RuntimeInitializeOnLoadManager":64},{"SpriteAtlas":112},{"GI":7888},{"Director":8240},{"WebRequest":552},{"VR":45969},{"SceneManager":496},{"Video":208},{"LazyScriptCache":32},{"NativeArray":11340},{"Camera":17},{"Secure":265},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":336},{"Hierarchy":272},{"CoreStats":12536},{"Identifiers":6192},{"Gui":80},{"EditorUtility":50936},{"VersionControl":4},{"Undo":947},{"AssetDatabase":2507820},{"EditorGi":328},{"UnityConnect":24208},{"Upm":2036},{"DrivenProperties":72},{"LocalIPC":219},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3228},{"Licensing":1264},{"AssetReference":32},{"IPCStream":32}]}

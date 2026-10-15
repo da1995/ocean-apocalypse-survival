@@ -1,0 +1,66 @@
+Mono path[0] = 'E:/海上末日/Builds/S3_Closeout_20261006/AquaApocalypseS3_Data/Managed'
+Mono config path = 'E:/海上末日/Builds/S3_Closeout_20261006/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.84f1 (78ab6fc243d5)
+[Subsystems] Discovering subsystems at path E:/海上末日/Builds/S3_Closeout_20261006/AquaApocalypseS3_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.0]
+    Renderer: NVIDIA GeForce GTS 450 (ID=0x1245)
+    Vendor:   NVIDIA
+    VRAM:     969 MB
+    Driver:   23.21.13.9135
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.216 seconds
+- Finished resetting the current domain, in  0.004 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 0.634300 ms
+S3_CLOSEOUT check=isolated_save_path ok=True phase=new detail=
+S3_CLOSEOUT check=no_other_probe_or_stage_override ok=True phase=new detail=
+S3_CLOSEOUT check=real_time_1x ok=True phase=new detail=
+S3_CLOSEOUT check=scope ok=True phase=new detail=resources=input_only;timing=input_route;integration=explicit_public_API;human=false;gamepad=false
+S3_CLOSEOUT check=isolated_save_precondition ok=True phase=new detail=
+RenderGraph is now enabled.
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.025900 ms
+S3_CLOSEOUT check=boot_to_title ok=True phase=new detail=
+Unloading 3 unused Assets to reduce memory usage. Loaded Objects now: 1622.
+Total: 4.453600 ms (FindLiveObjects: 0.128900 ms CreateObjectMapping: 0.051600 ms MarkObjects: 4.259300 ms  DeleteObjects: 0.013500 ms)
+
+S3_CLOSEOUT check=engine_screenshot ok=True phase=new detail=01_title;actual_player_frame;not_final_art_acceptance
+Unloading 7 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 1.525900 ms
+S3_CLOSEOUT check=title_input_to_s3 ok=True phase=new detail=新游戏 · 指向漂浮物并左键打捞
+S3_CLOSEOUT check=fresh_normal_game ok=True phase=new detail=
+AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Unloading 4 unused Assets to reduce memory usage. Loaded Objects now: 2279.
+Total: 4.202600 ms (FindLiveObjects: 0.166700 ms CreateObjectMapping: 0.060000 ms MarkObjects: 3.944000 ms  DeleteObjects: 0.031800 ms)
+
+S3_CLOSEOUT check=engine_screenshot ok=True phase=new detail=02_new_game;actual_player_frame;not_final_art_acceptance
+S3_CLOSEOUT check=resource_exists ok=True phase=new detail=S1_Salvage_01
+S3_CLOSEOUT check=walk_S1_Salvage_01 ok=True phase=new detail=变异鲨鱼出现 · 工具攻击或拉开距离
+S3_CLOSEOUT check=normal_resource_refresh_S1_Salvage_01 ok=True phase=new detail=变异鲨鱼出现 · 工具攻击或拉开距离
+S3_CLOSEOUT check=normal_resource_claim_S1_Salvage_01 ok=False phase=new detail=鲨鱼攻击前摇
+S3_CLOSEOUT check=route_exception ok=False phase=new detail=System.InvalidOperationException: normal_resource_claim_S1_Salvage_01:鲨鱼攻击前摇
+  at Aqua.S3.S3CloseoutProbe.Require (System.Boolean passed, System.String name, System.String detail) [0x00018] in <c4ed6a6b5bda492b8750cacd61a8fd9e>:0 
+  at Aqua.S3.S3CloseoutProbe+<Until>d__37.MoveNext () [0x00093] in <c4ed6a6b5bda492b8750cacd61a8fd9e>:0 
+  at Aqua.S3.S3CloseoutProbe+<Guard>d__39.MoveNext () [0x00050] in <c4ed6a6b5bda492b8750cacd61a8fd9e>:0 
+S3_CLOSEOUT check=normal_save_unchanged ok=True phase=new detail=
+S3_CLOSEOUT result=FAIL phase=new human=false
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

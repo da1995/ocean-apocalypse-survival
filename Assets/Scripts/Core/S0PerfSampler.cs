@@ -6,6 +6,7 @@ using System.IO;
 using System.Text;
 using Aqua.Data;
 using Aqua.SceneFlow;
+using System.Linq;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
 
@@ -23,7 +24,7 @@ namespace Aqua.Core
     ///   -aquaPerfLog &lt;path&gt;        enable sampling, write CSV to path (required to enable)
     ///   -aquaPerfInterval &lt;sec&gt;    reporting interval in seconds (default 5)
     ///   -aquaPerfQuitAfter &lt;sec&gt;   quit the Player after N seconds (0 = never, default 0)
-    ///   -aquaAutoStart              from Title, start a new game into TestScene once
+    ///   -aquaAutoStart              from Title, start the current gameplay once
     /// </summary>
     public sealed class S0PerfSampler : MonoBehaviour
     {
@@ -159,9 +160,10 @@ namespace Aqua.Core
                 S0Bootstrap.Instance != null && !S0Bootstrap.Instance.IsLoading)
             {
                 autoStartTriggered = true;
-                S0GameplayController.PrepareNewGame();
-                S0Bootstrap.Instance.LoadScene("TestScene");
-                Debug.Log("S0_PERF autoStart -> TestScene");
+                var source = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).OfType<ITitleGameSource>().FirstOrDefault();
+                source?.PrepareNewGame();
+                S0Bootstrap.Instance.LoadScene(S0TitleFlowRules.ResolveGameplayScene(source));
+                Debug.Log("S0_PERF autoStart -> current gameplay");
             }
 
             if (intervalTimer >= intervalSeconds)

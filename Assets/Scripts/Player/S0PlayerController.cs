@@ -1,3 +1,4 @@
+using System;
 using Aqua.Core;
 using Aqua.Data;
 using Aqua.Input;
@@ -14,6 +15,8 @@ namespace Aqua.Player
         private S0ConfigData config;
         private Vector3 velocity;
         private Vector3 facing = Vector3.forward;
+        private Vector3 clickDestination;
+        private bool hasClickDestination;
         private bool hasValidAim;
 
         public Vector3 Position => transform.position;
@@ -21,6 +24,14 @@ namespace Aqua.Player
         public bool HasValidAim => hasValidAim;
         public Transform FollowTarget => transform;
         public bool InputSuppressed { get; set; }
+        public float MovementSpeedMultiplier { get; set; } = 1f;
+
+        /// <summary>
+        /// Optional world-space movement gate installed by the active S4 expedition.
+        /// It keeps the player inside the current region while leaving the base and
+        /// legacy S0/S1 scenes unchanged.
+        /// </summary>
+        public Func<Vector3, bool> WorldPositionValidator { get; set; }
 
         public void Configure(S0InputService inputService, Camera camera)
         {
@@ -57,6 +68,22 @@ namespace Aqua.Player
             }
 
             var move = Vector2.ClampMagnitude(input.Move, 1f);
+            if (move.sqrMagnitude > 0.0001f) hasClickDestination = false;
+            if (move.sqrMagnitude < 0.0001f && hasClickDestination)
+            {
+                var delta = clickDestination - transform.position;
+                delta.y = 0f;
+                if (delta.sqrMagnitude < 0.08f)
+                {
+                    hasClickDestination = false;
+                    move = Vector2.zero;
+                }
+                else
+                {
+                    var direction = delta.normalized;
+                    move = new Vector2(direction.x, direction.z);
+                }
+            }
             TryMove(move, Time.deltaTime, out _);
             ApplyAim(input.Aim);
         }
@@ -77,11 +104,18 @@ namespace Aqua.Player
             }
 
             normalizedMove = Vector2.ClampMagnitude(normalizedMove, 1f);
-            var desired = new Vector3(normalizedMove.x, 0f, normalizedMove.y) * config.playerMoveSpeed;
+            var desired = new Vector3(normalizedMove.x, 0f, normalizedMove.y) * config.playerMoveSpeed * Mathf.Clamp(MovementSpeedMultiplier, 0.2f, 5f);
             var rate = normalizedMove.sqrMagnitude > 0.0001f ? config.playerAcceleration : config.playerDeceleration;
             velocity = Vector3.MoveTowards(velocity, desired, rate * Mathf.Max(0f, deltaTime));
             var before = transform.position;
-            controller.Move(velocity * Mathf.Max(0f, deltaTime));
+            var proposed = before + velocity * Mathf.Max(0f, deltaTime);
+            if (WorldPositionValidator != null && !WorldPositionValidator(proposed))
+            {
+                velocity = Vector3.zero;
+                result = new MoveResult(ErrorCode.OK, before, true);
+                return false;
+            }
+            MoveSubStepped(velocity * Mathf.Max(0f, deltaTime));
             var clamped = ClampPosition(transform.position);
             var wasClamped = (clamped - transform.position).sqrMagnitude > 0.000001f;
             if (wasClamped)
@@ -96,8 +130,30 @@ namespace Aqua.Player
         public void StopImmediate()
         {
             velocity = Vector3.zero;
+            hasClickDestination = false;
             if (controller != null)
                 controller.Move(Vector3.zero);
+        }
+
+        // CharacterController.Move sweeps the capsule once per call, so a single large
+        // displacement (a high MovementSpeedMultiplier or a long frame) can hop straight
+        // through a thin or small collider before the sweep registers it. Break the motion
+        // into increments no longer than half the capsule radius so every obstacle is swept
+        // against and blocking stays reliable at 3x+ speed.
+        private void MoveSubStepped(Vector3 motion)
+        {
+            var maxStep = S0NumericConstants.CharacterRadius * 0.5f;
+            var steps = Mathf.Clamp(Mathf.CeilToInt(motion.magnitude / Mathf.Max(0.0001f, maxStep)), 1, 16);
+            var step = motion / steps;
+            for (var i = 0; i < steps; i++)
+                controller.Move(step);
+        }
+
+        public void SetClickDestination(Vector3 worldPosition)
+        {
+            worldPosition.y = transform.position.y;
+            clickDestination = ClampPosition(worldPosition);
+            hasClickDestination = true;
         }
 
         public void ApplyAim(AimSample sample)
@@ -138,6 +194,8 @@ namespace Aqua.Player
 
         private Vector3 ClampPosition(Vector3 value)
         {
+            if (AquaOceanWorld.Enabled) return new Vector3(Mathf.Clamp(value.x, AquaOceanWorld.MinX + config.boundaryMargin, AquaOceanWorld.MaxX - config.boundaryMargin),
+                value.y, Mathf.Clamp(value.z, AquaOceanWorld.MinZ + config.boundaryMargin, AquaOceanWorld.MaxZ - config.boundaryMargin));
             return new Vector3(
                 Mathf.Clamp(value.x, config.minX + config.boundaryMargin, config.maxX - config.boundaryMargin),
                 value.y,
@@ -147,10 +205,10 @@ namespace Aqua.Player
         public bool SetSpawnState(Vector3 position, Vector3 restoredFacing)
         {
             if (config == null || controller == null || !IsFinite(position.x) || !IsFinite(position.y) ||
-                !IsFinite(position.z) || position.x < config.minX + config.boundaryMargin - S0NumericConstants.PositionTolerance ||
+                !IsFinite(position.z) || (AquaOceanWorld.Enabled ? !AquaOceanWorld.Contains(position, config.boundaryMargin - S0NumericConstants.PositionTolerance) : position.x < config.minX + config.boundaryMargin - S0NumericConstants.PositionTolerance ||
                 position.x > config.maxX - config.boundaryMargin + S0NumericConstants.PositionTolerance ||
                 position.z < config.minZ + config.boundaryMargin - S0NumericConstants.PositionTolerance ||
-                position.z > config.maxZ - config.boundaryMargin + S0NumericConstants.PositionTolerance)
+                position.z > config.maxZ - config.boundaryMargin + S0NumericConstants.PositionTolerance))
                 return false;
 
             restoredFacing.y = 0f;
@@ -162,6 +220,7 @@ namespace Aqua.Player
             controller.enabled = true;
             Physics.SyncTransforms();
             velocity = Vector3.zero;
+            hasClickDestination = false;
             SetFacing(restoredFacing);
             return true;
         }

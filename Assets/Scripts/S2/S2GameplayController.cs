@@ -27,7 +27,8 @@ namespace Aqua.S2
         public S2WeaponRuntime Weapons { get; private set; }
         public S2DodgeController Dodge { get; private set; }
         public S2AreaController Areas { get; private set; }
-        public bool CampfireBuilt => campfire != null;
+        public bool CampfireBuilt => (campfire != null && campfire.isActiveAndEnabled) ||
+            (manager?.BaseExtension != null && S2Campfire.All.Any(fire => fire != null && fire.isActiveAndEnabled));
         public float VisionDarkness => vision?.Darkness ?? 0f;
         private S2Ambusher ambusher;
         private float respawnRemaining = -1f;
@@ -44,10 +45,12 @@ namespace Aqua.S2
             public bool shallows, poi, ownsFire, committed;
             public S2Campfire fire;
         }
-        private float previousHp, hurtFlash, traceRemaining;
+        private float previousHp, hurtFlash, traceRemaining, traceProgress;
         private LineRenderer trace;
         private GameObject pistolMarker;
         private Material traceMaterial, pistolMaterial;
+        private Vector3 traceFrom, traceTo;
+        private const float TraceDuration = .14f;
         private Rect controlsRect;
         private int controlClickFrame = -1;
 
@@ -65,8 +68,8 @@ namespace Aqua.S2
         {
             get
             {
-                var weatherText = Weather.Phase == S2WeatherPhase.Rain ? "暴雨 · " + Weather.PhaseRemaining.ToString("0") + "s" :
-                    Weather.IsWarning ? "暴雨将至 · " + Weather.PhaseRemaining.ToString("0") + "s" : "晴天";
+                var weatherText = Weather.Phase == S2WeatherPhase.Rain ? "暴雨 · " + Weather.PhaseRemaining.ToString("0") + "秒" :
+                    Weather.IsWarning ? "暴雨将至 · " + Weather.PhaseRemaining.ToString("0") + "秒" : "晴天";
                 return (manager.IsNight ? "夜晚 / " : "白天 / ") + weatherText;
             }
         }
@@ -75,10 +78,12 @@ namespace Aqua.S2
             "体温 " + manager.Vitals.temperature.ToString("0.0") +
             (Cold.IsCold ? " · 寒冷（耐力恢复减半）" : " · 温暖") + "  |  " +
             (Weapons.Slot == 1 ? "1 抓钩/工具" : "2 手枪  弹匣 " + Weapons.MagRemaining + "/" + S2ConfigRuntime.Current.weapons.magSize + "  备弹 " + Weapons.AmmoInInventory) +
-            (Weapons.IsReloading ? "  换弹 " + Weapons.ReloadRemaining.ToString("0.0") + "s" : "") +
+            (Weapons.IsReloading ? "  换弹 " + Weapons.ReloadRemaining.ToString("0.0") + "秒" : "") +
             (manager.Inventory.Count("raincoat") > 0 ? "  雨衣已生效" : "");
 
-        public string ControlsHintLine => "1/2 选择武器 · 空格 闪避 · 暴雨时返回木筏取暖；B 建火堆（基础三设施后）";
+        public string ControlsHintLine => manager?.BaseExtension != null
+            ? "1/2 选择武器 · 空格 闪避 · 暴雨时返回木筏取暖；B 建造 · Q 切换（先完成火堆）"
+            : "1/2 选择武器 · 空格 闪避 · 暴雨时返回木筏取暖；B 建火堆（基础三设施后）";
 
         public Rect ControlButtonRect(int index)
         {
@@ -97,8 +102,8 @@ namespace Aqua.S2
         {
             switch (index)
             {
-                case 0: return "制作弹药（metal ×1）";
-                case 1: return "制作雨衣（fiber ×4 plastic ×2）";
+                case 0: return "制作弹药（金属 ×1）";
+                case 1: return "制作雨衣（纤维 ×4 塑料 ×2）";
                 case 2: return "吃罐头 ×" + manager.Inventory.Count("canned_food");
                 case 3: return "喝净水 ×" + manager.Inventory.Count("clean_water");
                 case 4: return "用药品 ×" + manager.Inventory.Count("medkit_basic");
@@ -108,6 +113,7 @@ namespace Aqua.S2
 
         private void ActivateControlButton(int index)
         {
+            if (S1GameManager.PointerActionConsumed) return;
             switch (index)
             {
                 case 0: TryCraft("ammo_pack"); break;
@@ -166,11 +172,12 @@ namespace Aqua.S2
             effectsAudio = gameObject.AddComponent<AudioSource>(); effectsAudio.playOnAwake = false;
             CreateWeaponVisuals(); Weapons.ShotTraced += ShowShot;
             S1GameManager.PrimaryActionOverride = Weapons.HandlePrimary;
+            S1GameManager.EncounterReadyOverride = () => Weapons.MagRemaining > 0 || Weapons.AmmoInInventory > 0;
             S1GameManager.InteractOverride = HandleInteractCraft;
             S1GameManager.BuildActionOverride = TryBuildCampfire;
             S1GameManager.WorldPointerBlocked = IsPointerOverControls;
             var hud = FindFirstObjectByType<S1HudController>();
-            if (hud != null) { hud.StageTitle = "AQUA APOCALYPSE · S2 天气与战斗"; hud.ShowNightNotice = false; }
+            if (hud != null) { hud.StageTitle = "海上末日：孤单浮城 · S2 天气与战斗"; hud.ShowNightNotice = false; }
             ready = true;
             // The root transaction may commit before this component's Start. Its
             // candidate has already passed every restore check and allocated its fire.
@@ -339,11 +346,11 @@ namespace Aqua.S2
 
             // Keep the control-button region live every actionable frame so WorldPointerBlocked stays
             // correct even when the legacy OnGUI pass is suppressed by the UGUI canvas.
-            controlsRect = new Rect(18, 180, 510, 72);
-            if (ImguiSuppressed && !manager.IsDead)
+            controlsRect = manager.BaseExtension == null ? new Rect(18, 180, 510, 72) : default;
+            if (manager.BaseExtension == null && ImguiSuppressed && !manager.IsDead)
             {
                 var pointerInput = S0InputService.Instance;
-                if (pointerInput != null && pointerInput.PrimaryActionFromPointer && controlClickFrame != Time.frameCount && Mouse.current != null)
+                if (pointerInput != null && pointerInput.PrimaryActionFromPointer && !S1GameManager.PointerActionConsumed && controlClickFrame != Time.frameCount && Mouse.current != null)
                 {
                     var p = Mouse.current.position.ReadValue();
                     var guiPoint = new Vector2(p.x, Screen.height - p.y);
@@ -363,7 +370,14 @@ namespace Aqua.S2
             else if (rainAudio.volume <= 0.01f && rainAudio.isPlaying) rainAudio.Pause();
             if (manager.Vitals.hp < previousHp) hurtFlash = 0.3f;
             previousHp = manager.Vitals.hp; hurtFlash = Mathf.Max(0f, hurtFlash - dt);
-            traceRemaining = Mathf.Max(0f, traceRemaining - dt); trace.enabled = traceRemaining > 0f;
+            traceRemaining = Mathf.Max(0f, traceRemaining - dt);
+            if (traceRemaining > 0f)
+            {
+                traceProgress = Mathf.Clamp01(traceProgress + dt / TraceDuration);
+                UpdateShotTrace();
+                trace.enabled = true;
+            }
+            else trace.enabled = false;
             pistolMarker.SetActive(Weapons.Slot == 2 && !manager.IsDead);
         }
 
@@ -381,6 +395,7 @@ namespace Aqua.S2
 
         private bool HandleInteractCraft()
         {
+            if (manager?.BaseExtension != null) return false;
             if (!manager.CanAct || !manager.IsNearFacility("workbench_basic")) return false;
             if (manager.Inventory.Count("raincoat") == 0 && CanAfford("raincoat")) return TryCraft("raincoat");
             if (CanAfford("ammo_pack")) return TryCraft("ammo_pack");
@@ -396,6 +411,15 @@ namespace Aqua.S2
         public bool TryCraft(string recipeId)
         {
             if (!IsSaveReady() || !manager.CanAct) return false;
+            if (manager.BaseExtension != null)
+            {
+                var definition = S2ConfigRuntime.Current.recipes.FirstOrDefault(entry => entry.id == recipeId);
+                if (definition == null || !manager.Inventory.CanExchange(definition.inputs, definition.outputs))
+                { manager.SetCombatStatus("制作未完成 · 材料不足或背包已满"); return false; }
+                var queued = manager.BaseExtension.TryProduce(recipeId, out var queueError);
+                manager.SetCombatStatus(queued ? "制作已加入基地队列" : queueError);
+                return queued;
+            }
             var recipe = S2ConfigRuntime.Current.recipes.FirstOrDefault(x => x.id == recipeId);
             if (recipe == null) return false;
             if (!manager.IsNearFacility(recipe.requiredFacility))
@@ -412,6 +436,12 @@ namespace Aqua.S2
 
         public bool TryBuildCampfire()
         {
+            if (manager?.BaseExtension != null)
+            {
+                var built = manager.BaseExtension.TryBuildLegacyCampfire(out var error);
+                if (!built) manager.SetCombatStatus(error);
+                return built;
+            }
             if (!IsSaveReady() || !manager.CanAct || campfire != null || !manager.IsAtBase) return false;
             if (!(manager.HasFacility("purifier_basic") && manager.HasFacility("workbench_basic") && manager.HasFacility("storage_basic"))) return false;
             var cost = (int)S2ConfigRuntime.Current.campfire.costWood;
@@ -487,13 +517,31 @@ namespace Aqua.S2
             trace = new GameObject("S2_ShotTrace").AddComponent<LineRenderer>(); trace.transform.SetParent(transform);
             traceMaterial = new Material(shotMaterial);
             traceMaterial.color = new Color(1f, 0.85f, 0.35f);
-            trace.sharedMaterial = traceMaterial; trace.positionCount = 2; trace.startWidth = 0.08f; trace.endWidth = 0.025f; trace.enabled = false;
+            trace.sharedMaterial = traceMaterial; trace.positionCount = 6; trace.startWidth = 0.08f; trace.endWidth = 0.025f;
+            trace.numCapVertices = 4; trace.numCornerVertices = 3; trace.enabled = false;
         }
 
-        private void ShowShot(Vector3 from, Vector3 to) { trace.SetPosition(0, from); trace.SetPosition(1, to); traceRemaining = 0.12f; trace.enabled = true; }
+        private void ShowShot(Vector3 from, Vector3 to)
+        {
+            traceFrom = from; traceTo = to; traceProgress = 0f; traceRemaining = TraceDuration;
+            UpdateShotTrace(); trace.enabled = true;
+        }
+
+        private void UpdateShotTrace()
+        {
+            if (trace == null) return;
+            var head = Mathf.SmoothStep(0f, 1f, traceProgress);
+            var tail = Mathf.Max(0f, head - .22f);
+            for (var index = 0; index < trace.positionCount; index++)
+            {
+                var t = Mathf.Lerp(tail, head, index / (float)(trace.positionCount - 1));
+                trace.SetPosition(index, S2ShotTrajectory.Sample(traceFrom, traceTo, t));
+            }
+        }
         private void PlayEffect(AudioClip clip) { if (clip != null && effectsAudio != null) effectsAudio.PlayOneShot(clip, 0.6f); }
         private bool IsPointerOverControls()
         {
+            if (manager?.BaseExtension != null) return false;
             if (Mouse.current == null) return false;
             var p = Mouse.current.position.ReadValue(); var guiPoint = new Vector2(p.x, Screen.height - p.y);
             return controlsRect.Contains(guiPoint) || manager.InventoryPanelOpen;
@@ -502,18 +550,12 @@ namespace Aqua.S2
         private void OnGUI()
         {
             if (ImguiSuppressed) return;
-            if (!ready) return;
+            if (!ready || manager.IsPaused || manager.InventoryPanelOpen) return;
             GUI.depth = -1;
             var small = new GUIStyle(GUI.skin.label) { fontSize = 15, normal = { textColor = Color.white } };
-            var weatherText = Weather.Phase == S2WeatherPhase.Rain ? "暴雨 · " + Weather.PhaseRemaining.ToString("0") + "s" :
-                Weather.IsWarning ? "暴雨将至 · " + Weather.PhaseRemaining.ToString("0") + "s" : "晴天";
-            GUI.Label(new Rect(Screen.width - 300f, 16f, 280f, 26f), (manager.IsNight ? "夜晚 / " : "白天 / ") + weatherText, small);
-            GUI.Label(new Rect(18, 124, Screen.width - 36, 24), "体温 " + manager.Vitals.temperature.ToString("0.0") +
-                (Cold.IsCold ? " · 寒冷（耐力恢复减半）" : " · 温暖") + "  |  " +
-                (Weapons.Slot == 1 ? "1 抓钩/工具" : "2 手枪  弹匣 " + Weapons.MagRemaining + "/" + S2ConfigRuntime.Current.weapons.magSize + "  备弹 " + Weapons.AmmoInInventory) +
-                (Weapons.IsReloading ? "  换弹 " + Weapons.ReloadRemaining.ToString("0.0") + "s" : "") +
-                (manager.Inventory.Count("raincoat") > 0 ? "  雨衣已生效" : ""), small);
-            GUI.Label(new Rect(18, 150, Screen.width - 36, 24), "1/2 选择武器 · 空格 闪避 · 暴雨时返回木筏取暖；B 建火堆（基础三设施后）", small);
+            GUI.Label(new Rect(Screen.width - 300f, 16f, 280f, 26f), TopStatusLine, small);
+            GUI.Label(new Rect(18, 124, Screen.width - 36, 24), VitalsWeaponLine, small);
+            GUI.Label(new Rect(18, 150, Screen.width - 36, 24), ControlsHintLine, small);
             if (hurtFlash > 0f && Event.current.type == EventType.Repaint)
             {
                 var old = GUI.color; GUI.color = new Color(1f, 0.12f, 0.1f, hurtFlash * 0.5f);
@@ -521,11 +563,8 @@ namespace Aqua.S2
             }
             if (!IsSaveReady() || !manager.CanAct) return;
             controlsRect = new Rect(18, 180, 510, 72); GUI.enabled = !manager.IsDead;
-            if (GUI.Button(new Rect(18, 180, 160, 30), "制作弹药（metal ×1）")) TryCraft("ammo_pack");
-            if (GUI.Button(new Rect(184, 180, 230, 30), "制作雨衣（fiber ×4 plastic ×2）")) TryCraft("raincoat");
-            if (GUI.Button(new Rect(18, 216, 125, 30), "吃罐头 ×" + manager.Inventory.Count("canned_food"))) manager.TryUseItem("canned_food");
-            if (GUI.Button(new Rect(149, 216, 125, 30), "喝净水 ×" + manager.Inventory.Count("clean_water"))) manager.TryUseItem("clean_water");
-            if (GUI.Button(new Rect(280, 216, 134, 30), "用药品 ×" + manager.Inventory.Count("medkit_basic"))) manager.TryUseItem("medkit_basic");
+            for (var index = 0; index < ControlButtonCount; index++)
+                if (GUI.Button(ControlButtonRect(index), ControlButtonLabel(index))) ActivateControlButton(index);
             GUI.enabled = true;
 
         }
@@ -534,6 +573,7 @@ namespace Aqua.S2
         {
             if (Current != this) return;
             S1GameManager.PrimaryActionOverride = null; S1GameManager.InteractOverride = null; S1GameManager.BuildActionOverride = null;
+            S1GameManager.EncounterReadyOverride = null;
             S1GameManager.SaveExtender = null; S1GameManager.RestoreNotifier = null; S1GameManager.DeathExtender = null;
             S1GameManager.PrepareRestoreExtension = null; S1GameManager.CancelPreparedRestore = null; S1GameManager.SaveReady = null;
             S1GameManager.WorldPointerBlocked = null; Current = null;

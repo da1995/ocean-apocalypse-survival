@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-04 05:10:18Z" end-time="2026-10-04 05:10:18Z" duration="0.0670248">
+  <test-suite type="TestSuite" id="1000" name="Aqua Apocalypse" fullname="Aqua Apocalypse" runstate="Runnable" testcasecount="261" result="Failed" site="Child" start-time="2026-10-04 05:10:18Z" end-time="2026-10-04 05:10:18Z" duration="0.067025" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1320" name="Aqua.S3.EditModeTests.dll" fullname="E:/海上末日/Library/ScriptAssemblies/Aqua.S3.EditModeTests.dll" runstate="Runnable" testcasecount="26" result="Failed" site="Child" start-time="2026-10-04 05:10:18Z" end-time="2026-10-04 05:10:18Z" duration="0.050913" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="22400" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1321" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="26" result="Failed" site="Child" start-time="2026-10-04 05:10:18Z" end-time="2026-10-04 05:10:18Z" duration="0.049739" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1322" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="26" result="Failed" site="Child" start-time="2026-10-04 05:10:18Z" end-time="2026-10-04 05:10:18Z" duration="0.048797" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1323" name="S3" fullname="Aqua.Tests.S3" runstate="Runnable" testcasecount="26" result="Failed" site="Child" start-time="2026-10-04 05:10:18Z" end-time="2026-10-04 05:10:18Z" duration="0.047846" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1313" name="S3RuntimeRegressionTests" fullname="Aqua.Tests.S3.S3RuntimeRegressionTests" classname="Aqua.Tests.S3.S3RuntimeRegressionTests" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-10-04 05:10:18Z" end-time="2026-10-04 05:10:18Z" duration="0.045762" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1319" name="TestFilledInventoryCanPayConstructionMaterials" fullname="Aqua.Tests.S3.S3RuntimeRegressionTests.TestFilledInventoryCanPayConstructionMaterials" methodname="TestFilledInventoryCanPayConstructionMaterials" classname="Aqua.Tests.S3.S3RuntimeRegressionTests" runstate="Runnable" seed="2009919278" result="Failed" label="Error" start-time="2026-10-04 05:10:18Z" end-time="2026-10-04 05:10:18Z" duration="0.027890" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[SetUp : System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                  <stack-trace><![CDATA[--SetUp
+  at Aqua.S3.S3RuntimeConfig+<>c.<ValidAmounts>b__13_0 (Aqua.S1.S1Amount amount) [0x0000d] in E:\海上末日\Assets\Scripts\S3\S3RuntimeConfig.cs:68 
+  at System.Linq.Enumerable.All[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Func`2[T,TResult] predicate) [0x0002c] in <91ec04a334ad481db49c19fb6ee29e58>:0 
+  at Aqua.S3.S3RuntimeConfig.ValidAmounts (Aqua.S1.S1Amount[] amounts) [0x00000] in E:\海上末日\Assets\Scripts\S3\S3RuntimeConfig.cs:67 
+  at Aqua.S3.S3RuntimeConfig+<>c.<Validate>b__10_2 (Aqua.S3.S3ModuleRecipe module) [0x00000] in E:\海上末日\Assets\Scripts\S3\S3RuntimeConfig.cs:45 
+  at System.Linq.Enumerable.Any[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Func`2[T,TResult] predicate) [0x0002c] in <91ec04a334ad481db49c19fb6ee29e58>:0 
+  at Aqua.S3.S3RuntimeConfig.Validate (Aqua.S3.S3RuntimeConfig config) [0x0001d] in E:\海上末日\Assets\Scripts\S3\S3RuntimeConfig.cs:40 
+  at Aqua.S3.S3RuntimeConfig.Load () [0x00022] in E:\海上末日\Assets\Scripts\S3\S3RuntimeConfig.cs:33 
+  at Aqua.Tests.S3.S3RuntimeRegressionTests.SetUp () [0x00005] in E:\海上末日\Assets\Tests\EditMode\S3\S3RuntimeRegressionTests.cs:18 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <0bf5fd6723884ebdacdfd1f46b78d44f>:0 ]]></stack-trace>
+                </failure>
+                <output><![CDATA[Saving results to: C:/Users/xu/AppData/LocalLow/Aqua Apocalypse Studio/Aqua Apocalypse\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

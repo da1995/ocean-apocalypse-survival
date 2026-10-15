@@ -39,8 +39,33 @@ namespace Aqua.Tests.S1
                 Assert.That(item.source, Is.Not.Empty, item.id);
                 Assert.That(item.purpose, Is.Not.Empty, item.id);
             }
-            foreach (var recipe in new[] { "purifier_basic", "workbench_basic", "storage_basic", "basic_tool", "clean_water_batch", "scrap_metal" })
+            foreach (var recipe in new[] { "purifier_basic", "workbench_basic", "storage_basic", "basic_tool", "clean_water_batch", "scrap_metal", "ammo_pack", "medkit_herbal", "ammo_pack_electrical", "alloy_reclaim" })
                 Assert.That(config.recipes.Any(x => x.id == recipe), Is.True, "missing required recipe " + recipe);
+            var ammoPack = config.recipes.Single(x => x.id == "ammo_pack");
+            Assert.That(ammoPack.inputs.Single().itemId, Is.EqualTo("metal"));
+            Assert.That(ammoPack.inputs.Single().quantity, Is.EqualTo(1));
+            Assert.That(ammoPack.outputs.Single().itemId, Is.EqualTo("ammo"));
+            Assert.That(ammoPack.outputs.Single().quantity, Is.EqualTo(6));
+            Assert.That(ammoPack.productionSeconds, Is.EqualTo(3f));
+            Assert.That(ammoPack.requiredFacility, Is.EqualTo("workbench_basic"));
+            var herbalMedkit = config.recipes.Single(x => x.id == "medkit_herbal");
+            Assert.That(herbalMedkit.inputs.Select(x => x.itemId + ":" + x.quantity),
+                Is.EquivalentTo(new[] { "mangrove_herb:2", "fiber:1" }));
+            Assert.That(herbalMedkit.outputs.Single().itemId, Is.EqualTo("medkit_basic"));
+            Assert.That(herbalMedkit.outputs.Single().quantity, Is.EqualTo(1));
+            Assert.That(herbalMedkit.productionSeconds, Is.EqualTo(8f));
+            Assert.That(herbalMedkit.requiredFacility, Is.EqualTo("workbench_basic"));
+            var electricalAmmo = config.recipes.Single(x => x.id == "ammo_pack_electrical");
+            Assert.That(electricalAmmo.inputs.Select(x => x.itemId + ":" + x.quantity),
+                Is.EquivalentTo(new[] { "copper_wire:1", "battery_cell:1" }));
+            Assert.That(electricalAmmo.outputs.Single().itemId, Is.EqualTo("ammo"));
+            Assert.That(electricalAmmo.outputs.Single().quantity, Is.EqualTo(12));
+            Assert.That(electricalAmmo.productionSeconds, Is.EqualTo(12f));
+            var alloyReclaim = config.recipes.Single(x => x.id == "alloy_reclaim");
+            Assert.That(alloyReclaim.inputs.Single().itemId, Is.EqualTo("alloy_plate"));
+            Assert.That(alloyReclaim.outputs.Single().itemId, Is.EqualTo("metal"));
+            Assert.That(alloyReclaim.outputs.Single().quantity, Is.EqualTo(3));
+            Assert.That(alloyReclaim.productionSeconds, Is.EqualTo(6f));
             Assert.That(config.enemies.Length, Is.EqualTo(1));
             Assert.That(config.gameDaySeconds, Is.EqualTo(1440f));
             Assert.That(config.daySeconds, Is.EqualTo(840f));
@@ -66,10 +91,10 @@ namespace Aqua.Tests.S1
         [Test] public void InventoryRejectsOverweightWithoutPartialMutation()
         {
             var inventory = new S1Inventory(S1ConfigRuntime.Current);
-            Assert.That(inventory.TryAdd("wood", 20, out var addError), Is.True, addError);
+            Assert.That(inventory.TryAdd("wood", 50, out var addError), Is.True, addError);
             Assert.That(inventory.TryAdd("metal", 1, out var error), Is.False);
             Assert.That(error, Is.EqualTo("S1_INVENTORY_FULL"));
-            Assert.That(inventory.Count("wood"), Is.EqualTo(20));
+            Assert.That(inventory.Count("wood"), Is.EqualTo(50));
             Assert.That(inventory.Count("metal"), Is.EqualTo(0));
         }
 

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "buildId": "S4-003-20261008",
+  "hazards": [
+    {"id":"s4.shallows.tidal_grounding","regionId":"shallows","nodeId":"s4.shallows.reef_gap","warning":"潮位正在下降，船体吃水风险升高。","retreatHint":"沿入口水道绕开礁脊，或立即驶向出口。","radius":2.4,"warningSeconds":6,"damageInterval":2,"damage":4,"counterItemId":"hook","protectedDamageMultiplier":0.7,"movementDisruption":true},
+    {"id":"s4.mangrove.toxic_mud","regionId":"mangrove","nodeId":"s4.mangrove.toxic_mud","warning":"根系开始缠住船体，毒泥正在渗入。","retreatHint":"驶离红褐色泥潭回到根系外圈；雨衣可降低伤害。","radius":4.0,"warningSeconds":3,"damageInterval":4,"damage":4,"counterItemId":"raincoat","protectedDamageMultiplier":0.5,"movementDisruption":true},
+    {"id":"s4.garbage_current.cross_current","regionId":"garbage_current","nodeId":"s4.garbage_current.cross_current","warning":"漂浮物正在聚拢，横向暗流即将增强。","retreatHint":"驶向红色信标上游侧，基础工具可减少船体损伤。","radius":4.0,"warningSeconds":3,"damageInterval":5,"damage":5,"counterItemId":"basic_tool","protectedDamageMultiplier":0.5,"movementDisruption":true},
+    {"id":"s4.skyline_ruins.collapse_lane","regionId":"skyline_ruins","nodeId":"s4.skyline_ruins.collapse_lane","warning":"楼体结构发出连续异响，坍塌倒计时开始。","retreatHint":"避开倾斜连廊，沿高架出口返航；雨衣可降低碎片伤害。","radius":4.0,"warningSeconds":3,"damageInterval":4,"damage":6,"counterItemId":"raincoat","protectedDamageMultiplier":0.6,"movementDisruption":false}
+  ]
+}

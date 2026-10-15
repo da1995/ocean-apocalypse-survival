@@ -39,7 +39,7 @@ namespace Aqua.S2
     public sealed class S2WeaponsConfig
     {
         public float pistolDamage = 15f;
-        public float pistolRange = 14f;
+        public float pistolRange = 4f;
         public float fireInterval = 1.5f;
         public float meleeRange = 2.3f;
         public float meleeInterval = 1f;

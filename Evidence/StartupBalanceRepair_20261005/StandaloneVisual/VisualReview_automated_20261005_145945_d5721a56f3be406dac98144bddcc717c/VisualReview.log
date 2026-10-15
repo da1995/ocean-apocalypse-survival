@@ -1,0 +1,23 @@
+﻿AQUA_VISUAL_REVIEW scene=Boot
+AQUA_VISUAL_REVIEW mode=automated human_review=false fixture=public_gameplay_APIs input=InputSystem.QueueStateEvent
+AQUA_VISUAL_REVIEW check=required_paths ok=true step=startup 
+AQUA_VISUAL_REVIEW check=absolute_paths ok=true step=startup 
+AQUA_VISUAL_REVIEW check=isolated_json_path ok=true step=startup 
+AQUA_VISUAL_REVIEW check=fresh_save_path ok=true step=startup 
+AQUA_VISUAL_REVIEW check=exclusive_probe_switch ok=true step=startup 
+AQUA_VISUAL_REVIEW check=save_override_active ok=true step=startup 
+AQUA_VISUAL_REVIEW save_path=E:\海上末日\Evidence\StartupBalanceRepair_20261005\standalone_visual_probe_v2_save.json evidence_dir=E:\海上末日\Evidence\StartupBalanceRepair_20261005\StandaloneVisual\VisualReview_automated_20261005_145945_d5721a56f3be406dac98144bddcc717c
+AQUA_VISUAL_REVIEW scene=Title
+AQUA_VISUAL_REVIEW check=boot_title ok=true step=boot_title scene=Title
+AQUA_VISUAL_REVIEW check=normal_boot_title_input ok=true step=boot_title 
+AQUA_VISUAL_REVIEW scene=S1Gameplay
+AQUA_VISUAL_REVIEW check=title_enter_new_game ok=true step=title_enter_new_game scene=S1Gameplay
+AQUA_VISUAL_REVIEW check=bind_gameplay ok=true step=title_enter_new_game 
+AQUA_VISUAL_REVIEW check=fresh_game ok=true step=title_enter_new_game 
+AQUA_VISUAL_REVIEW check=capture_game_camera ok=true step=00_新游戏2D开场_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_overlay_canvases_exist ok=false step=00_新游戏2D开场_自动化实机 count=0
+AQUA_VISUAL_REVIEW check=exception ok=false step=00_新游戏2D开场_自动化实机 System.InvalidOperationException: Required visual review check failed: capture_overlay_canvases_exist    at Aqua.Presentation.AquaVisualReviewProbe.Require (System.Boolean ok, System.String id, System.String detail) [0x00016] in <7cb0b012c26340a5abab793c9347e55a>:0     at Aqua.Presentation.AquaVisualReviewProbe+<CaptureOffscreenFrame>d__47.MoveNext () [0x000b4] in <7cb0b012c26340a5abab793c9347e55a>:0     at Aqua.Presentation.AquaVisualReviewProbe+<Guard>d__49.MoveNext () [0x00054] in <7cb0b012c26340a5abab793c9347e55a>:0 
+AQUA_VISUAL_REVIEW check=normal_save_unchanged ok=true step=00_新游戏2D开场_自动化实机 C:\Users\xu\AppData\LocalLow\Aqua Apocalypse Studio\Aqua Apocalypse\s1_slot0.json
+AQUA_VISUAL_REVIEW check=normal_save_unchanged ok=true step=00_新游戏2D开场_自动化实机 C:\Users\xu\AppData\LocalLow\Aqua Apocalypse Studio\Aqua Apocalypse\s1_slot0.json.tmp
+AQUA_VISUAL_REVIEW check=normal_save_unchanged ok=true step=00_新游戏2D开场_自动化实机 C:\Users\xu\AppData\LocalLow\Aqua Apocalypse Studio\Aqua Apocalypse\s1_slot0.json.bak
+AQUA_VISUAL_REVIEW result=FAIL mode=automated human_review=false art_acceptance=false checks=17 failures=2 screenshots=0 elapsed=3.5 exit_code=1

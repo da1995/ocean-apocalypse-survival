@@ -76,7 +76,7 @@ namespace Aqua.Tests.S2
         }
 
         [Test]
-        public void PauseDoesNotReportSavedWhenAutomaticSaveIsRejected()
+        public void PauseDoesNotAttemptAutomaticSave()
         {
             typeof(S1GameManager).GetField("saveService", PrivateInstance).SetValue(manager,
                 new S1SaveService(commandLineArgs: new[] { "-aquaSavePath", "relative.json" }));
@@ -85,8 +85,8 @@ namespace Aqua.Tests.S2
             {
                 manager.SetPausedForTest(true);
                 Assert.That(manager.IsPaused, Is.True);
-                Assert.That(manager.Status, Does.Contain("保存失败"));
-                Assert.That(manager.Status, Does.Contain("S1_SAVE_REJECTED"));
+                Assert.That(manager.Status, Does.Contain("可选择保存或不保存退出"));
+                Assert.That(manager.Status, Does.Not.Contain("已保存"));
             }
             finally { manager.SetPausedForTest(false); Time.timeScale = scale; }
         }
@@ -174,6 +174,39 @@ namespace Aqua.Tests.S2
         }
 
         [Test]
+        public void PistolCannotDamageEnemiesBeyondCounterattackRange()
+        {
+            Assert.That(new S2WeaponsConfig().pistolRange, Is.EqualTo(4f));
+            Assert.That(weaponsConfig.pistolRange, Is.EqualTo(4f));
+            Assert.That(weaponsConfig.pistolRange, Is.LessThanOrEqualTo(enemyConfig.alertRadius));
+            var enemy = Ambusher(new Vector3(weaponsConfig.pistolRange + 1f, 0.4f, 0f));
+            var weapon = Weapon(enemy);
+            weapon.SelectSlot(2);
+            Assert.That(weapon.HandlePrimary(), Is.True);
+            Assert.That(enemy.Health, Is.EqualTo(enemyConfig.hp));
+        }
+
+        [Test]
+        public void FirstHitWakesDormantEnemyWithoutImmediateUntelegraphedDamage()
+        {
+            var enemy = Ambusher(new Vector3(3.5f, 0.4f, 0f));
+            var weapon = Weapon(enemy);
+            weapon.SelectSlot(2);
+            var playerHealth = manager.Vitals.hp;
+            var start = enemy.transform.position;
+            Assert.That(weapon.HandlePrimary(), Is.True);
+            Assert.That(enemy.Health, Is.EqualTo(enemyConfig.hp - weaponsConfig.pistolDamage));
+            enemy.Tick(0.3f);
+            Assert.That(Vector3.Distance(enemy.transform.position, start), Is.GreaterThan(0.1f));
+            Assert.That(manager.Vitals.hp, Is.EqualTo(playerHealth));
+            Assert.That(player.SetSpawnState(Origin + Vector3.left * 6f, Vector3.forward), Is.True);
+            enemy.Tick(0.1f);
+            enemy.Tick(2f);
+            Assert.That(Vector3.Distance(enemy.transform.position, start), Is.LessThan(0.31f));
+            Assert.That(manager.Vitals.hp, Is.EqualTo(playerHealth));
+        }
+
+        [Test]
         public void MouseAimShootsFromPlayerAndHitsFirstEnemyAlongPath()
         {
             var mouse = AddDevice<Mouse>();
@@ -207,7 +240,7 @@ namespace Aqua.Tests.S2
         [Test]
         public void PistolStopsAtWallAndTraceReportsWallInsteadOfEnemy()
         {
-            var enemy = Ambusher(new Vector3(5f, 0.4f, 0f));
+            var enemy = Ambusher(new Vector3(3.6f, 0.4f, 0f));
             Box("Wall", new Vector3(2f, 0.8f, 0f), new Vector3(0.5f, 2f, 3f));
             var weapon = Weapon(enemy);
             Vector3 traceEnd = default;
@@ -218,6 +251,115 @@ namespace Aqua.Tests.S2
             Assert.That(enemy.Health, Is.EqualTo(enemyConfig.hp));
             Assert.That(traceEnd.x - Origin.x, Is.EqualTo(1.75f).Within(0.01f));
             Assert.That(weapon.MagRemaining, Is.EqualTo(weaponsConfig.startingAmmo - 1));
+        }
+
+        [Test]
+        public void LooseSalvageDoesNotShieldDormantOrReturningAmbusherFromPistol()
+        {
+            var enemy = Ambusher(new Vector3(3.6f, 0.4f, 0f));
+            var crate = Box("AmmoCrate", new Vector3(2f, 0.4f, 0f), Vector3.one);
+            crate.gameObject.AddComponent<S1SalvageTarget>().Configure("combat_crate", new[] { new S1Amount { itemId = "ammo", quantity = 1 } }, false);
+            var weapon = Weapon(enemy);
+            var health = manager.Vitals.hp;
+            Physics.SyncTransforms();
+            weapon.SelectSlot(2);
+            Assert.That(enemy.IsWindingUp, Is.False);
+            weapon.HandlePrimary();
+            Assert.That(enemy.Health, Is.EqualTo(enemyConfig.hp - weaponsConfig.pistolDamage));
+            Assert.That(player.SetSpawnState(enemy.transform.position + Vector3.right, Vector3.left), Is.True);
+            enemy.Tick(enemyConfig.windupSeconds);
+            Assert.That(enemy.IsWindingUp, Is.True);
+            Assert.That(player.SetSpawnState(Origin - Vector3.right * 3f, Vector3.right), Is.True);
+            enemy.Tick(0f);
+            Assert.That(enemy.IsWindingUp, Is.False);
+            Assert.That(player.SetSpawnState(Origin, Vector3.right), Is.True);
+            weapon.Tick(weaponsConfig.fireInterval);
+            Physics.SyncTransforms();
+            weapon.HandlePrimary();
+            Assert.That(enemy.Health, Is.EqualTo(enemyConfig.hp - weaponsConfig.pistolDamage * 2f));
+            Assert.That(manager.Vitals.hp, Is.EqualTo(health), "Enemy contact must not be required to enable outgoing damage.");
+        }
+
+        [Test]
+        public void LooseSalvageDoesNotBlockToolAttack()
+        {
+            Assert.That(manager.Inventory.TryAdd("basic_tool", 1, out _), Is.True);
+            var enemy = Ambusher(new Vector3(2f, 0.4f, 0f));
+            Box("Salvage", new Vector3(1f, 0.4f, 0f), Vector3.one * 0.5f)
+                .gameObject.AddComponent<S1SalvageTarget>().Configure("melee_crate", new[] { new S1Amount { itemId = "wood", quantity = 1 } }, false);
+            Physics.SyncTransforms();
+            Assert.That(Weapon(enemy).HandlePrimary(), Is.True);
+            Assert.That(enemy.Health, Is.EqualTo(enemyConfig.hp - S1ConfigRuntime.Current.weaponDamage));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void MouseAimHitsLowEnemyColliderOrVisibleSpriteWithoutPriorContact(bool aimAtSprite)
+        {
+            var mouse = AddDevice<Mouse>();
+            var input = CreateInput();
+            var camera = Child("LowAimCamera", Origin + new Vector3(4f, 20f, -12f)).AddComponent<Camera>();
+            camera.orthographic = true;
+            camera.orthographicSize = 10f;
+            camera.transform.LookAt(Origin + Vector3.right * 4f);
+            camera.pixelRect = new Rect(0f, 0f, Screen.width, Screen.height);
+            var collider = Box("LowAmbusher", new Vector3(3.6f, 0.02f, 0f), new Vector3(0.8f, 0.1f, 0.6f));
+            var enemy = collider.gameObject.AddComponent<S2Ambusher>();
+            enemy.Configure(enemyConfig, manager, enemy.transform.position);
+            Texture2D texture = null;
+            Sprite sprite = null;
+            try
+            {
+                var aimWorld = collider.bounds.center;
+                if (aimAtSprite)
+                {
+                    texture = new Texture2D(2, 2);
+                    sprite = Sprite.Create(texture, new Rect(0, 0, 2, 2), Vector2.one * 0.5f, 2f);
+                    var visual = Child("VisibleEnemySprite", aimWorld + Vector3.up * 1.2f);
+                    visual.transform.SetParent(enemy.transform, true);
+                    visual.transform.rotation = camera.transform.rotation;
+                    visual.AddComponent<SpriteRenderer>().sprite = sprite;
+                    aimWorld = visual.transform.position;
+                }
+                var screen = camera.WorldToScreenPoint(aimWorld);
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = new Vector2(screen.x, screen.y) });
+                InputSystem.Update();
+                Physics.SyncTransforms();
+                var weapon = Weapon(enemy, input, camera);
+                weapon.SelectSlot(2);
+                weapon.HandlePrimary();
+                Assert.That(enemy.Health, Is.EqualTo(enemyConfig.hp - weaponsConfig.pistolDamage));
+                Assert.That(enemy.IsWindingUp, Is.False);
+            }
+            finally
+            {
+                if (sprite != null) Object.DestroyImmediate(sprite);
+                if (texture != null) Object.DestroyImmediate(texture);
+            }
+        }
+
+        [Test]
+        public void PointerOnEmptyWaterDoesNotAutoAimAtEnemyAndHookRemainsAvailable()
+        {
+            var mouse = AddDevice<Mouse>();
+            var input = CreateInput();
+            var camera = Child("EmptyAimCamera", Origin + Vector3.up * 20f).AddComponent<Camera>();
+            camera.orthographic = true;
+            camera.orthographicSize = 10f;
+            camera.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+            var enemy = Ambusher(new Vector3(6f, 0.4f, 0f));
+            typeof(S1GameManager).GetField("input", PrivateInstance).SetValue(manager, input);
+            typeof(S1GameManager).GetField("targetCamera", PrivateInstance).SetValue(manager, camera);
+            var screen = camera.WorldToScreenPoint(Origin + new Vector3(6f, 0.4f, 3f));
+            InputSystem.QueueStateEvent(mouse, new MouseState { position = new Vector2(screen.x, screen.y) });
+            InputSystem.Update();
+            var weapon = Weapon(enemy, input, camera);
+            Physics.SyncTransforms();
+            Assert.That(weapon.HandlePrimary(), Is.True);
+            StringAssert.Contains("没有可打捞物", manager.Status);
+            weapon.SelectSlot(2);
+            weapon.HandlePrimary();
+            Assert.That(enemy.Health, Is.EqualTo(enemyConfig.hp));
         }
 
         [Test]
@@ -253,6 +395,19 @@ namespace Aqua.Tests.S2
             weapon.RestoreFromSave(2, 0, 1f);
             weapon.HandlePrimary();
             Assert.That(traces, Is.EqualTo(1), "换弹期间不能产生虚假枪线");
+        }
+
+        [Test]
+        public void ShotTraceFollowsBallisticDropAndMeetsItsAimAtBothEnds()
+        {
+            var start = new Vector3(1f, 1f, 2f);
+            var end = new Vector3(1f, 1f, 16f);
+            var midpoint = S2ShotTrajectory.Sample(start, end, 0.5f);
+
+            Assert.That(S2ShotTrajectory.Sample(start, end, 0f), Is.EqualTo(start));
+            Assert.That(S2ShotTrajectory.Sample(start, end, 1f), Is.EqualTo(end));
+            Assert.That(midpoint.y, Is.LessThan(1f));
+            Assert.That(midpoint.y, Is.EqualTo(0.65f).Within(0.001f));
         }
 
         [Test]
@@ -440,6 +595,41 @@ namespace Aqua.Tests.S2
             enemy.Tick(enemyConfig.pounceSeconds);
             Assert.That(enemy.transform.position.x, Is.GreaterThan(Origin.x + 2.25f));
             Assert.That(manager.Vitals.hp, Is.EqualTo(hp));
+        }
+
+        [Test]
+        public void LooseSalvageDoesNotBlockAmbusherAlertPounceOrDamage()
+        {
+            var enemy = Ambusher(new Vector3(4f, 0.4f, 0f));
+            var cargo = Box("LooseSalvage", new Vector3(2f, 0.4f, 0f), new Vector3(0.6f, 1f, 2f));
+            cargo.gameObject.AddComponent<S1SalvageTarget>().Configure("ambusher_loose_cargo",
+                new[] { new S1Amount { itemId = "wood", quantity = 1 } }, false);
+            Physics.SyncTransforms();
+            enemy.Tick(0f);
+            Assert.That(enemy.IsWindingUp, Is.True);
+            enemy.Tick(enemyConfig.windupSeconds);
+            var health = manager.Vitals.hp;
+            enemy.Tick(enemyConfig.pounceSeconds);
+            Assert.That(enemy.transform.position.x, Is.LessThan(cargo.transform.position.x));
+            Assert.That(manager.Vitals.hp, Is.EqualTo(health - enemyConfig.damage));
+        }
+
+        [Test]
+        public void StructuralWallStillBlocksAmbusherWithLooseSalvageInFront()
+        {
+            var enemy = Ambusher(new Vector3(4f, 0.4f, 0f));
+            var cargo = Box("LooseSalvage", new Vector3(3f, 0.4f, 0f), new Vector3(0.6f, 1f, 2f));
+            cargo.gameObject.AddComponent<S1SalvageTarget>().Configure("ambusher_wall_cargo",
+                new[] { new S1Amount { itemId = "wood", quantity = 1 } }, false);
+            Box("StructuralWall", new Vector3(2f, 0.8f, 0f), new Vector3(0.5f, 2f, 3f));
+            Physics.SyncTransforms();
+            var start = enemy.transform.position;
+            var health = manager.Vitals.hp;
+            enemy.Tick(0f);
+            Assert.That(enemy.IsWindingUp, Is.False);
+            enemy.Tick(10f);
+            Assert.That(enemy.transform.position, Is.EqualTo(start));
+            Assert.That(manager.Vitals.hp, Is.EqualTo(health));
         }
 
         [Test]

@@ -1,4 +1,6 @@
 using Aqua.S2;
+using Aqua.S1;
+using Aqua.S3;
 using UnityEngine;
 
 namespace Aqua.Presentation
@@ -13,6 +15,7 @@ namespace Aqua.Presentation
     public sealed class AquaS2HudCanvas : AquaCanvasHud
     {
         private S2GameplayController controller;
+        private S1GameManager manager;
 
         protected override int CanvasSortingOrder => 45;
 
@@ -22,6 +25,7 @@ namespace Aqua.Presentation
         protected override void OnReady()
         {
             controller = GetComponent<S2GameplayController>();
+            manager = FindFirstObjectByType<S1GameManager>();
             controller.ImguiSuppressed = true;
         }
 
@@ -32,7 +36,11 @@ namespace Aqua.Presentation
 
         protected override bool TryDraw()
         {
+            // S3 owns the consolidated HUD and action bar. Keeping the S2 strip alive here
+            // duplicates crafting, survival actions, and weather text over the new layout.
+            if (FindFirstObjectByType<S3BuildController>() != null) return false;
             if (controller == null || !controller.HudReady) return false;
+            if (manager != null && (manager.IsPaused || manager.InventoryPanelOpen)) return false;
             var w = Screen.width;
             var h = Screen.height;
 

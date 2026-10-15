@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Failed(Child)" total="4" passed="2" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-10 21:30:10Z" end-time="2026-10-10 21:30:15Z" duration="4.9401114">
+  <test-suite type="TestSuite" id="1162" name="海上末日：孤单浮城" fullname="海上末日：孤单浮城" runstate="Runnable" testcasecount="122" result="Failed" site="Child" start-time="2026-10-10 21:30:10Z" end-time="2026-10-10 21:30:15Z" duration="4.940111" total="4" passed="2" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1155" name="Aqua.S5.PlayModeTests.dll" fullname="G:/海上末日/Library/ScriptAssemblies/Aqua.S5.PlayModeTests.dll" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-10-10 21:30:10Z" end-time="2026-10-10 21:30:15Z" duration="4.933137" total="4" passed="2" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="36224" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1156" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-10-10 21:30:10Z" end-time="2026-10-10 21:30:15Z" duration="4.932697" total="4" passed="2" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1157" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-10-10 21:30:10Z" end-time="2026-10-10 21:30:15Z" duration="4.932502" total="4" passed="2" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1158" name="S5" fullname="Aqua.Tests.S5" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-10-10 21:30:10Z" end-time="2026-10-10 21:30:15Z" duration="4.932305" total="4" passed="2" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1150" name="S5SceneRegressionTests" fullname="Aqua.Tests.S5.S5SceneRegressionTests" classname="Aqua.Tests.S5.S5SceneRegressionTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-10-10 21:30:10Z" end-time="2026-10-10 21:30:15Z" duration="4.931413" total="4" passed="2" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1154" name="CookedFoodCanBeUsedFromActualBackpackButton" fullname="Aqua.Tests.S5.S5SceneRegressionTests.CookedFoodCanBeUsedFromActualBackpackButton" methodname="CookedFoodCanBeUsedFromActualBackpackButton" classname="Aqua.Tests.S5.S5SceneRegressionTests" runstate="Runnable" seed="192205641" result="Failed" label="Error" start-time="2026-10-10 21:30:10Z" end-time="2026-10-10 21:30:13Z" duration="2.720686" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                  <stack-trace><![CDATA[  at UnityEngine.InputSystem.LowLevel.InputStateBuffers+DoubleBuffers.GetFrontBuffer (System.Int32 deviceIndex) [0x00000] in .\Library\PackageCache\com.unity.inputsystem@4e7a2600d63c\InputSystem\State\InputStateBuffers.cs:78 
+  at UnityEngine.InputSystem.LowLevel.InputStateBuffers.GetFrontBufferForDevice (System.Int32 deviceIndex) [0x00000] in .\Library\PackageCache\com.unity.inputsystem@4e7a2600d63c\InputSystem\State\InputStateBuffers.cs:132 
+  at UnityEngine.InputSystem.InputControl.get_currentStatePtr () [0x00000] in .\Library\PackageCache\com.unity.inputsystem@4e7a2600d63c\InputSystem\Controls\InputControl.cs:801 
+  at UnityEngine.InputSystem.LowLevel.DeltaStateEvent.From (UnityEngine.InputSystem.InputControl control, UnityEngine.InputSystem.LowLevel.InputEventPtr& eventPtr, Unity.Collections.Allocator allocator) [0x00078] in .\Library\PackageCache\com.unity.inputsystem@4e7a2600d63c\InputSystem\Events\DeltaStateEvent.cs:90 
+  at UnityEngine.InputSystem.InputTestFixture.Set[TValue] (UnityEngine.InputSystem.InputControl`1[TValue] control, TValue state, System.Double time, System.Double timeOffset, System.Boolean queueEventOnly) [0x000a5] in .\Library\PackageCache\com.unity.inputsystem@4e7a2600d63c\Tests\TestFixture\InputTestFixture.cs:577 
+  at UnityEngine.InputSystem.InputTestFixture.Press (UnityEngine.InputSystem.Controls.ButtonControl button, System.Double time, System.Double timeOffset, System.Boolean queueEventOnly) [0x00000] in .\Library\PackageCache\com.unity.inputsystem@4e7a2600d63c\Tests\TestFixture\InputTestFixture.cs:461 
+  at Aqua.Tests.S5.S5SceneRegressionTests+<Tap>d__20.MoveNext () [0x00031] in G:\海上末日\Assets\Tests\PlayMode\S5\S5SceneRegressionTests.cs:178 
+  at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@082c24152fd4\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44 ]]></stack-trace>
+                </failure>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1151" name="GrowingPlotCookingMarketAndCrewSurviveWholeSceneReload" fullname="Aqua.Tests.S5.S5SceneRegressionTests.GrowingPlotCookingMarketAndCrewSurviveWholeSceneReload" methodname="GrowingPlotCookingMarketAndCrewSurviveWholeSceneReload" classname="Aqua.Tests.S5.S5SceneRegressionTests" runstate="Runnable" seed="1349921384" result="Passed" start-time="2026-10-10 21:30:13Z" end-time="2026-10-10 21:30:14Z" duration="1.012831" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1153" name="LauncherClickBlocksBuildInputAndEscapeClosesBeforePause" fullname="Aqua.Tests.S5.S5SceneRegressionTests.LauncherClickBlocksBuildInputAndEscapeClosesBeforePause" methodname="LauncherClickBlocksBuildInputAndEscapeClosesBeforePause" classname="Aqua.Tests.S5.S5SceneRegressionTests" runstate="Runnable" seed="1746088909" result="Failed" label="Error" start-time="2026-10-10 21:30:14Z" end-time="2026-10-10 21:30:14Z" duration="0.578431" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                  <stack-trace><![CDATA[  at UnityEngine.InputSystem.LowLevel.InputStateBuffers+DoubleBuffers.GetFrontBuffer (System.Int32 deviceIndex) [0x00000] in .\Library\PackageCache\com.unity.inputsystem@4e7a2600d63c\InputSystem\State\InputStateBuffers.cs:78 
+  at UnityEngine.InputSystem.LowLevel.InputStateBuffers.GetFrontBufferForDevice (System.Int32 deviceIndex) [0x00000] in .\Library\PackageCache\com.unity.inputsystem@4e7a2600d63c\InputSystem\State\InputStateBuffers.cs:132 
+  at UnityEngine.InputSystem.InputControl.get_currentStatePtr () [0x00000] in .\Library\PackageCache\com.unity.inputsystem@4e7a2600d63c\InputSystem\Controls\InputControl.cs:801 
+  at UnityEngine.InputSystem.LowLevel.DeltaStateEvent.From (UnityEngine.InputSystem.InputControl control, UnityEngine.InputSystem.LowLevel.InputEventPtr& eventPtr, Unity.Collections.Allocator allocator) [0x00078] in .\Library\PackageCache\com.unity.inputsystem@4e7a2600d63c\InputSystem\Events\DeltaStateEvent.cs:90 
+  at UnityEngine.InputSystem.InputTestFixture.Set[TValue] (UnityEngine.InputSystem.InputControl`1[TValue] control, TValue state, System.Double time, System.Double timeOffset, System.Boolean queueEventOnly) [0x000a5] in .\Library\PackageCache\com.unity.inputsystem@4e7a2600d63c\Tests\TestFixture\InputTestFixture.cs:577 
+  at Aqua.Tests.S5.S5SceneRegressionTests+<Click>d__19.MoveNext () [0x00035] in G:\海上末日\Assets\Tests\PlayMode\S5\S5SceneRegressionTests.cs:177 
+  at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@082c24152fd4\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44 ]]></stack-trace>
+                </failure>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+]]></output>
+              </test-case>
+              <test-case id="1152" name="ReservedDeckAndCookingFireCannotBeMovedOrRemovedAndBadPayloadIsRejected" fullname="Aqua.Tests.S5.S5SceneRegressionTests.ReservedDeckAndCookingFireCannotBeMovedOrRemovedAndBadPayloadIsRejected" methodname="ReservedDeckAndCookingFireCannotBeMovedOrRemovedAndBadPayloadIsRejected" classname="Aqua.Tests.S5.S5SceneRegressionTests" runstate="Runnable" seed="1496203385" result="Passed" start-time="2026-10-10 21:30:14Z" end-time="2026-10-10 21:30:15Z" duration="0.610677" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Saving results to: C:/Users/Administrator/AppData/LocalLow/Aqua Apocalypse Studio/海上末日：孤单浮城\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

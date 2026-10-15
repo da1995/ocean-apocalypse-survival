@@ -1,3 +1,4 @@
+using System.Linq;
 using Aqua.Core;
 using Aqua.S1;
 using UnityEngine;
@@ -175,6 +176,7 @@ namespace Aqua.S2
                          Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
             {
                 if (hit.collider.transform.IsChildOf(transform) || hit.collider.transform.IsChildOf(manager.Player.transform)) continue;
+                if (hit.collider.GetComponentInParent<S1SalvageTarget>() != null) continue;
                 distance = Mathf.Min(distance, Mathf.Max(0f, hit.distance - 0.01f));
             }
             transform.position += direction * distance;
@@ -185,8 +187,12 @@ namespace Aqua.S2
         {
             var delta = playerPosition - origin;
             delta.y = 0f;
-            return delta.sqrMagnitude < 0.0001f || !S2CombatPhysics.FirstSolidHit(
-                new Ray(origin, delta.normalized), delta.magnitude, transform, out _, manager.Player.transform);
+            if (delta.sqrMagnitude < 0.0001f) return true;
+            return !Physics.RaycastAll(new Ray(origin, delta.normalized), delta.magnitude,
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
+                .Any(hit => !hit.collider.transform.IsChildOf(transform) &&
+                    !hit.collider.transform.IsChildOf(manager.Player.transform) &&
+                    hit.collider.GetComponentInParent<S1SalvageTarget>() == null);
         }
 
         private static float FlatDistance(Vector3 a, Vector3 b) => new Vector2(a.x - b.x, a.z - b.z).magnitude;
@@ -230,6 +236,7 @@ namespace Aqua.S2
             }
             else
             {
+                if (state == State.Lurk || state == State.Return) BeginChase();
                 flashRemaining = 0.08f; // 延续 S1 命中白闪时长。
                 UpdateVisual(0f);
                 manager.SetCombatStatus("命中伏击型 · 剩余 HP " + health.ToString("0"));

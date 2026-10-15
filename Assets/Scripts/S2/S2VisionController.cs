@@ -1,6 +1,7 @@
 using Aqua.Core;
 using Aqua.Player;
 using Aqua.S1;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Aqua.S2
@@ -16,6 +17,7 @@ namespace Aqua.S2
         private S2VisionConfig cfg;
         private Texture2D overlay;
         private readonly Color32[] pixels = new Color32[Size * Size];
+        private readonly List<S1BaseVisionLight> baseLights = new List<S1BaseVisionLight>();
         private Color originalAmbient, originalFogColor;
         private bool originalFog;
         private FogMode originalFogMode;
@@ -45,6 +47,8 @@ namespace Aqua.S2
             var radius = manager.IsNight ? cfg.nightRadius : weather.IsRaining ? cfg.rainRadius : cfg.dayRadius;
             var origin = Ground(0f, 0f); var right = Ground(1f, 0f) - origin; var up = Ground(0f, 1f) - origin;
             var position = player.Position;
+            baseLights.Clear();
+            manager.BaseExtension?.CollectVisionLights(baseLights);
             for (var y = 0; y < Size; y++)
                 for (var x = 0; x < Size; x++)
                 {
@@ -52,6 +56,8 @@ namespace Aqua.S2
                     var shade = Edge(Vector2.Distance(new Vector2(world.x, world.z), new Vector2(position.x, position.z)), radius);
                     foreach (var fire in S2Campfire.All)
                         if (fire != null) shade = Mathf.Min(shade, Edge(Vector2.Distance(new Vector2(world.x, world.z), new Vector2(fire.transform.position.x, fire.transform.position.z)), cfg.fireRadius));
+                    foreach (var light in baseLights)
+                        shade = Mathf.Min(shade, Edge(Vector2.Distance(new Vector2(world.x, world.z), new Vector2(light.Position.x, light.Position.z)), light.Radius));
                     pixels[y * Size + x] = new Color32(4, 9, 20, (byte)(255f * Darkness * shade));
                 }
             overlay.SetPixels32(pixels); overlay.Apply(false);

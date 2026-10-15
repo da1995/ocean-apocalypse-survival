@@ -1,0 +1,468 @@
+ M 01_游戏开发总纲.md
+ M 03_阶段任务拆分与并发依赖.md
+ M 04_AI开发角色提示词.md
+ M 06_最终统一开发总纲.md
+ M 07_AI全自动开发执行手册.md
+ M 08_S0-S4阶段详细开工手册.md
+ M 09_S5-S8阶段详细开工手册.md
+ M 10_AI直接开工提示词与阶段报告模板.md
+ M Assets/Data/S1/S1Config.json
+ M Assets/Data/S2/S2Config.json
+ M Assets/InputSystem_Actions.inputactions
+ M Assets/Scenes/S1/S1Gameplay.unity
+ M Assets/Scripts/Core/S0CoreTypes.cs
+ M Assets/Scripts/Input/S0InputService.cs
+ M Assets/Scripts/Player/S0IsoCamera.cs
+ M Assets/Scripts/Presentation/Aqua.Presentation.Runtime.asmdef
+ M Assets/Scripts/Presentation/AquaArt.cs
+ M Assets/Scripts/Presentation/AquaBillboardSprite.cs
+ M Assets/Scripts/Presentation/AquaCanvasHud.cs
+ M Assets/Scripts/Presentation/AquaEntitySkin.cs
+ M Assets/Scripts/Presentation/AquaGroundSkin.cs
+ M Assets/Scripts/Presentation/AquaHudCanvas.cs
+ M Assets/Scripts/Presentation/AquaS0HudCanvas.cs
+ M Assets/Scripts/Presentation/AquaScenePresenter.cs
+ M Assets/Scripts/Presentation/AquaSpriteFactory.cs
+ M Assets/Scripts/S1/S1DataDefinitions.cs
+ M Assets/Scripts/S1/S1GameManager.cs
+ M Assets/Scripts/S1/S1HudController.cs
+ M Assets/Scripts/S1/S1Inventory.cs
+ M Assets/Scripts/S1/S1RuntimeServices.cs
+ M Assets/Scripts/S1/S1SalvageTarget.cs
+ M Assets/Scripts/S1/S1SaveService.cs
+ M Assets/Scripts/S2/S2Ambusher.cs
+ M Assets/Scripts/S2/S2Campfire.cs
+ M Assets/Scripts/S2/S2DataDefinitions.cs
+ M Assets/Scripts/S2/S2GameplayController.cs
+ M Assets/Scripts/S2/S2SystemControllers.cs
+ M Assets/Scripts/S2/S2VisionController.cs
+ M Assets/Scripts/SceneFlow/S0ErrorController.cs
+ M Assets/Scripts/SceneFlow/S0TitleController.cs
+ M Assets/Scripts/UI/S0HudController.cs
+ M Assets/Tests/EditMode/S0InputAssetContractTests.cs
+ M Assets/Tests/EditMode/S1/S1RepairDataTests.cs
+ M Assets/Tests/EditMode/S1/S1SaveIntegrityTests.cs
+ M Assets/Tests/EditMode/S1/S1SaveIntegrityTests.cs.meta
+ M Assets/Tests/EditMode/S2/S2CombatRegressionTests.cs
+ M Assets/Tests/EditMode/S2/S2SaveRegressionTests.cs
+ M Assets/Tests/PlayMode/S1/Aqua.S1.PlayModeTests.asmdef
+ M Assets/Tests/PlayMode/S1/S1AcceptanceRegressionTests.cs
+ M Assets/Tests/PlayMode/S1/S1GoldenPathTests.cs
+ M Assets/Tests/PlayMode/S2/Aqua.S2.PlayModeTests.asmdef
+ M Assets/Tests/PlayMode/S2/S2RegressionTests.cs
+ M README.md
+ M S0_PerformanceBaseline.md
+ M S0_S1_QA计划.md
+ M S0_S1_修复台账.md
+ M S1_PerformanceBaseline.md
+ M S1_执行台账.md
+ M S2_NumericSpec.md
+ M S2_ProductRules.md
+ M Tools/Run-S1Acceptance.ps1
+ M Tools/S1_SimulationModel.py
+?? .zcodeignore
+?? 11_2D美术与界面重构总方案.md
+?? 12_AI直接执行提示词_2D美术与界面重构.md
+?? 13.游戏总美术规范_AI理解版.md
+?? AGENTS.md
+?? ArtDirection/
+?? Assets/Art/S3.meta
+?? Assets/Art/S3/
+?? Assets/Art/S4.meta
+?? Assets/Art/S4/
+?? Assets/Data/S4.meta
+?? Assets/Data/S4/
+?? Assets/Editor/S3GrayboxPrefabBuilder.cs
+?? Assets/Editor/S3GrayboxPrefabBuilder.cs.meta
+?? Assets/Editor/S3SceneBuilder.cs
+?? Assets/Editor/S3SceneBuilder.cs.meta
+?? Assets/Editor/S4GrayboxBuilder.cs
+?? Assets/Editor/S4GrayboxBuilder.cs.meta
+?? Assets/Editor/S4ShallowsHazardGrayboxBuilder.cs
+?? Assets/Editor/S4ShallowsHazardGrayboxBuilder.cs.meta
+?? Assets/Prefabs/S3.meta
+?? Assets/Prefabs/S3/
+?? Assets/Prefabs/S4.meta
+?? Assets/Prefabs/S4/
+?? Assets/Resources.meta
+?? Assets/Resources/
+?? Assets/Scenes/S4.meta
+?? Assets/Scenes/S4/
+?? Assets/Scripts/Core/AquaPlayerText.cs
+?? Assets/Scripts/Core/AquaPlayerText.cs.meta
+?? Assets/Scripts/Core/AquaWorldLabel.cs
+?? Assets/Scripts/Core/AquaWorldLabel.cs.meta
+?? Assets/Scripts/Presentation/AquaEnvironmentTestPanel.cs
+?? Assets/Scripts/Presentation/AquaEnvironmentTestPanel.cs.meta
+?? Assets/Scripts/Presentation/AquaS3BuildHudCanvas.cs
+?? Assets/Scripts/Presentation/AquaS3BuildHudCanvas.cs.meta
+?? Assets/Scripts/Presentation/AquaVisualReviewProbe.cs
+?? Assets/Scripts/Presentation/AquaVisualReviewProbe.cs.meta
+?? Assets/Scripts/S1/IS1BaseExtension.cs
+?? Assets/Scripts/S1/IS1BaseExtension.cs.meta
+?? Assets/Scripts/S1/S1BaseSaveData.cs
+?? Assets/Scripts/S1/S1BaseSaveData.cs.meta
+?? Assets/Scripts/S3.meta
+?? Assets/Scripts/S3/
+?? Assets/Scripts/S4.meta
+?? Assets/Scripts/S4/
+?? Assets/Tests/EditMode/Presentation.meta
+?? Assets/Tests/EditMode/Presentation/
+?? Assets/Tests/EditMode/S1/AquaPlayerTextTests.cs
+?? Assets/Tests/EditMode/S1/AquaPlayerTextTests.cs.meta
+?? Assets/Tests/EditMode/S1/S1ClockInspectionTests.cs
+?? Assets/Tests/EditMode/S1/S1ClockInspectionTests.cs.meta
+?? Assets/Tests/EditMode/S3.meta
+?? Assets/Tests/EditMode/S3/
+?? Assets/Tests/EditMode/S4.meta
+?? Assets/Tests/EditMode/S4/
+?? Assets/Tests/PlayMode/S3.meta
+?? Assets/Tests/PlayMode/S3/
+?? Assets/Tests/PlayMode/S4.meta
+?? Assets/Tests/PlayMode/S4/
+?? Evidence/CurrentFix_S3Warehouse_20261005.log
+?? Evidence/CurrentFix_S3Warehouse_20261005_b.log
+?? Evidence/CurrentFix_S3Warehouse_20261005_b.xml
+?? Evidence/EngineeringRepair_20261003/
+?? Evidence/PlayerInteractionRepair_20261005/
+?? Evidence/S0_S1_Repair/S2_RC5/
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0000_g00000.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0001_g00030.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0002_g00060.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0003_g00090.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0004_g00120.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0005_g00150.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0006_g00180.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0007_g00210.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0008_g00240.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0009_g00270.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0010_g00300.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0011_g00330.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0012_g00360.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0013_g00391.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0014_g00421.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0015_g00451.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0016_g00481.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0017_g00511.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0018_g00541.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0019_g00571.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0020_g00601.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0021_g00631.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0022_g00661.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0023_g00691.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0024_g00722.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0025_g00752.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0026_g00782.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0027_g00812.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0028_g00842.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0029_g00872.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0030_g00902.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0031_g00932.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0032_g00962.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0033_g00992.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0034_g01022.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0035_g01053.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0036_g01083.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0037_g01113.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0038_g01143.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0039_g01173.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0040_g01203.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0041_g01233.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0042_g01263.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0043_g01293.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0044_g01323.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0045_g01353.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0046_g01383.png
+?? Evidence/S0_S1_Repair/V1/golden_win/new_frame_0047_g01413.png
+?? Evidence/S0_S1_Repair/V3/build.log
+?? Evidence/S0_S1_Repair/V3/build_v3c.log
+?? Evidence/S0_S1_Repair/V3/build_v3d.log
+?? Evidence/S0_S1_Repair/V3/compile.log
+?? Evidence/S0_S1_Repair/V3/editmode.log
+?? Evidence/S0_S1_Repair/V3/editmode.xml
+?? Evidence/S0_S1_Repair/V3/editmode_v3b.log
+?? Evidence/S0_S1_Repair/V3/editmode_v3c.log
+?? Evidence/S0_S1_Repair/V3/editmode_v3c.xml
+?? Evidence/S0_S1_Repair/V3/golden_s0_v3c/
+?? Evidence/S0_S1_Repair/V3/golden_s1_v3c/
+?? Evidence/S0_S1_Repair/V3/golden_s1_v3c_save.json
+?? Evidence/S0_S1_Repair/V3/golden_s1_v3c_save.json.bak
+?? Evidence/S0_S1_Repair/V3/golden_s2_v3c/
+?? Evidence/S0_S1_Repair/V3/golden_win/
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0000_g00000.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0001_g00030.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0002_g00060.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0003_g00090.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0004_g00120.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0005_g00150.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0006_g00180.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0007_g00210.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0008_g00240.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0009_g00270.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0010_g00300.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0011_g00331.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0012_g00361.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0013_g00391.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0014_g00421.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0015_g00451.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0016_g00481.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0017_g00511.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0018_g00541.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0019_g00571.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0020_g00601.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0021_g00631.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0022_g00662.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0023_g00692.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0024_g00722.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0025_g00752.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0026_g00782.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0027_g00812.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0028_g00842.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0029_g00872.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0030_g00902.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0031_g00932.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0032_g00962.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0033_g00992.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0034_g01023.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0035_g01053.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0036_g01083.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0037_g01113.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0038_g01143.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0039_g01173.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0040_g01203.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0041_g01233.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0042_g01263.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0043_g01293.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0044_g01323.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0045_g01354.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0046_g01384.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/new_frame_0047_g01414.png
+?? Evidence/S0_S1_Repair/V3/golden_win2/throwaway_slot.json
+?? Evidence/S0_S1_Repair/V3/golden_win2/throwaway_slot.json.bak
+?? Evidence/S0_S1_Repair/V3/playmode.log
+?? Evidence/S0_S1_Repair/V3/playmode.xml
+?? Evidence/S0_S1_Repair/V3/playmode_v3b.log
+?? Evidence/S0_S1_Repair/V3/playmode_v3c.log
+?? Evidence/S0_S1_Repair/V3/playmode_v3c.xml
+?? Evidence/S0_S1_Repair/V5/
+?? Evidence/S0_S1_Repair/debug/
+?? Evidence/S0_S1_Repair/formal/
+?? Evidence/S0_S1_Repair/hardware.json
+?? Evidence/S0_S1_Repair/regression/S0S1_Repair_PlayMode3.log
+?? Evidence/S0_S1_Repair/regression/S0S1_Repair_PlayMode3.xml
+?? Evidence/S0_S1_Repair/regression/S0S1_Repair_PlayMode4.log
+?? Evidence/S0_S1_Repair/regression/S0S1_Repair_PlayMode4.xml
+?? Evidence/S1_Restore_Diagnostic.log
+?? Evidence/S1_Restore_Diagnostic.xml
+?? Evidence/S1_Restore_Diagnostic2.log
+?? Evidence/S1_Restore_Diagnostic2.xml
+?? Evidence/S3_002/
+?? Evidence/S3_003_EditMode.log
+?? Evidence/S3_003_EditMode.xml
+?? Evidence/S3_003_PrefabBuild.log
+?? Evidence/S3_003_SceneBuild.log
+?? Evidence/S3_004_007_Boundary_EditMode.log
+?? Evidence/S3_004_007_Boundary_EditMode.xml
+?? Evidence/S3_004_007_EditMode_Final.log
+?? Evidence/S3_004_007_EditMode_Final.xml
+?? Evidence/S3_004_007_PlayMode_Final.log
+?? Evidence/S3_004_007_PlayMode_Final.xml
+?? Evidence/S3_004_007_PlayMode_Final2.log
+?? Evidence/S3_004_007_PlayMode_Final2.xml
+?? Evidence/S3_004_007_PlayMode_Final3.log
+?? Evidence/S3_004_007_PlayMode_Final3.xml
+?? Evidence/S3_Closeout_20261006/
+?? Evidence/S3_Compatibility_EditMode.log
+?? Evidence/S3_Compatibility_EditMode.xml
+?? Evidence/S3_Compile_AfterPayload.log
+?? Evidence/S3_Compile_AfterPayload2.log
+?? Evidence/S3_Compile_CompatibilityFinal.log
+?? Evidence/S3_Compile_CompatibilityFinal2.log
+?? Evidence/S3_Compile_Diagnostic.log
+?? Evidence/S3_Compile_Diagnostic2.log
+?? Evidence/S3_Compile_Diagnostic3.log
+?? Evidence/S3_Compile_LegacyBridge.log
+?? Evidence/S3_Compile_LegacyBridge2.log
+?? Evidence/S3_Compile_LegacyBridge3.log
+?? Evidence/S3_Development_20261004_compile_2.log
+?? Evidence/S3_Development_BoundaryCompile.log
+?? Evidence/S3_Development_Compile.log
+?? Evidence/S3_Development_Compile_Final.log
+?? Evidence/S3_ManualAcceptance_20261004.md
+?? Evidence/S3_Purifier_20261004_Compile.log
+?? Evidence/S3_Purifier_20261005_AllS3_EditMode.log
+?? Evidence/S3_Purifier_20261005_AllS3_EditMode.xml
+?? Evidence/S3_Purifier_20261005_EditMode.log
+?? Evidence/S3_Purifier_20261005_EditMode.xml
+?? Evidence/S3_Purifier_20261005_EditMode_Rerun.log
+?? Evidence/S3_Purifier_20261005_EditMode_Rerun.xml
+?? Evidence/S3_QA_Compile_Final.log
+?? Evidence/S3_QA_Compile_Final2.log
+?? Evidence/S3_QA_EditMode_Final.log
+?? Evidence/S3_QA_EditMode_Final.xml
+?? Evidence/S3_QA_EditMode_Final2.log
+?? Evidence/S3_QA_EditMode_Final2.xml
+?? Evidence/S3_QA_PlayMode_Final.log
+?? Evidence/S3_QA_PlayMode_Final.xml
+?? Evidence/S3_QA_PlayMode_Final2.log
+?? Evidence/S3_QA_PlayMode_Final2.xml
+?? Evidence/S3_Restore_Diagnostic3.log
+?? Evidence/S3_Restore_Diagnostic3.xml
+?? Evidence/S3_S4_ReadinessAudit_20261006/
+?? Evidence/S3_SceneTest_Compile.log
+?? Evidence/S3_SceneTest_Compile2.log
+?? Evidence/S3_Scene_PlayMode_Final.log
+?? Evidence/S3_Scene_PlayMode_Final2.log
+?? Evidence/S3_Scene_PlayMode_Final2.xml
+?? Evidence/S3_StandaloneBuild_20261004.log
+?? Evidence/S3_StandaloneBuild_20261004_Feature6.log
+?? Evidence/S3_StandaloneBuild_20261004_Final.log
+?? Evidence/S3_StandaloneBuild_20261004_TestFillFix.log
+?? Evidence/S3_StandaloneBuild_UserIssuesFix.log
+?? Evidence/S3_StandaloneRuntime_UserIssuesFix.log
+?? Evidence/S3_Targeted_PlayMode.log
+?? Evidence/S3_Targeted_PlayMode.xml
+?? Evidence/S3_Targeted_PlayMode_Final.log
+?? Evidence/S3_Targeted_PlayMode_Final.xml
+?? Evidence/S3_Targeted_PlayMode_Final2.log
+?? Evidence/S3_Targeted_PlayMode_Final2.xml
+?? Evidence/S3_TestFillBuild_EditMode.log
+?? Evidence/S3_TestFillBuild_EditMode.xml
+?? Evidence/S3_TestFillBuild_EditMode_All.log
+?? Evidence/S3_TestFillBuild_EditMode_All.xml
+?? Evidence/S3_TestFillBuild_EditMode_Final.log
+?? Evidence/S3_TestFillBuild_EditMode_Final.xml
+?? Evidence/S3_TestFillBuild_PlayMode_Final.log
+?? Evidence/S3_TestFillBuild_PlayMode_Final.xml
+?? Evidence/S3_UserFeature_Compile.log
+?? Evidence/S3_UserFeature_Compile2.log
+?? Evidence/S3_UserFeature_EditMode.log
+?? Evidence/S3_UserFeature_EditMode.xml
+?? Evidence/S3_UserFeature_EditMode2.log
+?? Evidence/S3_UserFeature_EditMode2.xml
+?? Evidence/S3_UserFeature_EditMode_Final.log
+?? Evidence/S3_UserFeature_EditMode_Final.xml
+?? Evidence/S3_UserFeature_EditMode_Final2.log
+?? Evidence/S3_UserFeature_EditMode_Final2.xml
+?? Evidence/S3_UserFeature_PlayMode_Final2.log
+?? Evidence/S3_UserFeature_PlayMode_Final2.xml
+?? Evidence/S3_UserFeature_PlayMode_Final3.log
+?? Evidence/S3_UserFeature_PlayMode_Final3.xml
+?? Evidence/S3_UserFix_EditMode.log
+?? Evidence/S3_UserFix_EditMode.xml
+?? Evidence/S3_UserFix_EditMode_Final.log
+?? Evidence/S3_UserFix_EditMode_Final.xml
+?? Evidence/S3_UserFix_PlayMode.log
+?? Evidence/S3_UserFix_PlayMode.xml
+?? Evidence/S3_UserFix_PlayMode_Final.log
+?? Evidence/S3_UserFix_PlayMode_Final.xml
+?? Evidence/S3_UserIssueFix_Compile.log
+?? Evidence/S3_UserIssueFix_EditMode.log
+?? Evidence/S3_UserIssueFix_EditMode.xml
+?? Evidence/S3_UserIssueFix_EditMode_Final.log
+?? Evidence/S3_UserIssueFix_EditMode_Final.xml
+?? Evidence/S3_UserIssueFix_PlayMode.log
+?? Evidence/S3_UserIssueFix_PlayMode.xml
+?? Evidence/S3_UserIssueFix_PlayMode_Final.log
+?? Evidence/S3_UserIssueFix_PlayMode_Final.xml
+?? Evidence/S4_001_Content_EditMode_20261006.log
+?? Evidence/S4_001_Content_EditMode_20261006.xml
+?? Evidence/S4_002_Graybox_EditMode_20261006.log
+?? Evidence/S4_002_Graybox_EditMode_20261006.xml
+?? Evidence/S4_002_Graybox_EditMode_20261006_final.log
+?? Evidence/S4_002_Graybox_EditMode_20261006_final.xml
+?? Evidence/S4_003_GrayboxBuild_20261006.log
+?? Evidence/S4_003_Hazard_EditMode_20261006.log
+?? Evidence/S4_003_Hazard_EditMode_20261006.xml
+?? Evidence/S4_003_Hazard_PlayMode_20261006.log
+?? Evidence/S4_003_Hazard_PlayMode_20261006.xml
+?? Evidence/S4_003_HullIntegration_20261006/
+?? Evidence/S4_003_PreChangeSceneHashes_20261006.json
+?? Evidence/S4_All_EditMode_20261006.log
+?? Evidence/S4_All_EditMode_20261006.xml
+?? Evidence/S4_All_EditMode_20261006_after_graybox.log
+?? Evidence/S4_All_EditMode_20261006_after_graybox.xml
+?? Evidence/S4_All_EditMode_20261006_after_hazard.log
+?? Evidence/S4_All_EditMode_20261006_after_hazard.xml
+?? Evidence/S4_All_EditMode_20261006_final.log
+?? Evidence/S4_All_EditMode_20261006_final.xml
+?? Evidence/S4_All_EditMode_20261006_s4001.log
+?? Evidence/S4_All_EditMode_20261006_s4001.xml
+?? Evidence/S4_All_PlayMode_20261006_after_hazard.log
+?? Evidence/S4_All_PlayMode_20261006_after_hazard.xml
+?? Evidence/S4_Contract_EditMode_20261006.log
+?? Evidence/S4_Contract_EditMode_20261006_final.log
+?? Evidence/S4_Contract_EditMode_20261006_final.xml
+?? Evidence/S4_Contract_EditMode_20261006_rerun.log
+?? Evidence/S4_Contract_EditMode_20261006_tests.log
+?? Evidence/S4_Contract_EditMode_20261006_tests.xml
+?? Evidence/SixFeatureAudit_20261004/
+?? Evidence/StartupBalanceRepair_20261005/
+?? Evidence/UserRuntimeRepair_20261005/
+?? README_2D重构入口.md
+?? S0S1_Repair_Build_RC1.log
+?? S0S1_Repair_Build_RC2.log
+?? S0S1_Repair_Build_RC3.log
+?? S0S1_Repair_Build_RC4.log
+?? S0S1_Repair_Build_RC5.log
+?? S0S1_Repair_Build_RC6.log
+?? S0S1_Repair_EditMode.log
+?? S0S1_Repair_EditMode.xml
+?? S0S1_Repair_EditMode2.log
+?? S0S1_Repair_EditMode2.xml
+?? S0S1_Repair_PlayMode.log
+?? S0S1_Repair_PlayMode.xml
+?? S0S1_Repair_PlayMode2.log
+?? S0S1_Repair_PlayMode2.xml
+?? S0S1_Repair_PlayMode3.log
+?? S0S1_Repair_PlayMode3.xml
+?? S0S1_Repair_PlayMode4.log
+?? S0S1_Repair_PlayMode4.xml
+?? S0_S1_修复验收报告_2026-10-01.md
+?? S2_Completion_EditMode.log
+?? S2_Completion_EditMode.xml
+?? S2_Completion_EditMode2.log
+?? S2_Completion_EditMode2.xml
+?? S2_Completion_PlayMode.log
+?? S2_Completion_PlayMode.xml
+?? S2_Completion_PlayMode2.log
+?? S2_Completion_PlayMode3.log
+?? S2_Completion_PlayMode3.xml
+?? S2_Completion_SceneBuild.log
+?? S2_Final_ArtifactManifest.json
+?? S2_Final_Build.log
+?? S2_Final_EditMode.log
+?? S2_Final_EditMode.xml
+?? S2_Final_PerfSample.csv
+?? S2_Final_PerfSummary.json
+?? S2_Final_Perf_Player.log
+?? S2_Final_PlayMode.log
+?? S2_Final_PlayMode.xml
+?? S2_Final_Player.log
+?? S2_Final_SceneBuild.log
+?? S2_InputDiagnostic.log
+?? S2_InputDiagnostic.xml
+?? S2_InputDiagnostic2.log
+?? S2_InputDiagnostic2.xml
+?? S2_InputDiagnostic3.log
+?? S2_InputDiagnostic3.xml
+?? S2_InputDiagnostic4.log
+?? S2_InputDiagnostic4.xml
+?? S2_PreVisualFix_PerfSample.csv
+?? S2_PreVisualFix_Perf_Player.log
+?? S2_PreVisualFix_Player.log
+?? S3_CandidateFreeze_20261006.md
+?? S3_RuntimeAddendum.md
+?? S3_StageReport.md
+?? S3_TechnicalContract.md
+?? S3_执行台账.md
+?? S4_001_区域规则与内容表.md
+?? S4_002_GrayboxBuild.log
+?? S4_002_技术灰盒验收记录.md
+?? S4_003_环境威胁实现记录.md
+?? S4_003_船体与成对存档接入记录.md
+?? S4_InterfaceFreeze_20261006.md
+?? S4_TechnicalContract.md
+?? S4_执行台账.md
+?? Tools/__pycache__/
+?? output/

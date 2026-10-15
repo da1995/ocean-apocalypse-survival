@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Linq;
+using Aqua.Core;
 using UnityEngine;
 
 namespace Aqua.S1
@@ -20,6 +22,17 @@ namespace Aqua.S1
         public bool Busy => busy;
         public bool IsAvailable => !claimed && !busy && isActiveAndEnabled;
         public float RefreshRemaining => refreshRemaining;
+        public string ContentsLabel
+        {
+            get
+            {
+                var amounts = (drops ?? System.Array.Empty<S1Amount>()).Where(amount => amount != null && amount.quantity > 0)
+                    .Select(amount => AquaPlayerText.ItemName(amount.itemId) + "×" + amount.quantity).ToList();
+                if (guaranteePollutedWater && !(drops ?? System.Array.Empty<S1Amount>()).Any(amount => amount?.itemId == "polluted_water"))
+                    amounts.Add(AquaPlayerText.ItemName("polluted_water") + "×1");
+                return amounts.Count == 0 ? "漂浮物" : string.Join(" · ", amounts);
+            }
+        }
 
         public S1SalvageState CaptureState() => new S1SalvageState { targetId = targetId, claimed = claimed, refreshRemaining = refreshRemaining };
         public void RestoreState(S1SalvageState state)

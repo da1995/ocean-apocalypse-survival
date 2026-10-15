@@ -1,0 +1,356 @@
+Mono path[0] = 'E:/海上末日/Builds/S0S1_Repair_RC6/AquaApocalypse_Data/Managed'
+Mono config path = 'E:/海上末日/Builds/S0S1_Repair_RC6/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.84f1 (78ab6fc243d5)
+[Subsystems] Discovering subsystems at path E:/海上末日/Builds/S0S1_Repair_RC6/AquaApocalypse_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.0]
+    Renderer: NVIDIA GeForce GTS 450 (ID=0x1245)
+    Vendor:   NVIDIA
+    VRAM:     969 MB
+    Driver:   23.21.13.9135
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.207 seconds
+- Finished resetting the current domain, in  0.004 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 0.659300 ms
+S1_ACCEPTANCE scene Boot ok=True 
+S1_ACCEPTANCE check arguments_range ok=True 
+S1_ACCEPTANCE check phase_argument ok=True 
+S1_ACCEPTANCE check stage_isolation ok=True 
+S1_ACCEPTANCE check fresh_evidence_path ok=True 
+S1_ACCEPTANCE check trace_metadata ok=True 
+S1_ACCEPTANCE check isolated_save ok=True 
+S1_ACCEPTANCE check save_precondition ok=True 
+S1_ACCEPTANCE check save_route ok=True 
+S1_ACCEPTANCE input_setup isolate_device ok=True 1:Keyboard
+S1_ACCEPTANCE input_setup isolate_device ok=True 2:Mouse
+S1_ACCEPTANCE manifest route ok=True order=3,2,1;enemy=retreat_then_fight;no_business_calls=true;human=false;scale=8
+RenderGraph is now enabled.
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.029800 ms
+S1_ACCEPTANCE scene Title ok=True 
+S1_ACCEPTANCE check boot_title ok=True Title
+S1_ACCEPTANCE check boot_first_sequence ok=True 
+S1_ACCEPTANCE check interactive_window_focused ok=True Title
+Unloading 5 unused Assets to reduce memory usage. Loaded Objects now: 1597.
+Total: 7.622400 ms (FindLiveObjects: 0.118400 ms CreateObjectMapping: 0.043300 ms MarkObjects: 7.423500 ms  DeleteObjects: 0.036900 ms)
+
+S1_ACCEPTANCE check screenshot ok=True 01_title
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 1.416600 ms
+S1_ACCEPTANCE scene S1Gameplay ok=True 
+Unloading 1 unused Assets to reduce memory usage. Loaded Objects now: 1764.
+Total: 6.704600 ms (FindLiveObjects: 0.128500 ms CreateObjectMapping: 0.045100 ms MarkObjects: 6.516800 ms  DeleteObjects: 0.013900 ms)
+
+S1_ACCEPTANCE check title_input_enters_game ok=True S1Gameplay
+S1_ACCEPTANCE check fresh_new_game ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0000_g00000.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE check screenshot ok=True 02_new_game
+S1_ACCEPTANCE check target_exists ok=True S1_Salvage_03
+S1_ACCEPTANCE check walk_to_S1_Salvage_03 ok=True target=(7.00, 0.15, 2.80);status=新游戏 · 指向漂浮物并左键打捞
+S1_ACCEPTANCE check target_refresh_S1_Salvage_03 ok=True 新游戏 · 指向漂浮物并左键打捞
+S1_ACCEPTANCE diagnostic aim_observation ok=True requested=(583.50, 415.65);read=(583.50, 415.65);facing=(0.16, 0.00, 0.99);camera=(1.92, 10.21, -2.08);mice=2:(0.00, 0.00)|9:(583.50, 415.65)
+S1_ACCEPTANCE check aim_selects_requested_target ok=True S1_Salvage_03;actual=S1_Salvage_03
+S1_ACCEPTANCE gameplay_event salvage_completed ok=True target=S1_Salvage_03;code=OK;granted=canned_food:1|metal:2
+S1_ACCEPTANCE check salvage_channel_S1_Salvage_03 ok=True 打捞完成 · canned_food×1 metal×2
+S1_ACCEPTANCE check salvage_completed_S1_Salvage_03 ok=True 打捞完成 · canned_food×1 metal×2
+S1_ACCEPTANCE milestone salvage ok=True S1_Salvage_03
+S1_ACCEPTANCE check target_exists ok=True S1_Salvage_02
+S1_ACCEPTANCE check walk_to_S1_Salvage_02 ok=True target=(4.00, 0.38, 2.80);status=打捞完成 · canned_food×1 metal×2
+S1_ACCEPTANCE check target_refresh_S1_Salvage_02 ok=True 打捞完成 · canned_food×1 metal×2
+S1_ACCEPTANCE diagnostic aim_observation ok=True requested=(571.57, 405.88);read=(571.57, 405.88);facing=(-0.01, 0.00, 1.00);camera=(-0.66, 10.21, -2.08);mice=2:(0.00, 0.00)|9:(571.57, 405.88)
+S1_ACCEPTANCE check aim_selects_requested_target ok=True S1_Salvage_02;actual=S1_Salvage_02
+S1_ACCEPTANCE gameplay_event salvage_completed ok=True target=S1_Salvage_02;code=OK;granted=fiber:1|plastic:2
+S1_ACCEPTANCE check salvage_channel_S1_Salvage_02 ok=True 打捞完成 · fiber×1 plastic×2
+S1_ACCEPTANCE check salvage_completed_S1_Salvage_02 ok=True 打捞完成 · fiber×1 plastic×2
+S1_ACCEPTANCE milestone salvage ok=True S1_Salvage_02
+S1_ACCEPTANCE check target_exists ok=True S1_Salvage_01
+S1_ACCEPTANCE check walk_to_S1_Salvage_01 ok=True target=(1.00, 0.38, 1.80);status=打捞完成 · fiber×1 plastic×2
+S1_ACCEPTANCE check target_refresh_S1_Salvage_01 ok=True 打捞完成 · fiber×1 plastic×2
+S1_ACCEPTANCE diagnostic aim_observation ok=True requested=(576.00, 394.63);read=(576.00, 394.63);facing=(-0.09, 0.00, 1.00);camera=(-3.50, 10.21, -2.76);mice=2:(0.00, 0.00)|9:(576.00, 394.63)
+S1_ACCEPTANCE check aim_selects_requested_target ok=True S1_Salvage_01;actual=S1_Salvage_01
+S1_ACCEPTANCE gameplay_event salvage_completed ok=True target=S1_Salvage_01;code=OK;granted=metal:2|plastic:2|polluted_water:1|wood:8
+S1_ACCEPTANCE check salvage_channel_S1_Salvage_01 ok=True 打捞完成 · metal×2 plastic×2 polluted_water×1 wood×8
+S1_ACCEPTANCE check salvage_completed_S1_Salvage_01 ok=True 打捞完成 · metal×2 plastic×2 polluted_water×1 wood×8
+S1_ACCEPTANCE milestone salvage ok=True S1_Salvage_01
+S1_ACCEPTANCE check out_of_order_water_guarantee ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0001_g00030.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE check return_home ok=True target=(-4.00, 0.15, 2.00);status=打捞完成 · metal×2 plastic×2 polluted_water×1 wood×8
+S1_ACCEPTANCE check returned_to_base ok=True 
+S1_ACCEPTANCE milestone returned ok=True 
+S1_ACCEPTANCE check build_at_base ok=True target=(-4.00, 0.15, 2.00);status=已返航
+S1_ACCEPTANCE gameplay_event production_processed ok=True recipe=purifier_basic;facility=purifier_basic;code=S1_PRODUCTION_READY;pending=
+S1_ACCEPTANCE gameplay_event production_collected ok=True recipe=purifier_basic;facility=purifier_basic;code=OK;granted=
+S1_ACCEPTANCE check build_purifier_basic ok=True 生产完成 · purifier_basic
+S1_ACCEPTANCE check build_transaction_finished ok=True purifier_basic
+S1_ACCEPTANCE check approach_purifier ok=True target=(-3.00, 0.38, 0.85);status=生产完成 · purifier_basic
+S1_ACCEPTANCE heartbeat purification_output ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0002_g00060.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE gameplay_event production_processed ok=True recipe=clean_water_batch;facility=purifier_basic;code=S1_PRODUCTION_READY;pending=
+S1_ACCEPTANCE gameplay_event production_collected ok=True recipe=clean_water_batch;facility=purifier_basic;code=OK;granted=clean_water:1
+S1_ACCEPTANCE check purification_output ok=True 生产完成 · clean_water_batch
+S1_ACCEPTANCE check drink_by_input ok=True 
+S1_ACCEPTANCE check food_source ok=True 
+S1_ACCEPTANCE check food_consumed_by_input ok=True 
+S1_ACCEPTANCE check screenshot ok=True 03_water_food
+S1_ACCEPTANCE check target_exists ok=True S1_Salvage_04
+S1_ACCEPTANCE check walk_to_S1_Salvage_04_south ok=True target=(-3.31, 0.78, 0.20);status=使用 canned_food
+S1_ACCEPTANCE check walk_to_S1_Salvage_04_across ok=True target=(10.00, 0.78, 0.20);status=使用 canned_food
+S1_ACCEPTANCE check walk_to_S1_Salvage_04 ok=True target=(10.00, 0.78, 1.80);status=使用 canned_food
+S1_ACCEPTANCE check target_refresh_S1_Salvage_04 ok=True 使用 canned_food
+S1_ACCEPTANCE diagnostic aim_observation ok=True requested=(571.88, 413.53);read=(571.88, 413.53);facing=(0.12, 0.00, 0.99);camera=(4.97, 10.61, -3.44);mice=2:(0.00, 0.00)|9:(571.88, 413.53)
+S1_ACCEPTANCE check aim_selects_requested_target ok=True S1_Salvage_04;actual=S1_Salvage_04
+S1_ACCEPTANCE gameplay_event salvage_completed ok=True target=S1_Salvage_04;code=OK;granted=metal:3|wood:6
+S1_ACCEPTANCE check salvage_channel_S1_Salvage_04 ok=True 打捞完成 · metal×3 wood×6
+S1_ACCEPTANCE check salvage_completed_S1_Salvage_04 ok=True 打捞完成 · metal×3 wood×6
+S1_ACCEPTANCE milestone salvage ok=True S1_Salvage_04
+S1_ACCEPTANCE check return_home_south ok=True target=(9.84, 0.78, 0.20);status=打捞完成 · metal×3 wood×6
+S1_ACCEPTANCE check return_home_across ok=True target=(-4.00, 0.78, 0.20);status=打捞完成 · metal×3 wood×6
+S1_ACCEPTANCE check return_home ok=True target=(-4.00, 0.15, 2.00);status=打捞完成 · metal×3 wood×6
+S1_ACCEPTANCE check returned_to_base ok=True 
+S1_ACCEPTANCE milestone returned ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0003_g00090.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE check build_at_base ok=True target=(-4.00, 0.15, 2.00);status=已返航
+S1_ACCEPTANCE gameplay_event production_processed ok=True recipe=workbench_basic;facility=workbench_basic;code=S1_PRODUCTION_READY;pending=
+S1_ACCEPTANCE gameplay_event production_collected ok=True recipe=workbench_basic;facility=workbench_basic;code=OK;granted=
+S1_ACCEPTANCE check build_workbench_basic ok=True 生产完成 · workbench_basic
+S1_ACCEPTANCE check build_transaction_finished ok=True workbench_basic
+S1_ACCEPTANCE check approach_workbench ok=True target=(-5.00, 0.78, 0.85);status=生产完成 · workbench_basic
+S1_ACCEPTANCE gameplay_event production_processed ok=True recipe=basic_tool;facility=workbench_basic;code=S1_PRODUCTION_READY;pending=
+S1_ACCEPTANCE gameplay_event production_collected ok=True recipe=basic_tool;facility=workbench_basic;code=OK;granted=basic_tool:1
+S1_ACCEPTANCE check tool_production ok=True 生产完成 · basic_tool
+S1_ACCEPTANCE check screenshot ok=True 04_tool
+S1_ACCEPTANCE check leave_for_encounter_south ok=True target=(-5.37, 0.78, 0.20);status=生产完成 · basic_tool
+S1_ACCEPTANCE check leave_for_encounter_across ok=True target=(3.00, 0.78, 0.20);status=变异鲨鱼出现 · 工具攻击或拉开距离
+S1_ACCEPTANCE check leave_for_encounter ok=True target=(3.00, 0.15, 2.00);status=变异鲨鱼出现 · 工具攻击或拉开距离
+S1_ACCEPTANCE check encounter_trigger ok=True 变异鲨鱼出现 · 工具攻击或拉开距离
+S1_ACCEPTANCE check screenshot ok=True 05_encounter
+S1_ACCEPTANCE check retreat_to_raft_south ok=True target=(2.81, 0.78, 0.20);status=鲨鱼攻击前摇
+S1_ACCEPTANCE check retreat_to_raft_across ok=True target=(-4.00, 0.78, 0.20);status=鲨鱼攻击前摇
+S1_ACCEPTANCE check retreat_to_raft ok=True target=(-4.00, 0.15, 2.00);status=鲨鱼攻击前摇
+S1_ACCEPTANCE check actual_retreat ok=True 
+S1_ACCEPTANCE check actual_combat_resolved ok=True 
+S1_ACCEPTANCE milestone combat ok=True 
+S1_ACCEPTANCE check encounter_resolved ok=True 
+S1_ACCEPTANCE check no_unplanned_death_on_route ok=True 
+S1_ACCEPTANCE check return_home ok=True target=(-4.00, 0.15, 2.00);status=敌人已击败 · 废料可在工作台回收为金属
+S1_ACCEPTANCE check returned_to_base ok=True 
+S1_ACCEPTANCE milestone returned ok=True 
+S1_ACCEPTANCE check target_exists ok=True S1_Salvage_02
+S1_ACCEPTANCE check walk_to_S1_Salvage_02_south ok=True target=(-3.50, 0.78, 0.20);status=制作中 · scrap_metal
+S1_ACCEPTANCE heartbeat walk_to_S1_Salvage_02_across ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0004_g00120.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE gameplay_event production_processed ok=True recipe=scrap_metal;facility=workbench_basic;code=S1_PRODUCTION_READY;pending=
+S1_ACCEPTANCE check walk_to_S1_Salvage_02_across ok=True target=(4.00, 0.78, 0.20);status=制作中 · scrap_metal
+S1_ACCEPTANCE check walk_to_S1_Salvage_02 ok=True target=(4.00, 0.78, 2.80);status=制作中 · scrap_metal
+S1_ACCEPTANCE check target_refresh_S1_Salvage_02 ok=True 制作中 · scrap_metal
+S1_ACCEPTANCE diagnostic aim_observation ok=True requested=(573.27, 415.36);read=(573.27, 415.36);facing=(0.14, 0.00, 0.99);camera=(-1.10, 10.61, -2.45);mice=2:(0.00, 0.00)|9:(573.27, 415.36)
+S1_ACCEPTANCE check aim_selects_requested_target ok=True S1_Salvage_02;actual=S1_Salvage_02
+S1_ACCEPTANCE gameplay_event salvage_completed ok=True target=S1_Salvage_02;code=OK;granted=fiber:1|plastic:2
+S1_ACCEPTANCE check salvage_channel_S1_Salvage_02 ok=True 打捞完成 · fiber×1 plastic×2
+S1_ACCEPTANCE check salvage_completed_S1_Salvage_02 ok=True 打捞完成 · fiber×1 plastic×2
+S1_ACCEPTANCE milestone salvage ok=True S1_Salvage_02
+S1_ACCEPTANCE check target_exists ok=True S1_Salvage_05
+S1_ACCEPTANCE check walk_to_S1_Salvage_05 ok=True target=(11.00, 0.78, 6.80);status=打捞完成 · fiber×1 plastic×2
+S1_ACCEPTANCE check target_refresh_S1_Salvage_05 ok=True 打捞完成 · fiber×1 plastic×2
+S1_ACCEPTANCE diagnostic aim_observation ok=True requested=(582.70, 418.85);read=(582.70, 418.85);facing=(0.23, 0.00, 0.97);camera=(5.66, 10.61, 1.64);mice=2:(0.00, 0.00)|9:(582.70, 418.85)
+S1_ACCEPTANCE check aim_selects_requested_target ok=True S1_Salvage_05;actual=S1_Salvage_05
+S1_ACCEPTANCE gameplay_event salvage_completed ok=True target=S1_Salvage_05;code=OK;granted=wood:2
+S1_ACCEPTANCE check salvage_channel_S1_Salvage_05 ok=True 打捞完成 · wood×2
+S1_ACCEPTANCE check salvage_completed_S1_Salvage_05 ok=True 打捞完成 · wood×2
+S1_ACCEPTANCE milestone salvage ok=True S1_Salvage_05
+S1_ACCEPTANCE check target_exists ok=True S1_Salvage_05
+S1_ACCEPTANCE check walk_to_S1_Salvage_05 ok=True target=(11.00, 0.78, 6.80);status=打捞完成 · wood×2
+S1_ACCEPTANCE frame_sequence new_frame_0005_g00150.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE check target_refresh_S1_Salvage_05 ok=True 打捞完成 · wood×2
+S1_ACCEPTANCE diagnostic aim_observation ok=True requested=(582.70, 418.85);read=(582.70, 418.85);facing=(0.23, 0.00, 0.97);camera=(5.66, 10.61, 1.64);mice=2:(0.00, 0.00)|9:(582.70, 418.85)
+S1_ACCEPTANCE check aim_selects_requested_target ok=True S1_Salvage_05;actual=S1_Salvage_05
+S1_ACCEPTANCE gameplay_event salvage_completed ok=True target=S1_Salvage_05;code=OK;granted=wood:2
+S1_ACCEPTANCE check salvage_channel_S1_Salvage_05 ok=True 打捞完成 · wood×2
+S1_ACCEPTANCE check salvage_completed_S1_Salvage_05 ok=True 打捞完成 · wood×2
+S1_ACCEPTANCE milestone salvage ok=True S1_Salvage_05
+S1_ACCEPTANCE check return_home_south ok=True target=(10.53, 0.78, 0.20);status=打捞完成 · wood×2
+S1_ACCEPTANCE gameplay_event production_collected ok=True recipe=scrap_metal;facility=workbench_basic;code=OK;granted=metal:1
+S1_ACCEPTANCE check return_home_across ok=True target=(-4.00, 0.78, 0.20);status=生产完成 · scrap_metal
+S1_ACCEPTANCE check return_home ok=True target=(-4.00, 0.15, 2.00);status=生产完成 · scrap_metal
+S1_ACCEPTANCE check returned_to_base ok=True 
+S1_ACCEPTANCE milestone returned ok=True 
+S1_ACCEPTANCE check build_at_base ok=True target=(-4.00, 0.15, 2.00);status=已返航
+S1_ACCEPTANCE gameplay_event production_processed ok=True recipe=storage_basic;facility=storage_basic;code=S1_PRODUCTION_READY;pending=
+S1_ACCEPTANCE gameplay_event production_collected ok=True recipe=storage_basic;facility=storage_basic;code=OK;granted=
+S1_ACCEPTANCE check build_storage_basic ok=True 生产完成 · storage_basic
+S1_ACCEPTANCE check build_transaction_finished ok=True storage_basic
+S1_ACCEPTANCE check storage_range ok=True target=(-4.00, 0.15, 2.00);status=生产完成 · storage_basic
+S1_ACCEPTANCE check storage_test_material ok=True 
+S1_ACCEPTANCE check item_panel_open ok=True 
+S1_ACCEPTANCE check item_button_rect ok=True metal:deposit
+S1_ACCEPTANCE check storage_deposit_conservation ok=True 
+S1_ACCEPTANCE check item_panel_open ok=True 
+S1_ACCEPTANCE check item_button_rect ok=True metal:withdraw
+S1_ACCEPTANCE check storage_withdraw_conservation ok=True 
+S1_ACCEPTANCE check item_panel_open ok=True 
+S1_ACCEPTANCE check item_button_rect ok=True metal:deposit
+S1_ACCEPTANCE check storage_persistence_seed_by_input ok=True 
+S1_ACCEPTANCE check inventory_panel_closed ok=True 
+S1_ACCEPTANCE heartbeat storage_range ok=True 
+S1_ACCEPTANCE check screenshot ok=True 06_storage
+S1_ACCEPTANCE check target_exists ok=True S1_Salvage_01
+S1_ACCEPTANCE frame_sequence new_frame_0006_g00180.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE check walk_to_S1_Salvage_01_south ok=True target=(-3.70, 0.78, 0.20);status=存入 metal
+S1_ACCEPTANCE check walk_to_S1_Salvage_01_across ok=True target=(1.00, 0.78, 0.20);status=存入 metal
+S1_ACCEPTANCE check walk_to_S1_Salvage_01 ok=True target=(1.00, 0.78, 1.80);status=存入 metal
+S1_ACCEPTANCE check target_refresh_S1_Salvage_01 ok=True 存入 metal
+S1_ACCEPTANCE diagnostic aim_observation ok=True requested=(567.41, 418.69);read=(567.41, 418.69);facing=(0.12, 0.00, 0.99);camera=(-4.06, 10.61, -3.63);mice=2:(0.00, 0.00)|9:(567.41, 418.69)
+S1_ACCEPTANCE check aim_selects_requested_target ok=True S1_Salvage_01;actual=S1_Salvage_01
+S1_ACCEPTANCE gameplay_event salvage_completed ok=True target=S1_Salvage_01;code=OK;granted=metal:2|plastic:2|polluted_water:1|wood:8
+S1_ACCEPTANCE check salvage_channel_S1_Salvage_01 ok=True 打捞完成 · metal×2 plastic×2 polluted_water×1 wood×8
+S1_ACCEPTANCE check salvage_completed_S1_Salvage_01 ok=True 打捞完成 · metal×2 plastic×2 polluted_water×1 wood×8
+S1_ACCEPTANCE milestone salvage ok=True S1_Salvage_01
+S1_ACCEPTANCE check renewable_water_observed ok=True 
+S1_ACCEPTANCE check return_home_south ok=True target=(0.80, 0.78, 0.20);status=打捞完成 · metal×2 plastic×2 polluted_water×1 wood×8
+S1_ACCEPTANCE check return_home_across ok=True target=(-4.00, 0.78, 0.20);status=打捞完成 · metal×2 plastic×2 polluted_water×1 wood×8
+S1_ACCEPTANCE check return_home ok=True target=(-4.00, 0.15, 2.00);status=打捞完成 · metal×2 plastic×2 polluted_water×1 wood×8
+S1_ACCEPTANCE check returned_to_base ok=True 
+S1_ACCEPTANCE milestone returned ok=True 
+S1_ACCEPTANCE check approach_purifier ok=True target=(-3.00, 0.78, 0.85);status=净水生产已开始
+S1_ACCEPTANCE frame_sequence new_frame_0007_g00210.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE gameplay_event production_processed ok=True recipe=clean_water_batch;facility=purifier_basic;code=S1_PRODUCTION_READY;pending=
+S1_ACCEPTANCE gameplay_event production_collected ok=True recipe=clean_water_batch;facility=purifier_basic;code=OK;granted=clean_water:1
+S1_ACCEPTANCE check purification_output ok=True 生产完成 · clean_water_batch
+S1_ACCEPTANCE check drink_by_input ok=True 
+S1_ACCEPTANCE check night_shelter ok=True target=(-4.00, 0.15, 2.00);status=使用 clean_water
+S1_ACCEPTANCE heartbeat natural_night_start ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0008_g00240.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE frame_sequence new_frame_0009_g00270.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE heartbeat natural_night_start ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0010_g00300.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE frame_sequence new_frame_0011_g00330.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE heartbeat natural_night_start ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0012_g00360.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE frame_sequence new_frame_0013_g00390.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE heartbeat natural_night_start ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0014_g00420.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE frame_sequence new_frame_0015_g00450.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE heartbeat natural_night_start ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0016_g00480.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE frame_sequence new_frame_0017_g00510.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE heartbeat natural_night_start ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0018_g00541.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE frame_sequence new_frame_0019_g00571.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE heartbeat natural_night_start ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0020_g00601.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE frame_sequence new_frame_0021_g00631.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE heartbeat natural_night_start ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0022_g00661.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE frame_sequence new_frame_0023_g00691.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE heartbeat natural_night_start ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0024_g00721.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE frame_sequence new_frame_0025_g00751.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE heartbeat natural_night_start ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0026_g00781.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE frame_sequence new_frame_0027_g00811.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE check natural_night_start ok=True 使用 clean_water
+S1_ACCEPTANCE check screenshot ok=True 07_night
+S1_ACCEPTANCE heartbeat natural_first_night_survived ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0028_g00841.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE frame_sequence new_frame_0029_g00871.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE heartbeat natural_first_night_survived ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0030_g00901.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE frame_sequence new_frame_0031_g00931.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE heartbeat natural_first_night_survived ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0032_g00961.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE frame_sequence new_frame_0033_g00991.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE heartbeat natural_first_night_survived ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0034_g01021.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE frame_sequence new_frame_0035_g01051.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE heartbeat natural_first_night_survived ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0036_g01081.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE frame_sequence new_frame_0037_g01111.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE heartbeat natural_first_night_survived ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0038_g01142.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE frame_sequence new_frame_0039_g01172.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE heartbeat natural_first_night_survived ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0040_g01202.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE frame_sequence new_frame_0041_g01232.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE heartbeat natural_first_night_survived ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0042_g01262.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE frame_sequence new_frame_0043_g01292.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE heartbeat natural_first_night_survived ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0044_g01322.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE frame_sequence new_frame_0045_g01352.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE heartbeat natural_first_night_survived ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0046_g01382.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE frame_sequence new_frame_0047_g01412.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE check natural_first_night_survived ok=True 使用 clean_water
+S1_ACCEPTANCE check first_night_alive_with_simulated_time ok=True 
+S1_ACCEPTANCE check screenshot ok=True 08_first_night_complete
+S1_ACCEPTANCE milestone full_input_path_complete ok=True 
+S1_ACCEPTANCE check pause_input ok=True 
+S1_ACCEPTANCE check pause_saved_to_disk ok=True load.ok
+S1_ACCEPTANCE check normal_user_slot_unchanged ok=True 
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0000_g00000.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0001_g00030.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0002_g00060.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0003_g00090.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0004_g00120.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0005_g00150.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0006_g00180.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0007_g00210.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0008_g00240.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0009_g00270.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0010_g00300.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0011_g00330.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0012_g00360.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0013_g00390.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0014_g00420.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0015_g00450.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0016_g00480.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0017_g00510.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0018_g00541.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0019_g00571.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0020_g00601.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0021_g00631.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0022_g00661.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0023_g00691.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0024_g00721.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0025_g00751.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0026_g00781.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0027_g00811.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0028_g00841.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0029_g00871.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0030_g00901.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0031_g00931.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0032_g00961.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0033_g00991.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0034_g01021.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0035_g01051.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0036_g01081.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0037_g01111.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0038_g01142.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0039_g01172.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0040_g01202.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0041_g01232.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0042_g01262.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0043_g01292.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0044_g01322.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0045_g01352.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0046_g01382.png
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0047_g01412.png
+S1_ACCEPTANCE result finished ok=True 
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

@@ -1,0 +1,579 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Aqua.Data;
+using Aqua.Player;
+using Aqua.S1;
+using Aqua.S3;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace Aqua.S4
+{
+    [Serializable]
+    public sealed class S4ExpeditionPoiSave
+    {
+        public string poiId;
+        public bool discovered;
+        public bool marked;
+        public bool dangerous;
+        public bool known;
+    }
+
+    [Serializable]
+    public sealed class S4ExpeditionSavePayload
+    {
+        public int version = 1;
+        public string contractVersion = S4ContractVersion.InterfaceVersion;
+        public bool inExpedition;
+        public string activeRegionId;
+        public S4ExpeditionPoiSave[] poiStates = Array.Empty<S4ExpeditionPoiSave>();
+        public S4HullTideSnapshot hullTide;
+        public Vector3 hullPosition;
+        public Vector3 playerPosition;
+        public Vector3 playerFacing;
+        public double sessionSeconds;
+    }
+
+    /// <summary>
+    /// Production S4 bridge for the real S3 hull. It keeps region entry/exit,
+    /// spatial validation, session ticking, and S4 state in one transaction participant.
+    /// The world remains finite and single-player, but no longer relies on the isolated
+    /// technical hull or a second save file.
+    /// </summary>
+    [DisallowMultipleComponent]
+    [DefaultExecutionOrder(100)]
+    public sealed class S4RegionExpeditionController : MonoBehaviour, IS1SaveParticipant
+    {
+        private sealed class RegionSlot
+        {
+            public string id;
+            public Vector3 origin;
+            public Vector2 halfExtents;
+            public Vector2 entryOffset;
+            public Vector2 exitOffset;
+            public string poiId;
+        }
+
+        private static readonly Dictionary<string, RegionSlot> Slots = new Dictionary<string, RegionSlot>(StringComparer.Ordinal)
+        {
+            { S4RegionIds.Shallows, new RegionSlot { id = S4RegionIds.Shallows, origin = new Vector3(6f, 0f, 0f), halfExtents = new Vector2(5.5f, 3.5f), entryOffset = new Vector2(-2.8f, -1.8f), exitOffset = new Vector2(2.8f, 1.8f), poiId = S4PoiIds.ShallowsSalvage } },
+            { S4RegionIds.Mangrove, new RegionSlot { id = S4RegionIds.Mangrove, origin = new Vector3(-6f, 0f, 0f), halfExtents = new Vector2(5.5f, 3.5f), entryOffset = new Vector2(-2.8f, -1.8f), exitOffset = new Vector2(2.8f, 1.8f), poiId = S4PoiIds.MangroveCamp } },
+            { S4RegionIds.GarbageCurrent, new RegionSlot { id = S4RegionIds.GarbageCurrent, origin = new Vector3(0f, 0f, 8f), halfExtents = new Vector2(5.5f, 3.5f), entryOffset = new Vector2(-2.8f, -1.8f), exitOffset = new Vector2(2.8f, 1.8f), poiId = S4PoiIds.GarbageCurrentWreck } },
+            { S4RegionIds.SkylineRuins, new RegionSlot { id = S4RegionIds.SkylineRuins, origin = new Vector3(0f, 0f, -4f), halfExtents = new Vector2(5.5f, 3.5f), entryOffset = new Vector2(-2.8f, -1.8f), exitOffset = new Vector2(2.8f, 1.8f), poiId = S4PoiIds.SkylineRuinsLandmark } }
+        };
+
+        private S1GameManager manager;
+        private S3BuildController s3;
+        private S0PlayerController player;
+        private S4RegionContentDatabase content;
+        private S4TideHazardDefinition shallowsHazard;
+        private S4MapDiscoveryState map;
+        private S4RegionLifecycle regionLifecycle;
+        private S4HullTideSession tideSession;
+        private S4RegionSpatialAdapter spatial;
+        private S4ExpeditionSavePayload pendingRestore;
+        private Func<bool> previousInteract;
+        private bool interactHooked;
+        private readonly Dictionary<string, GameObject> portalViews = new Dictionary<string, GameObject>(StringComparer.Ordinal);
+        private GameObject activeRegionView;
+        private string status = "S4 区域调度器等待 S3 船体";
+        private float statusRemaining;
+
+        public static S4RegionExpeditionController Current { get; private set; }
+        public bool IsReadyToSave => EnsureBound() && s3.IsReadyToSave && (tideSession == null || tideSession.TryValidate(tideSession.Capture(), out _));
+        public bool InExpedition { get; private set; }
+        public string ActiveRegionId { get; private set; }
+        public S4MapDiscoveryState Map => map;
+        public S4HullTideSession TideSession => tideSession;
+        public string Status => status;
+        public string SpatialStatus => spatial?.LastStatus;
+        public S4RegionState GetRegionState(string regionId) =>
+            regionLifecycle?.GetState(regionId) ?? S4RegionState.Unloaded;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void RegisterSceneHook()
+        {
+            SceneManager.sceneLoaded -= InstallForScene;
+            SceneManager.sceneLoaded += InstallForScene;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void InstallAfterSceneLoad()
+        {
+            InstallForScene(SceneManager.GetActiveScene(), LoadSceneMode.Single);
+        }
+
+        private static void InstallForScene(Scene scene, LoadSceneMode mode)
+        {
+            if (scene.name != "S1Gameplay") return;
+            if (FindFirstObjectByType<S4RegionExpeditionController>() != null) return;
+            var host = GameObject.Find("S3_Root") ?? GameObject.Find("S1_GameManager");
+            if (host != null) host.AddComponent<S4RegionExpeditionController>();
+        }
+
+        private void Awake()
+        {
+            if (Current != null && Current != this) { Destroy(gameObject.GetComponent<S4RegionExpeditionController>()); return; }
+            Current = this;
+            manager = FindFirstObjectByType<S1GameManager>();
+            map = new S4MapDiscoveryState();
+            regionLifecycle = new S4RegionLifecycle();
+            LoadDefinitions();
+            if (manager != null) S1GameManager.SaveParticipant = this;
+        }
+
+        private void Start()
+        {
+            previousInteract = S1GameManager.InteractOverride;
+            S1GameManager.InteractOverride = HandleInteract;
+            interactHooked = true;
+            EnsureBound();
+            BuildPortalViews();
+            if (pendingRestore != null) { var restore = pendingRestore; pendingRestore = null; CommitRestore(restore); }
+        }
+
+        private void Update()
+        {
+            if (!EnsureBound()) return;
+            if (statusRemaining > 0f) statusRemaining -= Time.unscaledDeltaTime;
+            if (InExpedition && manager.CanAct && !manager.IsPaused && tideSession != null)
+            {
+                var seconds = Mathf.Min(Time.deltaTime, 1f);
+                var exposed = IsShallowsDangerous();
+                if (!tideSession.TryAdvance(seconds, exposed, false, out var error) && !string.IsNullOrWhiteSpace(error)) SetStatus("环境威胁错误 · " + error);
+            }
+        }
+
+        private bool EnsureBound()
+        {
+            manager ??= FindFirstObjectByType<S1GameManager>();
+            s3 ??= FindFirstObjectByType<S3BuildController>();
+            player ??= manager != null ? manager.Player : FindFirstObjectByType<S0PlayerController>();
+            if (s3 == null || player == null || manager == null || !s3.IsInitialized) return false;
+            if (spatial == null || spatial.Owner != s3) { spatial = new S4RegionSpatialAdapter(this, s3); s3.HullSpatialAdapter = spatial; }
+            return true;
+        }
+
+        private void LoadDefinitions()
+        {
+            content = null;
+            var asset = Resources.Load<TextAsset>("S4RegionContent");
+            if (asset != null) content = JsonUtility.FromJson<S4RegionContentDatabase>(asset.text);
+            if (content == null || S4RegionContentValidator.Validate(content).Count != 0)
+            {
+                // The authoritative JSON is also assigned by the editor harness when present.
+                // Keep a validated ID-only fallback so a player build cannot lose the gates.
+                content = new S4RegionContentDatabase { schemaVersion = 1, contractVersion = S4ContractVersion.InterfaceVersion, regions = Array.Empty<S4RegionContentDefinition>(), gates = Array.Empty<S4RegionGateDefinition>() };
+            }
+            var hazardAsset = Resources.Load<TextAsset>("S4ShallowsHazard");
+            shallowsHazard = hazardAsset == null ? new S4TideHazardDefinition
+            {
+                schemaVersion = 1, contractVersion = S4ContractVersion.InterfaceVersion,
+                profileId = "s4.tide.baseline.1", hazardId = "tidal_grounding", regionId = S4RegionIds.Shallows,
+                dangerNodeId = "s4.shallows.reef_gap", highValueNodeId = "s4.shallows.barge_hold",
+                escapeNodeId = "s4.shallows.exit_channel", escapeRouteId = "s4.shallows.route_safe",
+                normalSeconds = 300f, warningSeconds = 60f, lowTideSeconds = 90f,
+                contactGraceSeconds = 6f, damageIntervalSeconds = 2f, damagePerTick = 4f,
+                groundedMoveMultiplier = 0.45f, dangerRadius = 2.5f, baseMoveSpeed = 3f, testHullHealth = 100f
+            } : JsonUtility.FromJson<S4TideHazardDefinition>(hazardAsset.text);
+        }
+
+        public bool EnterRegion(string regionId, out string error)
+        {
+            error = null;
+            if (!EnsureBound()) { error = "S4_SESSION_NOT_READY"; return false; }
+            if (InExpedition) { error = "S4_REGION_ALREADY_ACTIVE"; return false; }
+            if (!Slots.TryGetValue(regionId ?? string.Empty, out var slot)) { error = S4ErrorCodes.RegionUnknown; return false; }
+            if (!manager.CanAct || manager.IsDead) { error = "S4_REGION_PLAYER_UNAVAILABLE"; return false; }
+            if (!manager.IsAtBase || FlatDistance(s3.RaftRoot.position, BaseEntry(regionId)) > 3f) { error = "S4_REGION_ENTRY_REQUIRES_PORTAL"; return false; }
+            if (!HasGateItems(regionId, out error)) return false;
+            var begin = regionLifecycle.BeginLoad(regionId);
+            if (!begin.Succeeded) { error = begin.Code; return false; }
+            var complete = regionLifecycle.CompleteLoad(regionId);
+            if (!complete.Succeeded) { error = complete.Code; return false; }
+            var activate = regionLifecycle.Activate(regionId);
+            if (!activate.Succeeded) { error = activate.Code; return false; }
+            if (!s3.SetSteering(true)) { regionLifecycle.Hibernate(regionId); regionLifecycle.BeginUnload(regionId); regionLifecycle.CompleteUnload(regionId); error = "S4_REGION_STEERING_REQUIRED"; return false; }
+            if (regionId == S4RegionIds.Shallows)
+            {
+                if (shallowsHazard == null || shallowsHazard.Validate().Count != 0) { regionLifecycle.Hibernate(regionId); regionLifecycle.BeginUnload(regionId); regionLifecycle.CompleteUnload(regionId); error = "S4_REGION_HAZARD_CONFIG_INVALID"; s3.SetSteering(false); return false; }
+                tideSession?.Dispose();
+                tideSession = new S4HullTideSession(s3.Hull, shallowsHazard, "s3.player.hull", regionLifecycle);
+                if (!tideSession.TryEnter(out error)) { tideSession.Dispose(); tideSession = null; regionLifecycle.BeginUnload(regionId); regionLifecycle.CompleteUnload(regionId); s3.SetSteering(false); return false; }
+            }
+            else tideSession?.Dispose();
+            ActiveRegionId = regionId; InExpedition = true;
+            map.TrySetActiveRegion(regionId, out _);
+            map.Discover(slot.poiId);
+            var origin = slot.origin;
+            s3.RaftRoot.position = origin;
+            player.SetSpawnState(origin + Vector3.up * 0.35f, Vector3.forward);
+            ActivateRegionView(regionId);
+            Physics.SyncTransforms();
+            SetStatus("已进入 " + regionId + " · 沿入口标记探索，靠近出口按 E 撤离");
+            return true;
+        }
+
+        public bool ExitRegion(out string error)
+        {
+            error = null;
+            if (!EnsureBound() || !InExpedition || !Slots.TryGetValue(ActiveRegionId ?? string.Empty, out var slot)) { error = "S4_REGION_EXIT_UNAVAILABLE"; return false; }
+            var exit = slot.origin + new Vector3(slot.exitOffset.x, 0f, slot.exitOffset.y);
+            if (FlatDistance(player.Position, exit) > 2.2f) { error = "S4_REGION_EXIT_TOO_FAR"; return false; }
+            if (tideSession != null && !tideSession.TryHibernate(out error)) return false;
+            if (tideSession == null)
+            {
+                var hibernate = regionLifecycle.Hibernate(ActiveRegionId);
+                if (!hibernate.Succeeded) { error = hibernate.Code; return false; }
+            }
+            var unload = regionLifecycle.BeginUnload(ActiveRegionId);
+            if (!unload.Succeeded) { error = unload.Code; return false; }
+            var completeUnload = regionLifecycle.CompleteUnload(ActiveRegionId);
+            if (!completeUnload.Succeeded) { error = completeUnload.Code; return false; }
+            if (tideSession != null) { tideSession.Dispose(); tideSession = null; }
+            var returnPosition = s3.RaftRoot.position;
+            s3.SetSteering(false);
+            s3.RaftRoot.position = new Vector3(0f, returnPosition.y, 0f);
+            player.SetSpawnState(s3.RaftRoot.position + Vector3.forward * 0.75f, player.Facing);
+            map.TrySetActiveRegion(null, out _);
+            InExpedition = false; ActiveRegionId = null;
+            if (activeRegionView != null) { activeRegionView.SetActive(false); Destroy(activeRegionView); activeRegionView = null; }
+            Physics.SyncTransforms(); SetStatus("已撤离区域 · 船体状态已保留并可继续存档");
+            return true;
+        }
+
+        public bool TryEnterNearest(out string error)
+        {
+            error = "S4_REGION_ENTRY_REQUIRES_PORTAL";
+            if (!EnsureBound()) { error = "S4_SESSION_NOT_READY"; return false; }
+            var nearest = Slots.Values
+                .OrderBy(slot => FlatDistance(s3.RaftRoot.position, BaseEntry(slot.id)))
+                .FirstOrDefault(slot => FlatDistance(s3.RaftRoot.position, BaseEntry(slot.id)) <= 3f);
+            return nearest != null && EnterRegion(nearest.id, out error);
+        }
+
+        private bool HandleInteract()
+        {
+            if (InExpedition && ExitRegion(out _)) return true;
+            if (!InExpedition && TryEnterNearest(out _)) return true;
+            return previousInteract?.Invoke() == true;
+        }
+
+        private static Vector3 BaseEntry(string regionId)
+        {
+            switch (regionId)
+            {
+                case S4RegionIds.Shallows: return new Vector3(8f, 0f, -4f);
+                case S4RegionIds.Mangrove: return new Vector3(-8f, 0f, -4f);
+                case S4RegionIds.GarbageCurrent: return new Vector3(8f, 0f, 8f);
+                case S4RegionIds.SkylineRuins: return new Vector3(-8f, 0f, 8f);
+                default: return Vector3.zero;
+            }
+        }
+
+        private void BuildPortalViews()
+        {
+            foreach (var slot in Slots.Values)
+            {
+                var portal = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                portal.name = "S4_FORMAL_ENTRY_" + slot.id;
+                portal.transform.position = BaseEntry(slot.id) + Vector3.up * 0.08f;
+                portal.transform.localScale = new Vector3(1.3f, 0.08f, 1.3f);
+                var renderer = portal.GetComponent<Renderer>();
+                if (renderer != null) renderer.material.color = new Color(0.12f, 0.65f, 0.75f);
+                Destroy(portal.GetComponent<Collider>());
+                portalViews[slot.id] = portal;
+            }
+        }
+
+        private void ActivateRegionView(string regionId)
+        {
+            if (activeRegionView != null) { activeRegionView.SetActive(false); Destroy(activeRegionView); activeRegionView = null; }
+            if (!Slots.TryGetValue(regionId ?? string.Empty, out var slot)) return;
+            activeRegionView = new GameObject("S4_FORMAL_REGION_" + regionId);
+            var water = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            water.name = "S4_REGION_WATER_SPACE"; water.transform.SetParent(activeRegionView.transform, false);
+            water.transform.position = slot.origin + Vector3.down * 0.18f;
+            water.transform.localScale = new Vector3(slot.halfExtents.x * 2f, 0.2f, slot.halfExtents.y * 2f);
+            var waterRenderer = water.GetComponent<Renderer>();
+            if (waterRenderer != null) waterRenderer.material.color = new Color(0.08f, 0.36f, 0.47f, 0.9f);
+            Destroy(water.GetComponent<Collider>());
+            CreateRegionMarker(activeRegionView.transform, "S4_REGION_ENTRY", slot.origin + new Vector3(slot.entryOffset.x, 0.12f, slot.entryOffset.y), new Color(0.25f, 0.85f, 0.75f));
+            CreateRegionMarker(activeRegionView.transform, "S4_REGION_EXIT", slot.origin + new Vector3(slot.exitOffset.x, 0.12f, slot.exitOffset.y), new Color(0.35f, 0.85f, 1f));
+            var obstacle = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            obstacle.name = "S4_REGION_COLLISION_REEF"; obstacle.transform.SetParent(activeRegionView.transform, false);
+            // Keep the reef in the outer shallows lane so a full S3 hull can
+            // leave the entry volume, navigate around it, and reach the exit.
+            obstacle.transform.position = slot.origin + new Vector3(1.5f, 0.3f, -3.35f); obstacle.transform.localScale = new Vector3(2.2f, 0.6f, 0.2f);
+            var obstacleRenderer = obstacle.GetComponent<Renderer>();
+            if (obstacleRenderer != null) obstacleRenderer.material.color = new Color(0.27f, 0.24f, 0.2f);
+        }
+
+        private static void CreateRegionMarker(Transform parent, string name, Vector3 position, Color color)
+        {
+            var marker = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            marker.name = name; marker.transform.SetParent(parent, true); marker.transform.position = position;
+            marker.transform.localScale = new Vector3(0.65f, 0.12f, 0.65f);
+            var renderer = marker.GetComponent<Renderer>(); if (renderer != null) renderer.material.color = color;
+            Destroy(marker.GetComponent<Collider>());
+        }
+
+        private bool HasGateItems(string regionId, out string error)
+        {
+            error = null;
+            if (manager.Inventory == null) { error = "S4_REGION_INVENTORY_MISSING"; return false; }
+            var gates = content?.gates ?? Array.Empty<S4RegionGateDefinition>();
+            var gate = gates.FirstOrDefault(candidate => candidate != null && candidate.regionId == regionId);
+            var requiredItems = gate?.requiredItemIds;
+            // A player build without the Resources copy still keeps the frozen
+            // gate contract as a defensive fallback; normal builds use JSON.
+            if (requiredItems == null)
+            {
+                requiredItems = regionId switch
+                {
+                    S4RegionIds.Shallows => new[] { "hook" },
+                    S4RegionIds.Mangrove => new[] { "raincoat" },
+                    S4RegionIds.GarbageCurrent => new[] { "basic_tool" },
+                    S4RegionIds.SkylineRuins => new[] { "basic_tool", "raincoat" },
+                    _ => Array.Empty<string>()
+                };
+            }
+            foreach (var itemId in requiredItems.Distinct(StringComparer.Ordinal))
+            {
+                if (manager.Inventory.Count(itemId) >= 1) continue;
+                error = "S4_GATE_MISSING_" + itemId.ToUpperInvariant();
+                return false;
+            }
+            return true;
+        }
+
+        private bool IsShallowsDangerous()
+        {
+            if (!InExpedition || ActiveRegionId != S4RegionIds.Shallows || tideSession == null || !Slots.TryGetValue(ActiveRegionId, out var slot)) return false;
+            var local = player.Position - slot.origin;
+            return new Vector2(local.x + 1.5f, local.z - 0.5f).magnitude <= 2.4f;
+        }
+
+        public void ExtendSave(S1SaveData data)
+        {
+            if (data == null || !IsReadyToSave) throw new InvalidOperationException("S4_SAVE_NOT_READY");
+            data.s4ExpeditionPayload = JsonUtility.ToJson(CapturePayload());
+        }
+
+        public Action PrepareRestore(S1SaveData data)
+        {
+            if (data == null || string.IsNullOrWhiteSpace(data.s4ExpeditionPayload))
+            {
+                var legacyShallows = data != null && data.shallowsDiscovered;
+                var legacyPoi = data != null && data.poiDiscovered;
+                return () => { ResetAfterRestore(); map.ImportS2(new S4LegacyS2AreaSnapshot(legacyShallows, legacyPoi)); };
+            }
+            var payload = JsonUtility.FromJson<S4ExpeditionSavePayload>(data.s4ExpeditionPayload);
+            if (!ValidatePayload(payload, out var error)) throw new InvalidOperationException(error);
+            return () => CommitRestore(ClonePayload(payload));
+        }
+
+        public void CancelPreparedRestore() { pendingRestore = null; }
+
+        public void ReceiveSession(S1SaveData data)
+        {
+            if (data == null) ResetAfterRestore();
+        }
+
+        private S4ExpeditionSavePayload CapturePayload()
+        {
+            var payload = new S4ExpeditionSavePayload { inExpedition = InExpedition, activeRegionId = ActiveRegionId,
+                hullPosition = s3.RaftRoot.position, playerPosition = player.Position, playerFacing = player.Facing,
+                sessionSeconds = manager.GameSeconds };
+            payload.poiStates = map.Capture().PoiStates.Select(x => new S4ExpeditionPoiSave { poiId = x.PoiId, discovered = x.Discovered, marked = x.Marked, dangerous = x.Dangerous, known = x.Known }).ToArray();
+            if (tideSession != null && InExpedition) payload.hullTide = tideSession.Capture();
+            return payload;
+        }
+
+        private void CommitRestore(S4ExpeditionSavePayload payload)
+        {
+            if (!EnsureBound()) { pendingRestore = payload; return; }
+            ResetRuntimeOnly();
+            regionLifecycle = new S4RegionLifecycle();
+            var states = (payload.poiStates ?? Array.Empty<S4ExpeditionPoiSave>()).Select(x => new S4PoiStateSnapshot(x.poiId, x.discovered, x.marked, x.dangerous, x.known));
+            map.Restore(new S4MapSaveSnapshot(S4ContractVersion.MapSaveVersion, payload.inExpedition ? payload.activeRegionId : null, states));
+            if (!payload.inExpedition) { status = "S4 存档已重绑定 · 当前在基地"; return; }
+            if (!EnterRestoredRegion(payload, out var error)) throw new InvalidOperationException(error);
+        }
+
+        private bool EnterRestoredRegion(S4ExpeditionSavePayload payload, out string error)
+        {
+            error = null;
+            if (!Slots.ContainsKey(payload.activeRegionId)) { error = S4ErrorCodes.RegionUnknown; return false; }
+            if (payload.activeRegionId == S4RegionIds.Shallows)
+            {
+                var begin = regionLifecycle.BeginLoad(payload.activeRegionId); if (!begin.Succeeded) { error = begin.Code; return false; }
+                var complete = regionLifecycle.CompleteLoad(payload.activeRegionId); if (!complete.Succeeded) { error = complete.Code; return false; }
+                var activate = regionLifecycle.Activate(payload.activeRegionId); if (!activate.Succeeded) { error = activate.Code; return false; }
+                tideSession = new S4HullTideSession(s3.Hull, shallowsHazard, "s3.player.hull", regionLifecycle);
+                if (!tideSession.TryRestore(payload.hullTide, out error)) { tideSession.Dispose(); tideSession = null; return false; }
+                regionLifecycle = (S4RegionLifecycle)tideSession.Regions;
+            }
+            else
+            {
+                var begin = regionLifecycle.BeginLoad(payload.activeRegionId); if (!begin.Succeeded) { error = begin.Code; return false; }
+                var complete = regionLifecycle.CompleteLoad(payload.activeRegionId); if (!complete.Succeeded) { error = complete.Code; return false; }
+                var activate = regionLifecycle.Activate(payload.activeRegionId); if (!activate.Succeeded) { error = activate.Code; return false; }
+            }
+            ActiveRegionId = payload.activeRegionId; InExpedition = true;
+            s3.RaftRoot.position = payload.hullPosition;
+            player.SetSpawnState(payload.playerPosition, payload.playerFacing);
+            ActivateRegionView(payload.activeRegionId);
+            if (!s3.TryRebindSteeringAfterRestore()) { error = "S4_REGION_STEERING_REBIND_FAILED"; return false; }
+            Physics.SyncTransforms(); status = "S4 读档完成 · 区域会话已自动重绑定";
+            return true;
+        }
+
+        private void ResetAfterRestore() { ResetRuntimeOnly(); map = new S4MapDiscoveryState(); status = "S4 新会话 · 区域入口已就绪"; }
+
+        private void ResetRuntimeOnly()
+        {
+            if (tideSession != null) { tideSession.Dispose(); tideSession = null; }
+            if (!string.IsNullOrWhiteSpace(ActiveRegionId))
+            {
+                regionLifecycle?.Hibernate(ActiveRegionId);
+                regionLifecycle?.BeginUnload(ActiveRegionId);
+                regionLifecycle?.CompleteUnload(ActiveRegionId);
+            }
+            InExpedition = false; ActiveRegionId = null; s3?.SetSteering(false);
+            regionLifecycle = new S4RegionLifecycle();
+            if (activeRegionView != null) { activeRegionView.SetActive(false); Destroy(activeRegionView); activeRegionView = null; }
+        }
+
+        private static bool ValidatePayload(S4ExpeditionSavePayload payload, out string error)
+        {
+            error = null;
+            if (payload == null || payload.version != 1 || payload.contractVersion != S4ContractVersion.InterfaceVersion) { error = "S4_SAVE_PAYLOAD_INVALID"; return false; }
+            if (payload.inExpedition && !S4RegionIds.IsKnown(payload.activeRegionId)) { error = "S4_SAVE_ACTIVE_REGION_INVALID"; return false; }
+            if (payload.inExpedition && payload.activeRegionId == S4RegionIds.Shallows && payload.hullTide == null)
+            { error = "S4_SAVE_ACTIVE_REGION_INVALID"; return false; }
+            if (!Finite(payload.hullPosition) || !Finite(payload.playerPosition) || !Finite(payload.playerFacing) ||
+                payload.playerFacing.y != 0f || new Vector2(payload.playerFacing.x, payload.playerFacing.z).magnitude < 0.99f ||
+                double.IsNaN(payload.sessionSeconds) || double.IsInfinity(payload.sessionSeconds) || payload.sessionSeconds < 0d) { error = "S4_SAVE_PAYLOAD_NUMERIC"; return false; }
+            if (payload.inExpedition && Slots.TryGetValue(payload.activeRegionId, out var slot))
+            {
+                // Keep a restored hull inside its finite region volume even when
+                // the S1 envelope itself is otherwise numerically valid.
+                var hullMargin = 0.5f;
+                if (Mathf.Abs(payload.hullPosition.x - slot.origin.x) > slot.halfExtents.x - hullMargin ||
+                    Mathf.Abs(payload.hullPosition.z - slot.origin.z) > slot.halfExtents.y - hullMargin ||
+                    FlatDistance(payload.playerPosition, payload.hullPosition) > 8f)
+                { error = "S4_SAVE_REGION_POSITION_INVALID"; return false; }
+            }
+            var ids = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var poi in payload.poiStates ?? Array.Empty<S4ExpeditionPoiSave>())
+                if (poi == null || string.IsNullOrWhiteSpace(poi.poiId) || !ids.Add(poi.poiId)) { error = "S4_SAVE_POI_INVALID"; return false; }
+            if (payload.inExpedition && payload.activeRegionId == S4RegionIds.Shallows)
+            {
+                try
+                {
+                    var lifecycle = new S4RegionLifecycle();
+                    lifecycle.BeginLoad(S4RegionIds.Shallows); lifecycle.CompleteLoad(S4RegionIds.Shallows); lifecycle.Activate(S4RegionIds.Shallows);
+                    var candidateHull = new S3HullRuntime(S3RuntimeConfig.Load());
+                    using (var candidate = new S4HullTideSession(candidateHull,
+                        new S4TideHazardDefinition
+                        {
+                            schemaVersion = 1, contractVersion = S4ContractVersion.InterfaceVersion,
+                            profileId = "s4.tide.baseline.1", hazardId = "tidal_grounding", regionId = S4RegionIds.Shallows,
+                            dangerNodeId = "s4.shallows.reef_gap", highValueNodeId = "s4.shallows.barge_hold",
+                            escapeNodeId = "s4.shallows.exit_channel", escapeRouteId = "s4.shallows.route_safe",
+                            normalSeconds = 300f, warningSeconds = 60f, lowTideSeconds = 90f,
+                            contactGraceSeconds = 6f, damageIntervalSeconds = 2f, damagePerTick = 4f,
+                            groundedMoveMultiplier = 0.45f, dangerRadius = 2.5f, baseMoveSpeed = 3f, testHullHealth = 100f
+                        }, "s3.player.hull", lifecycle))
+                        if (!candidate.TryRestore(payload.hullTide, out error)) return false;
+                }
+                catch (Exception exception) { error = "S4_SAVE_HULL_TIDE_INVALID:" + exception.GetType().Name; return false; }
+            }
+            return true;
+        }
+
+        private static S4ExpeditionSavePayload ClonePayload(S4ExpeditionSavePayload payload) => JsonUtility.FromJson<S4ExpeditionSavePayload>(JsonUtility.ToJson(payload));
+        private static bool Finite(Vector3 value) => !(float.IsNaN(value.x) || float.IsInfinity(value.x) || float.IsNaN(value.y) || float.IsInfinity(value.y) || float.IsNaN(value.z) || float.IsInfinity(value.z));
+        private static float FlatDistance(Vector3 a, Vector3 b) => Vector2.Distance(new Vector2(a.x, a.z), new Vector2(b.x, b.z));
+        private void SetStatus(string value) { status = value; statusRemaining = 4f; }
+
+        private void OnGUI()
+        {
+            if (!EnsureBound() || !manager.CanAct) return;
+            var area = new Rect(18f, Screen.height - 112f, Mathf.Min(560f, Screen.width - 36f), 94f);
+            GUILayout.BeginArea(area, GUI.skin.box);
+            GUILayout.Label(InExpedition ? "S4 正式区域 · " + ActiveRegionId + " · 真实船体空间/碰撞" : "S4 正式区域入口 · 真实船体空间/碰撞");
+            GUILayout.Label(statusRemaining > 0f ? status : "入口：浅滩（需要抓钩）；探索中靠近出口按 E 撤离。 ");
+            GUILayout.BeginHorizontal();
+            if (!InExpedition)
+            {
+                if (GUILayout.Button("浅滩入口")) EnterRegion(S4RegionIds.Shallows, out _);
+                if (GUILayout.Button("红树林入口")) EnterRegion(S4RegionIds.Mangrove, out _);
+                if (GUILayout.Button("洋流入口")) EnterRegion(S4RegionIds.GarbageCurrent, out _);
+                if (GUILayout.Button("废墟入口")) EnterRegion(S4RegionIds.SkylineRuins, out _);
+            }
+            if (InExpedition && GUILayout.Button("撤离当前区域")) ExitRegion(out _);
+            GUILayout.EndHorizontal(); GUILayout.EndArea();
+        }
+
+        private void OnDestroy()
+        {
+            if (interactHooked) S1GameManager.InteractOverride = previousInteract;
+            if (S1GameManager.SaveParticipant == this) S1GameManager.SaveParticipant = null;
+            if (s3 != null && s3.HullSpatialAdapter == spatial) s3.HullSpatialAdapter = null;
+            tideSession?.Dispose(); tideSession = null;
+            foreach (var view in portalViews.Values) if (view != null) Destroy(view);
+            portalViews.Clear();
+            if (activeRegionView != null) Destroy(activeRegionView);
+            if (Current == this) Current = null;
+        }
+
+        private sealed class S4RegionSpatialAdapter : IS3HullSpatialAdapter
+        {
+            private readonly S4RegionExpeditionController controller;
+            public readonly S3BuildController Owner;
+            public string LastStatus { get; private set; }
+            public S4RegionSpatialAdapter(S4RegionExpeditionController controller, S3BuildController owner) { this.controller = controller; Owner = owner; }
+            public bool TryValidateMove(Vector3 currentHullPosition, Vector3 delta, Transform hullRoot, S0PlayerController actor, out string reason)
+            {
+                reason = null; LastStatus = null;
+                var bounds = HullBounds(hullRoot);
+                var nextCenter = bounds.center + delta;
+                if (!controller.InExpedition || !Slots.TryGetValue(controller.ActiveRegionId ?? string.Empty, out var slot))
+                {
+                    // Installing the optional S4 adapter must not bypass S3's
+                    // finite world bounds while the hull is at the base.
+                    if (nextCenter.x - bounds.extents.x < S0NumericConstants.MinX ||
+                        nextCenter.x + bounds.extents.x > S0NumericConstants.MaxX ||
+                        nextCenter.z - bounds.extents.z < S0NumericConstants.MinZ ||
+                        nextCenter.z + bounds.extents.z > S0NumericConstants.MaxZ)
+                    {
+                        reason = "世界边界：无法继续航行"; LastStatus = reason; return false;
+                    }
+                    return true;
+                }
+                var minX = slot.origin.x - slot.halfExtents.x + bounds.extents.x;
+                var maxX = slot.origin.x + slot.halfExtents.x - bounds.extents.x;
+                var minZ = slot.origin.z - slot.halfExtents.y + bounds.extents.z;
+                var maxZ = slot.origin.z + slot.halfExtents.y - bounds.extents.z;
+                if (nextCenter.x < minX || nextCenter.x > maxX || nextCenter.z < minZ || nextCenter.z > maxZ)
+                { reason = "区域边界：请沿入口/出口水道航行"; LastStatus = reason; return false; }
+                var hits = Physics.BoxCastAll(bounds.center, bounds.extents * 0.98f, delta.normalized, Quaternion.identity, delta.magnitude + 0.01f, ~0, QueryTriggerInteraction.Ignore);
+                if (hits.Any(hit => hit.collider != null && !hit.transform.IsChildOf(hullRoot) && (actor == null || !hit.transform.IsChildOf(actor.transform))))
+                { reason = "船体空间受阻：调整航向"; LastStatus = reason; return false; }
+                return true;
+            }
+            private static Bounds HullBounds(Transform root)
+            {
+                var renderers = root == null ? Array.Empty<Renderer>() : root.GetComponentsInChildren<Renderer>(true);
+                if (renderers.Length == 0) return new Bounds(root == null ? Vector3.zero : root.position, new Vector3(2f, 1f, 2f));
+                var bounds = renderers[0].bounds;
+                for (var i = 1; i < renderers.Length; i++) bounds.Encapsulate(renderers[i].bounds);
+                bounds.extents = new Vector3(Mathf.Max(0.6f, bounds.extents.x), Mathf.Max(0.3f, bounds.extents.y), Mathf.Max(0.6f, bounds.extents.z));
+                return bounds;
+            }
+        }
+    }
+}

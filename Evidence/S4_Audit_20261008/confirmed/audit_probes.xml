@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Failed(Child)" total="5" passed="0" failed="5" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-08 04:45:45Z" end-time="2026-10-08 04:45:52Z" duration="7.1496574">
+  <test-suite type="TestSuite" id="1121" name="Aqua Apocalypse" fullname="Aqua Apocalypse" runstate="Runnable" testcasecount="85" result="Failed" site="Child" start-time="2026-10-08 04:45:45Z" end-time="2026-10-08 04:45:52Z" duration="7.149657" total="5" passed="0" failed="5" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1114" name="Aqua.S4.PlayModeTests.dll" fullname="G:/海上末日/Library/ScriptAssemblies/Aqua.S4.PlayModeTests.dll" runstate="Runnable" testcasecount="20" result="Failed" site="Child" start-time="2026-10-08 04:45:45Z" end-time="2026-10-08 04:45:52Z" duration="7.142981" total="5" passed="0" failed="5" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="39520" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1115" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="20" result="Failed" site="Child" start-time="2026-10-08 04:45:45Z" end-time="2026-10-08 04:45:52Z" duration="7.142366" total="5" passed="0" failed="5" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1116" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="20" result="Failed" site="Child" start-time="2026-10-08 04:45:45Z" end-time="2026-10-08 04:45:52Z" duration="7.141944" total="5" passed="0" failed="5" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1117" name="S4" fullname="Aqua.Tests.S4" runstate="Runnable" testcasecount="20" result="Failed" site="Child" start-time="2026-10-08 04:45:45Z" end-time="2026-10-08 04:45:52Z" duration="7.141542" total="5" passed="0" failed="5" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1108" name="S4StageAuditProbes" fullname="Aqua.Tests.S4.S4StageAuditProbes" classname="Aqua.Tests.S4.S4StageAuditProbes" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-10-08 04:45:45Z" end-time="2026-10-08 04:45:52Z" duration="7.140340" total="5" passed="0" failed="5" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1110" name="Audit_BaseSpatialAdapterRejectsAnExternalSolidObstacle" fullname="Aqua.Tests.S4.S4StageAuditProbes.Audit_BaseSpatialAdapterRejectsAnExternalSolidObstacle" methodname="Audit_BaseSpatialAdapterRejectsAnExternalSolidObstacle" classname="Aqua.Tests.S4.S4StageAuditProbes" runstate="Runnable" seed="2013282879" result="Failed" start-time="2026-10-08 04:45:45Z" end-time="2026-10-08 04:45:47Z" duration="2.007712" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Installing S4 must preserve base collision rejection.
+  Expected: False
+  But was:  True
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.S4.S4StageAuditProbes+<Audit_BaseSpatialAdapterRejectsAnExternalSolidObstacle>d__13.MoveNext () [0x001af] in G:\海上末日\Assets\Tests\PlayMode\S4\S4StageAuditProbes.cs:300
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@082c24152fd4\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+AUDIT base external obstacle allowed=True reason=
+]]></output>
+              </test-case>
+              <test-case id="1112" name="Audit_ContradictoryHullCopiesAreRejectedDuringPrepare" fullname="Aqua.Tests.S4.S4StageAuditProbes.Audit_ContradictoryHullCopiesAreRejectedDuringPrepare" methodname="Audit_ContradictoryHullCopiesAreRejectedDuringPrepare" classname="Aqua.Tests.S4.S4StageAuditProbes" runstate="Runnable" seed="478889714" result="Failed" start-time="2026-10-08 04:45:47Z" end-time="2026-10-08 04:45:49Z" duration="1.292394" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  S3 and S4 must not independently accept conflicting authoritative hull health.
+  Expected: not null
+  But was:  null
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.S4.S4StageAuditProbes+<Audit_ContradictoryHullCopiesAreRejectedDuringPrepare>d__15.MoveNext () [0x00146] in G:\海上末日\Assets\Tests\PlayMode\S4\S4StageAuditProbes.cs:349
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@082c24152fd4\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+AUDIT contradictory hull S3=99 S4=83 prepareRejected=False
+]]></output>
+              </test-case>
+              <test-case id="1111" name="Audit_DestroyedHullSaveRestoresWithoutAPartialCommitException" fullname="Aqua.Tests.S4.S4StageAuditProbes.Audit_DestroyedHullSaveRestoresWithoutAPartialCommitException" methodname="Audit_DestroyedHullSaveRestoresWithoutAPartialCommitException" classname="Aqua.Tests.S4.S4StageAuditProbes" runstate="Runnable" seed="1832472019" result="Failed" start-time="2026-10-08 04:45:49Z" end-time="2026-10-08 04:45:50Z" duration="1.276253" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  A save produced by the game must restore or reject before any state is committed.
+  Expected: null
+  But was:  <System.InvalidOperationException: S4_REGION_STEERING_REBIND_FAILED
+  at Aqua.S4.S4RegionExpeditionController.CommitRestore (Aqua.S4.S4ExpeditionSavePayload payload) [0x0009f] in G:\海上末日\Assets\Scripts\S4\S4RegionExpeditionController.cs:403 
+  at Aqua.S4.S4RegionExpeditionController+<>c__DisplayClass60_0.<PrepareRestore>b__0 () [0x00000] in G:\海上末日\Assets\Scripts\S4\S4RegionExpeditionController.cs:374 
+  at Aqua.S1.S1GameManager+<>c__DisplayClass228_0.<Restore>b__5 () [0x00011] in G:\海上末日\Assets\Scripts\S1\S1GameManager.cs:912 
+  at Aqua.S1.S1GameManager.Restore (Aqua.S1.S1SaveData data) [0x007ef] in G:\海上末日\Assets\Scripts\S1\S1GameManager.cs:945 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <0bf5fd6723884ebdacdfd1f46b78d44f>:0 >
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.S4.S4StageAuditProbes+<Audit_DestroyedHullSaveRestoresWithoutAPartialCommitException>d__14.MoveNext () [0x0020c] in G:\海上末日\Assets\Tests\PlayMode\S4\S4StageAuditProbes.cs:329
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@082c24152fd4\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+AUDIT restore error=S4_REGION_STEERING_REBIND_FAILED replacedHull=True health=0 time=91.25 status=已停止驾驶 expedition=True
+]]></output>
+              </test-case>
+              <test-case id="1109" name="Audit_FreshEntryPermitsAnOrdinaryMovementStep" fullname="Aqua.Tests.S4.S4StageAuditProbes.Audit_FreshEntryPermitsAnOrdinaryMovementStep" methodname="Audit_FreshEntryPermitsAnOrdinaryMovementStep" classname="Aqua.Tests.S4.S4StageAuditProbes" runstate="Runnable" seed="2072711124" result="Failed" start-time="2026-10-08 04:45:50Z" end-time="2026-10-08 04:45:51Z" duration="1.279193" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  A newly entered real hull must have a legal ordinary movement step; do not relocate it in the test.
+  Expected: greater than 0
+  But was:  0
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.S4.S4StageAuditProbes+<Audit_FreshEntryPermitsAnOrdinaryMovementStep>d__12.MoveNext () [0x001b8] in G:\海上末日\Assets\Tests\PlayMode\S4\S4StageAuditProbes.cs:277
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@082c24152fd4\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+AUDIT entry direction=(1.00, 0.00, 0.00) allowed=False reason=区域边界：请沿入口/出口水道航行
+AUDIT entry direction=(-1.00, 0.00, 0.00) allowed=False reason=区域边界：请沿入口/出口水道航行
+AUDIT entry direction=(0.00, 0.00, 1.00) allowed=False reason=区域边界：请沿入口/出口水道航行
+AUDIT entry direction=(0.00, 0.00, -1.00) allowed=False reason=区域边界：请沿入口/出口水道航行
+AUDIT entry root=(6.00, 0.00, 0.00) center=(6.00, 0.39, 1.00) extents=(2.00, 0.39, 3.00)
+]]></output>
+              </test-case>
+              <test-case id="1113" name="Audit_MissingGateEquipmentProducesVisibleFeedback" fullname="Aqua.Tests.S4.S4StageAuditProbes.Audit_MissingGateEquipmentProducesVisibleFeedback" methodname="Audit_MissingGateEquipmentProducesVisibleFeedback" classname="Aqua.Tests.S4.S4StageAuditProbes" runstate="Runnable" seed="1898686669" result="Failed" start-time="2026-10-08 04:45:51Z" end-time="2026-10-08 04:45:52Z" duration="1.275179" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  A gate denial must explain missing equipment to the player.
+  Expected: not equal to "S4 新会话 · 区域入口已就绪"
+  But was:  "S4 新会话 · 区域入口已就绪"
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.S4.S4StageAuditProbes+<Audit_MissingGateEquipmentProducesVisibleFeedback>d__16.MoveNext () [0x000c1] in G:\海上末日\Assets\Tests\PlayMode\S4\S4StageAuditProbes.cs:363
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@082c24152fd4\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+AUDIT gate before=S4 新会话 · 区域入口已就绪 after=S4 新会话 · 区域入口已就绪 expedition=False
+Saving results to: C:/Users/Administrator/AppData/LocalLow/Aqua Apocalypse Studio/Aqua Apocalypse\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

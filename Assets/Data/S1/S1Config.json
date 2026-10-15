@@ -9,10 +9,16 @@
   "dangerThreshold": 20.0,
   "severeThreshold": 5.0,
   "severeDamagePerMinute": 1.5,
-  "inventoryCapacity": 20.0,
+  "inventoryCapacity": 50.0,
   "storageCapacity": 60.0,
+  "inventorySlotCapacity": 10,
+  "storageSlotCapacity": 25,
   "overweightMaxPenalty": 0.35,
-  "playerSpawnPosition": {"x": -4.0, "y": 0.15, "z": 2.0},
+  "playerSpawnPosition": {
+    "x": -4.0,
+    "y": 0.15,
+    "z": 2.0
+  },
   "respawnHp": 60.0,
   "respawnHunger": 50.0,
   "respawnThirst": 50.0,
@@ -42,32 +48,520 @@
   "retreatRange": 10.0,
   "firstNightEnemyLimit": 1,
   "items": [
-    {"id":"wood","weight":1.0,"maxStack":99,"source":"salvage","purpose":"purifier,workbench,storage,tool"},
-    {"id":"plastic","weight":0.5,"maxStack":99,"source":"salvage","purpose":"purifier,storage"},
-    {"id":"metal","weight":1.5,"maxStack":99,"source":"salvage,enemy","purpose":"purifier,workbench,tool"},
-    {"id":"fiber","weight":0.25,"maxStack":99,"source":"salvage","purpose":"tool"},
-    {"id":"canned_food","weight":0.5,"maxStack":10,"source":"salvage","purpose":"hunger","drinkable":false,"hungerRestore":20.0},
-    {"id":"polluted_water","weight":1.0,"maxStack":10,"source":"salvage","purpose":"purification","polluted":true},
-    {"id":"clean_water","weight":1.0,"maxStack":10,"source":"purifier","purpose":"thirst","drinkable":true,"thirstRestore":30.0},
-    {"id":"medkit_basic","weight":0.5,"maxStack":5,"source":"danger_point","purpose":"health","hpRestore":25.0},
-    {"id":"hook","weight":0.0,"maxStack":1,"source":"start","purpose":"salvage"},
-    {"id":"basic_tool","weight":2.0,"maxStack":1,"source":"workbench","purpose":"combat,salvage"},
-    {"id":"enemy_scrap","weight":0.5,"maxStack":10,"source":"enemy","purpose":"scrap_metal:metal"},
-    {"id":"ammo","weight":0.1,"maxStack":30,"source":"salvage,workbench,poi","purpose":"pistol"},
-    {"id":"raincoat","weight":1.0,"maxStack":1,"source":"workbench","purpose":"weather"}
+    {
+      "id": "wood",
+      "weight": 1.0,
+      "maxStack": 99,
+      "source": "salvage",
+      "purpose": "purifier,workbench,storage,tool"
+    },
+    {
+      "id": "plastic",
+      "weight": 0.5,
+      "maxStack": 99,
+      "source": "salvage",
+      "purpose": "purifier,storage"
+    },
+    {
+      "id": "metal",
+      "weight": 1.5,
+      "maxStack": 99,
+      "source": "salvage,enemy",
+      "purpose": "purifier,workbench,tool"
+    },
+    {
+      "id": "fiber",
+      "weight": 0.25,
+      "maxStack": 99,
+      "source": "salvage",
+      "purpose": "tool"
+    },
+    {
+      "id": "canned_food",
+      "weight": 0.5,
+      "maxStack": 10,
+      "source": "salvage",
+      "purpose": "hunger",
+      "drinkable": false,
+      "hungerRestore": 20.0
+    },
+    {
+      "id": "polluted_water",
+      "weight": 1.0,
+      "maxStack": 10,
+      "source": "salvage",
+      "purpose": "purification",
+      "polluted": true
+    },
+    {
+      "id": "clean_water",
+      "weight": 1.0,
+      "maxStack": 10,
+      "source": "purifier",
+      "purpose": "thirst",
+      "drinkable": true,
+      "thirstRestore": 30.0
+    },
+    {
+      "id": "medkit_basic",
+      "weight": 0.5,
+      "maxStack": 5,
+      "source": "danger_point,workbench",
+      "purpose": "health,mangrove_herb_processing",
+      "hpRestore": 25.0
+    },
+    {
+      "id": "hook",
+      "weight": 0.0,
+      "maxStack": 1,
+      "source": "start",
+      "purpose": "salvage"
+    },
+    {
+      "id": "basic_tool",
+      "weight": 2.0,
+      "maxStack": 1,
+      "source": "workbench",
+      "purpose": "combat,salvage"
+    },
+    {
+      "id": "enemy_scrap",
+      "weight": 0.5,
+      "maxStack": 10,
+      "source": "enemy",
+      "purpose": "scrap_metal:metal"
+    },
+    {
+      "id": "ammo",
+      "weight": 0.1,
+      "maxStack": 30,
+      "source": "salvage,workbench,poi",
+      "purpose": "pistol,ammo_pack"
+    },
+    {
+      "id": "raincoat",
+      "weight": 1.0,
+      "maxStack": 1,
+      "source": "workbench",
+      "purpose": "weather"
+    },
+    {
+      "id": "mangrove_herb",
+      "weight": 0.25,
+      "maxStack": 20,
+      "source": "S4_mangrove",
+      "purpose": "medkit_herbal:medkit_basic"
+    },
+    {
+      "id": "copper_wire",
+      "weight": 0.4,
+      "maxStack": 20,
+      "source": "S4_garbage_current",
+      "purpose": "ammo_pack_electrical:ammo"
+    },
+    {
+      "id": "battery_cell",
+      "weight": 1.0,
+      "maxStack": 5,
+      "source": "S4_garbage_current,S4_skyline_ruins",
+      "purpose": "ammo_pack_electrical:ammo"
+    },
+    {
+      "id": "alloy_plate",
+      "weight": 2.0,
+      "maxStack": 10,
+      "source": "S4_skyline_ruins",
+      "purpose": "alloy_reclaim:metal"
+    },
+    {
+      "id": "blueprint_fragment",
+      "weight": 0.1,
+      "maxStack": 5,
+      "source": "S4_skyline_ruins_boss",
+      "purpose": "S5_unlock"
+    },
+    {
+      "id": "seed_potato",
+      "weight": 0.05,
+      "maxStack": 99,
+      "source": "集市购买",
+      "purpose": "种植箱播种",
+      "drinkable": false,
+      "polluted": false,
+      "hpRestore": 0,
+      "hungerRestore": 0,
+      "thirstRestore": 0
+    },
+    {
+      "id": "crop_potato",
+      "weight": 0.2,
+      "maxStack": 99,
+      "source": "种植箱收获",
+      "purpose": "食用、烹饪、交易或留种",
+      "drinkable": false,
+      "polluted": false,
+      "hpRestore": 0,
+      "hungerRestore": 8,
+      "thirstRestore": 0
+    },
+    {
+      "id": "seed_carrot",
+      "weight": 0.05,
+      "maxStack": 99,
+      "source": "集市购买",
+      "purpose": "种植箱播种",
+      "drinkable": false,
+      "polluted": false,
+      "hpRestore": 0,
+      "hungerRestore": 0,
+      "thirstRestore": 0
+    },
+    {
+      "id": "crop_carrot",
+      "weight": 0.2,
+      "maxStack": 99,
+      "source": "种植箱收获",
+      "purpose": "食用、烹饪、交易或留种",
+      "drinkable": false,
+      "polluted": false,
+      "hpRestore": 0,
+      "hungerRestore": 8,
+      "thirstRestore": 0
+    },
+    {
+      "id": "seed_bean",
+      "weight": 0.05,
+      "maxStack": 99,
+      "source": "集市购买",
+      "purpose": "种植箱播种",
+      "drinkable": false,
+      "polluted": false,
+      "hpRestore": 0,
+      "hungerRestore": 0,
+      "thirstRestore": 0
+    },
+    {
+      "id": "crop_bean",
+      "weight": 0.2,
+      "maxStack": 99,
+      "source": "种植箱收获",
+      "purpose": "食用、烹饪、交易或留种",
+      "drinkable": false,
+      "polluted": false,
+      "hpRestore": 0,
+      "hungerRestore": 8,
+      "thirstRestore": 0
+    },
+    {
+      "id": "seed_salt_herb",
+      "weight": 0.05,
+      "maxStack": 99,
+      "source": "蓝图解锁后集市购买",
+      "purpose": "种植箱播种",
+      "drinkable": false,
+      "polluted": false,
+      "hpRestore": 0,
+      "hungerRestore": 0,
+      "thirstRestore": 0
+    },
+    {
+      "id": "crop_salt_herb",
+      "weight": 0.2,
+      "maxStack": 99,
+      "source": "种植箱收获",
+      "purpose": "食用、烹饪、交易或留种",
+      "drinkable": false,
+      "polluted": false,
+      "hpRestore": 0,
+      "hungerRestore": 8,
+      "thirstRestore": 0
+    },
+    {
+      "id": "food_roast_potato",
+      "weight": 0.3,
+      "maxStack": 99,
+      "source": "火堆烹饪",
+      "purpose": "远征补给",
+      "drinkable": false,
+      "polluted": false,
+      "hpRestore": 0,
+      "hungerRestore": 30,
+      "thirstRestore": 0
+    },
+    {
+      "id": "food_vegetable_soup",
+      "weight": 0.3,
+      "maxStack": 99,
+      "source": "火堆烹饪",
+      "purpose": "远征补给",
+      "drinkable": false,
+      "polluted": false,
+      "hpRestore": 0,
+      "hungerRestore": 35,
+      "thirstRestore": 15
+    },
+    {
+      "id": "food_bean_soup",
+      "weight": 0.3,
+      "maxStack": 99,
+      "source": "火堆烹饪",
+      "purpose": "远征补给",
+      "drinkable": false,
+      "polluted": false,
+      "hpRestore": 0,
+      "hungerRestore": 40,
+      "thirstRestore": 10
+    },
+    {
+      "id": "food_herb_stew",
+      "weight": 0.3,
+      "maxStack": 99,
+      "source": "火堆烹饪",
+      "purpose": "远征补给",
+      "drinkable": false,
+      "polluted": false,
+      "hpRestore": 0,
+      "hungerRestore": 45,
+      "thirstRestore": 5
+    }
   ],
   "recipes": [
-    {"id":"purifier_basic","inputs":[{"itemId":"wood","quantity":6},{"itemId":"metal","quantity":2},{"itemId":"plastic","quantity":2}],"outputs":[],"productionSeconds":8.0,"requiredFacility":"raft"},
-    {"id":"workbench_basic","inputs":[{"itemId":"wood","quantity":4},{"itemId":"metal","quantity":2}],"outputs":[],"productionSeconds":8.0,"requiredFacility":"raft"},
-    {"id":"storage_basic","inputs":[{"itemId":"wood","quantity":6},{"itemId":"plastic","quantity":4}],"outputs":[],"productionSeconds":5.0,"requiredFacility":"raft"},
-    {"id":"basic_tool","inputs":[{"itemId":"wood","quantity":1},{"itemId":"metal","quantity":1},{"itemId":"fiber","quantity":1}],"outputs":[{"itemId":"basic_tool","quantity":1}],"productionSeconds":6.0,"requiredFacility":"workbench_basic"},
-    {"id":"clean_water_batch","inputs":[{"itemId":"polluted_water","quantity":1},{"itemId":"wood","quantity":1}],"outputs":[{"itemId":"clean_water","quantity":1}],"productionSeconds":30.0,"requiredFacility":"purifier_basic"},
-    {"id":"scrap_metal","inputs":[{"itemId":"enemy_scrap","quantity":1}],"outputs":[{"itemId":"metal","quantity":1}],"productionSeconds":3.0,"requiredFacility":"workbench_basic"}
+    {
+      "id": "purifier_basic",
+      "inputs": [
+        {
+          "itemId": "wood",
+          "quantity": 6
+        },
+        {
+          "itemId": "metal",
+          "quantity": 2
+        },
+        {
+          "itemId": "plastic",
+          "quantity": 2
+        }
+      ],
+      "outputs": [],
+      "productionSeconds": 8.0,
+      "requiredFacility": "raft"
+    },
+    {
+      "id": "workbench_basic",
+      "inputs": [
+        {
+          "itemId": "wood",
+          "quantity": 4
+        },
+        {
+          "itemId": "metal",
+          "quantity": 2
+        }
+      ],
+      "outputs": [],
+      "productionSeconds": 8.0,
+      "requiredFacility": "raft"
+    },
+    {
+      "id": "storage_basic",
+      "inputs": [
+        {
+          "itemId": "wood",
+          "quantity": 6
+        },
+        {
+          "itemId": "plastic",
+          "quantity": 4
+        }
+      ],
+      "outputs": [],
+      "productionSeconds": 5.0,
+      "requiredFacility": "raft"
+    },
+    {
+      "id": "basic_tool",
+      "inputs": [
+        {
+          "itemId": "wood",
+          "quantity": 1
+        },
+        {
+          "itemId": "metal",
+          "quantity": 1
+        },
+        {
+          "itemId": "fiber",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "basic_tool",
+          "quantity": 1
+        }
+      ],
+      "productionSeconds": 6.0,
+      "requiredFacility": "workbench_basic"
+    },
+    {
+      "id": "clean_water_batch",
+      "inputs": [
+        {
+          "itemId": "polluted_water",
+          "quantity": 1
+        },
+        {
+          "itemId": "wood",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "clean_water",
+          "quantity": 1
+        }
+      ],
+      "productionSeconds": 30.0,
+      "requiredFacility": "purifier_basic"
+    },
+    {
+      "id": "scrap_metal",
+      "inputs": [
+        {
+          "itemId": "enemy_scrap",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "metal",
+          "quantity": 1
+        }
+      ],
+      "productionSeconds": 3.0,
+      "requiredFacility": "workbench_basic"
+    },
+    {
+      "id": "ammo_pack",
+      "inputs": [
+        {
+          "itemId": "metal",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "ammo",
+          "quantity": 6
+        }
+      ],
+      "productionSeconds": 3.0,
+      "requiredFacility": "workbench_basic"
+    },
+    {
+      "id": "medkit_herbal",
+      "inputs": [
+        {
+          "itemId": "mangrove_herb",
+          "quantity": 2
+        },
+        {
+          "itemId": "fiber",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "medkit_basic",
+          "quantity": 1
+        }
+      ],
+      "productionSeconds": 8.0,
+      "requiredFacility": "workbench_basic"
+    },
+    {
+      "id": "ammo_pack_electrical",
+      "inputs": [
+        {
+          "itemId": "copper_wire",
+          "quantity": 1
+        },
+        {
+          "itemId": "battery_cell",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "ammo",
+          "quantity": 12
+        }
+      ],
+      "productionSeconds": 12.0,
+      "requiredFacility": "workbench_basic"
+    },
+    {
+      "id": "alloy_reclaim",
+      "inputs": [
+        {
+          "itemId": "alloy_plate",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "metal",
+          "quantity": 3
+        }
+      ],
+      "productionSeconds": 6.0,
+      "requiredFacility": "workbench_basic"
+    }
   ],
-  "enemies": [{"id":"mutant_shark","health":40.0,"moveSpeed":2.6,"attackRange":1.6,"attackDamage":20.0,"attackWindup":0.9,"maxFirstNight":1}],
+  "enemies": [
+    {
+      "id": "mutant_shark",
+      "health": 40.0,
+      "moveSpeed": 2.6,
+      "attackRange": 1.6,
+      "attackDamage": 20.0,
+      "attackWindup": 0.9,
+      "maxFirstNight": 1
+    }
+  ],
   "facilities": [
-    {"id":"purifier_basic","recipeId":"purifier_basic","displayName":"净水器","localAnchor":{"x":-3.0,"y":0.3,"z":2.0},"interactionRadius":3.0},
-    {"id":"workbench_basic","recipeId":"workbench_basic","displayName":"工作台","localAnchor":{"x":-5.0,"y":0.3,"z":2.0},"interactionRadius":3.0},
-    {"id":"storage_basic","recipeId":"storage_basic","displayName":"储物箱","localAnchor":{"x":-3.0,"y":0.3,"z":4.0},"interactionRadius":3.0}
+    {
+      "id": "purifier_basic",
+      "recipeId": "purifier_basic",
+      "displayName": "净水器",
+      "localAnchor": {
+        "x": -3.0,
+        "y": 0.3,
+        "z": 2.0
+      },
+      "interactionRadius": 3.0
+    },
+    {
+      "id": "workbench_basic",
+      "recipeId": "workbench_basic",
+      "displayName": "工作台",
+      "localAnchor": {
+        "x": -5.0,
+        "y": 0.3,
+        "z": 2.0
+      },
+      "interactionRadius": 3.0
+    },
+    {
+      "id": "storage_basic",
+      "recipeId": "storage_basic",
+      "displayName": "储物箱",
+      "localAnchor": {
+        "x": -3.0,
+        "y": 0.3,
+        "z": 4.0
+      },
+      "interactionRadius": 3.0
+    }
   ]
 }

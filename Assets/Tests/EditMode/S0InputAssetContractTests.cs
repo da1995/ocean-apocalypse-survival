@@ -14,7 +14,7 @@ namespace Aqua.Tests
         private const string AssetPath = "Assets/InputSystem_Actions.inputactions";
         private static readonly string[] ExpectedActions =
         {
-            "Move", "Aim", "Interact", "PrimaryAction", "Dodge", "Inventory", "Build", "Pause", "Weapon", "UseFood", "UseWater", "UseMedicine"
+            "Move", "Aim", "Interact", "PrimaryAction", "Dodge", "Inventory", "Build", "BuildRotate", "BuildNext", "BuildRemove", "Pause", "Weapon", "UseFood", "UseWater", "UseMedicine"
         };
 
         [Test]
@@ -46,18 +46,24 @@ namespace Aqua.Tests
             Assert.That(paths, Does.Contain("<Mouse>/position"));
             Assert.That(paths, Does.Contain("<Mouse>/leftButton"));
             Assert.That(paths, Does.Contain("<Keyboard>/e"));
+            Assert.That(paths, Does.Contain("<Keyboard>/r"));
+            Assert.That(paths, Does.Contain("<Keyboard>/q"));
+            Assert.That(paths, Does.Contain("<Keyboard>/x"));
             Assert.That(paths, Does.Contain("<Keyboard>/escape"));
             Assert.That(paths, Does.Contain("<Keyboard>/1"));
             Assert.That(paths, Does.Contain("<Keyboard>/2"));
             Assert.That(paths, Does.Contain("<Gamepad>/leftStick"));
             Assert.That(paths, Does.Contain("<Gamepad>/rightStick"));
             Assert.That(paths, Does.Contain("<Gamepad>/buttonSouth"));
+            Assert.That(paths, Does.Contain("<Gamepad>/leftShoulder"));
+            Assert.That(paths, Does.Contain("<Gamepad>/dpad/right"));
+            Assert.That(paths, Does.Contain("<Gamepad>/buttonNorth"));
             Assert.That(paths, Does.Contain("<Gamepad>/start"));
             Assert.That(paths.Any(path => path.Contains("Touchscreen") || path.Contains("XRController") || path.Contains("Joystick")), Is.False);
         }
 
         [Test]
-        public void BootAndTestScenesPersistRuntimeAssetReferences()
+        public void BootScenePersistsRuntimeAssetReferences()
         {
             var config = AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Data/S0/S0Config.json");
             var actions = AssetDatabase.LoadAssetAtPath<InputActionAsset>(AssetPath);
@@ -65,7 +71,6 @@ namespace Aqua.Tests
             Assert.That(actions, Is.Not.Null);
 
             AssertSceneReferences("Assets/Scenes/S0/Boot.unity", config, actions, true);
-            AssertSceneReferences("Assets/Scenes/S0/TestScene.unity", config, actions, false);
         }
 
         private static void AssertSceneReferences(string path, TextAsset config, InputActionAsset actions, bool hasBootstrap)

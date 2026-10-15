@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Aqua.Core
 {
     public enum GameStateId { Boot, Title, Loading, Gameplay, PauseMenu, Error }
-    public enum InputActionId { Move, Aim, Interact, PrimaryAction, Dodge, Inventory, Build, Pause, Weapon, UseFood, UseWater, UseMedicine }
+    public enum InputActionId { Move, Aim, Interact, PrimaryAction, Dodge, Inventory, Build, BuildRotate, BuildNext, BuildRemove, Pause, Weapon, UseFood, UseWater, UseMedicine }
     public enum InputDeviceKind { Unknown, KeyboardMouse, Gamepad }
     public enum ErrorCode
     {

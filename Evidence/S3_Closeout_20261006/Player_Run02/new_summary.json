@@ -1,0 +1,161 @@
+{
+    "mode": "automated_input_then_API_integration",
+    "phase": "new",
+    "runId": "bd5e7da01a254c0e9e5569e5892446e8",
+    "unity": "6000.0.84f1",
+    "processor": "Intel(R) Xeon(R) CPU E5-2666 v3 @ 2.90GHz",
+    "gpu": "NVIDIA GeForce GTS 450",
+    "graphicsApi": "Direct3D11",
+    "os": "Windows 10  (10.0.19045) 64bit",
+    "savePath": "E:\\海上末日\\Evidence\\S3_Closeout_20261006\\Player_Run02\\isolated.json",
+    "startedUtc": "2026-10-05T23:41:22.5671107Z",
+    "humanAcceptance": false,
+    "physicalGamepad": false,
+    "targetDeviceCertified": false,
+    "passed": false,
+    "firstAbilityWithin600Seconds": false,
+    "normalSaveUnchanged": true,
+    "failures": 2,
+    "width": 1920,
+    "height": 1080,
+    "systemMemoryMB": 32619,
+    "graphicsMemoryMB": 969,
+    "frameCount": 0,
+    "resourceGrants": 0,
+    "teleports": 0,
+    "gameClockJumps": 0,
+    "timeScale": 1.0,
+    "firstResourcesWallSeconds": -1.0,
+    "firstFunctionalModuleWallSeconds": -1.0,
+    "expansionWallSeconds": -1.0,
+    "firstAbilityWallSeconds": -1.0,
+    "measuredWallSeconds": 18.902435302734376,
+    "meanFrameMs": 0.0,
+    "p50FrameMs": 0.0,
+    "p95FrameMs": 0.0,
+    "p99FrameMs": 0.0,
+    "maxFrameMs": 0.0,
+    "onePercentLowFps": 0.0,
+    "savedHullPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "savedHullHealth": 0.0,
+    "savedModuleCount": 0,
+    "savedJobCount": 0,
+    "milestones": [
+        {
+            "name": "isolated_save_path",
+            "detail": "",
+            "passed": true,
+            "wallSeconds": 0.5625066757202148,
+            "gameSeconds": 0.0
+        },
+        {
+            "name": "no_other_probe_or_stage_override",
+            "detail": "",
+            "passed": true,
+            "wallSeconds": 0.5711684226989746,
+            "gameSeconds": 0.0
+        },
+        {
+            "name": "real_time_1x",
+            "detail": "",
+            "passed": true,
+            "wallSeconds": 0.573784589767456,
+            "gameSeconds": 0.0
+        },
+        {
+            "name": "scope",
+            "detail": "resources=input_only;timing=input_route;integration=explicit_public_API;human=false;gamepad=false",
+            "passed": true,
+            "wallSeconds": 0.5738615989685059,
+            "gameSeconds": 0.0
+        },
+        {
+            "name": "isolated_save_precondition",
+            "detail": "",
+            "passed": true,
+            "wallSeconds": 0.5740032196044922,
+            "gameSeconds": 0.0
+        },
+        {
+            "name": "boot_to_title",
+            "detail": "",
+            "passed": true,
+            "wallSeconds": 1.009232997894287,
+            "gameSeconds": 0.0
+        },
+        {
+            "name": "engine_screenshot",
+            "detail": "01_title;actual_player_frame;not_final_art_acceptance",
+            "passed": true,
+            "wallSeconds": 1.5883045196533204,
+            "gameSeconds": 0.0
+        },
+        {
+            "name": "title_input_to_s3",
+            "detail": "新游戏 · 指向漂浮物并左键打捞",
+            "passed": true,
+            "wallSeconds": 1.764266014099121,
+            "gameSeconds": 0.01686989888548851
+        },
+        {
+            "name": "fresh_normal_game",
+            "detail": "",
+            "passed": true,
+            "wallSeconds": 1.764634370803833,
+            "gameSeconds": 0.01686989888548851
+        },
+        {
+            "name": "engine_screenshot",
+            "detail": "02_new_game;actual_player_frame;not_final_art_acceptance",
+            "passed": true,
+            "wallSeconds": 5.068362712860107,
+            "gameSeconds": 0.05373978987336159
+        },
+        {
+            "name": "resource_exists",
+            "detail": "S1_Salvage_01",
+            "passed": true,
+            "wallSeconds": 5.071094036102295,
+            "gameSeconds": 0.05373978987336159
+        },
+        {
+            "name": "walk_S1_Salvage_01",
+            "detail": "变异鲨鱼出现 · 工具攻击或拉开距离",
+            "passed": true,
+            "wallSeconds": 6.275740623474121,
+            "gameSeconds": 1.261277787387371
+        },
+        {
+            "name": "normal_resource_refresh_S1_Salvage_01",
+            "detail": "变异鲨鱼出现 · 工具攻击或拉开距离",
+            "passed": true,
+            "wallSeconds": 6.2761077880859379,
+            "gameSeconds": 1.261277787387371
+        },
+        {
+            "name": "normal_resource_claim_S1_Salvage_01",
+            "detail": "鲨鱼攻击前摇",
+            "passed": false,
+            "wallSeconds": 18.889116287231447,
+            "gameSeconds": 13.87459265626967
+        },
+        {
+            "name": "route_exception",
+            "detail": "System.InvalidOperationException: normal_resource_claim_S1_Salvage_01:鲨鱼攻击前摇\r\n  at Aqua.S3.S3CloseoutProbe.Require (System.Boolean passed, System.String name, System.String detail) [0x00018] in <c4ed6a6b5bda492b8750cacd61a8fd9e>:0 \r\n  at Aqua.S3.S3CloseoutProbe+<Until>d__37.MoveNext () [0x00093] in <c4ed6a6b5bda492b8750cacd61a8fd9e>:0 \r\n  at Aqua.S3.S3CloseoutProbe+<Guard>d__39.MoveNext () [0x00050] in <c4ed6a6b5bda492b8750cacd61a8fd9e>:0 ",
+            "passed": false,
+            "wallSeconds": 18.897724151611329,
+            "gameSeconds": 13.87459265626967
+        },
+        {
+            "name": "normal_save_unchanged",
+            "detail": "",
+            "passed": true,
+            "wallSeconds": 18.902307510375978,
+            "gameSeconds": 13.87459265626967
+        }
+    ]
+}

@@ -7,6 +7,7 @@ using Aqua.Data;
 using Aqua.Input;
 using Aqua.S1;
 using Aqua.S2;
+using Aqua.S3;
 using Aqua.SceneFlow;
 using NUnit.Framework;
 using UnityEngine;
@@ -115,12 +116,18 @@ namespace Aqua.Tests.S2
         {
             yield return LoadRealScene();
             BuildFacilities(3);
-            manager.Inventory.Clear();
-            Add("wood", Mathf.CeilToInt(S2ConfigRuntime.Current.campfire.costWood));
-            Assert.That(root.TryBuildCampfire(), Is.True);
-            var renderers = root.GetComponentsInChildren<Renderer>(true)
-                .Concat(manager.Player.GetComponentsInChildren<Renderer>(true))
-                .Where(x => x.name.StartsWith("S2_", StringComparison.Ordinal)).ToArray();
+            if (manager.BaseExtension == null)
+            {
+                manager.Inventory.Clear();
+                Add("wood", Mathf.CeilToInt(S2ConfigRuntime.Current.campfire.costWood));
+                Assert.That(root.TryBuildCampfire(), Is.True);
+            }
+            Assert.That(root.CampfireBuilt, Is.True);
+            var renderers = root.GetComponentsInChildren<MeshRenderer>(true)
+                .Concat(manager.Player.GetComponentsInChildren<MeshRenderer>(true))
+                .Where(renderer => renderer.name.StartsWith("S2_", StringComparison.Ordinal))
+                .Concat(S2Campfire.All.SelectMany(fire => fire.GetComponentsInChildren<MeshRenderer>(true)))
+                .Where(renderer => renderer.GetComponent<TextMesh>() == null).Distinct().ToArray();
             Assert.That(renderers.Length, Is.GreaterThanOrEqualTo(4));
             foreach (var renderer in renderers)
                 foreach (var material in renderer.sharedMaterials)
@@ -285,7 +292,7 @@ namespace Aqua.Tests.S2
                 Assert.That(loaded.Succeeded, Is.True, loaded.Message);
                 Assert.That(loaded.Data.magRemaining + loaded.Data.ammoCount, Is.EqualTo(9));
                 yield return ReloadThroughSession(loaded.Data);
-                Assert.That(root.Weapons.Slot, Is.EqualTo(2));
+                Assert.That(root.Weapons.Slot, Is.EqualTo(2), manager.Status);
                 Assert.That(root.Weapons.MagRemaining, Is.EqualTo(2), "never estimate a full magazine from reserve ammo");
                 Assert.That(manager.Inventory.Count("ammo"), Is.EqualTo(7));
                 Assert.That(root.Weapons.IsReloading, Is.False);
@@ -310,7 +317,7 @@ namespace Aqua.Tests.S2
             var loaded = saves.Load();
             Assert.That(loaded.Succeeded, Is.True, loaded.Message);
             yield return ReloadThroughSession(loaded.Data);
-            Assert.That(root.Weapons.IsReloading, Is.True);
+            Assert.That(root.Weapons.IsReloading, Is.True, manager.Status);
             Assert.That(root.Weapons.MagRemaining, Is.Zero);
             Assert.That(manager.Inventory.Count("ammo"), Is.EqualTo(9));
             var restored = Snapshot();
@@ -347,19 +354,27 @@ namespace Aqua.Tests.S2
             RejectCraft("raincoat", "away from raft");
             MoveTo(home);
             Assert.That(root.TryCraft("ammo_pack"), Is.True, "workbench does not require a previously crafted tool");
+            if (manager.BaseExtension is S3BuildController ammoStation)
+            {
+                Assert.That(manager.Inventory.Count("ammo"), Is.Zero, "Queued crafting cannot grant output immediately.");
+                manager.AdvanceGameTimeForTest(ammoStation.LookupRecipe("ammo_pack").productionSeconds + .01f);
+            }
             Assert.That(manager.Inventory.Count("metal"), Is.Zero);
             Assert.That(manager.Inventory.Count("ammo"), Is.EqualTo(6));
             RejectCraft("ammo_pack", "missing metal");
             Assert.That(root.TryCraft("raincoat"), Is.True);
+            if (manager.BaseExtension is S3BuildController raincoatStation)
+                manager.AdvanceGameTimeForTest(raincoatStation.LookupRecipe("raincoat").productionSeconds + .01f);
             Assert.That(manager.Inventory.Count("fiber"), Is.Zero);
             Assert.That(manager.Inventory.Count("plastic"), Is.Zero);
             Assert.That(manager.Inventory.Count("raincoat"), Is.EqualTo(1));
-            Add("fiber", 4);
-            Add("plastic", 2);
-            RejectCraft("raincoat", "output already at stack limit");
-            Add("metal", 1);
-            Add("ammo", S1ConfigRuntime.Current.items.First(x => x.id == "ammo").maxStack - 6);
-            RejectCraft("ammo_pack", "output stack full");
+            Add("fiber", 5);
+            Add("plastic", 3);
+            Add("raincoat", 99*27-1);
+            RejectCraft("raincoat", "all 30 grid slots remain occupied after paying materials");
+            manager.Inventory.TryRemove("ammo",6,out _);
+            Add("metal", 2);
+            RejectCraft("ammo_pack", "output needs a new slot while all 30 remain occupied");
             RejectCraft("not_a_recipe", "unknown recipe");
             yield return null;
         }
@@ -393,7 +408,13 @@ namespace Aqua.Tests.S2
             yield return Tap(Key.B);
             Assert.That(root.CampfireBuilt, Is.True);
             Assert.That(S2Campfire.All.Count(x => x != null), Is.EqualTo(1));
-            Assert.That(manager.Inventory.Count("wood"), Is.Zero);
+            if (manager.BaseExtension != null)
+            {
+                Assert.That(manager.Inventory.Count("wood"), Is.EqualTo(Mathf.CeilToInt(S2ConfigRuntime.Current.campfire.costWood)),
+                    "B only opens S3 building mode; it must not silently build or consume campfire materials.");
+                yield return Tap(Key.B);
+            }
+            else Assert.That(manager.Inventory.Count("wood"), Is.Zero);
             MoveTo(S2Campfire.All.First(x => x != null).transform.position + Vector3.right * 1.5f);
             manager.Vitals.temperature = 80f;
             yield return new WaitForSecondsRealtime(0.5f);
@@ -408,6 +429,17 @@ namespace Aqua.Tests.S2
         private void BuildFacilities(int count)
         {
             MoveTo(home);
+            var baseController = Object.FindFirstObjectByType<S3BuildController>();
+            if (baseController != null && !baseController.CampfireCompleted)
+            {
+                manager.Inventory.Clear();
+                var campfireRecipe = S3RuntimeConfig.Load().BuildRecipe(S3ModuleKind.Campfire);
+                foreach (var amount in campfireRecipe.inputs) Add(amount.itemId, amount.quantity);
+                Assert.That(baseController.TryBuildLegacyCampfire(out var error), Is.True, error);
+                foreach (var amount in campfireRecipe.inputs) Assert.That(manager.Inventory.Count(amount.itemId), Is.Zero);
+                manager.AdvanceGameTimeForTest(campfireRecipe.productionSeconds + .01f);
+                Assert.That(baseController.CampfireCompleted, Is.True);
+            }
             foreach (var id in new[] { "purifier_basic", "workbench_basic", "storage_basic" }.Take(count))
             {
                 if (manager.HasFacility(id)) continue;

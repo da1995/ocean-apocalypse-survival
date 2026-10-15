@@ -1,0 +1,579 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="86" result="Passed" total="86" passed="86" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-07 21:30:46Z" end-time="2026-10-07 21:30:47Z" duration="0.4488831">
+  <test-suite type="TestSuite" id="1000" name="Aqua Apocalypse" fullname="Aqua Apocalypse" runstate="Runnable" testcasecount="410" result="Passed" start-time="2026-10-07 21:30:46Z" end-time="2026-10-07 21:30:47Z" duration="0.448883" total="86" passed="86" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1491" name="Aqua.S4.EditModeTests.dll" fullname="G:/海上末日/Library/ScriptAssemblies/Aqua.S4.EditModeTests.dll" runstate="Runnable" testcasecount="86" result="Passed" start-time="2026-10-07 21:30:46Z" end-time="2026-10-07 21:30:47Z" duration="0.442228" total="86" passed="86" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="5344" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1492" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="86" result="Passed" start-time="2026-10-07 21:30:46Z" end-time="2026-10-07 21:30:47Z" duration="0.441962" total="86" passed="86" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1493" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="86" result="Passed" start-time="2026-10-07 21:30:46Z" end-time="2026-10-07 21:30:47Z" duration="0.441881" total="86" passed="86" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1494" name="S4" fullname="Aqua.Tests.S4" runstate="Runnable" testcasecount="86" result="Passed" start-time="2026-10-07 21:30:46Z" end-time="2026-10-07 21:30:47Z" duration="0.441761" total="86" passed="86" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1393" name="S4ContractTests" fullname="Aqua.Tests.S4.S4ContractTests" classname="Aqua.Tests.S4.S4ContractTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-07 21:30:46Z" end-time="2026-10-07 21:30:46Z" duration="0.036426" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1395" name="DamageRejectsInvalidValuesAndDeathIsSettledOnce" fullname="Aqua.Tests.S4.S4ContractTests.DamageRejectsInvalidValuesAndDeathIsSettledOnce" methodname="DamageRejectsInvalidValuesAndDeathIsSettledOnce" classname="Aqua.Tests.S4.S4ContractTests" runstate="Runnable" seed="34329026" result="Passed" start-time="2026-10-07 21:30:46Z" end-time="2026-10-07 21:30:46Z" duration="0.012561" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1396" name="DropPickupRetainsBlockedStacksAndIsIdempotent" fullname="Aqua.Tests.S4.S4ContractTests.DropPickupRetainsBlockedStacksAndIsIdempotent" methodname="DropPickupRetainsBlockedStacksAndIsIdempotent" classname="Aqua.Tests.S4.S4ContractTests" runstate="Runnable" seed="2130424074" result="Passed" start-time="2026-10-07 21:30:46Z" end-time="2026-10-07 21:30:46Z" duration="0.004923" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1397" name="MapDiscoveryIsIdempotentAndPreservesUnknownPoiOnRestore" fullname="Aqua.Tests.S4.S4ContractTests.MapDiscoveryIsIdempotentAndPreservesUnknownPoiOnRestore" methodname="MapDiscoveryIsIdempotentAndPreservesUnknownPoiOnRestore" classname="Aqua.Tests.S4.S4ContractTests" runstate="Runnable" seed="1275371233" result="Passed" start-time="2026-10-07 21:30:46Z" end-time="2026-10-07 21:30:46Z" duration="0.004689" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1394" name="RegionIdsAreStableUniqueAndLifecycleTransitionsAreExplicit" fullname="Aqua.Tests.S4.S4ContractTests.RegionIdsAreStableUniqueAndLifecycleTransitionsAreExplicit" methodname="RegionIdsAreStableUniqueAndLifecycleTransitionsAreExplicit" classname="Aqua.Tests.S4.S4ContractTests" runstate="Runnable" seed="438129108" result="Passed" start-time="2026-10-07 21:30:46Z" end-time="2026-10-07 21:30:46Z" duration="0.003694" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1398" name="VersionZeroMapSnapshotMigratesWithoutDroppingState" fullname="Aqua.Tests.S4.S4ContractTests.VersionZeroMapSnapshotMigratesWithoutDroppingState" methodname="VersionZeroMapSnapshotMigratesWithoutDroppingState" classname="Aqua.Tests.S4.S4ContractTests" runstate="Runnable" seed="78317451" result="Passed" start-time="2026-10-07 21:30:46Z" end-time="2026-10-07 21:30:46Z" duration="0.000310" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1399" name="S4ExpeditionSaveContractTests" fullname="Aqua.Tests.S4.S4ExpeditionSaveContractTests" classname="Aqua.Tests.S4.S4ExpeditionSaveContractTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-07 21:30:46Z" end-time="2026-10-07 21:30:46Z" duration="0.007095" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1400" name="ExpeditionPayloadRoundTripsInsideS1SaveData" fullname="Aqua.Tests.S4.S4ExpeditionSaveContractTests.ExpeditionPayloadRoundTripsInsideS1SaveData" methodname="ExpeditionPayloadRoundTripsInsideS1SaveData" classname="Aqua.Tests.S4.S4ExpeditionSaveContractTests" runstate="Runnable" seed="588091930" result="Passed" start-time="2026-10-07 21:30:46Z" end-time="2026-10-07 21:30:46Z" duration="0.002446" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1401" name="LegacyS1FieldsRemainValidWhenS4PayloadIsMissing" fullname="Aqua.Tests.S4.S4ExpeditionSaveContractTests.LegacyS1FieldsRemainValidWhenS4PayloadIsMissing" methodname="LegacyS1FieldsRemainValidWhenS4PayloadIsMissing" classname="Aqua.Tests.S4.S4ExpeditionSaveContractTests" runstate="Runnable" seed="549682715" result="Passed" start-time="2026-10-07 21:30:46Z" end-time="2026-10-07 21:30:46Z" duration="0.001142" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1403" name="NonShallowsRestoreDoesNotRequireTideSnapshotAndStaysInsideRegion" fullname="Aqua.Tests.S4.S4ExpeditionSaveContractTests.NonShallowsRestoreDoesNotRequireTideSnapshotAndStaysInsideRegion" methodname="NonShallowsRestoreDoesNotRequireTideSnapshotAndStaysInsideRegion" classname="Aqua.Tests.S4.S4ExpeditionSaveContractTests" runstate="Runnable" seed="652699465" result="Passed" start-time="2026-10-07 21:30:46Z" end-time="2026-10-07 21:30:46Z" duration="0.002156" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1402" name="RegionSchedulerAllowsOnlyOneActiveRegionAndFullyUnloadsOnExit" fullname="Aqua.Tests.S4.S4ExpeditionSaveContractTests.RegionSchedulerAllowsOnlyOneActiveRegionAndFullyUnloadsOnExit" methodname="RegionSchedulerAllowsOnlyOneActiveRegionAndFullyUnloadsOnExit" classname="Aqua.Tests.S4.S4ExpeditionSaveContractTests" runstate="Runnable" seed="991172902" result="Passed" start-time="2026-10-07 21:30:46Z" end-time="2026-10-07 21:30:46Z" duration="0.000349" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1404" name="S4GrayboxStructureTests" fullname="Aqua.Tests.S4.S4GrayboxStructureTests" classname="Aqua.Tests.S4.S4GrayboxStructureTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-07 21:30:46Z" end-time="2026-10-07 21:30:47Z" duration="0.219106" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1407" name="GeneratedPointPrefabsContainResolvablePoiMarkers" fullname="Aqua.Tests.S4.S4GrayboxStructureTests.GeneratedPointPrefabsContainResolvablePoiMarkers" methodname="GeneratedPointPrefabsContainResolvablePoiMarkers" classname="Aqua.Tests.S4.S4GrayboxStructureTests" runstate="Runnable" seed="1590550131" result="Passed" start-time="2026-10-07 21:30:46Z" end-time="2026-10-07 21:30:47Z" duration="0.162128" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1405" name="GeneratedSceneContainsFourRegionsWithSixPoisAndTwoRoutesEach" fullname="Aqua.Tests.S4.S4GrayboxStructureTests.GeneratedSceneContainsFourRegionsWithSixPoisAndTwoRoutesEach" methodname="GeneratedSceneContainsFourRegionsWithSixPoisAndTwoRoutesEach" classname="Aqua.Tests.S4.S4GrayboxStructureTests" runstate="Runnable" seed="439779902" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.017075" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1408" name="GeneratedSceneHasNoMissingScriptsAndDoesNotReferenceS1OrS3Objects" fullname="Aqua.Tests.S4.S4GrayboxStructureTests.GeneratedSceneHasNoMissingScriptsAndDoesNotReferenceS1OrS3Objects" methodname="GeneratedSceneHasNoMissingScriptsAndDoesNotReferenceS1OrS3Objects" classname="Aqua.Tests.S4.S4GrayboxStructureTests" runstate="Runnable" seed="1275690867" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.026193" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1406" name="StablePoiIdsAndTechnicalStatusArePreservedInScene" fullname="Aqua.Tests.S4.S4GrayboxStructureTests.StablePoiIdsAndTechnicalStatusArePreservedInScene" methodname="StablePoiIdsAndTechnicalStatusArePreservedInScene" classname="Aqua.Tests.S4.S4GrayboxStructureTests" runstate="Runnable" seed="670360426" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.012281" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1409" name="S4HullTideIntegrationTests" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" testcasecount="43" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.141090" total="43" passed="43" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1439" name="CallerSnapshotMutationCannotAffectRestoredSession" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.CallerSnapshotMutationCannotAffectRestoredSession" methodname="CallerSnapshotMutationCannotAffectRestoredSession" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="795329185" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.006919" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1445" name="CorruptPrimaryRecoversWholeBackupWithoutRewritingEitherFile" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.CorruptPrimaryRecoversWholeBackupWithoutRewritingEitherFile" methodname="CorruptPrimaryRecoversWholeBackupWithoutRewritingEitherFile" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="789558350" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.032473" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1438" name="DeadSnapshotRestoresWithoutReemittingDeathOrAllowingReentry" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.DeadSnapshotRestoresWithoutReemittingDeathOrAllowingReentry" methodname="DeadSnapshotRestoresWithoutReemittingDeathOrAllowingReentry" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="155473752" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.001576" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1441" name="DisposeClearsOnlyS4MovementEffectAndRejectsFurtherUpdates" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.DisposeClearsOnlyS4MovementEffectAndRejectsFurtherUpdates" methodname="DisposeClearsOnlyS4MovementEffectAndRejectsFurtherUpdates" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="2088360792" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000382" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1455" name="DisposedOwnerCanBeReboundAndOldDisposeCannotClearNewEffect" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.DisposedOwnerCanBeReboundAndOldDisposeCannotClearNewEffect" methodname="DisposedOwnerCanBeReboundAndOldDisposeCannotClearNewEffect" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1212194566" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000431" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1440" name="DormantSnapshotRestoresDormancyWithoutSimulatingOfflineDamage" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.DormantSnapshotRestoresDormancyWithoutSimulatingOfflineDamage" methodname="DormantSnapshotRestoresDormancyWithoutSimulatingOfflineDamage" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="614727027" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000663" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1454" name="DuplicateS4OwnerOnOneHullIsRejectedWithoutChangingMovement" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.DuplicateS4OwnerOnOneHullIsRejectedWithoutChangingMovement" methodname="DuplicateS4OwnerOnOneHullIsRejectedWithoutChangingMovement" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1127157252" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.002401" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1411" name="EnvironmentalDamageUsesRealHullAndDoesNotResetCollisionCooldown" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.EnvironmentalDamageUsesRealHullAndDoesNotResetCollisionCooldown" methodname="EnvironmentalDamageUsesRealHullAndDoesNotResetCollisionCooldown" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="747258072" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000582" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1453" name="ExternalCollisionDeathDuringPendingTideDamageHasAValidPairedSave" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.ExternalCollisionDeathDuringPendingTideDamageHasAValidPairedSave" methodname="ExternalCollisionDeathDuringPendingTideDamageHasAValidPairedSave" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1685924995" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.005189" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1419" name="ExternalS3CollisionDeathIsObservedWithoutSecondDamageOrDeath" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.ExternalS3CollisionDeathIsObservedWithoutSecondDamageOrDeath" methodname="ExternalS3CollisionDeathIsObservedWithoutSecondDamageOrDeath" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1171872649" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000957" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1450" name="FutureVersionIsProtectedEvenWhenOlderBackupExists" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.FutureVersionIsProtectedEvenWhenOlderBackupExists" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.026069" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1448" name="FutureVersionIsProtectedEvenWhenOlderBackupExists(True)" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.FutureVersionIsProtectedEvenWhenOlderBackupExists(True)" methodname="FutureVersionIsProtectedEvenWhenOlderBackupExists" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1307504042" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.013289" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1449" name="FutureVersionIsProtectedEvenWhenOlderBackupExists(False)" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.FutureVersionIsProtectedEvenWhenOlderBackupExists(False)" methodname="FutureVersionIsProtectedEvenWhenOlderBackupExists" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="725203423" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.012098" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1421" name="HibernateFreezesTideAndDamageAndReenterNeverRepairsHull" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.HibernateFreezesTideAndDamageAndReenterNeverRepairsHull" methodname="HibernateFreezesTideAndDamageAndReenterNeverRepairsHull" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1468960871" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000668" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1418" name="HullDeathSettlesOnceAndUsesEnvironmentSource" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.HullDeathSettlesOnceAndUsesEnvironmentSource" methodname="HullDeathSettlesOnceAndUsesEnvironmentSource" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="274494759" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000531" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1447" name="IncompatibleProfileNeverSilentlyLoadsOlderBackup" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.IncompatibleProfileNeverSilentlyLoadsOlderBackup" methodname="IncompatibleProfileNeverSilentlyLoadsOlderBackup" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="2085877790" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.012320" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1416" name="InvalidDamageCannotMutateHull" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.InvalidDamageCannotMutateHull" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.001489" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1412" name="InvalidDamageCannotMutateHull(0.0f)" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.InvalidDamageCannotMutateHull(0.0f)" methodname="InvalidDamageCannotMutateHull" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="524092352" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000573" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1413" name="InvalidDamageCannotMutateHull(-1.0f)" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.InvalidDamageCannotMutateHull(-1.0f)" methodname="InvalidDamageCannotMutateHull" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1430353865" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000173" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1414" name="InvalidDamageCannotMutateHull(float.NaN)" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.InvalidDamageCannotMutateHull(float.NaN)" methodname="InvalidDamageCannotMutateHull" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1612464976" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000114" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1415" name="InvalidDamageCannotMutateHull(float.PositiveInfinity)" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.InvalidDamageCannotMutateHull(float.PositiveInfinity)" methodname="InvalidDamageCannotMutateHull" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1280813654" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000109" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1437" name="InvalidPairedRestoreCannotPartiallyRestoreHull" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.InvalidPairedRestoreCannotPartiallyRestoreHull" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.002393" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1429" name="InvalidPairedRestoreCannotPartiallyRestoreHull(&quot;version&quot;)" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.InvalidPairedRestoreCannotPartiallyRestoreHull(&quot;version&quot;)" methodname="InvalidPairedRestoreCannotPartiallyRestoreHull" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1928389814" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000641" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1430" name="InvalidPairedRestoreCannotPartiallyRestoreHull(&quot;health&quot;)" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.InvalidPairedRestoreCannotPartiallyRestoreHull(&quot;health&quot;)" methodname="InvalidPairedRestoreCannotPartiallyRestoreHull" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1845420187" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000189" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1431" name="InvalidPairedRestoreCannotPartiallyRestoreHull(&quot;cooldown&quot;)" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.InvalidPairedRestoreCannotPartiallyRestoreHull(&quot;cooldown&quot;)" methodname="InvalidPairedRestoreCannotPartiallyRestoreHull" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1795597194" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000166" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1432" name="InvalidPairedRestoreCannotPartiallyRestoreHull(&quot;target&quot;)" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.InvalidPairedRestoreCannotPartiallyRestoreHull(&quot;target&quot;)" methodname="InvalidPairedRestoreCannotPartiallyRestoreHull" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="858928282" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000153" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1433" name="InvalidPairedRestoreCannotPartiallyRestoreHull(&quot;profile&quot;)" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.InvalidPairedRestoreCannotPartiallyRestoreHull(&quot;profile&quot;)" methodname="InvalidPairedRestoreCannotPartiallyRestoreHull" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="577207836" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000154" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1434" name="InvalidPairedRestoreCannotPartiallyRestoreHull(&quot;elapsed&quot;)" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.InvalidPairedRestoreCannotPartiallyRestoreHull(&quot;elapsed&quot;)" methodname="InvalidPairedRestoreCannotPartiallyRestoreHull" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="413308007" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000154" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1435" name="InvalidPairedRestoreCannotPartiallyRestoreHull(&quot;settled&quot;)" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.InvalidPairedRestoreCannotPartiallyRestoreHull(&quot;settled&quot;)" methodname="InvalidPairedRestoreCannotPartiallyRestoreHull" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1022283594" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000147" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1436" name="InvalidPairedRestoreCannotPartiallyRestoreHull(&quot;region&quot;)" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.InvalidPairedRestoreCannotPartiallyRestoreHull(&quot;region&quot;)" methodname="InvalidPairedRestoreCannotPartiallyRestoreHull" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1770258528" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000149" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1456" name="InvalidS3StateRestoreDoesNotMutateCooldownOrHealth" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.InvalidS3StateRestoreDoesNotMutateCooldownOrHealth" methodname="InvalidS3StateRestoreDoesNotMutateCooldownOrHealth" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1870457639" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000297" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1427" name="InvalidStepIsAtomic" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.InvalidStepIsAtomic" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.001184" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1423" name="InvalidStepIsAtomic(-1.0d)" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.InvalidStepIsAtomic(-1.0d)" methodname="InvalidStepIsAtomic" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="2137017312" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000373" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1424" name="InvalidStepIsAtomic(1.1d)" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.InvalidStepIsAtomic(1.1d)" methodname="InvalidStepIsAtomic" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1547111747" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000152" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1425" name="InvalidStepIsAtomic(double.NaN)" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.InvalidStepIsAtomic(double.NaN)" methodname="InvalidStepIsAtomic" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1946787610" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000127" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1426" name="InvalidStepIsAtomic(double.PositiveInfinity)" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.InvalidStepIsAtomic(double.PositiveInfinity)" methodname="InvalidStepIsAtomic" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1372523884" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000126" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1417" name="MismatchedTargetCannotDamageRealHull" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.MismatchedTargetCannotDamageRealHull" methodname="MismatchedTargetCannotDamageRealHull" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1304725490" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000284" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1451" name="MissingDefaultValuedPayloadFieldIsDetectedEvenWithRecomputedChecksum" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.MissingDefaultValuedPayloadFieldIsDetectedEvenWithRecomputedChecksum" methodname="MissingDefaultValuedPayloadFieldIsDetectedEvenWithRecomputedChecksum" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="847112402" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.006528" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1444" name="MissingSlotDoesNotCreateFilesOrChangeState" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.MissingSlotDoesNotCreateFilesOrChangeState" methodname="MissingSlotDoesNotCreateFilesOrChangeState" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1228914445" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000611" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1443" name="NeverEnteredSessionHasAValidIsolatedSnapshot" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.NeverEnteredSessionHasAValidIsolatedSnapshot" methodname="NeverEnteredSessionHasAValidIsolatedSnapshot" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1870518217" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.004164" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1428" name="PairedRestoreRetainsHealthPendingDamageAndCollisionCooldown" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.PairedRestoreRetainsHealthPendingDamageAndCollisionCooldown" methodname="PairedRestoreRetainsHealthPendingDamageAndCollisionCooldown" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="2143556149" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000692" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1422" name="PausedStepChangesNeitherShipNorTide" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.PausedStepChangesNeitherShipNorTide" methodname="PausedStepChangesNeitherShipNorTide" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="2727333" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000347" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1452" name="PlayerSlotPathAndForeignContentAreNeverOverwritten" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.PlayerSlotPathAndForeignContentAreNeverOverwritten" methodname="PlayerSlotPathAndForeignContentAreNeverOverwritten" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="807750904" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.003202" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1410" name="S3WithoutActiveSessionKeepsOriginalMovementAndCollision" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.S3WithoutActiveSessionKeepsOriginalMovementAndCollision" methodname="S3WithoutActiveSessionKeepsOriginalMovementAndCollision" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1915234502" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000464" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1442" name="SaveAndRestoreRoundtripIsPairedAndDoesNotLeaveTempFiles" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.SaveAndRestoreRoundtripIsPairedAndDoesNotLeaveTempFiles" methodname="SaveAndRestoreRoundtripIsPairedAndDoesNotLeaveTempFiles" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1109407018" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.005081" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1446" name="SavingCannotOverwriteCorruptPrimaryOrValidBackup" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.SavingCannotOverwriteCorruptPrimaryOrValidBackup" methodname="SavingCannotOverwriteCorruptPrimaryOrValidBackup" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1658337620" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.012767" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1420" name="TideGroundingSlowsActualS3MovementThenSafeWaterRestoresIt" fullname="Aqua.Tests.S4.S4HullTideIntegrationTests.TideGroundingSlowsActualS3MovementThenSafeWaterRestoresIt" methodname="TideGroundingSlowsActualS3MovementThenSafeWaterRestoresIt" classname="Aqua.Tests.S4.S4HullTideIntegrationTests" runstate="Runnable" seed="1511524433" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000637" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1457" name="S4RegionContentTests" fullname="Aqua.Tests.S4.S4RegionContentTests" classname="Aqua.Tests.S4.S4RegionContentTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.013080" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1462" name="DuplicateRegionIdAndInvalidRouteRiskAreRejected" fullname="Aqua.Tests.S4.S4RegionContentTests.DuplicateRegionIdAndInvalidRouteRiskAreRejected" methodname="DuplicateRegionIdAndInvalidRouteRiskAreRejected" classname="Aqua.Tests.S4.S4RegionContentTests" runstate="Runnable" seed="1865406698" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.008073" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1459" name="EveryRegionHasRequiredRouteNodesAndAStablePoi" fullname="Aqua.Tests.S4.S4RegionContentTests.EveryRegionHasRequiredRouteNodesAndAStablePoi" methodname="EveryRegionHasRequiredRouteNodesAndAStablePoi" classname="Aqua.Tests.S4.S4RegionContentTests" runstate="Runnable" seed="903617416" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.001465" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1458" name="FrozenS4001ContentPassesSchemaAndCrossReferenceValidation" fullname="Aqua.Tests.S4.S4RegionContentTests.FrozenS4001ContentPassesSchemaAndCrossReferenceValidation" methodname="FrozenS4001ContentPassesSchemaAndCrossReferenceValidation" classname="Aqua.Tests.S4.S4RegionContentTests" runstate="Runnable" seed="692033603" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.001054" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1460" name="HighValueRoutesHaveBothHigherRewardAndHigherRisk" fullname="Aqua.Tests.S4.S4RegionContentTests.HighValueRoutesHaveBothHigherRewardAndHigherRisk" methodname="HighValueRoutesHaveBothHigherRewardAndHigherRisk" classname="Aqua.Tests.S4.S4RegionContentTests" runstate="Runnable" seed="557426693" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000654" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1461" name="InvalidCrossReferenceProducesDiagnosticsWithoutThrowing" fullname="Aqua.Tests.S4.S4RegionContentTests.InvalidCrossReferenceProducesDiagnosticsWithoutThrowing" methodname="InvalidCrossReferenceProducesDiagnosticsWithoutThrowing" classname="Aqua.Tests.S4.S4RegionContentTests" runstate="Runnable" seed="109217784" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000812" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1463" name="S4TideHazardTests" fullname="Aqua.Tests.S4.S4TideHazardTests" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.023536" total="25" passed="25" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1464" name="BaselineConfigMatchesFrozenContentAndHasRealTimeWarnings" fullname="Aqua.Tests.S4.S4TideHazardTests.BaselineConfigMatchesFrozenContentAndHasRealTimeWarnings" methodname="BaselineConfigMatchesFrozenContentAndHasRealTimeWarnings" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="1964288682" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000935" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1489" name="ConstructorCopiesConfigAndRejectsUnsafeTimings" fullname="Aqua.Tests.S4.S4TideHazardTests.ConstructorCopiesConfigAndRejectsUnsafeTimings" methodname="ConstructorCopiesConfigAndRejectsUnsafeTimings" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="891461645" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000461" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1466" name="ContactGraceThenIntervalMustElapseBeforeFirstDamage" fullname="Aqua.Tests.S4.S4TideHazardTests.ContactGraceThenIntervalMustElapseBeforeFirstDamage" methodname="ContactGraceThenIntervalMustElapseBeforeFirstDamage" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="1465197542" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000277" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1471" name="EnvironmentDamageAndDeathGoThroughTheFrozenContractOnce" fullname="Aqua.Tests.S4.S4TideHazardTests.EnvironmentDamageAndDeathGoThroughTheFrozenContractOnce" methodname="EnvironmentDamageAndDeathGoThroughTheFrozenContractOnce" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="1551293280" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000579" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1470" name="HibernateAndOtherActiveRegionFreezeTimeAndHealth" fullname="Aqua.Tests.S4.S4TideHazardTests.HibernateAndOtherActiveRegionFreezeTimeAndHealth" methodname="HibernateAndOtherActiveRegionFreezeTimeAndHealth" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="1721565909" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000479" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1476" name="InvalidOrOversizedStepIsRejectedWithoutMutation" fullname="Aqua.Tests.S4.S4TideHazardTests.InvalidOrOversizedStepIsRejectedWithoutMutation" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000979" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1472" name="InvalidOrOversizedStepIsRejectedWithoutMutation(-1.0d)" fullname="Aqua.Tests.S4.S4TideHazardTests.InvalidOrOversizedStepIsRejectedWithoutMutation(-1.0d)" methodname="InvalidOrOversizedStepIsRejectedWithoutMutation" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="1656786041" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000287" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1473" name="InvalidOrOversizedStepIsRejectedWithoutMutation(1.01d)" fullname="Aqua.Tests.S4.S4TideHazardTests.InvalidOrOversizedStepIsRejectedWithoutMutation(1.01d)" methodname="InvalidOrOversizedStepIsRejectedWithoutMutation" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="1307957331" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000112" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1474" name="InvalidOrOversizedStepIsRejectedWithoutMutation(double.NaN)" fullname="Aqua.Tests.S4.S4TideHazardTests.InvalidOrOversizedStepIsRejectedWithoutMutation(double.NaN)" methodname="InvalidOrOversizedStepIsRejectedWithoutMutation" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="467973388" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000085" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1475" name="InvalidOrOversizedStepIsRejectedWithoutMutation(double.PositiveInfinity)" fullname="Aqua.Tests.S4.S4TideHazardTests.InvalidOrOversizedStepIsRejectedWithoutMutation(double.PositiveInfinity)" methodname="InvalidOrOversizedStepIsRejectedWithoutMutation" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="326555635" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000081" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1488" name="InvalidSnapshotRollsBackAtomically" fullname="Aqua.Tests.S4.S4TideHazardTests.InvalidSnapshotRollsBackAtomically" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.001920" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1479" name="InvalidSnapshotRollsBackAtomically(&quot;version&quot;)" fullname="Aqua.Tests.S4.S4TideHazardTests.InvalidSnapshotRollsBackAtomically(&quot;version&quot;)" methodname="InvalidSnapshotRollsBackAtomically" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="260803735" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000424" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1480" name="InvalidSnapshotRollsBackAtomically(&quot;region&quot;)" fullname="Aqua.Tests.S4.S4TideHazardTests.InvalidSnapshotRollsBackAtomically(&quot;region&quot;)" methodname="InvalidSnapshotRollsBackAtomically" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="1014300069" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000146" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1481" name="InvalidSnapshotRollsBackAtomically(&quot;hazard&quot;)" fullname="Aqua.Tests.S4.S4TideHazardTests.InvalidSnapshotRollsBackAtomically(&quot;hazard&quot;)" methodname="InvalidSnapshotRollsBackAtomically" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="450075748" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000113" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1482" name="InvalidSnapshotRollsBackAtomically(&quot;profile&quot;)" fullname="Aqua.Tests.S4.S4TideHazardTests.InvalidSnapshotRollsBackAtomically(&quot;profile&quot;)" methodname="InvalidSnapshotRollsBackAtomically" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="595110178" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000107" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1483" name="InvalidSnapshotRollsBackAtomically(&quot;target&quot;)" fullname="Aqua.Tests.S4.S4TideHazardTests.InvalidSnapshotRollsBackAtomically(&quot;target&quot;)" methodname="InvalidSnapshotRollsBackAtomically" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="280601887" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000100" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1484" name="InvalidSnapshotRollsBackAtomically(&quot;elapsed&quot;)" fullname="Aqua.Tests.S4.S4TideHazardTests.InvalidSnapshotRollsBackAtomically(&quot;elapsed&quot;)" methodname="InvalidSnapshotRollsBackAtomically" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="67448644" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000101" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1485" name="InvalidSnapshotRollsBackAtomically(&quot;exposure&quot;)" fullname="Aqua.Tests.S4.S4TideHazardTests.InvalidSnapshotRollsBackAtomically(&quot;exposure&quot;)" methodname="InvalidSnapshotRollsBackAtomically" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="642670239" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000100" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1486" name="InvalidSnapshotRollsBackAtomically(&quot;remainder&quot;)" fullname="Aqua.Tests.S4.S4TideHazardTests.InvalidSnapshotRollsBackAtomically(&quot;remainder&quot;)" methodname="InvalidSnapshotRollsBackAtomically" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="712285168" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000098" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1487" name="InvalidSnapshotRollsBackAtomically(&quot;safe&quot;)" fullname="Aqua.Tests.S4.S4TideHazardTests.InvalidSnapshotRollsBackAtomically(&quot;safe&quot;)" methodname="InvalidSnapshotRollsBackAtomically" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="347093251" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000094" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1478" name="JsonSnapshotPreservesTheNextTickAndDoesNotRestoreHullHealth" fullname="Aqua.Tests.S4.S4TideHazardTests.JsonSnapshotPreservesTheNextTickAndDoesNotRestoreHullHealth" methodname="JsonSnapshotPreservesTheNextTickAndDoesNotRestoreHullHealth" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="604377015" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000358" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1467" name="LateArrivalReceivesAFullContactWarning" fullname="Aqua.Tests.S4.S4TideHazardTests.LateArrivalReceivesAFullContactWarning" methodname="LateArrivalReceivesAFullContactWarning" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="1424468787" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000333" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1469" name="LowTideEndRestoresNormalMovementAndClearsExposure" fullname="Aqua.Tests.S4.S4TideHazardTests.LowTideEndRestoresNormalMovementAndClearsExposure" methodname="LowTideEndRestoresNormalMovementAndClearsExposure" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="1588501940" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000254" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1490" name="NewTechnicalSceneHasResolvedReferencesAndNoProductionSceneDependencies" fullname="Aqua.Tests.S4.S4TideHazardTests.NewTechnicalSceneHasResolvedReferencesAndNoProductionSceneDependencies" methodname="NewTechnicalSceneHasResolvedReferencesAndNoProductionSceneDependencies" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="1962451533" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.014143" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1465" name="NormalAndWarningPhasesCannotCauseDamage" fullname="Aqua.Tests.S4.S4TideHazardTests.NormalAndWarningPhasesCannotCauseDamage" methodname="NormalAndWarningPhasesCannotCauseDamage" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="1290633956" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000537" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1468" name="SafeRouteClearsSlowdownAndPendingDamageImmediately" fullname="Aqua.Tests.S4.S4TideHazardTests.SafeRouteClearsSlowdownAndPendingDamageImmediately" methodname="SafeRouteClearsSlowdownAndPendingDamageImmediately" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="1815073163" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000341" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1477" name="StepPartitionDoesNotChangeDamageAndExposure" fullname="Aqua.Tests.S4.S4TideHazardTests.StepPartitionDoesNotChangeDamageAndExposure" methodname="StepPartitionDoesNotChangeDamageAndExposure" classname="Aqua.Tests.S4.S4TideHazardTests" runstate="Runnable" seed="158581107" result="Passed" start-time="2026-10-07 21:30:47Z" end-time="2026-10-07 21:30:47Z" duration="0.000318" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/Administrator/AppData/LocalLow/Aqua Apocalypse Studio/Aqua Apocalypse\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

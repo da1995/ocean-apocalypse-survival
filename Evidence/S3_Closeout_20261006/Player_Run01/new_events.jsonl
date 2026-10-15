@@ -1,0 +1,15 @@
+{"name":"no_other_probe_or_stage_override","detail":"","passed":true,"wallSeconds":0.5873076915740967,"gameSeconds":0.0}
+{"name":"real_time_1x","detail":"","passed":true,"wallSeconds":0.590583324432373,"gameSeconds":0.0}
+{"name":"scope","detail":"resources=input_only;timing=input_route;integration=explicit_public_API;human=false;gamepad=false","passed":true,"wallSeconds":0.5906615257263184,"gameSeconds":0.0}
+{"name":"isolated_save_precondition","detail":"","passed":true,"wallSeconds":0.590803861618042,"gameSeconds":0.0}
+{"name":"boot_to_title","detail":"","passed":true,"wallSeconds":0.8289716243743897,"gameSeconds":0.0}
+{"name":"engine_screenshot","detail":"01_title;actual_player_frame;not_final_art_acceptance","passed":true,"wallSeconds":0.8510499000549316,"gameSeconds":0.0}
+{"name":"title_input_to_s3","detail":"新游戏 · 指向漂浮物并左键打捞","passed":true,"wallSeconds":1.0348849296569825,"gameSeconds":0.016666801646351816}
+{"name":"fresh_normal_game","detail":"","passed":true,"wallSeconds":1.0353248119354249,"gameSeconds":0.016666801646351816}
+{"name":"engine_screenshot","detail":"02_new_game;actual_player_frame;not_final_art_acceptance","passed":true,"wallSeconds":4.030378341674805,"gameSeconds":0.053333595395088199}
+{"name":"resource_exists","detail":"S1_Salvage_01","passed":true,"wallSeconds":4.031578063964844,"gameSeconds":0.053333595395088199}
+{"name":"walk_S1_Salvage_01","detail":"变异鲨鱼出现 · 工具攻击或拉开距离","passed":true,"wallSeconds":5.237061977386475,"gameSeconds":1.2598978877067567}
+{"name":"normal_resource_refresh_S1_Salvage_01","detail":"变异鲨鱼出现 · 工具攻击或拉开距离","passed":true,"wallSeconds":5.237356185913086,"gameSeconds":1.2598978877067567}
+{"name":"normal_resource_claim_S1_Salvage_01","detail":"鲨鱼攻击前摇","passed":false,"wallSeconds":17.84457778930664,"gameSeconds":13.86727630905807}
+{"name":"route_exception","detail":"System.InvalidOperationException: normal_resource_claim_S1_Salvage_01:鲨鱼攻击前摇\r\n  at Aqua.S3.S3CloseoutProbe.Require (System.Boolean passed, System.String name, System.String detail) [0x00018] in <c4ed6a6b5bda492b8750cacd61a8fd9e>:0 \r\n  at Aqua.S3.S3CloseoutProbe+<Until>d__37.MoveNext () [0x00093] in <c4ed6a6b5bda492b8750cacd61a8fd9e>:0 \r\n  at Aqua.S3.S3CloseoutProbe+<Guard>d__39.MoveNext () [0x00050] in <c4ed6a6b5bda492b8750cacd61a8fd9e>:0 ","passed":false,"wallSeconds":17.857696533203126,"gameSeconds":13.86727630905807}
+{"name":"normal_save_unchanged","detail":"","passed":true,"wallSeconds":17.863521575927736,"gameSeconds":13.86727630905807}

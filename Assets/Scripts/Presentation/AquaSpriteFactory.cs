@@ -26,10 +26,14 @@ namespace Aqua.Presentation
         public static Texture2D GroundTexture(string key)
         {
             if (TextureCache.TryGetValue(key, out var cached)) return cached;
+            // Candidate ground art stays out of runtime until it passes Chapter 43
+            // seam and in-game lighting review. Keep the existing procedural surface.
             var tex = key == "wood" ? PaintWood() : PaintSea();
             TextureCache[key] = tex;
             return tex;
         }
+
+        public static Sprite GetOptional(string key) => Resources.Load<Sprite>("AquaSprites/" + key);
 
         private static Sprite ToSprite(Texture2D tex, Vector2 pivot)
         {
@@ -40,6 +44,7 @@ namespace Aqua.Presentation
 
         private static Sprite BuildPlaceholder(string key)
         {
+            if (key.StartsWith("region_")) return AquaS4SpriteFactory.Build(key);
             switch (key)
             {
                 case "player": return Actor(AquaArt.Player, AquaArt.Hex(0x8C6844));
@@ -51,7 +56,11 @@ namespace Aqua.Presentation
                 case "facility_purifier_basic": return Crate(AquaArt.Industrial, AquaArt.Hex(0x4FA8D1), Icon.Drop);
                 case "facility_workbench_basic": return Crate(AquaArt.Raft, AquaArt.Industrial, Icon.Tool);
                 case "facility_storage_basic": return Crate(AquaArt.IndustrialDark, AquaArt.Interact, Icon.Lid);
+                case "canned_food": return Crate(AquaArt.Raft, AquaArt.Hex(0xE0B23A), Icon.Stripe);
+                case "clean_water": return Crate(AquaArt.Hex(0x4B8392), AquaArt.Hex(0x9BE1E4), Icon.Drop);
+                case "medkit_basic": return Crate(AquaArt.Hex(0xE9ECE6), AquaArt.Hex(0xD4342B), Icon.Cross);
                 case "campfire": return Campfire();
+                case "deck": return ToSprite(GroundTexture("wood"), new Vector2(0.5f, 0.5f));
                 case "recovery_crate": return Crate(AquaArt.Hex(0x3A6E5F), AquaArt.Interact, Icon.Arrow);
                 case "danger_boat": return Boat(AquaArt.Shade(AquaArt.Industrial, 0.8f), AquaArt.Danger);
                 case "pistol": return Pistol(AquaArt.Hex(0x383E46));
@@ -139,17 +148,45 @@ namespace Aqua.Presentation
 
         private static Sprite Crate(Color body, Color accent, Icon icon)
         {
-            var tex = AquaArt.Paint(112, 112, (u, v) =>
+            // Engineering replacement for the old front-facing square. All faces share
+            // one projected footprint; this remains a placeholder pending painted assets.
+            var tex = AquaArt.Paint(192, 192, (u, v) =>
             {
-                var box = u > 0.12f && u < 0.88f && v > 0.06f && v < 0.9f;
-                if (!box) return Color.clear;
-                if (DrawIcon(icon, u, v)) return accent;
-                var seam = Mathf.Abs(v - 0.48f) < 0.02f || Mathf.Abs(u - 0.5f) < 0.02f;
-                if (seam) return AquaArt.Shade(body, 0.75f);
-                return AquaArt.Shade(body, Mathf.Lerp(0.82f, 1.12f, v));
+                var point = new Vector2(u, v);
+                Vector2 face;
+                var top = BoxFace(point, new Vector2(.10f, .70f), new Vector2(.42f, -.23f), new Vector2(.38f, .20f), out face);
+                var right = false;
+                if (!top && !BoxFace(point, new Vector2(.10f, .33f), new Vector2(.42f, -.23f), new Vector2(0f, .37f), out face))
+                {
+                    right = true;
+                    if (!BoxFace(point, new Vector2(.52f, .10f), new Vector2(.38f, .20f), new Vector2(0f, .37f), out face))
+                        return Color.clear;
+                }
+                var grain = AquaArt.ValueNoise(face.x * 22f, face.y * 3f);
+                var shade = top ? 1.19f : right ? .67f : .93f;
+                var color = AquaArt.Shade(body, shade + (grain - .5f) * .12f);
+                var rim = face.x < .035f || face.x > .965f || face.y < .035f || face.y > .965f;
+                if (rim) return AquaArt.Shade(body, top ? .77f : .48f);
+                // Reinforcing bands and lid seams follow the face projection, not screen axes.
+                var band = Mathf.Abs(face.x - .16f) < .032f || Mathf.Abs(face.x - .84f) < .032f;
+                if (band) color = AquaArt.Shade(AquaArt.Industrial, top ? 1.05f : right ? .60f : .81f);
+                if (top && Mathf.Abs(face.y - .50f) < .012f) color = AquaArt.Shade(body, .63f);
+                if (!top && face.y < .12f) color = AquaArt.Shade(color, .80f);
+                if (!top && !right && DrawIcon(icon, face.x, face.y)) color = Color.Lerp(accent, body, .25f);
+                if (band && (Mathf.Abs(face.y - .17f) < .017f || Mathf.Abs(face.y - .83f) < .017f))
+                    color = AquaArt.Hex(0xA2A59B);
+                return color;
             });
-            AquaArt.Stroke(tex, AquaArt.Shade(body, 0.42f), 2);
-            return ToSprite(tex, new Vector2(0.5f, 0.03f));
+            return ToSprite(tex, new Vector2(0.52f, 0.10f));
+        }
+
+        private static bool BoxFace(Vector2 p, Vector2 origin, Vector2 across, Vector2 up, out Vector2 uv)
+        {
+            var delta = p - origin;
+            var determinant = across.x * up.y - across.y * up.x;
+            uv = new Vector2((delta.x * up.y - delta.y * up.x) / determinant,
+                (across.x * delta.y - across.y * delta.x) / determinant);
+            return uv.x >= 0f && uv.x <= 1f && uv.y >= 0f && uv.y <= 1f;
         }
 
         private static bool DrawIcon(Icon icon, float u, float v)
@@ -236,14 +273,50 @@ namespace Aqua.Presentation
 
         private static Texture2D PaintSea()
         {
-            return AquaArt.Paint(128, 128, (u, v) =>
+            // A periodic field is essential here: Repeat on ordinary ValueNoise leaves
+            // visible square seams. Broad washes establish depth; broken, soft crests
+            // suggest moving water without covering the play area in white noise.
+            var tex = AquaArt.Paint(512, 512, (u, v) =>
             {
-                var wave = AquaArt.ValueNoise(u * 6f, v * 6f) * 0.6f + AquaArt.ValueNoise(u * 14f + 3f, v * 14f) * 0.4f;
-                var baseColor = Color.Lerp(AquaArt.SeaDeep, AquaArt.Sea, wave);
-                var crest = AquaArt.ValueNoise(u * 10f, v * 10f + 5f);
-                if (crest > 0.82f) baseColor = Color.Lerp(baseColor, AquaArt.SeaFoam, (crest - 0.82f) * 4f);
-                return baseColor;
+                var depth = SeaNoise(u, v, 4, 4, 11) * 0.72f +
+                            SeaNoise(u, v, 9, 7, 29) * 0.28f;
+                var baseColor = Color.Lerp(AquaArt.SeaDeep, AquaArt.Sea, 0.32f + depth * 0.68f);
+                var shallow = Mathf.SmoothStep(0f, 1f,
+                    Mathf.InverseLerp(0.48f, 0.86f, SeaNoise(u, v, 3, 3, 67)));
+                baseColor = Color.Lerp(baseColor, AquaArt.SeaShallow, shallow * 0.52f);
+
+                var bend = SeaNoise(u, v, 7, 5, 43);
+                var phase = (v * 15f + u * 2f + bend * 1.3f) * Mathf.PI * 2f;
+                var swell = Mathf.Sin(phase);
+                baseColor = AquaArt.Shade(baseColor, 0.99f + swell * 0.015f);
+
+                var brokenCrest = Mathf.SmoothStep(0f, 1f,
+                    Mathf.InverseLerp(0.66f, 0.90f, SeaNoise(u, v, 17, 13, 97)));
+                var crest = Mathf.Pow(Mathf.Clamp01(swell), 10f) * brokenCrest;
+                return Color.Lerp(baseColor, AquaArt.SeaFoam, crest * 0.09f);
             }, tileable: true);
+            tex.name = "AquaSea_PeriodicWashes";
+            tex.anisoLevel = 4;
+            return tex;
+        }
+
+        private static float SeaNoise(float u, float v, int columns, int rows, int seed)
+        {
+            var x = u * columns;
+            var y = v * rows;
+            var ix = Mathf.FloorToInt(x);
+            var iy = Mathf.FloorToInt(y);
+            var fx = x - ix;
+            var fy = y - iy;
+            fx = fx * fx * (3f - 2f * fx);
+            fy = fy * fy * (3f - 2f * fy);
+            var left = ((ix % columns) + columns) % columns;
+            var bottom = ((iy % rows) + rows) % rows;
+            var right = (left + 1) % columns;
+            var top = (bottom + 1) % rows;
+            return Mathf.Lerp(
+                Mathf.Lerp(AquaArt.Hash(left + seed, bottom), AquaArt.Hash(right + seed, bottom), fx),
+                Mathf.Lerp(AquaArt.Hash(left + seed, top), AquaArt.Hash(right + seed, top), fx), fy);
         }
 
         private static Texture2D PaintWood()

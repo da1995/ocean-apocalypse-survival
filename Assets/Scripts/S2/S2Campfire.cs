@@ -9,6 +9,7 @@ namespace Aqua.S2
         public static readonly List<S2Campfire> All = new List<S2Campfire>();
         private Material ownedMaterial;
         private bool prepared;
+        private Light glow;
 
         private void Awake() => PrepareVisuals();
 
@@ -25,7 +26,14 @@ namespace Aqua.S2
                 ownedMaterial.EnableKeyword("_EMISSION");
                 ownedMaterial.SetColor("_EmissionColor", new Color(1f, 0.35f, 0.05f));
             }
-            var glow = gameObject.AddComponent<Light>();
+            glow = GetComponent<Light>();
+            if (glow == null) glow = gameObject.AddComponent<Light>();
+            if (glow == null)
+            {
+                var lightObject = new GameObject("CampfireLight");
+                lightObject.transform.SetParent(transform, false);
+                glow = lightObject.AddComponent<Light>();
+            }
             glow.type = LightType.Point;
             glow.color = new Color(1f, 0.6f, 0.25f);
             glow.range = S2ConfigRuntime.Current.vision.fireRadius;
@@ -34,8 +42,16 @@ namespace Aqua.S2
             prepared = true;
         }
 
-        private void OnEnable() => All.Add(this);
-        private void OnDisable() => All.Remove(this);
+        private void OnEnable()
+        {
+            if (!All.Contains(this)) All.Add(this);
+            if (glow != null) glow.enabled = true;
+        }
+        private void OnDisable()
+        {
+            All.Remove(this);
+            if (glow != null) glow.enabled = false;
+        }
         private void OnDestroy() { if (ownedMaterial != null) Destroy(ownedMaterial); }
     }
 }

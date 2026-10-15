@@ -6,7 +6,7 @@ using Aqua.Player;
 using Aqua.Core;
 using Aqua.Save;
 using Aqua.SceneFlow;
-using Aqua.UI;
+using Aqua.S1;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -156,8 +156,6 @@ namespace Aqua.Tests
         [UnityTearDown]
         public IEnumerator CleanupRuntimeIntegrationState()
         {
-            foreach (var controller in Object.FindObjectsByType<S0GameplayController>(FindObjectsSortMode.None))
-                Object.Destroy(controller);
             Time.timeScale = 1f;
             yield return null;
 
@@ -187,118 +185,50 @@ namespace Aqua.Tests
         }
 
         [UnityTest]
-        public IEnumerator BootTitleStartKeyboardPauseAndSaveRestoreUseIsolatedData()
+        public IEnumerator BootTitleStartsCurrentGameplayAndPauseReturnsToTitle()
         {
-            productionSavePath = new S0SaveService().DefaultPath;
-            productionSaveExisted = File.Exists(productionSavePath);
-            productionSaveSnapshot = productionSaveExisted ? File.ReadAllBytes(productionSavePath) : null;
             Time.timeScale = 1f;
+            S0InputService.SetForceFocusedForTest(true);
             SceneManager.LoadScene("Boot");
-            var titleLoaded = false;
-            for (var frame = 0; frame < 180 && !titleLoaded; frame++)
-            {
-                titleLoaded = SceneManager.GetActiveScene().name == "Title";
-                if (!titleLoaded)
-                    yield return null;
-            }
-
-            Assert.That(titleLoaded, Is.True, "Boot did not reach Title within three seconds.");
-            Assert.That(Application.targetFrameRate, Is.EqualTo(S0NumericConstants.TargetFrameRate));
-            Assert.That(Application.runInBackground, Is.True);
-            Assert.That(S0RuntimeConfig.IsReady, Is.True);
-            Assert.That(S0InputService.Instance != null && S0InputService.Instance.IsReady, Is.True);
-            Assert.That(S0WorldState.Current, Is.EqualTo(GameStateId.Title));
-
+            var deadline = Time.realtimeSinceStartup + 8f;
+            while (S0WorldState.Current != GameStateId.Title && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Title"));
+            Assert.That(S0RuntimeConfig.IsReady && S0InputService.Instance.IsReady, Is.True);
+            Assert.That(Application.CanStreamedLevelBeLoaded("TestScene"), Is.False, "Retired S0 playground must stay out of the player.");
             var keyboard = InputSystem.AddDevice<Keyboard>();
             try
             {
-                Assert.That(S0InputService.Instance != null && S0InputService.Instance.IsReady, Is.True);
-                S0Bootstrap.Instance.LoadScene("TestScene");
-
-                var gameplayLoaded = false;
-                for (var frame = 0; frame < 180 && !gameplayLoaded; frame++)
+                Press(keyboard.enterKey); yield return null; Release(keyboard.enterKey); yield return null;
+                deadline = Time.realtimeSinceStartup + 8f;
+                S1GameManager manager = null;
+                while (Time.realtimeSinceStartup < deadline)
                 {
-                    gameplayLoaded = SceneManager.GetActiveScene().name == "TestScene";
-                    if (!gameplayLoaded)
-                        yield return null;
+                    manager = Object.FindFirstObjectByType<S1GameManager>();
+                    if (manager?.CanAct == true) break;
+                    yield return null;
                 }
-
-                Assert.That(gameplayLoaded, Is.True, "TestScene did not load through the bootstrap.");
-                Assert.That(S0WorldState.Current, Is.EqualTo(GameStateId.Gameplay));
-                var player = Object.FindFirstObjectByType<S0PlayerController>();
-                Assert.That(player, Is.Not.Null);
-                var initialPosition = player.transform.position;
-
-                Press(keyboard.wKey);
-                yield return new WaitForSeconds(0.5f);
-                Release(keyboard.wKey);
+                Assert.That(manager?.CanAct, Is.True);
+                yield return null; yield return null;
+                Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("S1Gameplay"));
+                Assert.That(Object.FindFirstObjectByType<S1HudController>(), Is.Not.Null);
+                var initialPosition = manager.Player.Position;
+                Press(keyboard.wKey); yield return new WaitForSeconds(.3f); Release(keyboard.wKey); yield return null;
+                Assert.That(manager.Player.Position.z, Is.GreaterThan(initialPosition.z + .1f));
+                Press(keyboard.escapeKey); yield return null; Release(keyboard.escapeKey); yield return null;
+                Assert.That(manager.IsPaused, Is.True);
+                Assert.That(Time.timeScale, Is.EqualTo(0f));
+                manager.ReturnToTitleWithoutSaving();
+                deadline = Time.realtimeSinceStartup + 8f;
+                while (SceneManager.GetActiveScene().name != "Title" && Time.realtimeSinceStartup < deadline) yield return null;
                 yield return null;
-                Assert.That(player.transform.position.z, Is.GreaterThan(initialPosition.z + 0.1f));
-
-                var testSavePath = Path.Combine(Application.temporaryCachePath,
-                    "s0-runtime-flow-" + System.Guid.NewGuid().ToString("N") + ".json");
-                isolatedSavePath = testSavePath;
-                try
-                {
-                    var hud = Object.FindFirstObjectByType<S0HudController>();
-                    var gameplay = Object.FindFirstObjectByType<S0GameplayController>();
-                    Assert.That(hud, Is.Not.Null);
-                    Assert.That(gameplay, Is.Not.Null);
-                    gameplay.Configure(player, hud, new S0SaveService(testSavePath));
-
-                    Press(keyboard.escapeKey);
-                    yield return null;
-                    Release(keyboard.escapeKey);
-                    yield return null;
-                    Assert.That(S0WorldState.Current, Is.EqualTo(GameStateId.PauseMenu));
-                    Assert.That(Time.timeScale, Is.EqualTo(0f));
-
-                    var saved = new S0SaveService(testSavePath).Load();
-                    Assert.That(saved.Code, Is.EqualTo(ErrorCode.OK));
-                    Assert.That(saved.Data.position.z, Is.EqualTo(player.transform.position.z).Within(0.01f));
-
-                    Press(keyboard.escapeKey);
-                    yield return null;
-                    Release(keyboard.escapeKey);
-                    yield return null;
-                    Assert.That(S0WorldState.Current, Is.EqualTo(GameStateId.Gameplay));
-                    Assert.That(Time.timeScale, Is.EqualTo(1f));
-
-                    var originalPlayerId = player.GetInstanceID();
-                    Assert.That(player.SetSpawnState(new Vector3(0f, 0.15f, 0f), Vector3.right), Is.True);
-                    Assert.That(S0GameplayController.PrepareContinue(saved.Data), Is.True);
-                    S0Bootstrap.Instance.LoadScene("TestScene");
-
-                    S0PlayerController restoredPlayer = null;
-                    for (var frame = 0; frame < 180; frame++)
-                    {
-                        restoredPlayer = Object.FindFirstObjectByType<S0PlayerController>();
-                        if (restoredPlayer != null && restoredPlayer.GetInstanceID() != originalPlayerId &&
-                            !S0Bootstrap.Instance.IsLoading && S0WorldState.Current == GameStateId.Gameplay)
-                            break;
-                        yield return null;
-                    }
-
-                    Assert.That(restoredPlayer, Is.Not.Null);
-                    Assert.That(restoredPlayer.GetInstanceID(), Is.Not.EqualTo(originalPlayerId));
-                    Assert.That(restoredPlayer.Position.z, Is.EqualTo(saved.Data.position.z).Within(0.01f));
-                    Assert.That(Vector3.Dot(restoredPlayer.Facing, saved.Data.facing.ToVector3()), Is.GreaterThan(0.999f));
-                    var restoredGameplay = Object.FindFirstObjectByType<S0GameplayController>();
-                    var restoredHud = Object.FindFirstObjectByType<S0HudController>();
-                    Assert.That(restoredGameplay, Is.Not.Null);
-                    Assert.That(restoredHud, Is.Not.Null);
-                    restoredGameplay.Configure(restoredPlayer, restoredHud, new S0SaveService(testSavePath));
-                }
-                finally
-                {
-                    if (File.Exists(testSavePath)) File.Delete(testSavePath);
-                    if (File.Exists(testSavePath + ".tmp")) File.Delete(testSavePath + ".tmp");
-                    Time.timeScale = 1f;
-                }
+                Assert.That(S0WorldState.Current, Is.EqualTo(GameStateId.Title));
+                Assert.That(Time.timeScale, Is.EqualTo(1f));
+                Assert.That(Object.FindFirstObjectByType<S1HudController>(), Is.Null, "Pause HUD must be unloaded when returning to Title.");
             }
             finally
             {
                 InputSystem.RemoveDevice(keyboard);
+                S0InputService.SetForceFocusedForTest(false);
             }
         }
 

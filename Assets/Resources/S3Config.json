@@ -1,0 +1,17 @@
+{
+  "queueLimit": 8,
+  "cancelRefundRate": 0.8,
+  "moveSpeed": 1.5,
+  "collisionDamage": 10.0,
+  "collisionCooldown": 1.0,
+  "repairSeconds": 8.0,
+  "repairAmount": 25.0,
+  "repairInputs": [{"itemId":"wood","quantity":2},{"itemId":"metal","quantity":1}],
+  "modules": [
+    {"kind":0,"seconds":3,"inputs":[{"itemId":"wood","quantity":6},{"itemId":"plastic","quantity":2}]},
+    {"kind":1,"seconds":3,"inputs":[{"itemId":"wood","quantity":3},{"itemId":"metal","quantity":1}]},
+    {"kind":4,"seconds":5,"inputs":[{"itemId":"wood","quantity":4},{"itemId":"metal","quantity":1}]},
+    {"kind":6,"seconds":3,"inputs":[{"itemId":"metal","quantity":2},{"itemId":"plastic","quantity":1}]},
+    {"kind":7,"seconds":8,"inputs":[{"itemId":"wood","quantity":2},{"itemId":"metal","quantity":4}]}
+  ]
+}

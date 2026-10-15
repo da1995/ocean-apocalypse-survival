@@ -12,4 +12,9 @@ namespace Aqua.SceneFlow
         bool TryPrepareContinue();
         void PrepareNewGame();
     }
+    public interface ITitleSaveManagement
+    {
+        bool HasStoredSave { get; }
+        bool TryDeleteSave(out string message);
+    }
 }

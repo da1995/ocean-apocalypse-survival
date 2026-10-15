@@ -32,6 +32,10 @@ namespace Aqua.S1
     public sealed class S1SaveService : IS1SaveService
     {
         public const int CurrentSchemaVersion = 201;
+        public const int BaseSchemaVersion = 202;
+        public static Func<S1SaveData, string> BaseSaveValidator;
+        public static Func<string, string> BaseSavePayloadValidator;
+        public static Func<S1SaveData, string> OptionalStateValidator;
         public const int PreviousSchemaVersion = 200;
         public const int LegacySchemaVersion = 100;
         private static readonly HashSet<string> SceneSalvageIds = new HashSet<string>(
@@ -44,6 +48,7 @@ namespace Aqua.S1
             this.commandLineArgs = (string[])(commandLineArgs ?? Environment.GetCommandLineArgs()).Clone();
         }
         public string DefaultPath => CommandLineSavePath() ?? Path.Combine(Application.persistentDataPath, "s1_slot0.json");
+        public bool HasFiles => File.Exists(Resolve(null)) || File.Exists(Resolve(null) + ".bak");
 
         public S1SaveResult Save(S1SaveData data, string path = null)
         {
@@ -90,6 +95,22 @@ namespace Aqua.S1
             catch (Exception ex) { return new S1SaveResult(false, "S1_SAVE_CORRUPT", "save.read:" + ex.GetType().Name); }
         }
 
+        public S1SaveResult Delete(string path = null)
+        {
+            try
+            {
+                var target = Resolve(path);
+                var existed = File.Exists(target) || File.Exists(target + ".bak");
+                // Delete the whole slot, including recovery files, so Load cannot resurrect it.
+                foreach (var file in new[] { target, target + ".bak", target + ".tmp" })
+                    if (File.Exists(file)) File.Delete(file);
+                return new S1SaveResult(true, "OK", existed ? "save.deleted" : "save.missing");
+            }
+            catch (ArgumentException ex) when (ex.ParamName == "-aquaSavePath")
+            { return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.path.invalid"); }
+            catch (Exception ex) { return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.delete:" + ex.GetType().Name); }
+        }
+
         private S1SaveResult ReadFile(string target)
         {
             try
@@ -106,20 +127,37 @@ namespace Aqua.S1
                 // newly added weapon fields may default to zero in an older schema 200.
                 var data = CreateReadSeed();
                 JsonUtility.FromJsonOverwrite(envelope.payload, data);
+                if (!HasRootMember(envelope.payload, "inventoryWeightCapacity"))
+                    data.inventoryWeightCapacity = S1Inventory.BackpackWeightForSlots(data.inventorySlotCapacity);
                 var sourceVersion = data.schemaVersion;
-                if (data.schemaVersion != CurrentSchemaVersion && data.schemaVersion != PreviousSchemaVersion &&
+                if (sourceVersion < BaseSchemaVersion) data.baseWorld = null;
+                if (data.schemaVersion != BaseSchemaVersion && data.schemaVersion != CurrentSchemaVersion && data.schemaVersion != PreviousSchemaVersion &&
                     data.schemaVersion != LegacySchemaVersion)
                     return new S1SaveResult(false, "S1_SAVE_VERSION_UNSUPPORTED", "save.version");
                 if (!HasRequiredMembers(envelope.payload))
                     return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.fields");
-                if (data.schemaVersion == CurrentSchemaVersion &&
+                if (data.schemaVersion >= CurrentSchemaVersion &&
                     (!HasRootMember(envelope.payload, "playerDead") || !HasRootMember(envelope.payload, "deathCount") ||
                      !HasRootMember(envelope.payload, "hasObtainedPollutedWater") || !HasRootMember(envelope.payload, "storage") ||
                      !HasRootMember(envelope.payload, "observedNight") || !HasRootMember(envelope.payload, "nightDeaths") ||
                      !HasRootMember(envelope.payload, "salvageTargets") || !HasRootMember(envelope.payload, "progressFlags", "nightEncountered") ||
                      !HasSchema201Members(envelope.payload)))
                     return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.fields");
-                if (data.schemaVersion != CurrentSchemaVersion)
+                if (data.schemaVersion == BaseSchemaVersion &&
+                    (!HasRootMember(envelope.payload, "baseWorld", "version") ||
+                     !HasRootMember(envelope.payload, "baseWorld", "hullHealth") ||
+                     !HasRootMember(envelope.payload, "baseWorld", "modules") ||
+                     !HasRootMember(envelope.payload, "baseWorld", "jobs") ||
+                     !HasRootMember(envelope.payload, "baseWorld", "npcs") ||
+                     new[] { "x", "y", "z" }.Any(component => !HasRootMember(envelope.payload, "baseWorld", "hullPosition", component))))
+                    return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.base.fields");
+                if (data.schemaVersion == BaseSchemaVersion && BaseSavePayloadValidator != null)
+                {
+                    var payloadError = BaseSavePayloadValidator(envelope.payload);
+                    if (!string.IsNullOrWhiteSpace(payloadError))
+                        return new S1SaveResult(false, "S1_SAVE_REJECTED", payloadError);
+                }
+                if (data.schemaVersion < CurrentSchemaVersion)
                 {
                     var legacyValidation = Validate(data);
                     if (!legacyValidation.Succeeded) return legacyValidation;
@@ -127,7 +165,7 @@ namespace Aqua.S1
                 if (data.schemaVersion == LegacySchemaVersion) MigrateLegacy100(data);
                 if (data.schemaVersion == PreviousSchemaVersion) MigrateLegacy200(data);
                 var valid = Validate(data);
-                return valid.Succeeded ? new S1SaveResult(true, "OK", sourceVersion == CurrentSchemaVersion ? "load.ok" :
+                return valid.Succeeded ? new S1SaveResult(true, "OK", sourceVersion >= CurrentSchemaVersion ? "load.ok" :
                     "load.ok.migrated:" + sourceVersion + "->" + CurrentSchemaVersion + ";salvage.cooldowns.reset", data) : valid;
             }
             catch (ArgumentException ex) when (ex.ParamName == "-aquaSavePath")
@@ -137,7 +175,7 @@ namespace Aqua.S1
 
         public S1SaveResult Validate(S1SaveData data)
         {
-            if (data == null || (data.schemaVersion != CurrentSchemaVersion &&
+            if (data == null || (data.schemaVersion != BaseSchemaVersion && data.schemaVersion != CurrentSchemaVersion &&
                 data.schemaVersion != PreviousSchemaVersion && data.schemaVersion != LegacySchemaVersion))
                 return new S1SaveResult(false, "S1_SAVE_VERSION_UNSUPPORTED", "save.version");
             var config = S1ConfigRuntime.Current;
@@ -161,7 +199,7 @@ namespace Aqua.S1
                 !InRange(data.vitals.stamina, config.staminaMax))
                 return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.vitals.numeric");
             if (!ValidEntries(data.inventory) || !ValidEntries(data.recoveryItems) || !ValidEntries(data.recoveryCrate.items) ||
-                !ValidFacilities(data.facilities))
+                !ValidFacilities(data.facilities, data.schemaVersion == BaseSchemaVersion))
                 return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.entries");
             if (!Finite(data.position) || !Finite(data.facing) ||
                 double.IsNaN(data.gameSeconds) || double.IsInfinity(data.gameSeconds) || data.gameSeconds < 0d ||
@@ -170,19 +208,27 @@ namespace Aqua.S1
             var facingLength = new Vector2(data.facing.x, data.facing.z).magnitude;
             if (!Finite(facingLength) || facingLength < 0.99f || facingLength > 1.01f || Mathf.Abs(data.facing.y) > 0.0001f)
                 return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.facing");
-            if (!WithinBounds(data.position, bounds))
+            if (!(data.baseWorld?.oceanWorld == true ? Aqua.Core.AquaOceanWorld.Contains(data.position, bounds.boundaryMargin) : WithinBounds(data.position, bounds)))
                 return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.bounds");
-            if (!ValidInventory(data.inventory, config, config.inventoryCapacity))
+            if (data.inventorySlotCapacity < config.inventorySlotCapacity || data.inventorySlotCapacity > 100 ||
+                data.storageSlotCapacity < (data.storageGridVersion == 0 ? 20 : config.storageSlotCapacity) || data.storageSlotCapacity > 999 ||
+                data.storageGridVersion < 0 || data.storageGridVersion > 1)
+                return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.slots");
+            var weightCapacity = S1Inventory.BackpackWeightForSlots(data.inventorySlotCapacity);
+            if (!Finite(data.inventoryWeightCapacity) || data.inventoryWeightCapacity < 0f ||
+                (data.inventoryWeightCapacity != 0f && data.inventoryWeightCapacity != weightCapacity))
+                return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.weight.capacity");
+            if (!ValidInventory(data.inventory, config, weightCapacity, data.inventorySlotCapacity, false))
                 return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.inventory");
             if (data.recoveryItems.Concat(data.recoveryCrate.items).Any(x => !config.items.Any(item => item.id == x.itemId)) ||
-                !ValidFacilityReferences(data.facilities, config, bounds))
+                !ValidFacilityReferences(data.facilities, config, bounds, data.schemaVersion == BaseSchemaVersion, data.baseWorld?.oceanWorld == true))
                 return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.references");
-            if ((data.schemaVersion == CurrentSchemaVersion || (data.recoveryItems.Count > 0 && data.recoveryCrate.items.Count > 0)) &&
+            if ((data.schemaVersion >= CurrentSchemaVersion || (data.recoveryItems.Count > 0 && data.recoveryCrate.items.Count > 0)) &&
                 !SameEntries(data.recoveryItems, data.recoveryCrate.items))
                 return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.recovery.mismatch");
-            if (!ValidProduction(data.production, data.facilities, config, data.schemaVersion == CurrentSchemaVersion))
+            if (!ValidProduction(data.production, data.facilities, config, data.schemaVersion >= CurrentSchemaVersion))
                 return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.production");
-            if (data.schemaVersion == CurrentSchemaVersion)
+            if (data.schemaVersion >= CurrentSchemaVersion)
             {
                 if (data.deathCount < 0)
                     return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.recovery");
@@ -192,11 +238,13 @@ namespace Aqua.S1
                 if (!ValidSalvageTargets(data.salvageTargets, config))
                     return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.salvage");
                 if (data.storage == null || !ValidEntries(data.storage) ||
-                    !ValidInventory(data.storage, config, config.storageCapacity) ||
-                    (data.storage.Count > 0 && !data.facilities.Any(x => x.active && x.facilityId == "storage_basic")))
+                    !ValidInventory(data.storage, config, config.storageCapacity, data.storageSlotCapacity, false, data.storageGridVersion == 1) ||
+                    (data.storage.Count > 0 && !(data.schemaVersion == BaseSchemaVersion
+                        ? data.baseWorld?.modules?.Any(module => module != null && module.kind == 2 && module.complete) == true
+                        : data.facilities.Any(x => x.active && x.facilityId == "storage_basic"))))
                     return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.storage");
                 if (data.deathCount < 0 || !Finite(data.recoveryCrate.position) ||
-                    !WithinBounds(data.recoveryCrate.position, bounds))
+                    !(data.baseWorld?.oceanWorld == true ? Aqua.Core.AquaOceanWorld.Contains(data.recoveryCrate.position, bounds.boundaryMargin) : WithinBounds(data.recoveryCrate.position, bounds)))
                     return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.recovery");
             }
             if (data.schemaVersion != LegacySchemaVersion)
@@ -211,7 +259,40 @@ namespace Aqua.S1
                     !NonNegative(data.fireCooldown) || !NonNegative(data.meleeCooldown))
                     return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.weapon");
             }
+            if (data.schemaVersion != BaseSchemaVersion && (data.storageContainersVersion != 0 ||
+                data.storageContainers?.Count > 0 || !string.IsNullOrEmpty(data.selectedStorageContainerId)))
+                return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.storage.containers.version");
+            if (data.schemaVersion == BaseSchemaVersion)
+            {
+                if (!ValidStorageContainers(data, config))
+                    return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.storage.containers");
+                var baseError = BaseSaveValidator != null ? BaseSaveValidator(data) : "save.base.validator.unavailable";
+                if (baseError != null) return new S1SaveResult(false, "S1_SAVE_REJECTED", baseError);
+            }
+            else if (data.baseWorld != null) return new S1SaveResult(false, "S1_SAVE_REJECTED", "save.base.version");
+            if (!string.IsNullOrWhiteSpace(data.s5BasePayload))
+            {
+                var optionalError = OptionalStateValidator?.Invoke(data) ?? (OptionalStateValidator == null ? "save.optional.validator.unavailable" : null);
+                if (optionalError != null) return new S1SaveResult(false, "S1_SAVE_REJECTED", optionalError);
+            }
             return new S1SaveResult(true, "OK", "save.valid", data);
+        }
+
+        private static bool ValidStorageContainers(S1SaveData data, S1ConfigData config)
+        {
+            if (data.storageContainersVersion == 0)
+                return (data.storageContainers == null || data.storageContainers.Count == 0) &&
+                    string.IsNullOrEmpty(data.selectedStorageContainerId);
+            if (data.storageContainersVersion != 1 || data.storageGridVersion != 1 || data.storageContainers == null ||
+                data.storageContainers.Count == 0 || data.baseWorld?.modules == null) return false;
+            var boxes = data.baseWorld.modules.Where(module => module != null && module.kind == 2 && module.complete).ToArray();
+            if (boxes.Length != data.storageContainers.Count || data.storageContainers.Any(box => box == null ||
+                string.IsNullOrWhiteSpace(box.id) || box.slotCapacity < 25 || box.slotCapacity > 999 ||
+                !ValidEntries(box.items) || !ValidInventory(box.items, config, config.storageCapacity, box.slotCapacity, false, true) ||
+                !boxes.Any(module => module.id == box.id))) return false;
+            if (data.storageContainers.Select(box => box.id).Distinct(StringComparer.Ordinal).Count() != boxes.Length) return false;
+            var selected = data.storageContainers.FirstOrDefault(box => box.id == data.selectedStorageContainerId);
+            return selected != null && selected.slotCapacity == data.storageSlotCapacity && SameEntries(selected.items, data.storage);
         }
 
         private static S1SaveData CreateReadSeed() => new S1SaveData
@@ -304,16 +385,18 @@ namespace Aqua.S1
             data.schemaVersion = CurrentSchemaVersion;
         }
 
-        private static bool ValidInventory(List<S1InventoryEntry> entries, S1ConfigData config, float capacity)
+        private static bool ValidInventory(List<S1InventoryEntry> entries, S1ConfigData config, float capacity, int slotCapacity,
+            bool enforceWeightCapacity, bool enforceStackLimit = true)
         {
+            if ((enforceStackLimit ? entries.Sum(entry => ((long)entry.quantity + 98) / 99) : entries.Count) > slotCapacity) return false;
             double weight = 0d;
             foreach (var entry in entries)
             {
                 var definition = config.items.FirstOrDefault(x => x.id == entry.itemId);
-                if (definition == null || entry.quantity > definition.maxStack) return false;
+                if (definition == null) return false;
                 weight += (double)definition.weight * entry.quantity;
             }
-            return weight <= capacity + 0.0001d;
+            return !enforceWeightCapacity || weight <= capacity + 0.0001d;
         }
 
         private static bool SameEntries(List<S1InventoryEntry> left, List<S1InventoryEntry> right) =>
@@ -332,13 +415,13 @@ namespace Aqua.S1
             return ids.SetEquals(SceneSalvageIds);
         }
 
-        private static bool ValidFacilityReferences(List<S1FacilityState> facilities, S1ConfigData config, S0ConfigData bounds)
+        private static bool ValidFacilityReferences(List<S1FacilityState> facilities, S1ConfigData config, S0ConfigData bounds, bool movable, bool oceanWorld)
         {
             foreach (var facility in facilities)
             {
                 var definition = config.facilities.FirstOrDefault(x => x.id == facility.facilityId);
-                if (definition == null || !WithinBounds(facility.position, bounds) ||
-                    Vector3.Distance(facility.position, definition.localAnchor) > S0NumericConstants.PositionTolerance)
+                if (definition == null || !(oceanWorld ? Aqua.Core.AquaOceanWorld.Contains(facility.position, bounds.boundaryMargin) : WithinBounds(facility.position, bounds)) ||
+                    (!movable && Vector3.Distance(facility.position, definition.localAnchor) > S0NumericConstants.PositionTolerance))
                     return false;
             }
             return true;
@@ -448,12 +531,19 @@ namespace Aqua.S1
             return true;
         }
 
-        private static bool ValidFacilities(List<S1FacilityState> facilities)
+        private static bool ValidFacilities(List<S1FacilityState> facilities, bool allowMultipleStorage)
         {
             var ids = new HashSet<string>(StringComparer.Ordinal);
+            var storagePositions = new HashSet<Vector3>();
             foreach (var facility in facilities)
+            {
                 if (facility == null || string.IsNullOrWhiteSpace(facility.facilityId) ||
-                    !Finite(facility.position) || !ids.Add(facility.facilityId)) return false;
+                    !Finite(facility.position)) return false;
+                var uniqueId = ids.Add(facility.facilityId);
+                if (allowMultipleStorage && facility.facilityId == "storage_basic")
+                { if (!storagePositions.Add(facility.position)) return false; }
+                else if (!uniqueId) return false;
+            }
             return true;
         }
 

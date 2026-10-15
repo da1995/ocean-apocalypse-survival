@@ -1,0 +1,9303 @@
+{
+  "date": "2026-10-15",
+  "purpose": "Chapter 43 independent candidate sprites; not final acceptance",
+  "source": "gpt-image-2 user-specified local service; flat chroma-key intermediate; deterministic extraction",
+  "unity": {
+    "spriteMode": "Single",
+    "textureType": "Sprite (2D and UI)",
+    "pixelsPerUnit": 64,
+    "filterMode": "Bilinear",
+    "mipMaps": false,
+    "defaultPivot": [
+      0.5,
+      0.08
+    ],
+    "collision": "separate gameplay collider",
+    "sorting": "existing AquaBillboardSprite depth sorting; UI uses Canvas Image"
+  },
+  "tileRule": "Never shuffle arbitrary tiles. Keep route, entry, exit, hazard and POI authored. Only fixed-seed variants with compatible edge semantics may vary; run 3x3 seam and path review before runtime use.",
+  "cutoutMethod": "Per-cell flood fill plus anti-aliased chroma unmix and premultiplied-alpha resize; output is real RGBA, 256x256, centered with padding.",
+  "generatedBoardSprites": [
+    {
+      "key": "chest_iron_closed",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\16_chests_4tiers_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "cellBounds": [
+        0,
+        0,
+        384,
+        341
+      ],
+      "sourceForegroundBounds": [
+        79,
+        39,
+        345,
+        341
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\chest_iron_closed.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        27,
+        13,
+        229,
+        243
+      ],
+      "alphaFill": 0.4216,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "chest_iron_opening",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\16_chests_4tiers_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        0,
+        1
+      ],
+      "cellBounds": [
+        0,
+        341,
+        384,
+        683
+      ],
+      "sourceForegroundBounds": [
+        77,
+        0,
+        342,
+        342
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\chest_iron_opening.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        39,
+        14,
+        217,
+        243
+      ],
+      "alphaFill": 0.4045,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "chest_iron_open",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\16_chests_4tiers_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        0,
+        2
+      ],
+      "cellBounds": [
+        0,
+        683,
+        384,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        75,
+        0,
+        349,
+        285
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\chest_iron_open.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        18,
+        13,
+        239,
+        242
+      ],
+      "alphaFill": 0.5734,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "chest_copper_closed",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\16_chests_4tiers_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "cellBounds": [
+        384,
+        0,
+        768,
+        341
+      ],
+      "sourceForegroundBounds": [
+        66,
+        38,
+        330,
+        341
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\chest_copper_closed.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        28,
+        13,
+        228,
+        243
+      ],
+      "alphaFill": 0.417,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "chest_copper_opening",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\16_chests_4tiers_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        1,
+        1
+      ],
+      "cellBounds": [
+        384,
+        341,
+        768,
+        683
+      ],
+      "sourceForegroundBounds": [
+        64,
+        0,
+        326,
+        342
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\chest_copper_opening.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        40,
+        14,
+        216,
+        243
+      ],
+      "alphaFill": 0.4,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "chest_copper_open",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\16_chests_4tiers_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        1,
+        2
+      ],
+      "cellBounds": [
+        384,
+        683,
+        768,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        64,
+        0,
+        337,
+        286
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\chest_copper_open.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        19,
+        13,
+        238,
+        243
+      ],
+      "alphaFill": 0.5688,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "chest_silver_closed",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\16_chests_4tiers_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "cellBounds": [
+        768,
+        0,
+        1152,
+        341
+      ],
+      "sourceForegroundBounds": [
+        50,
+        38,
+        315,
+        341
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\chest_silver_closed.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        27,
+        13,
+        228,
+        243
+      ],
+      "alphaFill": 0.4192,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "chest_silver_opening",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\16_chests_4tiers_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        2,
+        1
+      ],
+      "cellBounds": [
+        768,
+        341,
+        1152,
+        683
+      ],
+      "sourceForegroundBounds": [
+        48,
+        0,
+        311,
+        342
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\chest_silver_opening.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        40,
+        14,
+        216,
+        243
+      ],
+      "alphaFill": 0.4044,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "chest_silver_open",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\16_chests_4tiers_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        2,
+        2
+      ],
+      "cellBounds": [
+        768,
+        683,
+        1152,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        46,
+        0,
+        320,
+        286
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\chest_silver_open.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        18,
+        13,
+        238,
+        242
+      ],
+      "alphaFill": 0.57,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "chest_gold_closed",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\16_chests_4tiers_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        3,
+        0
+      ],
+      "cellBounds": [
+        1152,
+        0,
+        1536,
+        341
+      ],
+      "sourceForegroundBounds": [
+        35,
+        38,
+        301,
+        341
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\chest_gold_closed.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        28,
+        13,
+        229,
+        243
+      ],
+      "alphaFill": 0.4192,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "chest_gold_opening",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\16_chests_4tiers_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        3,
+        1
+      ],
+      "cellBounds": [
+        1152,
+        341,
+        1536,
+        683
+      ],
+      "sourceForegroundBounds": [
+        34,
+        0,
+        297,
+        342
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\chest_gold_opening.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        40,
+        14,
+        216,
+        243
+      ],
+      "alphaFill": 0.4059,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "chest_gold_open",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\16_chests_4tiers_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        3,
+        2
+      ],
+      "cellBounds": [
+        1152,
+        683,
+        1536,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        40,
+        0,
+        315,
+        285
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\chest_gold_open.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        17,
+        13,
+        238,
+        243
+      ],
+      "alphaFill": 0.5741,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "npc_repair_expert_idle",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\17_npc_5types_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "cellBounds": [
+        0,
+        0,
+        307,
+        256
+      ],
+      "sourceForegroundBounds": [
+        117,
+        14,
+        212,
+        241
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\npc_repair_expert_idle.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        80,
+        14,
+        176,
+        243
+      ],
+      "alphaFill": 0.1888,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "npc_repair_expert_walk_a",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\17_npc_5types_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "cell": [
+        0,
+        1
+      ],
+      "cellBounds": [
+        0,
+        256,
+        307,
+        512
+      ],
+      "sourceForegroundBounds": [
+        114,
+        2,
+        218,
+        232
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\npc_repair_expert_walk_a.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        77,
+        14,
+        179,
+        243
+      ],
+      "alphaFill": 0.1811,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "npc_repair_expert_walk_b",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\17_npc_5types_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "cell": [
+        0,
+        2
+      ],
+      "cellBounds": [
+        0,
+        512,
+        307,
+        768
+      ],
+      "sourceForegroundBounds": [
+        114,
+        0,
+        218,
+        229
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\npc_repair_expert_walk_b.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        76,
+        15,
+        180,
+        243
+      ],
+      "alphaFill": 0.1839,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "npc_repair_expert_work",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\17_npc_5types_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "cell": [
+        0,
+        3
+      ],
+      "cellBounds": [
+        0,
+        768,
+        307,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        112,
+        28,
+        218,
+        226
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\npc_repair_expert_work.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        66,
+        14,
+        190,
+        243
+      ],
+      "alphaFill": 0.2479,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "npc_cook_idle",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\17_npc_5types_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "cellBounds": [
+        307,
+        0,
+        614,
+        256
+      ],
+      "sourceForegroundBounds": [
+        119,
+        14,
+        220,
+        237
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\npc_cook_idle.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        75,
+        13,
+        180,
+        242
+      ],
+      "alphaFill": 0.1806,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "npc_cook_walk_a",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\17_npc_5types_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "cell": [
+        1,
+        1
+      ],
+      "cellBounds": [
+        307,
+        256,
+        614,
+        512
+      ],
+      "sourceForegroundBounds": [
+        97,
+        2,
+        209,
+        228
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\npc_cook_walk_a.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        71,
+        14,
+        185,
+        243
+      ],
+      "alphaFill": 0.1808,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "npc_cook_walk_b",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\17_npc_5types_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "cell": [
+        1,
+        2
+      ],
+      "cellBounds": [
+        307,
+        512,
+        614,
+        768
+      ],
+      "sourceForegroundBounds": [
+        101,
+        0,
+        223,
+        225
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\npc_cook_walk_b.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        66,
+        14,
+        190,
+        243
+      ],
+      "alphaFill": 0.1837,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "npc_cook_work",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\17_npc_5types_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "cell": [
+        1,
+        3
+      ],
+      "cellBounds": [
+        307,
+        768,
+        614,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        109,
+        0,
+        203,
+        226
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\npc_cook_work.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        81,
+        14,
+        176,
+        243
+      ],
+      "alphaFill": 0.1842,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "npc_scout_idle",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\17_npc_5types_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "cellBounds": [
+        614,
+        0,
+        922,
+        256
+      ],
+      "sourceForegroundBounds": [
+        102,
+        12,
+        188,
+        241
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\npc_scout_idle.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        86,
+        14,
+        171,
+        243
+      ],
+      "alphaFill": 0.1797,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "npc_scout_walk_a",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\17_npc_5types_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "cell": [
+        2,
+        1
+      ],
+      "cellBounds": [
+        614,
+        256,
+        922,
+        512
+      ],
+      "sourceForegroundBounds": [
+        96,
+        1,
+        188,
+        256
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\npc_scout_walk_a.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        86,
+        13,
+        170,
+        242
+      ],
+      "alphaFill": 0.1414,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "npc_scout_walk_b",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\17_npc_5types_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "cell": [
+        2,
+        2
+      ],
+      "cellBounds": [
+        614,
+        512,
+        922,
+        768
+      ],
+      "sourceForegroundBounds": [
+        96,
+        0,
+        198,
+        256
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\npc_scout_walk_b.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        82,
+        13,
+        173,
+        242
+      ],
+      "alphaFill": 0.14,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "npc_scout_work",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\17_npc_5types_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "cell": [
+        2,
+        3
+      ],
+      "cellBounds": [
+        614,
+        768,
+        922,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        98,
+        0,
+        200,
+        234
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\npc_scout_work.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        78,
+        13,
+        178,
+        243
+      ],
+      "alphaFill": 0.1927,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "npc_guard_idle",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\17_npc_5types_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "cell": [
+        3,
+        0
+      ],
+      "cellBounds": [
+        922,
+        0,
+        1229,
+        256
+      ],
+      "sourceForegroundBounds": [
+        89,
+        12,
+        191,
+        241
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\npc_guard_idle.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        78,
+        14,
+        179,
+        243
+      ],
+      "alphaFill": 0.2015,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "npc_guard_walk_a",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\17_npc_5types_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "cell": [
+        3,
+        1
+      ],
+      "cellBounds": [
+        922,
+        256,
+        1229,
+        512
+      ],
+      "sourceForegroundBounds": [
+        89,
+        0,
+        192,
+        256
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\npc_guard_walk_a.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        82,
+        14,
+        174,
+        242
+      ],
+      "alphaFill": 0.1624,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "npc_guard_walk_b",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\17_npc_5types_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "cell": [
+        3,
+        2
+      ],
+      "cellBounds": [
+        922,
+        512,
+        1229,
+        768
+      ],
+      "sourceForegroundBounds": [
+        88,
+        0,
+        192,
+        230
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\npc_guard_walk_b.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        77,
+        13,
+        180,
+        243
+      ],
+      "alphaFill": 0.1978,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "npc_guard_work",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\17_npc_5types_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "cell": [
+        3,
+        3
+      ],
+      "cellBounds": [
+        922,
+        768,
+        1229,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        82,
+        39,
+        196,
+        209
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\npc_guard_work.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        51,
+        13,
+        205,
+        243
+      ],
+      "alphaFill": 0.3788,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "npc_market_trader_idle",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\17_npc_5types_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "cell": [
+        4,
+        0
+      ],
+      "cellBounds": [
+        1229,
+        0,
+        1536,
+        256
+      ],
+      "sourceForegroundBounds": [
+        98,
+        12,
+        191,
+        241
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\npc_market_trader_idle.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        82,
+        14,
+        175,
+        243
+      ],
+      "alphaFill": 0.1984,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "npc_market_trader_walk_a",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\17_npc_5types_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "cell": [
+        4,
+        1
+      ],
+      "cellBounds": [
+        1229,
+        256,
+        1536,
+        512
+      ],
+      "sourceForegroundBounds": [
+        99,
+        0,
+        187,
+        256
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\npc_market_trader_walk_a.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        88,
+        13,
+        167,
+        242
+      ],
+      "alphaFill": 0.1596,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "npc_market_trader_walk_b",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\17_npc_5types_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "cell": [
+        4,
+        2
+      ],
+      "cellBounds": [
+        1229,
+        512,
+        1536,
+        768
+      ],
+      "sourceForegroundBounds": [
+        95,
+        0,
+        195,
+        256
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\npc_market_trader_walk_b.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        83,
+        13,
+        173,
+        242
+      ],
+      "alphaFill": 0.1602,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "npc_market_trader_work",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\17_npc_5types_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "cell": [
+        4,
+        3
+      ],
+      "cellBounds": [
+        1229,
+        768,
+        1536,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        105,
+        0,
+        207,
+        230
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\npc_market_trader_work.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        77,
+        13,
+        179,
+        242
+      ],
+      "alphaFill": 0.1916,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "enemy_ambusher_idle",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\18_hostiles_elite_boss_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "cellBounds": [
+        0,
+        0,
+        384,
+        256
+      ],
+      "sourceForegroundBounds": [
+        110,
+        25,
+        261,
+        247
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\enemy_ambusher_idle.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        50,
+        13,
+        206,
+        242
+      ],
+      "alphaFill": 0.2372,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "enemy_ambusher_anticipation",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\18_hostiles_elite_boss_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        0,
+        1
+      ],
+      "cellBounds": [
+        0,
+        256,
+        384,
+        512
+      ],
+      "sourceForegroundBounds": [
+        101,
+        35,
+        279,
+        233
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\enemy_ambusher_anticipation.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        25,
+        13,
+        231,
+        243
+      ],
+      "alphaFill": 0.2991,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "enemy_ambusher_attack",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\18_hostiles_elite_boss_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        0,
+        2
+      ],
+      "cellBounds": [
+        0,
+        512,
+        384,
+        768
+      ],
+      "sourceForegroundBounds": [
+        56,
+        31,
+        333,
+        216
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\enemy_ambusher_attack.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        52,
+        243,
+        205
+      ],
+      "alphaFill": 0.1658,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "enemy_ambusher_hurt",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\18_hostiles_elite_boss_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        0,
+        3
+      ],
+      "cellBounds": [
+        0,
+        768,
+        384,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        110,
+        17,
+        249,
+        226
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\enemy_ambusher_hurt.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        52,
+        14,
+        205,
+        243
+      ],
+      "alphaFill": 0.2557,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "enemy_shark_idle",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\18_hostiles_elite_boss_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "cellBounds": [
+        384,
+        0,
+        768,
+        256
+      ],
+      "sourceForegroundBounds": [
+        9,
+        54,
+        365,
+        218
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\enemy_shark_idle.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        9,
+        73,
+        247,
+        183
+      ],
+      "alphaFill": 0.1756,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "enemy_shark_anticipation",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\18_hostiles_elite_boss_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        1,
+        1
+      ],
+      "cellBounds": [
+        384,
+        256,
+        768,
+        512
+      ],
+      "sourceForegroundBounds": [
+        9,
+        33,
+        365,
+        196
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\enemy_shark_anticipation.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        10,
+        74,
+        247,
+        183
+      ],
+      "alphaFill": 0.1744,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "enemy_shark_attack",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\18_hostiles_elite_boss_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        1,
+        2
+      ],
+      "cellBounds": [
+        384,
+        512,
+        768,
+        768
+      ],
+      "sourceForegroundBounds": [
+        28,
+        20,
+        362,
+        190
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\enemy_shark_attack.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        15,
+        69,
+        243,
+        187
+      ],
+      "alphaFill": 0.1917,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "enemy_shark_hurt",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\18_hostiles_elite_boss_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        1,
+        3
+      ],
+      "cellBounds": [
+        384,
+        768,
+        768,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        31,
+        17,
+        323,
+        198
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\enemy_shark_hurt.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        15,
+        57,
+        243,
+        199
+      ],
+      "alphaFill": 0.2249,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "boss_deep_sea_aberration_idle",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\18_hostiles_elite_boss_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "cellBounds": [
+        768,
+        0,
+        1152,
+        256
+      ],
+      "sourceForegroundBounds": [
+        60,
+        15,
+        333,
+        246
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\boss_deep_sea_aberration_idle.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        31,
+        241,
+        225
+      ],
+      "alphaFill": 0.3698,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "boss_deep_sea_aberration_anticipation",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\18_hostiles_elite_boss_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        2,
+        1
+      ],
+      "cellBounds": [
+        768,
+        256,
+        1152,
+        512
+      ],
+      "sourceForegroundBounds": [
+        59,
+        9,
+        357,
+        242
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\boss_deep_sea_aberration_anticipation.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        38,
+        242,
+        217
+      ],
+      "alphaFill": 0.3072,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "boss_deep_sea_aberration_attack",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\18_hostiles_elite_boss_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        2,
+        2
+      ],
+      "cellBounds": [
+        768,
+        512,
+        1152,
+        768
+      ],
+      "sourceForegroundBounds": [
+        39,
+        6,
+        369,
+        236
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\boss_deep_sea_aberration_attack.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        48,
+        242,
+        206
+      ],
+      "alphaFill": 0.2614,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "boss_deep_sea_aberration_hurt",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\18_hostiles_elite_boss_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        2,
+        3
+      ],
+      "cellBounds": [
+        768,
+        768,
+        1152,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        79,
+        4,
+        319,
+        229
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\boss_deep_sea_aberration_hurt.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        21,
+        241,
+        235
+      ],
+      "alphaFill": 0.4061,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "elite_guard_idle",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\18_hostiles_elite_boss_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        3,
+        0
+      ],
+      "cellBounds": [
+        1152,
+        0,
+        1536,
+        256
+      ],
+      "sourceForegroundBounds": [
+        125,
+        15,
+        305,
+        239
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\elite_guard_idle.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        35,
+        13,
+        220,
+        242
+      ],
+      "alphaFill": 0.2472,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "elite_guard_anticipation",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\18_hostiles_elite_boss_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        3,
+        1
+      ],
+      "cellBounds": [
+        1152,
+        256,
+        1536,
+        512
+      ],
+      "sourceForegroundBounds": [
+        115,
+        21,
+        317,
+        226
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\elite_guard_anticipation.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        15,
+        13,
+        241,
+        242
+      ],
+      "alphaFill": 0.3128,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "elite_guard_attack",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\18_hostiles_elite_boss_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        3,
+        2
+      ],
+      "cellBounds": [
+        1152,
+        512,
+        1536,
+        768
+      ],
+      "sourceForegroundBounds": [
+        79,
+        28,
+        352,
+        221
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\elite_guard_attack.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        46,
+        241,
+        209
+      ],
+      "alphaFill": 0.1768,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "elite_guard_hurt",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\18_hostiles_elite_boss_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        3,
+        3
+      ],
+      "cellBounds": [
+        1152,
+        768,
+        1536,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        113,
+        24,
+        278,
+        215
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\elite_guard_hurt.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        28,
+        13,
+        227,
+        242
+      ],
+      "alphaFill": 0.3466,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "hazard_tide_dormant",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\19_s4_hazards_4types_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "cellBounds": [
+        0,
+        0,
+        384,
+        341
+      ],
+      "sourceForegroundBounds": [
+        33,
+        42,
+        359,
+        332
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\hazard_tide_dormant.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        26,
+        243,
+        230
+      ],
+      "alphaFill": 0.5203,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "hazard_tide_warning",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\19_s4_hazards_4types_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        0,
+        1
+      ],
+      "cellBounds": [
+        0,
+        341,
+        384,
+        683
+      ],
+      "sourceForegroundBounds": [
+        33,
+        22,
+        358,
+        315
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\hazard_tide_warning.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        25,
+        243,
+        232
+      ],
+      "alphaFill": 0.5396,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "hazard_tide_active",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\19_s4_hazards_4types_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        0,
+        2
+      ],
+      "cellBounds": [
+        0,
+        683,
+        384,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        32,
+        4,
+        360,
+        298
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\hazard_tide_active.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        19,
+        27,
+        240,
+        231
+      ],
+      "alphaFill": 0.5103,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "hazard_toxic_mud_dormant",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\19_s4_hazards_4types_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "cellBounds": [
+        384,
+        0,
+        768,
+        341
+      ],
+      "sourceForegroundBounds": [
+        30,
+        34,
+        356,
+        333
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\hazard_toxic_mud_dormant.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        23,
+        243,
+        233
+      ],
+      "alphaFill": 0.536,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "hazard_toxic_mud_warning",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\19_s4_hazards_4types_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        1,
+        1
+      ],
+      "cellBounds": [
+        384,
+        341,
+        768,
+        683
+      ],
+      "sourceForegroundBounds": [
+        31,
+        15,
+        356,
+        342
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\hazard_toxic_mud_warning.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        15,
+        14,
+        242,
+        243
+      ],
+      "alphaFill": 0.54,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "hazard_toxic_mud_active",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\19_s4_hazards_4types_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        1,
+        2
+      ],
+      "cellBounds": [
+        384,
+        683,
+        768,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        31,
+        0,
+        356,
+        299
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\hazard_toxic_mud_active.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        15,
+        23,
+        243,
+        233
+      ],
+      "alphaFill": 0.5467,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "hazard_cross_current_dormant",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\19_s4_hazards_4types_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "cellBounds": [
+        768,
+        0,
+        1152,
+        341
+      ],
+      "sourceForegroundBounds": [
+        28,
+        41,
+        351,
+        332
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\hazard_cross_current_dormant.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        25,
+        242,
+        230
+      ],
+      "alphaFill": 0.5195,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "hazard_cross_current_warning",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\19_s4_hazards_4types_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        2,
+        1
+      ],
+      "cellBounds": [
+        768,
+        341,
+        1152,
+        683
+      ],
+      "sourceForegroundBounds": [
+        30,
+        22,
+        351,
+        315
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\hazard_cross_current_warning.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        23,
+        242,
+        232
+      ],
+      "alphaFill": 0.5306,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "hazard_cross_current_active",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\19_s4_hazards_4types_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        2,
+        2
+      ],
+      "cellBounds": [
+        768,
+        683,
+        1152,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        30,
+        4,
+        351,
+        297
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\hazard_cross_current_active.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        23,
+        242,
+        232
+      ],
+      "alphaFill": 0.5479,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "hazard_collapse_dormant",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\19_s4_hazards_4types_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        3,
+        0
+      ],
+      "cellBounds": [
+        1152,
+        0,
+        1536,
+        341
+      ],
+      "sourceForegroundBounds": [
+        17,
+        37,
+        351,
+        333
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\hazard_collapse_dormant.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        26,
+        243,
+        229
+      ],
+      "alphaFill": 0.545,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "hazard_collapse_warning",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\19_s4_hazards_4types_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        3,
+        1
+      ],
+      "cellBounds": [
+        1152,
+        341,
+        1536,
+        683
+      ],
+      "sourceForegroundBounds": [
+        16,
+        19,
+        351,
+        316
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\hazard_collapse_warning.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        26,
+        243,
+        229
+      ],
+      "alphaFill": 0.5493,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "hazard_collapse_active",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\19_s4_hazards_4types_3states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        3,
+        2
+      ],
+      "cellBounds": [
+        1152,
+        683,
+        1536,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        17,
+        1,
+        351,
+        299
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\hazard_collapse_active.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        26,
+        243,
+        230
+      ],
+      "alphaFill": 0.552,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "crop_world_potato_sprout",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\20_crop_growth_4crops_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "cellBounds": [
+        0,
+        0,
+        384,
+        256
+      ],
+      "sourceForegroundBounds": [
+        147,
+        67,
+        249,
+        256
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\crop_world_potato_sprout.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        67,
+        13,
+        190,
+        242
+      ],
+      "alphaFill": 0.1063,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "crop_world_potato_young",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\20_crop_growth_4crops_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        0,
+        1
+      ],
+      "cellBounds": [
+        0,
+        256,
+        384,
+        512
+      ],
+      "sourceForegroundBounds": [
+        114,
+        0,
+        304,
+        256
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\crop_world_potato_young.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        42,
+        13,
+        212,
+        242
+      ],
+      "alphaFill": 0.2085,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "crop_world_potato_mature",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\20_crop_growth_4crops_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        0,
+        2
+      ],
+      "cellBounds": [
+        0,
+        512,
+        384,
+        768
+      ],
+      "sourceForegroundBounds": [
+        88,
+        0,
+        312,
+        256
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\crop_world_potato_mature.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        27,
+        13,
+        228,
+        242
+      ],
+      "alphaFill": 0.3349,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "crop_world_potato_ready",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\20_crop_growth_4crops_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        0,
+        3
+      ],
+      "cellBounds": [
+        0,
+        768,
+        384,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        78,
+        0,
+        318,
+        212
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\crop_world_potato_ready.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        26,
+        242,
+        229
+      ],
+      "alphaFill": 0.4185,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "crop_world_carrot_sprout",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\20_crop_growth_4crops_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "cellBounds": [
+        384,
+        0,
+        768,
+        256
+      ],
+      "sourceForegroundBounds": [
+        140,
+        58,
+        251,
+        256
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\crop_world_carrot_sprout.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        64,
+        14,
+        192,
+        243
+      ],
+      "alphaFill": 0.0782,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "crop_world_carrot_young",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\20_crop_growth_4crops_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        1,
+        1
+      ],
+      "cellBounds": [
+        384,
+        256,
+        768,
+        512
+      ],
+      "sourceForegroundBounds": [
+        102,
+        0,
+        287,
+        256
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\crop_world_carrot_young.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        45,
+        13,
+        211,
+        242
+      ],
+      "alphaFill": 0.1811,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "crop_world_carrot_mature",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\20_crop_growth_4crops_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        1,
+        2
+      ],
+      "cellBounds": [
+        384,
+        512,
+        768,
+        768
+      ],
+      "sourceForegroundBounds": [
+        76,
+        0,
+        314,
+        256
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\crop_world_carrot_mature.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        21,
+        13,
+        234,
+        242
+      ],
+      "alphaFill": 0.2618,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "crop_world_carrot_ready",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\20_crop_growth_4crops_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        1,
+        3
+      ],
+      "cellBounds": [
+        384,
+        768,
+        768,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        74,
+        0,
+        303,
+        213
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\crop_world_carrot_ready.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        22,
+        243,
+        235
+      ],
+      "alphaFill": 0.2836,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "crop_world_bean_sprout",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\20_crop_growth_4crops_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "cellBounds": [
+        768,
+        0,
+        1152,
+        256
+      ],
+      "sourceForegroundBounds": [
+        144,
+        64,
+        245,
+        256
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\crop_world_bean_sprout.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        68,
+        14,
+        189,
+        243
+      ],
+      "alphaFill": 0.0989,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "crop_world_bean_young",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\20_crop_growth_4crops_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        2,
+        1
+      ],
+      "cellBounds": [
+        768,
+        256,
+        1152,
+        512
+      ],
+      "sourceForegroundBounds": [
+        120,
+        0,
+        252,
+        256
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\crop_world_bean_young.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        69,
+        13,
+        187,
+        242
+      ],
+      "alphaFill": 0.1542,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "crop_world_bean_mature",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\20_crop_growth_4crops_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        2,
+        2
+      ],
+      "cellBounds": [
+        768,
+        512,
+        1152,
+        768
+      ],
+      "sourceForegroundBounds": [
+        106,
+        0,
+        270,
+        256
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\crop_world_bean_mature.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        54,
+        13,
+        201,
+        242
+      ],
+      "alphaFill": 0.2254,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "crop_world_bean_ready",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\20_crop_growth_4crops_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        2,
+        3
+      ],
+      "cellBounds": [
+        768,
+        768,
+        1152,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        84,
+        0,
+        290,
+        212
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\crop_world_bean_ready.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        17,
+        14,
+        240,
+        243
+      ],
+      "alphaFill": 0.4247,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "crop_world_salt_herb_sprout",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\20_crop_growth_4crops_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        3,
+        0
+      ],
+      "cellBounds": [
+        1152,
+        0,
+        1536,
+        256
+      ],
+      "sourceForegroundBounds": [
+        133,
+        67,
+        238,
+        256
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\crop_world_salt_herb_sprout.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        64,
+        13,
+        191,
+        242
+      ],
+      "alphaFill": 0.1109,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "crop_world_salt_herb_young",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\20_crop_growth_4crops_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        3,
+        1
+      ],
+      "cellBounds": [
+        1152,
+        256,
+        1536,
+        512
+      ],
+      "sourceForegroundBounds": [
+        109,
+        0,
+        277,
+        256
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\crop_world_salt_herb_young.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        52,
+        13,
+        203,
+        242
+      ],
+      "alphaFill": 0.1786,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "crop_world_salt_herb_mature",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\20_crop_growth_4crops_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        3,
+        2
+      ],
+      "cellBounds": [
+        1152,
+        512,
+        1536,
+        768
+      ],
+      "sourceForegroundBounds": [
+        83,
+        0,
+        286,
+        256
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\crop_world_salt_herb_mature.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        37,
+        13,
+        219,
+        242
+      ],
+      "alphaFill": 0.2628,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "crop_world_salt_herb_ready",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\20_crop_growth_4crops_4states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        3,
+        3
+      ],
+      "cellBounds": [
+        1152,
+        768,
+        1536,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        78,
+        0,
+        300,
+        213
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\crop_world_salt_herb_ready.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        18,
+        241,
+        238
+      ],
+      "alphaFill": 0.4443,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "planter_level1_construction",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\21_planter_cooking_market_states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "cellBounds": [
+        0,
+        0,
+        384,
+        341
+      ],
+      "sourceForegroundBounds": [
+        64,
+        90,
+        345,
+        298
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\planter_level1_construction.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        43,
+        243,
+        213
+      ],
+      "alphaFill": 0.3343,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "planter_level1_idle",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\21_planter_cooking_market_states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        0,
+        1
+      ],
+      "cellBounds": [
+        0,
+        341,
+        384,
+        683
+      ],
+      "sourceForegroundBounds": [
+        62,
+        55,
+        350,
+        282
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\planter_level1_idle.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        38,
+        242,
+        218
+      ],
+      "alphaFill": 0.36,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "planter_level1_active",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\21_planter_cooking_market_states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        0,
+        2
+      ],
+      "cellBounds": [
+        0,
+        683,
+        384,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        62,
+        28,
+        350,
+        276
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\planter_level1_active.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        29,
+        242,
+        226
+      ],
+      "alphaFill": 0.4002,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "planter_level2_construction",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\21_planter_cooking_market_states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "cellBounds": [
+        384,
+        0,
+        768,
+        341
+      ],
+      "sourceForegroundBounds": [
+        55,
+        69,
+        341,
+        302
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\planter_level2_construction.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        35,
+        242,
+        222
+      ],
+      "alphaFill": 0.3959,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "planter_level2_idle",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\21_planter_cooking_market_states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        1,
+        1
+      ],
+      "cellBounds": [
+        384,
+        341,
+        768,
+        683
+      ],
+      "sourceForegroundBounds": [
+        55,
+        49,
+        343,
+        286
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\planter_level2_idle.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        34,
+        241,
+        222
+      ],
+      "alphaFill": 0.3956,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "planter_level2_active",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\21_planter_cooking_market_states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        1,
+        2
+      ],
+      "cellBounds": [
+        384,
+        683,
+        768,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        55,
+        17,
+        342,
+        281
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\planter_level2_active.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        23,
+        243,
+        234
+      ],
+      "alphaFill": 0.44,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "campfire_cooking_construction",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\21_planter_cooking_market_states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "cellBounds": [
+        768,
+        0,
+        1152,
+        341
+      ],
+      "sourceForegroundBounds": [
+        40,
+        43,
+        317,
+        315
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\campfire_cooking_construction.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        15,
+        243,
+        241
+      ],
+      "alphaFill": 0.3419,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "campfire_cooking_idle",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\21_planter_cooking_market_states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        2,
+        1
+      ],
+      "cellBounds": [
+        768,
+        341,
+        1152,
+        683
+      ],
+      "sourceForegroundBounds": [
+        40,
+        28,
+        318,
+        302
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\campfire_cooking_idle.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        16,
+        243,
+        242
+      ],
+      "alphaFill": 0.3618,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "campfire_cooking_active",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\21_planter_cooking_market_states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        2,
+        2
+      ],
+      "cellBounds": [
+        768,
+        683,
+        1152,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        40,
+        13,
+        319,
+        290
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\campfire_cooking_active.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        14,
+        243,
+        242
+      ],
+      "alphaFill": 0.3737,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "market_stall_construction",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\21_planter_cooking_market_states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        3,
+        0
+      ],
+      "cellBounds": [
+        1152,
+        0,
+        1536,
+        341
+      ],
+      "sourceForegroundBounds": [
+        52,
+        31,
+        325,
+        318
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\market_stall_construction.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        19,
+        13,
+        237,
+        243
+      ],
+      "alphaFill": 0.5197,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "market_stall_idle",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\21_planter_cooking_market_states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        3,
+        1
+      ],
+      "cellBounds": [
+        1152,
+        341,
+        1536,
+        683
+      ],
+      "sourceForegroundBounds": [
+        52,
+        16,
+        325,
+        305
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\market_stall_idle.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        19,
+        13,
+        236,
+        242
+      ],
+      "alphaFill": 0.5141,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "market_stall_active",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\21_planter_cooking_market_states.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        3,
+        2
+      ],
+      "cellBounds": [
+        1152,
+        683,
+        1536,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        52,
+        3,
+        325,
+        293
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\market_stall_active.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        21,
+        13,
+        236,
+        242
+      ],
+      "alphaFill": 0.5181,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "boss_wreck_shark_idle",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\28_wreck_shark_boss_4states.png",
+      "sheetSize": [
+        2138,
+        735
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "cellBounds": [
+        0,
+        0,
+        534,
+        735
+      ],
+      "sourceForegroundBounds": [
+        16,
+        192,
+        519,
+        469
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\boss_wreck_shark_idle.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        65,
+        243,
+        191
+      ],
+      "alphaFill": 0.1738,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "boss_wreck_shark_anticipation",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\28_wreck_shark_boss_4states.png",
+      "sheetSize": [
+        2138,
+        735
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "cellBounds": [
+        534,
+        0,
+        1069,
+        735
+      ],
+      "sourceForegroundBounds": [
+        15,
+        188,
+        512,
+        493
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\boss_wreck_shark_anticipation.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        57,
+        242,
+        198
+      ],
+      "alphaFill": 0.1943,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "boss_wreck_shark_attack",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\28_wreck_shark_boss_4states.png",
+      "sheetSize": [
+        2138,
+        735
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "cellBounds": [
+        1069,
+        0,
+        1604,
+        735
+      ],
+      "sourceForegroundBounds": [
+        18,
+        206,
+        511,
+        485
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\boss_wreck_shark_attack.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        63,
+        243,
+        193
+      ],
+      "alphaFill": 0.2006,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "boss_wreck_shark_hurt",
+      "source": "output\\imagegen\\第43章正式候选_20261014\\28_wreck_shark_boss_4states.png",
+      "sheetSize": [
+        2138,
+        735
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "cell": [
+        3,
+        0
+      ],
+      "cellBounds": [
+        1604,
+        0,
+        2138,
+        735
+      ],
+      "sourceForegroundBounds": [
+        21,
+        202,
+        512,
+        494
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\boss_wreck_shark_hurt.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        61,
+        242,
+        196
+      ],
+      "alphaFill": 0.1918,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "build_deck_construction",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\10_build_states_core.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "cellBounds": [
+        0,
+        0,
+        314,
+        418
+      ],
+      "sourceForegroundBounds": [
+        17,
+        163,
+        314,
+        387
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\build_deck_construction.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        41,
+        242,
+        214
+      ],
+      "alphaFill": 0.3247,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "build_deck_complete",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\10_build_states_core.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "cellBounds": [
+        314,
+        0,
+        627,
+        418
+      ],
+      "sourceForegroundBounds": [
+        14,
+        172,
+        301,
+        383
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\build_deck_complete.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        43,
+        243,
+        212
+      ],
+      "alphaFill": 0.3269,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "build_deck_damaged",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\10_build_states_core.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "cellBounds": [
+        627,
+        0,
+        940,
+        418
+      ],
+      "sourceForegroundBounds": [
+        11,
+        172,
+        298,
+        383
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\build_deck_damaged.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        45,
+        243,
+        212
+      ],
+      "alphaFill": 0.3209,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "build_deck_intact_alt",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\10_build_states_core.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        3,
+        0
+      ],
+      "cellBounds": [
+        940,
+        0,
+        1254,
+        418
+      ],
+      "sourceForegroundBounds": [
+        9,
+        172,
+        295,
+        383
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\build_deck_intact_alt.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        44,
+        242,
+        212
+      ],
+      "alphaFill": 0.3272,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "build_wall_construction",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\10_build_states_core.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        0,
+        1
+      ],
+      "cellBounds": [
+        0,
+        418,
+        314,
+        836
+      ],
+      "sourceForegroundBounds": [
+        37,
+        63,
+        291,
+        418
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\build_wall_construction.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        46,
+        13,
+        210,
+        242
+      ],
+      "alphaFill": 0.2516,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "build_wall_complete",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\10_build_states_core.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        1,
+        1
+      ],
+      "cellBounds": [
+        314,
+        418,
+        627,
+        836
+      ],
+      "sourceForegroundBounds": [
+        29,
+        61,
+        295,
+        418
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\build_wall_complete.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        46,
+        14,
+        212,
+        242
+      ],
+      "alphaFill": 0.2576,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "build_wall_damaged",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\10_build_states_core.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        2,
+        1
+      ],
+      "cellBounds": [
+        627,
+        418,
+        940,
+        836
+      ],
+      "sourceForegroundBounds": [
+        27,
+        61,
+        293,
+        418
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\build_wall_damaged.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        43,
+        14,
+        212,
+        242
+      ],
+      "alphaFill": 0.2344,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "build_wall_intact_alt",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\10_build_states_core.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        3,
+        1
+      ],
+      "cellBounds": [
+        940,
+        418,
+        1254,
+        836
+      ],
+      "sourceForegroundBounds": [
+        24,
+        61,
+        290,
+        418
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\build_wall_intact_alt.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        45,
+        14,
+        213,
+        242
+      ],
+      "alphaFill": 0.2566,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "build_gate_construction",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\10_build_states_core.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        0,
+        2
+      ],
+      "cellBounds": [
+        0,
+        836,
+        314,
+        1254
+      ],
+      "sourceForegroundBounds": [
+        45,
+        0,
+        277,
+        260
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\build_gate_construction.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        26,
+        14,
+        230,
+        243
+      ],
+      "alphaFill": 0.4946,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "build_gate_complete",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\10_build_states_core.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        1,
+        2
+      ],
+      "cellBounds": [
+        314,
+        836,
+        627,
+        1254
+      ],
+      "sourceForegroundBounds": [
+        29,
+        0,
+        280,
+        259
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\build_gate_complete.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        22,
+        14,
+        240,
+        242
+      ],
+      "alphaFill": 0.5252,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "build_gate_damaged",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\10_build_states_core.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        2,
+        2
+      ],
+      "cellBounds": [
+        627,
+        836,
+        940,
+        1254
+      ],
+      "sourceForegroundBounds": [
+        26,
+        0,
+        280,
+        258
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\build_gate_damaged.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        16,
+        13,
+        235,
+        242
+      ],
+      "alphaFill": 0.516,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "build_gate_intact_alt",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\10_build_states_core.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        3,
+        2
+      ],
+      "cellBounds": [
+        940,
+        836,
+        1254,
+        1254
+      ],
+      "sourceForegroundBounds": [
+        25,
+        0,
+        278,
+        258
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\build_gate_intact_alt.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        22,
+        13,
+        236,
+        242
+      ],
+      "alphaFill": 0.5275,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "player_idle",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\07_player_action.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "cellBounds": [
+        0,
+        0,
+        418,
+        470
+      ],
+      "sourceForegroundBounds": [
+        117,
+        29,
+        264,
+        444
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\player_idle.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        87,
+        13,
+        169,
+        243
+      ],
+      "alphaFill": 0.1716,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "player_walk_a",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\07_player_action.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "cellBounds": [
+        418,
+        0,
+        836,
+        470
+      ],
+      "sourceForegroundBounds": [
+        102,
+        42,
+        308,
+        433
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\player_walk_a.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        68,
+        13,
+        188,
+        242
+      ],
+      "alphaFill": 0.191,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "player_walk_b",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\07_player_action.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "cellBounds": [
+        836,
+        0,
+        1254,
+        470
+      ],
+      "sourceForegroundBounds": [
+        81,
+        42,
+        301,
+        432
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\player_walk_b.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        63,
+        13,
+        192,
+        242
+      ],
+      "alphaFill": 0.1897,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "player_salvage",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\07_player_action.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        3,
+        0
+      ],
+      "cellBounds": [
+        1254,
+        0,
+        1672,
+        470
+      ],
+      "sourceForegroundBounds": [
+        41,
+        59,
+        395,
+        420
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\player_salvage.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        16,
+        13,
+        240,
+        243
+      ],
+      "alphaFill": 0.2331,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "player_attack_windup",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\07_player_action.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        0,
+        1
+      ],
+      "cellBounds": [
+        0,
+        470,
+        418,
+        941
+      ],
+      "sourceForegroundBounds": [
+        75,
+        2,
+        305,
+        415
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\player_attack_windup.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        64,
+        13,
+        192,
+        242
+      ],
+      "alphaFill": 0.1613,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "player_attack_swing",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\07_player_action.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        1,
+        1
+      ],
+      "cellBounds": [
+        418,
+        470,
+        836,
+        941
+      ],
+      "sourceForegroundBounds": [
+        41,
+        49,
+        395,
+        387
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\player_attack_swing.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        18,
+        243,
+        238
+      ],
+      "alphaFill": 0.2272,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "player_hurt",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\07_player_action.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        2,
+        1
+      ],
+      "cellBounds": [
+        836,
+        470,
+        1254,
+        941
+      ],
+      "sourceForegroundBounds": [
+        109,
+        50,
+        285,
+        401
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\player_hurt.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        71,
+        13,
+        186,
+        243
+      ],
+      "alphaFill": 0.2153,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "player_defeated",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\07_player_action.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        3,
+        1
+      ],
+      "cellBounds": [
+        1254,
+        470,
+        1672,
+        941
+      ],
+      "sourceForegroundBounds": [
+        34,
+        172,
+        384,
+        353
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\player_defeated.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        69,
+        243,
+        187
+      ],
+      "alphaFill": 0.2232,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "enemy_shark_swim",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\08_shark_action.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        1
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "cellBounds": [
+        0,
+        0,
+        279,
+        941
+      ],
+      "sourceForegroundBounds": [
+        21,
+        341,
+        279,
+        572
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\enemy_shark_swim.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        25,
+        242,
+        231
+      ],
+      "alphaFill": 0.3038,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "enemy_shark_swim_a",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\08_shark_action.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        1
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "cellBounds": [
+        279,
+        0,
+        557,
+        941
+      ],
+      "sourceForegroundBounds": [
+        0,
+        267,
+        271,
+        573
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\enemy_shark_swim_a.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        26,
+        13,
+        230,
+        242
+      ],
+      "alphaFill": 0.2384,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "enemy_shark_swim_b",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\08_shark_action.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        1
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "cellBounds": [
+        557,
+        0,
+        836,
+        941
+      ],
+      "sourceForegroundBounds": [
+        7,
+        326,
+        266,
+        581
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\enemy_shark_swim_b.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        16,
+        243,
+        241
+      ],
+      "alphaFill": 0.3048,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "enemy_shark_turn",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\08_shark_action.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        1
+      ],
+      "cell": [
+        3,
+        0
+      ],
+      "cellBounds": [
+        836,
+        0,
+        1115,
+        941
+      ],
+      "sourceForegroundBounds": [
+        13,
+        284,
+        267,
+        579
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\enemy_shark_turn.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        29,
+        14,
+        227,
+        243
+      ],
+      "alphaFill": 0.2423,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "enemy_shark_anticipation",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\08_shark_action.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        1
+      ],
+      "cell": [
+        4,
+        0
+      ],
+      "cellBounds": [
+        1115,
+        0,
+        1393,
+        941
+      ],
+      "sourceForegroundBounds": [
+        0,
+        297,
+        278,
+        567
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\enemy_shark_anticipation.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        17,
+        228,
+        240
+      ],
+      "alphaFill": 0.2746,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "enemy_shark_attack",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\08_shark_action.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        1
+      ],
+      "cell": [
+        5,
+        0
+      ],
+      "cellBounds": [
+        1393,
+        0,
+        1672,
+        941
+      ],
+      "sourceForegroundBounds": [
+        0,
+        284,
+        260,
+        627
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\enemy_shark_attack.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        41,
+        14,
+        215,
+        243
+      ],
+      "alphaFill": 0.2537,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "enemy_ambusher_idle",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\09_ambusher_action.png",
+      "sheetSize": [
+        1774,
+        887
+      ],
+      "grid": [
+        6,
+        1
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "cellBounds": [
+        0,
+        0,
+        296,
+        887
+      ],
+      "sourceForegroundBounds": [
+        3,
+        323,
+        296,
+        569
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\enemy_ambusher_idle.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        32,
+        243,
+        224
+      ],
+      "alphaFill": 0.3793,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "enemy_ambusher_alert",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\09_ambusher_action.png",
+      "sheetSize": [
+        1774,
+        887
+      ],
+      "grid": [
+        6,
+        1
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "cellBounds": [
+        296,
+        0,
+        591,
+        887
+      ],
+      "sourceForegroundBounds": [
+        0,
+        293,
+        295,
+        572
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\enemy_ambusher_alert.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        21,
+        243,
+        237
+      ],
+      "alphaFill": 0.3626,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "enemy_ambusher_anticipation",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\09_ambusher_action.png",
+      "sheetSize": [
+        1774,
+        887
+      ],
+      "grid": [
+        6,
+        1
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "cellBounds": [
+        591,
+        0,
+        887,
+        887
+      ],
+      "sourceForegroundBounds": [
+        0,
+        252,
+        296,
+        578
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\enemy_ambusher_anticipation.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        24,
+        15,
+        233,
+        243
+      ],
+      "alphaFill": 0.3053,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "enemy_ambusher_attack",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\09_ambusher_action.png",
+      "sheetSize": [
+        1774,
+        887
+      ],
+      "grid": [
+        6,
+        1
+      ],
+      "cell": [
+        3,
+        0
+      ],
+      "cellBounds": [
+        887,
+        0,
+        1183,
+        887
+      ],
+      "sourceForegroundBounds": [
+        0,
+        212,
+        296,
+        588
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\enemy_ambusher_attack.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        38,
+        14,
+        219,
+        243
+      ],
+      "alphaFill": 0.2149,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "enemy_ambusher_hurt",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\09_ambusher_action.png",
+      "sheetSize": [
+        1774,
+        887
+      ],
+      "grid": [
+        6,
+        1
+      ],
+      "cell": [
+        4,
+        0
+      ],
+      "cellBounds": [
+        1183,
+        0,
+        1478,
+        887
+      ],
+      "sourceForegroundBounds": [
+        0,
+        294,
+        283,
+        573
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\enemy_ambusher_hurt.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        15,
+        243,
+        241
+      ],
+      "alphaFill": 0.4187,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "enemy_ambusher_defeated",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\09_ambusher_action.png",
+      "sheetSize": [
+        1774,
+        887
+      ],
+      "grid": [
+        6,
+        1
+      ],
+      "cell": [
+        5,
+        0
+      ],
+      "cellBounds": [
+        1478,
+        0,
+        1774,
+        887
+      ],
+      "sourceForegroundBounds": [
+        1,
+        333,
+        289,
+        583
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\enemy_ambusher_defeated.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        28,
+        242,
+        227
+      ],
+      "alphaFill": 0.3459,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "facility_purifier_basic_idle",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\11_facility_states.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "cellBounds": [
+        0,
+        0,
+        314,
+        314
+      ],
+      "sourceForegroundBounds": [
+        25,
+        64,
+        292,
+        312
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\facility_purifier_basic_idle.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        22,
+        243,
+        235
+      ],
+      "alphaFill": 0.4901,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "facility_purifier_basic_active",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\11_facility_states.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "cellBounds": [
+        314,
+        0,
+        627,
+        314
+      ],
+      "sourceForegroundBounds": [
+        26,
+        64,
+        292,
+        312
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\facility_purifier_basic_active.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        21,
+        242,
+        235
+      ],
+      "alphaFill": 0.4925,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "facility_purifier_basic_inactive",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\11_facility_states.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "cellBounds": [
+        627,
+        0,
+        940,
+        314
+      ],
+      "sourceForegroundBounds": [
+        27,
+        65,
+        291,
+        312
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\facility_purifier_basic_inactive.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        20,
+        242,
+        235
+      ],
+      "alphaFill": 0.4868,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "facility_purifier_basic_damaged",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\11_facility_states.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        3,
+        0
+      ],
+      "cellBounds": [
+        940,
+        0,
+        1254,
+        314
+      ],
+      "sourceForegroundBounds": [
+        24,
+        57,
+        294,
+        314
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\facility_purifier_basic_damaged.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        19,
+        243,
+        238
+      ],
+      "alphaFill": 0.48,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "facility_workbench_basic_idle",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\11_facility_states.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        0,
+        1
+      ],
+      "cellBounds": [
+        0,
+        314,
+        314,
+        627
+      ],
+      "sourceForegroundBounds": [
+        25,
+        37,
+        294,
+        313
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\facility_workbench_basic_idle.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        16,
+        14,
+        240,
+        243
+      ],
+      "alphaFill": 0.5041,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "facility_workbench_basic_active",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\11_facility_states.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        1,
+        1
+      ],
+      "cellBounds": [
+        314,
+        314,
+        627,
+        627
+      ],
+      "sourceForegroundBounds": [
+        23,
+        38,
+        292,
+        313
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\facility_workbench_basic_active.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        17,
+        14,
+        241,
+        243
+      ],
+      "alphaFill": 0.5075,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "facility_workbench_basic_inactive",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\11_facility_states.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        2,
+        1
+      ],
+      "cellBounds": [
+        627,
+        314,
+        940,
+        627
+      ],
+      "sourceForegroundBounds": [
+        23,
+        39,
+        291,
+        313
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\facility_workbench_basic_inactive.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        15,
+        13,
+        240,
+        242
+      ],
+      "alphaFill": 0.5107,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "facility_workbench_basic_damaged",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\11_facility_states.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        3,
+        1
+      ],
+      "cellBounds": [
+        940,
+        314,
+        1254,
+        627
+      ],
+      "sourceForegroundBounds": [
+        29,
+        0,
+        290,
+        313
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\facility_workbench_basic_damaged.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        22,
+        0,
+        235,
+        256
+      ],
+      "alphaFill": 0.4695,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "facility_storage_basic_idle",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\11_facility_states.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        0,
+        2
+      ],
+      "cellBounds": [
+        0,
+        627,
+        314,
+        940
+      ],
+      "sourceForegroundBounds": [
+        36,
+        0,
+        276,
+        298
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\facility_storage_basic_idle.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        30,
+        6,
+        226,
+        250
+      ],
+      "alphaFill": 0.3957,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "facility_storage_basic_active",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\11_facility_states.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        1,
+        2
+      ],
+      "cellBounds": [
+        314,
+        627,
+        627,
+        940
+      ],
+      "sourceForegroundBounds": [
+        34,
+        0,
+        279,
+        300
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\facility_storage_basic_active.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        27,
+        4,
+        228,
+        251
+      ],
+      "alphaFill": 0.4568,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "facility_storage_basic_inactive",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\11_facility_states.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        2,
+        2
+      ],
+      "cellBounds": [
+        627,
+        627,
+        940,
+        940
+      ],
+      "sourceForegroundBounds": [
+        35,
+        0,
+        274,
+        299
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\facility_storage_basic_inactive.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        30,
+        5,
+        226,
+        251
+      ],
+      "alphaFill": 0.398,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "facility_storage_basic_damaged",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\11_facility_states.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        3,
+        2
+      ],
+      "cellBounds": [
+        940,
+        627,
+        1254,
+        940
+      ],
+      "sourceForegroundBounds": [
+        29,
+        0,
+        282,
+        306
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\facility_storage_basic_damaged.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        25,
+        3,
+        232,
+        253
+      ],
+      "alphaFill": 0.4265,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "planter_idle",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\11_facility_states.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        0,
+        3
+      ],
+      "cellBounds": [
+        0,
+        940,
+        314,
+        1254
+      ],
+      "sourceForegroundBounds": [
+        41,
+        54,
+        267,
+        250
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\planter_idle.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        29,
+        243,
+        228
+      ],
+      "alphaFill": 0.4618,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "planter_active",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\11_facility_states.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        1,
+        3
+      ],
+      "cellBounds": [
+        314,
+        940,
+        627,
+        1254
+      ],
+      "sourceForegroundBounds": [
+        43,
+        54,
+        268,
+        250
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\planter_active.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        28,
+        243,
+        228
+      ],
+      "alphaFill": 0.4651,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "planter_inactive",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\11_facility_states.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        2,
+        3
+      ],
+      "cellBounds": [
+        627,
+        940,
+        940,
+        1254
+      ],
+      "sourceForegroundBounds": [
+        43,
+        64,
+        269,
+        250
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\planter_inactive.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        34,
+        243,
+        223
+      ],
+      "alphaFill": 0.4428,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "planter_damaged",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\11_facility_states.png",
+      "sheetSize": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        3,
+        3
+      ],
+      "cellBounds": [
+        940,
+        940,
+        1254,
+        1254
+      ],
+      "sourceForegroundBounds": [
+        35,
+        63,
+        279,
+        250
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\planter_damaged.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        41,
+        243,
+        216
+      ],
+      "alphaFill": 0.4127,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "weather_clear",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\12_weather_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "cellBounds": [
+        0,
+        0,
+        418,
+        470
+      ],
+      "sourceForegroundBounds": [
+        41,
+        125,
+        418,
+        447
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\weather_clear.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        15,
+        31,
+        243,
+        226
+      ],
+      "alphaFill": 0.4761,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "weather_rain",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\12_weather_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "cellBounds": [
+        418,
+        0,
+        836,
+        470
+      ],
+      "sourceForegroundBounds": [
+        0,
+        130,
+        407,
+        448
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\weather_rain.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        45,
+        239,
+        217
+      ],
+      "alphaFill": 0.3904,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "weather_heavy_rain",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\12_weather_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "cellBounds": [
+        836,
+        0,
+        1254,
+        470
+      ],
+      "sourceForegroundBounds": [
+        26,
+        116,
+        386,
+        452
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\weather_heavy_rain.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        15,
+        29,
+        242,
+        236
+      ],
+      "alphaFill": 0.5175,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "weather_storm",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\12_weather_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        3,
+        0
+      ],
+      "cellBounds": [
+        1254,
+        0,
+        1672,
+        470
+      ],
+      "sourceForegroundBounds": [
+        6,
+        79,
+        377,
+        459
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\weather_storm.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        17,
+        16,
+        237,
+        242
+      ],
+      "alphaFill": 0.5101,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "lighting_lamp",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\12_weather_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        0,
+        1
+      ],
+      "cellBounds": [
+        0,
+        470,
+        418,
+        941
+      ],
+      "sourceForegroundBounds": [
+        24,
+        29,
+        366,
+        378
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\lighting_lamp.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        32,
+        14,
+        231,
+        237
+      ],
+      "alphaFill": 0.3265,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "lighting_searchlight",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\12_weather_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        1,
+        1
+      ],
+      "cellBounds": [
+        418,
+        470,
+        836,
+        941
+      ],
+      "sourceForegroundBounds": [
+        3,
+        91,
+        332,
+        343
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\lighting_searchlight.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        26,
+        48,
+        227,
+        213
+      ],
+      "alphaFill": 0.2482,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "lighting_beacon",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\12_weather_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        2,
+        1
+      ],
+      "cellBounds": [
+        836,
+        470,
+        1254,
+        941
+      ],
+      "sourceForegroundBounds": [
+        58,
+        86,
+        418,
+        349
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\lighting_beacon.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        15,
+        55,
+        152,
+        211
+      ],
+      "alphaFill": 0.1262,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "lighting_night_safe",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\12_weather_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        3,
+        1
+      ],
+      "cellBounds": [
+        1254,
+        470,
+        1672,
+        941
+      ],
+      "sourceForegroundBounds": [
+        0,
+        52,
+        392,
+        392
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\lighting_night_safe.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        23,
+        38,
+        232,
+        217
+      ],
+      "alphaFill": 0.4225,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "poi_entrance",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\14_poi_icons.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "cellBounds": [
+        0,
+        0,
+        384,
+        512
+      ],
+      "sourceForegroundBounds": [
+        55,
+        106,
+        347,
+        427
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\poi_entrance.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        24,
+        13,
+        232,
+        242
+      ],
+      "alphaFill": 0.3198,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "poi_exit",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\14_poi_icons.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "cellBounds": [
+        384,
+        0,
+        768,
+        512
+      ],
+      "sourceForegroundBounds": [
+        34,
+        122,
+        329,
+        419
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\poi_exit.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        13,
+        241,
+        243
+      ],
+      "alphaFill": 0.3073,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "poi_return",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\14_poi_icons.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "cellBounds": [
+        768,
+        0,
+        1152,
+        512
+      ],
+      "sourceForegroundBounds": [
+        34,
+        108,
+        318,
+        429
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\poi_return.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        27,
+        13,
+        229,
+        242
+      ],
+      "alphaFill": 0.316,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "poi_salvage",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\14_poi_icons.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        3,
+        0
+      ],
+      "cellBounds": [
+        1152,
+        0,
+        1536,
+        512
+      ],
+      "sourceForegroundBounds": [
+        9,
+        152,
+        340,
+        448
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\poi_salvage.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        25,
+        242,
+        230
+      ],
+      "alphaFill": 0.4162,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "poi_high_value",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\14_poi_icons.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        0,
+        1
+      ],
+      "cellBounds": [
+        0,
+        512,
+        384,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        47,
+        48,
+        348,
+        381
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\poi_high_value.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        25,
+        19,
+        231,
+        243
+      ],
+      "alphaFill": 0.3656,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "poi_landmark",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\14_poi_icons.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        1,
+        1
+      ],
+      "cellBounds": [
+        384,
+        512,
+        768,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        19,
+        21,
+        348,
+        383
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\poi_landmark.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        24,
+        14,
+        232,
+        243
+      ],
+      "alphaFill": 0.3856,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "poi_danger",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\14_poi_icons.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        2,
+        1
+      ],
+      "cellBounds": [
+        768,
+        512,
+        1152,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        26,
+        61,
+        341,
+        383
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\poi_danger.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        16,
+        22,
+        239,
+        242
+      ],
+      "alphaFill": 0.3847,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "poi_discovered",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\14_poi_icons.png",
+      "sheetSize": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        3,
+        1
+      ],
+      "cellBounds": [
+        1152,
+        512,
+        1536,
+        1024
+      ],
+      "sourceForegroundBounds": [
+        14,
+        71,
+        340,
+        382
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\poi_discovered.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        19,
+        243,
+        237
+      ],
+      "alphaFill": 0.4315,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "status_health",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\15_status_icons.png",
+      "sheetSize": [
+        1672,
+        940
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "cellBounds": [
+        0,
+        0,
+        279,
+        313
+      ],
+      "sourceForegroundBounds": [
+        42,
+        102,
+        255,
+        289
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\status_health.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        15,
+        27,
+        242,
+        229
+      ],
+      "alphaFill": 0.4958,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "status_hunger",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\15_status_icons.png",
+      "sheetSize": [
+        1672,
+        940
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "cellBounds": [
+        279,
+        0,
+        557,
+        313
+      ],
+      "sourceForegroundBounds": [
+        39,
+        104,
+        246,
+        284
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\status_hunger.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        28,
+        242,
+        228
+      ],
+      "alphaFill": 0.4636,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "status_thirst",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\15_status_icons.png",
+      "sheetSize": [
+        1672,
+        940
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "cellBounds": [
+        557,
+        0,
+        836,
+        313
+      ],
+      "sourceForegroundBounds": [
+        47,
+        87,
+        228,
+        284
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\status_thirst.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        24,
+        13,
+        232,
+        242
+      ],
+      "alphaFill": 0.5143,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "status_stamina",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\15_status_icons.png",
+      "sheetSize": [
+        1672,
+        940
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        3,
+        0
+      ],
+      "cellBounds": [
+        836,
+        0,
+        1115,
+        313
+      ],
+      "sourceForegroundBounds": [
+        26,
+        107,
+        235,
+        282
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\status_stamina.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        32,
+        243,
+        224
+      ],
+      "alphaFill": 0.4356,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "status_temperature",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\15_status_icons.png",
+      "sheetSize": [
+        1672,
+        940
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        4,
+        0
+      ],
+      "cellBounds": [
+        1115,
+        0,
+        1393,
+        313
+      ],
+      "sourceForegroundBounds": [
+        31,
+        90,
+        230,
+        284
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\status_temperature.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        15,
+        16,
+        243,
+        239
+      ],
+      "alphaFill": 0.4668,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "status_ammo",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\15_status_icons.png",
+      "sheetSize": [
+        1672,
+        940
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        5,
+        0
+      ],
+      "cellBounds": [
+        1393,
+        0,
+        1672,
+        313
+      ],
+      "sourceForegroundBounds": [
+        23,
+        84,
+        229,
+        284
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\status_ammo.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        16,
+        241,
+        239
+      ],
+      "alphaFill": 0.5019,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "status_toxic_mud",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\15_status_icons.png",
+      "sheetSize": [
+        1672,
+        940
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        0,
+        1
+      ],
+      "cellBounds": [
+        0,
+        313,
+        279,
+        627
+      ],
+      "sourceForegroundBounds": [
+        42,
+        38,
+        254,
+        246
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\status_toxic_mud.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        16,
+        243,
+        240
+      ],
+      "alphaFill": 0.5539,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "status_oil_slick",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\15_status_icons.png",
+      "sheetSize": [
+        1672,
+        940
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        1,
+        1
+      ],
+      "cellBounds": [
+        279,
+        313,
+        557,
+        627
+      ],
+      "sourceForegroundBounds": [
+        37,
+        68,
+        249,
+        234
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\status_oil_slick.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        15,
+        39,
+        243,
+        218
+      ],
+      "alphaFill": 0.4148,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "status_tidal_grounding",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\15_status_icons.png",
+      "sheetSize": [
+        1672,
+        940
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        2,
+        1
+      ],
+      "cellBounds": [
+        557,
+        313,
+        836,
+        627
+      ],
+      "sourceForegroundBounds": [
+        34,
+        38,
+        250,
+        252
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\status_tidal_grounding.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        14,
+        242,
+        242
+      ],
+      "alphaFill": 0.4536,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "status_cross_current",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\15_status_icons.png",
+      "sheetSize": [
+        1672,
+        940
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        3,
+        1
+      ],
+      "cellBounds": [
+        836,
+        313,
+        1115,
+        627
+      ],
+      "sourceForegroundBounds": [
+        30,
+        57,
+        243,
+        244
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\status_cross_current.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        28,
+        241,
+        228
+      ],
+      "alphaFill": 0.5198,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "status_low_visibility",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\15_status_icons.png",
+      "sheetSize": [
+        1672,
+        940
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        4,
+        1
+      ],
+      "cellBounds": [
+        1115,
+        313,
+        1393,
+        627
+      ],
+      "sourceForegroundBounds": [
+        24,
+        56,
+        239,
+        244
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\status_low_visibility.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        28,
+        241,
+        228
+      ],
+      "alphaFill": 0.4989,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "status_repair_available",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\15_status_icons.png",
+      "sheetSize": [
+        1672,
+        940
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        5,
+        1
+      ],
+      "cellBounds": [
+        1393,
+        313,
+        1672,
+        627
+      ],
+      "sourceForegroundBounds": [
+        23,
+        54,
+        231,
+        257
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\status_repair_available.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        16,
+        242,
+        240
+      ],
+      "alphaFill": 0.5564,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "status_repair_in_progress",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\15_status_icons.png",
+      "sheetSize": [
+        1672,
+        940
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        0,
+        2
+      ],
+      "cellBounds": [
+        0,
+        627,
+        279,
+        940
+      ],
+      "sourceForegroundBounds": [
+        44,
+        10,
+        249,
+        213
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\status_repair_in_progress.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        13,
+        14,
+        242,
+        241
+      ],
+      "alphaFill": 0.5366,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "status_storage_full",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\15_status_icons.png",
+      "sheetSize": [
+        1672,
+        940
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        1,
+        2
+      ],
+      "cellBounds": [
+        279,
+        627,
+        557,
+        940
+      ],
+      "sourceForegroundBounds": [
+        44,
+        6,
+        242,
+        213
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\status_storage_full.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        19,
+        13,
+        237,
+        241
+      ],
+      "alphaFill": 0.5402,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "status_purifier_working",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\15_status_icons.png",
+      "sheetSize": [
+        1672,
+        940
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        2,
+        2
+      ],
+      "cellBounds": [
+        557,
+        627,
+        836,
+        940
+      ],
+      "sourceForegroundBounds": [
+        48,
+        11,
+        233,
+        216
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\status_purifier_working.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        25,
+        13,
+        231,
+        242
+      ],
+      "alphaFill": 0.4797,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "status_purifier_missing_materials",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\15_status_icons.png",
+      "sheetSize": [
+        1672,
+        940
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        3,
+        2
+      ],
+      "cellBounds": [
+        836,
+        627,
+        1115,
+        940
+      ],
+      "sourceForegroundBounds": [
+        32,
+        12,
+        240,
+        218
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\status_purifier_missing_materials.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        14,
+        242,
+        241
+      ],
+      "alphaFill": 0.5645,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "status_weather_warning",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\15_status_icons.png",
+      "sheetSize": [
+        1672,
+        940
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        4,
+        2
+      ],
+      "cellBounds": [
+        1115,
+        627,
+        1393,
+        940
+      ],
+      "sourceForegroundBounds": [
+        30,
+        6,
+        240,
+        218
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\status_weather_warning.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        15,
+        15,
+        241,
+        242
+      ],
+      "alphaFill": 0.5601,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "status_return",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\15_status_icons.png",
+      "sheetSize": [
+        1672,
+        940
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        5,
+        2
+      ],
+      "cellBounds": [
+        1393,
+        627,
+        1672,
+        940
+      ],
+      "sourceForegroundBounds": [
+        26,
+        15,
+        232,
+        216
+      ],
+      "output": "Assets\\Resources\\AquaSprites\\status_return.png",
+      "outputSize": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        14,
+        16,
+        241,
+        239
+      ],
+      "alphaFill": 0.419,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    }
+  ],
+  "acceptance": {
+    "alpha": "automated chroma-fringe check recorded per frame; visual edge review still required",
+    "nativeScale": "64 PPU declared; in-game screenshot pending",
+    "unityImport": "221 sprites audited in Unity 6: texture type, single mode, 64 PPU, pivot, alpha, mipmaps and physics shape all pass",
+    "chapter43": "not passed; daylight/night/rain and Unity runtime evidence pending"
+  },
+  "groundTextures": [
+    {
+      "source": "output\\imagegen\\第43章正式候选_20261014\\22_ground_deep_ocean_tile.png",
+      "output": "Assets\\Resources\\AquaSprites\\Ground\\22_ground_deep_ocean.png",
+      "edgeDifference": "see tile_tests/*_edge_metrics.json",
+      "status": "candidate_seam_test_pending"
+    },
+    {
+      "source": "output\\imagegen\\第43章正式候选_20261014\\23_ground_raft_deck_tile.png",
+      "output": "Assets\\Resources\\AquaSprites\\Ground\\23_ground_raft_deck.png",
+      "edgeDifference": "see tile_tests/*_edge_metrics.json",
+      "status": "candidate_seam_test_pending"
+    },
+    {
+      "source": "output\\imagegen\\第43章正式候选_20261014\\24_ground_shallows_tile.png",
+      "output": "Assets\\Resources\\AquaSprites\\Ground\\24_ground_shallows.png",
+      "edgeDifference": "see tile_tests/*_edge_metrics.json",
+      "status": "candidate_seam_test_pending"
+    },
+    {
+      "source": "output\\imagegen\\第43章正式候选_20261014\\25_ground_mangrove_tile.png",
+      "output": "Assets\\Resources\\AquaSprites\\Ground\\25_ground_mangrove.png",
+      "edgeDifference": "see tile_tests/*_edge_metrics.json",
+      "status": "candidate_seam_test_pending"
+    },
+    {
+      "source": "output\\imagegen\\第43章正式候选_20261014\\26_ground_current_tile.png",
+      "output": "Assets\\Resources\\AquaSprites\\Ground\\26_ground_current.png",
+      "edgeDifference": "see tile_tests/*_edge_metrics.json",
+      "status": "candidate_seam_test_pending"
+    },
+    {
+      "source": "output\\imagegen\\第43章正式候选_20261014\\27_ground_skyline_tile.png",
+      "output": "Assets\\Resources\\AquaSprites\\Ground\\27_ground_skyline.png",
+      "edgeDifference": "see tile_tests/*_edge_metrics.json",
+      "status": "candidate_seam_test_pending"
+    }
+  ],
+  "keys": {
+    "chests": [
+      "chest_iron_closed",
+      "chest_iron_opening",
+      "chest_iron_open",
+      "chest_copper_closed",
+      "chest_copper_opening",
+      "chest_copper_open",
+      "chest_silver_closed",
+      "chest_silver_opening",
+      "chest_silver_open",
+      "chest_gold_closed",
+      "chest_gold_opening",
+      "chest_gold_open"
+    ],
+    "npcs": [
+      "npc_repair_expert_idle",
+      "npc_repair_expert_walk_a",
+      "npc_repair_expert_walk_b",
+      "npc_repair_expert_work",
+      "npc_cook_idle",
+      "npc_cook_walk_a",
+      "npc_cook_walk_b",
+      "npc_cook_work",
+      "npc_scout_idle",
+      "npc_scout_walk_a",
+      "npc_scout_walk_b",
+      "npc_scout_work",
+      "npc_guard_idle",
+      "npc_guard_walk_a",
+      "npc_guard_walk_b",
+      "npc_guard_work",
+      "npc_market_trader_idle",
+      "npc_market_trader_walk_a",
+      "npc_market_trader_walk_b",
+      "npc_market_trader_work"
+    ],
+    "hostiles": [
+      "enemy_ambusher_idle",
+      "enemy_ambusher_anticipation",
+      "enemy_ambusher_attack",
+      "enemy_ambusher_hurt",
+      "enemy_shark_idle",
+      "enemy_shark_anticipation",
+      "enemy_shark_attack",
+      "enemy_shark_hurt",
+      "boss_deep_sea_aberration_idle",
+      "boss_deep_sea_aberration_anticipation",
+      "boss_deep_sea_aberration_attack",
+      "boss_deep_sea_aberration_hurt",
+      "elite_guard_idle",
+      "elite_guard_anticipation",
+      "elite_guard_attack",
+      "elite_guard_hurt"
+    ],
+    "hazards": [
+      "hazard_tide_dormant",
+      "hazard_tide_warning",
+      "hazard_tide_active",
+      "hazard_toxic_mud_dormant",
+      "hazard_toxic_mud_warning",
+      "hazard_toxic_mud_active",
+      "hazard_cross_current_dormant",
+      "hazard_cross_current_warning",
+      "hazard_cross_current_active",
+      "hazard_collapse_dormant",
+      "hazard_collapse_warning",
+      "hazard_collapse_active"
+    ],
+    "worldCrops": [
+      "crop_world_potato_sprout",
+      "crop_world_potato_young",
+      "crop_world_potato_mature",
+      "crop_world_potato_ready",
+      "crop_world_carrot_sprout",
+      "crop_world_carrot_young",
+      "crop_world_carrot_mature",
+      "crop_world_carrot_ready",
+      "crop_world_bean_sprout",
+      "crop_world_bean_young",
+      "crop_world_bean_mature",
+      "crop_world_bean_ready",
+      "crop_world_salt_herb_sprout",
+      "crop_world_salt_herb_young",
+      "crop_world_salt_herb_mature",
+      "crop_world_salt_herb_ready"
+    ],
+    "planterAndFacilities": [
+      "planter_level1_construction",
+      "planter_level1_idle",
+      "planter_level1_active",
+      "planter_level2_construction",
+      "planter_level2_idle",
+      "planter_level2_active",
+      "campfire_cooking_construction",
+      "campfire_cooking_idle",
+      "campfire_cooking_active",
+      "market_stall_construction",
+      "market_stall_idle",
+      "market_stall_active"
+    ]
+  },
+  "gaps": {
+    "formalPlayerAction": {
+      "source": "07_player_action.png",
+      "status": "Eight fixed-grid frames sliced. Idle and two-frame walk are bound to the live player; salvage, attack, hurt and defeated states still need gameplay event binding and visual acceptance."
+    },
+    "chestOpeningAnimation": {
+      "status": "Three candidate poses per tier are extracted. Runtime now plays closed 0.12s, opening 0.24s, then open when loot is granted or the chest first generates loot; motion continuity and Unity visual review remain."
+    },
+    "npcs": {
+      "status": "Five identities x four static poses extracted. Crew NPCs bind idle/work poses; walk cycles are not wired, and trader remains UI-only in this stage."
+    },
+    "boss": {
+      "status": "Wreck-shark idle/anticipation/attack/hurt sprites are extracted and state-bound. The separate deep-sea aberration identity has no runtime gameplay binding; visual review remains."
+    },
+    "hazards": {
+      "status": "Four hazard materials x three states extracted and wired to region warning level; decal footprint, scale and relation to the surrounding terrain need Unity scene review."
+    },
+    "buildingStates": {
+      "status": "Deck/wall/gate frames are split. Wall construction/complete/damaged states are bound; deck art is deferred to preserve solid walkable depth, and gate states are not bound to a live module."
+    },
+    "tileAcceptance": {
+      "status": "3x3 candidate previews and edge metrics recorded; no arbitrary tile shuffle is implemented. Authored route/entry/exit/hazard/POI topology stays fixed. Ground PNGs do not replace GroundTexture runtime generation and remain inactive."
+    },
+    "chapter43": {
+      "status": "not passed",
+      "remaining": "Unity runtime screenshots at native scale and daylight/night/storm comparison; visual review of sprite silhouettes, animation frame order/foot stability, map icon legibility and terrain seams; terrain integration remains inactive."
+    },
+    "planterRuntime": "Planter art is a separate renderer over the gameplay base/collider; crop sprites remain a separate growth layer. Native-scale readability, pivot, foot placement and occlusion still need Unity view review.",
+    "combatEffects": {
+      "source": "13_combat_fx.png",
+      "status": "Twenty fixed-cell RGBA frames sliced into five four-frame groups with centered pivots. Runtime triggers, timing, native-scale readability and Unity visual review remain pending."
+    },
+    "poiNavigationIcons": {
+      "source": "14_poi_icons.png",
+      "status": "Eight individual icons sliced; four region icons are bound to the S4 map and entry/exit icons to formal region beacons. Native-scale readability and Unity visual review remain pending."
+    },
+    "statusIcons": {
+      "source": "15_status_icons.png",
+      "status": "Eighteen individual icons sliced; health, hunger, thirst, stamina and temperature are bound to the S1 HUD. Remaining contextual icons and Unity visual review remain pending."
+    }
+  },
+  "unityImportVerification": {
+    "editor": "Unity 6000.0.84f1",
+    "compile": "passed",
+    "verifiedAt": "2026-10-15",
+    "spriteCount": 221,
+    "spriteMode": "all Single",
+    "pixelsPerUnit": "all 64",
+    "alphaTransparency": "all enabled with source PNG transparency verified",
+    "mipMaps": "all disabled",
+    "pivotAudit": "passed against AquaSpriteImportSettings rules",
+    "metaAuditCsv": "output/imagegen/第43章正式候选_20261014/unity_sprite_import_audit_continuation_20261015.csv",
+    "autoPhysicsShape": "disabled through TextureImporterSettings",
+    "result": "all 221 candidate sprites passed"
+  },
+  "generatedEffectSprites": [
+    {
+      "key": "fx_tool_swing_01",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\13_combat_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "cellBounds": [
+        0,
+        0,
+        418,
+        188
+      ],
+      "frameGroup": "tool_swing",
+      "frameIndex": 1,
+      "frameCount": 4,
+      "output": "Assets\\Resources\\AquaSprites\\fx_tool_swing_01.png",
+      "outputSize": [
+        256,
+        128
+      ],
+      "alphaBounds": [
+        35,
+        11,
+        256,
+        121
+      ],
+      "alphaFill": 0.2453,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frameLayout": "fixed_cell_canvas_center_pivot",
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "fx_tool_swing_02",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\13_combat_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "cellBounds": [
+        418,
+        0,
+        836,
+        188
+      ],
+      "frameGroup": "tool_swing",
+      "frameIndex": 2,
+      "frameCount": 4,
+      "output": "Assets\\Resources\\AquaSprites\\fx_tool_swing_02.png",
+      "outputSize": [
+        256,
+        128
+      ],
+      "alphaBounds": [
+        1,
+        6,
+        256,
+        121
+      ],
+      "alphaFill": 0.5196,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frameLayout": "fixed_cell_canvas_center_pivot",
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "fx_tool_swing_03",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\13_combat_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "cellBounds": [
+        836,
+        0,
+        1254,
+        188
+      ],
+      "frameGroup": "tool_swing",
+      "frameIndex": 3,
+      "frameCount": 4,
+      "output": "Assets\\Resources\\AquaSprites\\fx_tool_swing_03.png",
+      "outputSize": [
+        256,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        6,
+        256,
+        121
+      ],
+      "alphaFill": 0.4804,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frameLayout": "fixed_cell_canvas_center_pivot",
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "fx_tool_swing_04",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\13_combat_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell": [
+        3,
+        0
+      ],
+      "cellBounds": [
+        1254,
+        0,
+        1672,
+        188
+      ],
+      "frameGroup": "tool_swing",
+      "frameIndex": 4,
+      "frameCount": 4,
+      "output": "Assets\\Resources\\AquaSprites\\fx_tool_swing_04.png",
+      "outputSize": [
+        256,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        19,
+        223,
+        121
+      ],
+      "alphaFill": 0.2683,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frameLayout": "fixed_cell_canvas_center_pivot",
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "fx_firearm_muzzle_01",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\13_combat_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell": [
+        0,
+        1
+      ],
+      "cellBounds": [
+        0,
+        188,
+        418,
+        376
+      ],
+      "frameGroup": "firearm_muzzle",
+      "frameIndex": 1,
+      "frameCount": 4,
+      "output": "Assets\\Resources\\AquaSprites\\fx_firearm_muzzle_01.png",
+      "outputSize": [
+        256,
+        128
+      ],
+      "alphaBounds": [
+        9,
+        6,
+        256,
+        121
+      ],
+      "alphaFill": 0.33,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frameLayout": "fixed_cell_canvas_center_pivot",
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "fx_firearm_muzzle_02",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\13_combat_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell": [
+        1,
+        1
+      ],
+      "cellBounds": [
+        418,
+        188,
+        836,
+        376
+      ],
+      "frameGroup": "firearm_muzzle",
+      "frameIndex": 2,
+      "frameCount": 4,
+      "output": "Assets\\Resources\\AquaSprites\\fx_firearm_muzzle_02.png",
+      "outputSize": [
+        256,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        6,
+        256,
+        121
+      ],
+      "alphaFill": 0.4387,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frameLayout": "fixed_cell_canvas_center_pivot",
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "fx_firearm_muzzle_03",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\13_combat_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell": [
+        2,
+        1
+      ],
+      "cellBounds": [
+        836,
+        188,
+        1254,
+        376
+      ],
+      "frameGroup": "firearm_muzzle",
+      "frameIndex": 3,
+      "frameCount": 4,
+      "output": "Assets\\Resources\\AquaSprites\\fx_firearm_muzzle_03.png",
+      "outputSize": [
+        256,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        6,
+        256,
+        121
+      ],
+      "alphaFill": 0.4473,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frameLayout": "fixed_cell_canvas_center_pivot",
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "fx_firearm_muzzle_04",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\13_combat_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell": [
+        3,
+        1
+      ],
+      "cellBounds": [
+        1254,
+        188,
+        1672,
+        376
+      ],
+      "frameGroup": "firearm_muzzle",
+      "frameIndex": 4,
+      "frameCount": 4,
+      "output": "Assets\\Resources\\AquaSprites\\fx_firearm_muzzle_04.png",
+      "outputSize": [
+        256,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        6,
+        238,
+        121
+      ],
+      "alphaFill": 0.3936,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frameLayout": "fixed_cell_canvas_center_pivot",
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "fx_shark_bite_splash_01",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\13_combat_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell": [
+        0,
+        2
+      ],
+      "cellBounds": [
+        0,
+        376,
+        418,
+        565
+      ],
+      "frameGroup": "shark_bite_splash",
+      "frameIndex": 1,
+      "frameCount": 4,
+      "output": "Assets\\Resources\\AquaSprites\\fx_shark_bite_splash_01.png",
+      "outputSize": [
+        256,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        6,
+        256,
+        122
+      ],
+      "alphaFill": 0.4826,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frameLayout": "fixed_cell_canvas_center_pivot",
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "fx_shark_bite_splash_02",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\13_combat_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell": [
+        1,
+        2
+      ],
+      "cellBounds": [
+        418,
+        376,
+        836,
+        565
+      ],
+      "frameGroup": "shark_bite_splash",
+      "frameIndex": 2,
+      "frameCount": 4,
+      "output": "Assets\\Resources\\AquaSprites\\fx_shark_bite_splash_02.png",
+      "outputSize": [
+        256,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        6,
+        256,
+        122
+      ],
+      "alphaFill": 0.6709,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frameLayout": "fixed_cell_canvas_center_pivot",
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "fx_shark_bite_splash_03",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\13_combat_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell": [
+        2,
+        2
+      ],
+      "cellBounds": [
+        836,
+        376,
+        1254,
+        565
+      ],
+      "frameGroup": "shark_bite_splash",
+      "frameIndex": 3,
+      "frameCount": 4,
+      "output": "Assets\\Resources\\AquaSprites\\fx_shark_bite_splash_03.png",
+      "outputSize": [
+        256,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        6,
+        256,
+        122
+      ],
+      "alphaFill": 0.7123,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frameLayout": "fixed_cell_canvas_center_pivot",
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "fx_shark_bite_splash_04",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\13_combat_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell": [
+        3,
+        2
+      ],
+      "cellBounds": [
+        1254,
+        376,
+        1672,
+        565
+      ],
+      "frameGroup": "shark_bite_splash",
+      "frameIndex": 4,
+      "frameCount": 4,
+      "output": "Assets\\Resources\\AquaSprites\\fx_shark_bite_splash_04.png",
+      "outputSize": [
+        256,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        6,
+        256,
+        122
+      ],
+      "alphaFill": 0.5403,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frameLayout": "fixed_cell_canvas_center_pivot",
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "fx_hit_flash_01",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\13_combat_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell": [
+        0,
+        3
+      ],
+      "cellBounds": [
+        0,
+        565,
+        418,
+        753
+      ],
+      "frameGroup": "hit_flash",
+      "frameIndex": 1,
+      "frameCount": 4,
+      "output": "Assets\\Resources\\AquaSprites\\fx_hit_flash_01.png",
+      "outputSize": [
+        256,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        6,
+        256,
+        121
+      ],
+      "alphaFill": 0.2651,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frameLayout": "fixed_cell_canvas_center_pivot",
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "fx_hit_flash_02",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\13_combat_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell": [
+        1,
+        3
+      ],
+      "cellBounds": [
+        418,
+        565,
+        836,
+        753
+      ],
+      "frameGroup": "hit_flash",
+      "frameIndex": 2,
+      "frameCount": 4,
+      "output": "Assets\\Resources\\AquaSprites\\fx_hit_flash_02.png",
+      "outputSize": [
+        256,
+        128
+      ],
+      "alphaBounds": [
+        1,
+        6,
+        256,
+        121
+      ],
+      "alphaFill": 0.4159,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frameLayout": "fixed_cell_canvas_center_pivot",
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "fx_hit_flash_03",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\13_combat_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell": [
+        2,
+        3
+      ],
+      "cellBounds": [
+        836,
+        565,
+        1254,
+        753
+      ],
+      "frameGroup": "hit_flash",
+      "frameIndex": 3,
+      "frameCount": 4,
+      "output": "Assets\\Resources\\AquaSprites\\fx_hit_flash_03.png",
+      "outputSize": [
+        256,
+        128
+      ],
+      "alphaBounds": [
+        3,
+        6,
+        256,
+        121
+      ],
+      "alphaFill": 0.3342,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frameLayout": "fixed_cell_canvas_center_pivot",
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "fx_hit_flash_04",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\13_combat_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell": [
+        3,
+        3
+      ],
+      "cellBounds": [
+        1254,
+        565,
+        1672,
+        753
+      ],
+      "frameGroup": "hit_flash",
+      "frameIndex": 4,
+      "frameCount": 4,
+      "output": "Assets\\Resources\\AquaSprites\\fx_hit_flash_04.png",
+      "outputSize": [
+        256,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        6,
+        234,
+        121
+      ],
+      "alphaFill": 0.2647,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frameLayout": "fixed_cell_canvas_center_pivot",
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "fx_salvage_repair_01",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\13_combat_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell": [
+        0,
+        4
+      ],
+      "cellBounds": [
+        0,
+        753,
+        418,
+        941
+      ],
+      "frameGroup": "salvage_repair",
+      "frameIndex": 1,
+      "frameCount": 4,
+      "output": "Assets\\Resources\\AquaSprites\\fx_salvage_repair_01.png",
+      "outputSize": [
+        256,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        6,
+        256,
+        121
+      ],
+      "alphaFill": 0.4064,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frameLayout": "fixed_cell_canvas_center_pivot",
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "fx_salvage_repair_02",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\13_combat_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell": [
+        1,
+        4
+      ],
+      "cellBounds": [
+        418,
+        753,
+        836,
+        941
+      ],
+      "frameGroup": "salvage_repair",
+      "frameIndex": 2,
+      "frameCount": 4,
+      "output": "Assets\\Resources\\AquaSprites\\fx_salvage_repair_02.png",
+      "outputSize": [
+        256,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        6,
+        256,
+        121
+      ],
+      "alphaFill": 0.4561,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frameLayout": "fixed_cell_canvas_center_pivot",
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "fx_salvage_repair_03",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\13_combat_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell": [
+        2,
+        4
+      ],
+      "cellBounds": [
+        836,
+        753,
+        1254,
+        941
+      ],
+      "frameGroup": "salvage_repair",
+      "frameIndex": 3,
+      "frameCount": 4,
+      "output": "Assets\\Resources\\AquaSprites\\fx_salvage_repair_03.png",
+      "outputSize": [
+        256,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        6,
+        256,
+        121
+      ],
+      "alphaFill": 0.4473,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frameLayout": "fixed_cell_canvas_center_pivot",
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "fx_salvage_repair_04",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\13_combat_fx.png",
+      "sheetSize": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell": [
+        3,
+        4
+      ],
+      "cellBounds": [
+        1254,
+        753,
+        1672,
+        941
+      ],
+      "frameGroup": "salvage_repair",
+      "frameIndex": 4,
+      "frameCount": 4,
+      "output": "Assets\\Resources\\AquaSprites\\fx_salvage_repair_04.png",
+      "outputSize": [
+        256,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        6,
+        256,
+        121
+      ],
+      "alphaFill": 0.4218,
+      "chromaFringePixels": 0,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frameLayout": "fixed_cell_canvas_center_pivot",
+      "status": "candidate_alpha_keyed_review_required"
+    }
+  ]
+}

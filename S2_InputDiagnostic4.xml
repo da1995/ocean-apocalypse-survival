@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-09-30 14:06:32Z" end-time="2026-09-30 14:06:33Z" duration="1.4890267">
+  <test-suite type="TestSuite" id="1036" name="Aqua Apocalypse" fullname="Aqua Apocalypse" runstate="Runnable" testcasecount="16" result="Failed" site="Child" start-time="2026-09-30 14:06:32Z" end-time="2026-09-30 14:06:33Z" duration="1.489027" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1029" name="Aqua.S2.PlayModeTests.dll" fullname="E:/海上末日/Library/ScriptAssemblies/Aqua.S2.PlayModeTests.dll" runstate="Runnable" testcasecount="10" result="Failed" site="Child" start-time="2026-09-30 14:06:32Z" end-time="2026-09-30 14:06:33Z" duration="1.476753" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="15068" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1030" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="10" result="Failed" site="Child" start-time="2026-09-30 14:06:32Z" end-time="2026-09-30 14:06:33Z" duration="1.475579" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1031" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="10" result="Failed" site="Child" start-time="2026-09-30 14:06:32Z" end-time="2026-09-30 14:06:33Z" duration="1.474371" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1032" name="S2" fullname="Aqua.Tests.S2" runstate="Runnable" testcasecount="10" result="Failed" site="Child" start-time="2026-09-30 14:06:32Z" end-time="2026-09-30 14:06:33Z" duration="1.473180" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1019" name="S2RegressionTests" fullname="Aqua.Tests.S2.S2RegressionTests" classname="Aqua.Tests.S2.S2RegressionTests" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-09-30 14:06:32Z" end-time="2026-09-30 14:06:33Z" duration="1.471364" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1020" name="NumberKeysSelectExactSlotsIncludingRepeatedSelection" fullname="Aqua.Tests.S2.S2RegressionTests.NumberKeysSelectExactSlotsIncludingRepeatedSelection" methodname="NumberKeysSelectExactSlotsIncludingRepeatedSelection" classname="Aqua.Tests.S2.S2RegressionTests" runstate="Runnable" seed="2046088599" result="Failed" label="Error" start-time="2026-09-30 14:06:32Z" end-time="2026-09-30 14:06:33Z" duration="1.454302" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[TearDown : System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                  <stack-trace><![CDATA[--TearDown
+  at UnityEngine.InputSystem.Utilities.ArrayHelpers.EraseAtWithCapacity[TValue] (TValue[] array, System.Int32& count, System.Int32 index) [0x00009] in .\Library\PackageCache\com.unity.inputsystem@4e7a2600d63c\InputSystem\Utilities\ArrayHelpers.cs:585 
+  at UnityEngine.InputSystem.InputManager.RemoveDevice (UnityEngine.InputSystem.InputDevice device, System.Boolean keepOnListOfAvailableDevices) [0x00052] in .\Library\PackageCache\com.unity.inputsystem@4e7a2600d63c\InputSystem\InputManager.cs:1352 
+  at UnityEngine.InputSystem.InputSystem.RemoveDevice (UnityEngine.InputSystem.InputDevice device) [0x00000] in .\Library\PackageCache\com.unity.inputsystem@4e7a2600d63c\InputSystem\InputSystem.cs:1555 
+  at Aqua.Tests.S2.S2RegressionTests+<CleanUp>d__8.MoveNext () [0x00144] in E:\海上末日\Assets\Tests\PlayMode\S2\S2RegressionTests.cs:95 
+  at UnityEngine.TestTools.EnumeratorHelper+<ProgressOnEnumerator>d__5.MoveNext () [0x00017] in .\Library\PackageCache\com.unity.test-framework@082c24152fd4\UnityEngine.TestRunner\NUnitExtensions\Attributes\EnumeratorHelper.cs:35 
+  at UnityEngine.TestTools.BeforeAfterTestCommandBase`1+<ExecuteEnumerable>d__16[T].MoveNext () [0x0043e] in .\Library\PackageCache\com.unity.test-framework@082c24152fd4\UnityEngine.TestRunner\NUnitExtensions\Commands\BeforeAfterTestCommandBase.cs:248 ]]></stack-trace>
+                </failure>
+                <output><![CDATA[Assertion failed
+Saving results to: C:/Users/xu/AppData/LocalLow/Aqua Apocalypse Studio/Aqua Apocalypse\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

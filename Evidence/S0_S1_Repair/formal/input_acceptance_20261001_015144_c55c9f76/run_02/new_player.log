@@ -1,0 +1,75 @@
+Mono path[0] = 'E:/海上末日/Builds/S0S1_Repair_RC5/AquaApocalypse_Data/Managed'
+Mono config path = 'E:/海上末日/Builds/S0S1_Repair_RC5/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.84f1 (78ab6fc243d5)
+[Subsystems] Discovering subsystems at path E:/海上末日/Builds/S0S1_Repair_RC5/AquaApocalypse_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.0]
+    Renderer: NVIDIA GeForce GTS 450 (ID=0x1245)
+    Vendor:   NVIDIA
+    VRAM:     969 MB
+    Driver:   23.21.13.9135
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.214 seconds
+- Finished resetting the current domain, in  0.004 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 1.152700 ms
+S1_ACCEPTANCE scene Boot ok=True 
+S1_ACCEPTANCE check arguments_range ok=True 
+S1_ACCEPTANCE check phase_argument ok=True 
+S1_ACCEPTANCE check stage_isolation ok=True 
+S1_ACCEPTANCE check fresh_evidence_path ok=True 
+S1_ACCEPTANCE check trace_metadata ok=True 
+S1_ACCEPTANCE check isolated_save ok=True 
+S1_ACCEPTANCE check save_precondition ok=True 
+S1_ACCEPTANCE check save_route ok=True 
+S1_ACCEPTANCE manifest route ok=True order=2,1,3;enemy=retreat_then_fight;no_business_calls=true;human=false;scale=8
+RenderGraph is now enabled.
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.051600 ms
+S1_ACCEPTANCE scene Title ok=True 
+S1_ACCEPTANCE check boot_title ok=True Title
+S1_ACCEPTANCE check boot_first_sequence ok=True 
+S1_ACCEPTANCE check interactive_window_focused ok=True Title
+Unloading 5 unused Assets to reduce memory usage. Loaded Objects now: 1597.
+Total: 3.516800 ms (FindLiveObjects: 0.115900 ms CreateObjectMapping: 0.044600 ms MarkObjects: 3.334100 ms  DeleteObjects: 0.022000 ms)
+
+S1_ACCEPTANCE check screenshot ok=True 01_title
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 1.387000 ms
+S1_ACCEPTANCE scene S1Gameplay ok=True 
+Unloading 1 unused Assets to reduce memory usage. Loaded Objects now: 1764.
+Total: 5.112900 ms (FindLiveObjects: 0.126800 ms CreateObjectMapping: 0.047200 ms MarkObjects: 4.927700 ms  DeleteObjects: 0.010900 ms)
+
+S1_ACCEPTANCE check title_input_enters_game ok=True S1Gameplay
+S1_ACCEPTANCE check fresh_new_game ok=True 
+S1_ACCEPTANCE frame_sequence new_frame_0000_g00000.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE check screenshot ok=True 02_new_game
+S1_ACCEPTANCE check target_exists ok=True S1_Salvage_02
+S1_ACCEPTANCE check walk_to_S1_Salvage_02 ok=True target=(4.00, 0.15, 2.80);status=新游戏 · 指向漂浮物并左键打捞
+S1_ACCEPTANCE check target_refresh_S1_Salvage_02 ok=True 新游戏 · 指向漂浮物并左键打捞
+S1_ACCEPTANCE diagnostic aim_observation ok=True requested=(584.49, 421.03);read=(1066.00, 191.00);facing=(0.35, 0.00, -0.94);camera=(-1.22, 10.21, -2.18);mice=2:(1066.00, 191.00)|9:(584.49, 421.03)
+S1_ACCEPTANCE check aim_selects_requested_target ok=False S1_Salvage_02;actual=
+S1_ACCEPTANCE check probe_exception ok=False System.InvalidOperationException: Acceptance check failed: aim_selects_requested_target S1_Salvage_02;actual=
+  at Aqua.S1.S1AcceptanceProbe.Require (System.Boolean ok, System.String id, System.String detail) [0x0001c] in <7611978912fc4a4bbfd8027b59f3ea16>:0 
+  at Aqua.S1.S1AcceptanceProbe+<Salvage>d__35.MoveNext () [0x002cc] in <7611978912fc4a4bbfd8027b59f3ea16>:0 
+  at Aqua.S1.S1AcceptanceProbe+<Guard>d__63.MoveNext () [0x00054] in <7611978912fc4a4bbfd8027b59f3ea16>:0 
+S1_ACCEPTANCE check normal_user_slot_unchanged ok=True 
+S1_ACCEPTANCE check frame_sequence_written ok=True new_frame_0000_g00000.png
+S1_ACCEPTANCE result finished ok=False 
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

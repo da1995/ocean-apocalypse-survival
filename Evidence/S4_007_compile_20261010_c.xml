@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Failed(Child)" total="5" passed="3" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-10 08:31:02Z" end-time="2026-10-10 08:31:02Z" duration="0.0542575">
+  <test-suite type="TestSuite" id="1000" name="海上末日：孤单浮城" fullname="海上末日：孤单浮城" runstate="Runnable" testcasecount="441" result="Failed" site="Child" start-time="2026-10-10 08:31:02Z" end-time="2026-10-10 08:31:02Z" duration="0.054258" total="5" passed="3" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1528" name="Aqua.S4.EditModeTests.dll" fullname="G:/海上末日/Library/ScriptAssemblies/Aqua.S4.EditModeTests.dll" runstate="Runnable" testcasecount="96" result="Failed" site="Child" start-time="2026-10-10 08:31:02Z" end-time="2026-10-10 08:31:02Z" duration="0.045295" total="5" passed="3" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="50632" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1529" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="96" result="Failed" site="Child" start-time="2026-10-10 08:31:02Z" end-time="2026-10-10 08:31:02Z" duration="0.044935" total="5" passed="3" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1530" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="96" result="Failed" site="Child" start-time="2026-10-10 08:31:02Z" end-time="2026-10-10 08:31:02Z" duration="0.044735" total="5" passed="3" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1531" name="S4" fullname="Aqua.Tests.S4" runstate="Runnable" testcasecount="96" result="Failed" site="Child" start-time="2026-10-10 08:31:02Z" end-time="2026-10-10 08:31:02Z" duration="0.044533" total="5" passed="3" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1424" name="S4EconomyBalanceTests" fullname="Aqua.Tests.S4.S4EconomyBalanceTests" classname="Aqua.Tests.S4.S4EconomyBalanceTests" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-10-10 08:31:02Z" end-time="2026-10-10 08:31:02Z" duration="0.042599" total="5" passed="3" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1425" name="BalanceConfigHasValidRoutesProfilesAndCrossReferences" fullname="Aqua.Tests.S4.S4EconomyBalanceTests.BalanceConfigHasValidRoutesProfilesAndCrossReferences" methodname="BalanceConfigHasValidRoutesProfilesAndCrossReferences" classname="Aqua.Tests.S4.S4EconomyBalanceTests" runstate="Runnable" seed="2106814531" result="Failed" start-time="2026-10-10 08:31:02Z" end-time="2026-10-10 08:31:02Z" duration="0.018199" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  balance.profile:normal
+balance.profile:efficient
+balance.profile:hoarder
+  Expected: <empty>
+  But was:  < "balance.profile:normal", "balance.profile:efficient", "balance.profile:hoarder" >
+]]></message>
+                  <stack-trace><![CDATA[at Aqua.Tests.S4.S4EconomyBalanceTests.BalanceConfigHasValidRoutesProfilesAndCrossReferences () [0x00027] in G:\海上末日\Assets\Tests\EditMode\S4\S4EconomyBalanceTests.cs:29
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1428" name="DataAndResourcesCopiesStayByteIdentical" fullname="Aqua.Tests.S4.S4EconomyBalanceTests.DataAndResourcesCopiesStayByteIdentical" methodname="DataAndResourcesCopiesStayByteIdentical" classname="Aqua.Tests.S4.S4EconomyBalanceTests" runstate="Runnable" seed="2143228643" result="Passed" start-time="2026-10-10 08:31:02Z" end-time="2026-10-10 08:31:02Z" duration="0.009817" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1426" name="HighValueRoutesHaveHigherGrossValueAndRisk" fullname="Aqua.Tests.S4.S4EconomyBalanceTests.HighValueRoutesHaveHigherGrossValueAndRisk" methodname="HighValueRoutesHaveHigherGrossValueAndRisk" classname="Aqua.Tests.S4.S4EconomyBalanceTests" runstate="Runnable" seed="187004184" result="Passed" start-time="2026-10-10 08:31:02Z" end-time="2026-10-10 08:31:02Z" duration="0.003034" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1429" name="InvalidDeathRecoveryAndUnknownCostAreRejected" fullname="Aqua.Tests.S4.S4EconomyBalanceTests.InvalidDeathRecoveryAndUnknownCostAreRejected" methodname="InvalidDeathRecoveryAndUnknownCostAreRejected" classname="Aqua.Tests.S4.S4EconomyBalanceTests" runstate="Runnable" seed="415818800" result="Passed" start-time="2026-10-10 08:31:02Z" end-time="2026-10-10 08:31:02Z" duration="0.001028" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1427" name="ThirtyDaySimulationRemainsFiniteAndReportsAllSkillProfiles" fullname="Aqua.Tests.S4.S4EconomyBalanceTests.ThirtyDaySimulationRemainsFiniteAndReportsAllSkillProfiles" methodname="ThirtyDaySimulationRemainsFiniteAndReportsAllSkillProfiles" classname="Aqua.Tests.S4.S4EconomyBalanceTests" runstate="Runnable" seed="1351465192" result="Failed" label="Error" start-time="2026-10-10 08:31:02Z" end-time="2026-10-10 08:31:02Z" duration="0.001984" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[System.ArgumentException : balance.profile:normal,balance.profile:efficient,balance.profile:hoarder
+Parameter name: database]]></message>
+                  <stack-trace><![CDATA[  at Aqua.S4.S4EconomySimulator.Run (Aqua.S4.S4BalanceDatabase database, System.Int32 seed, System.Int32 runsPerProfile) [0x00237] in G:\海上末日\Assets\Scripts\S4\S4EconomySimulator.cs:73 
+  at Aqua.Tests.S4.S4EconomyBalanceTests.ThirtyDaySimulationRemainsFiniteAndReportsAllSkillProfiles () [0x0000b] in G:\海上末日\Assets\Tests\EditMode\S4\S4EconomyBalanceTests.cs:54 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <0bf5fd6723884ebdacdfd1f46b78d44f>:0 ]]></stack-trace>
+                </failure>
+                <output><![CDATA[Saving results to: C:/Users/Administrator/AppData/LocalLow/Aqua Apocalypse Studio/海上末日：孤单浮城\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -51,6 +51,46 @@ namespace Aqua.Tests.S1
             Assert.That(S1ConfigRuntime.Initialize(AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Data/S1/S1Config.json"), out error), Is.True, error);
         }
 
+        [TestCase(30, 50f)]
+        [TestCase(50, 100f)]
+        [TestCase(100, 300f)]
+        public void OlderBackpackSaveRestoresWeightFromUnlockedTier(int slots, float capacity)
+        {
+            var data = ValidData();
+            data.inventorySlotCapacity = slots;
+            var payload = JsonUtility.ToJson(data).Replace("\"inventoryWeightCapacity\":0.0,", "").Replace("\"inventoryWeightCapacity\":0,", "");
+            Assert.That(payload, Does.Not.Contain("inventoryWeightCapacity"));
+            WriteEnvelope(payload);
+            var loaded = service.Load();
+            Assert.That(loaded.Succeeded, Is.True, loaded.Message);
+            Assert.That(loaded.Data.inventoryWeightCapacity, Is.EqualTo(capacity));
+        }
+
+        [Test]
+        public void DeletingSlotAlsoDeletesRecoveryFilesAndCannotResumeOldProgress()
+        {
+            Assert.That(service.Save(ValidData()).Succeeded, Is.True);
+            Assert.That(service.Save(ValidData()).Succeeded, Is.True);
+            File.WriteAllText(path + ".tmp", "partial-write");
+            Assert.That(service.HasFiles, Is.True);
+            Assert.That(service.Delete().Succeeded, Is.True);
+            Assert.That(new[] { path, path + ".bak", path + ".tmp" }.Any(File.Exists), Is.False);
+            Assert.That(service.HasFiles, Is.False);
+            Assert.That(service.Load().Code, Is.EqualTo("S1_SAVE_MISSING"));
+        }
+
+        [TestCase(20f)]
+        [TestCase(999f)]
+        [TestCase(-1f)]
+        public void InvalidBackpackWeightDoesNotReplaceSavedProgress(float capacity)
+        {
+            Assert.That(service.Save(ValidData()).Succeeded, Is.True);
+            var bytes = File.ReadAllBytes(path);
+            var data = ValidData(); data.inventoryWeightCapacity = capacity;
+            Assert.That(service.Save(data).Succeeded, Is.False);
+            CollectionAssert.AreEqual(bytes, File.ReadAllBytes(path));
+        }
+
         [TestCase("inventory")]
         [TestCase("storage")]
         [TestCase("recoveryItems")]
@@ -67,8 +107,8 @@ namespace Aqua.Tests.S1
             Assert.That(File.ReadAllBytes(path), Is.EqualTo(original));
         }
 
-        [TestCase("wood", 21)]
-        [TestCase("hook", 2)]
+        [TestCase("wood", 991)]
+        [TestCase("hook", 991)]
         [TestCase("wood", int.MaxValue)]
         public void InventoryMustMeetCapacityAndStackLimits(string itemId, int quantity)
         {
@@ -85,11 +125,25 @@ namespace Aqua.Tests.S1
             Assert.That(service.Validate(data).Message, Is.EqualTo("save.storage"));
             AddFacility(data, "storage_basic");
             Assert.That(service.Validate(data).Succeeded, Is.True);
-            data.storage[0].quantity = 61;
-            Assert.That(service.Validate(data).Message, Is.EqualTo("save.storage"));
+            data.storage[0].quantity = 5000;
+            Assert.That(service.Save(data).Succeeded, Is.True);
+            Assert.That(service.Load().Data.storage[0].quantity, Is.EqualTo(5000));
             data.storage.Clear();
             data.storage.Add(new S1InventoryEntry("hook", 2));
-            Assert.That(service.Validate(data).Message, Is.EqualTo("save.storage"));
+            Assert.That(service.Validate(data).Succeeded, Is.True);
+        }
+
+        [Test]
+        public void SlotCapacitiesRoundTripForFutureExpansion()
+        {
+            var data = ValidData();
+            data.inventorySlotCapacity = 24;
+            data.storageSlotCapacity = 28;
+            Assert.That(service.Save(data).Succeeded, Is.True);
+            var loaded = service.Load();
+            Assert.That(loaded.Succeeded, Is.True, loaded.Message);
+            Assert.That(loaded.Data.inventorySlotCapacity, Is.EqualTo(24));
+            Assert.That(loaded.Data.storageSlotCapacity, Is.EqualTo(28));
         }
 
         [Test]

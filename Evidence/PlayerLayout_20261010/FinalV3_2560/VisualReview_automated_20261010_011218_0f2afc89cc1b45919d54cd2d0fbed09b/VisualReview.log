@@ -1,0 +1,268 @@
+﻿AQUA_VISUAL_REVIEW scene=Boot
+AQUA_VISUAL_REVIEW mode=automated human_review=false fixture=public_gameplay_APIs input=InputSystem.QueueStateEvent
+AQUA_VISUAL_REVIEW check=required_paths ok=true step=startup 
+AQUA_VISUAL_REVIEW check=absolute_paths ok=true step=startup 
+AQUA_VISUAL_REVIEW check=isolated_json_path ok=true step=startup 
+AQUA_VISUAL_REVIEW check=fresh_save_path ok=true step=startup 
+AQUA_VISUAL_REVIEW check=exclusive_probe_switch ok=true step=startup 
+AQUA_VISUAL_REVIEW check=save_override_active ok=true step=startup 
+AQUA_VISUAL_REVIEW save_path=G:\海上末日\Evidence\PlayerLayout_20261010\FinalV3_2560\isolated.json evidence_dir=G:\海上末日\Evidence\PlayerLayout_20261010\FinalV3_2560\VisualReview_automated_20261010_011218_0f2afc89cc1b45919d54cd2d0fbed09b
+AQUA_VISUAL_REVIEW scene=Title
+AQUA_VISUAL_REVIEW check=boot_title ok=true step=boot_title scene=Title
+AQUA_VISUAL_REVIEW check=normal_boot_title_input ok=true step=boot_title 
+AQUA_VISUAL_REVIEW scene=S1Gameplay
+AQUA_VISUAL_REVIEW check=title_enter_new_game ok=true step=title_enter_new_game scene=S1Gameplay
+AQUA_VISUAL_REVIEW check=bind_gameplay ok=true step=title_enter_new_game 
+AQUA_VISUAL_REVIEW check=fresh_game ok=true step=title_enter_new_game 
+AQUA_VISUAL_REVIEW check=capture_game_camera ok=true step=00_新游戏2D开场_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_overlay_canvases_exist ok=true step=00_新游戏2D开场_自动化实机 count=6
+AQUA_VISUAL_REVIEW check=capture_target_created ok=true step=00_新游戏2D开场_自动化实机 
+AQUA_VISUAL_REVIEW capture_canvas_state=AquaVisionCanvas:(-3.01, 3.03, -0.70):(0.02, 0.02, 0.02);AquaEnvironmentTestPanel:(-3.01, 3.03, -0.70):(0.02, 0.02, 0.02);AquaS2HudCanvas:(-3.01, 3.03, -0.70):(0.02, 0.02, 0.02);AquaHudCanvas:(-3.01, 3.03, -0.70):(0.02, 0.02, 0.02);AquaS3BuildHudCanvas:(-3.01, 3.03, -0.70):(0.02, 0.02, 0.02);AquaS4HudCanvas:(-3.01, 3.03, -0.70):(0.02, 0.02, 0.02)
+AQUA_VISUAL_REVIEW check=capture_render_request_supported ok=true step=00_新游戏2D开场_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_has_visible_pixels ok=true step=00_新游戏2D开场_自动化实机 00_新游戏2D开场_自动化实机.png
+AQUA_VISUAL_REVIEW check=screenshot_written ok=true step=00_新游戏2D开场_自动化实机 00_新游戏2D开场_自动化实机
+AQUA_VISUAL_REVIEW capture=G:\海上末日\Evidence\PlayerLayout_20261010\FinalV3_2560\VisualReview_automated_20261010_011218_0f2afc89cc1b45919d54cd2d0fbed09b\00_新游戏2D开场_自动化实机.png actual_engine_frame=true capture_mode=offscreen_camera_and_canvas automated_fixture=true art_acceptance=false
+AQUA_VISUAL_REVIEW fixture=raft_3_facilities_campfire seeded_materials_are_automated_setup_not_earned_progress
+AQUA_VISUAL_REVIEW check=raft_exists ok=true step=fixture 
+AQUA_VISUAL_REVIEW check=fixture_player_at_raft ok=true step=fixture 
+AQUA_VISUAL_REVIEW check=fixture_add_wood ok=true step=fixture 
+AQUA_VISUAL_REVIEW check=fixture_add_metal ok=true step=fixture 
+AQUA_VISUAL_REVIEW check=b_defaults_to_campfire ok=true step=fixture 
+AQUA_VISUAL_REVIEW check=build_seconds_visible_on_canvas ok=true step=fixture 
+AQUA_VISUAL_REVIEW check=capture_game_camera ok=true step=00a_火堆建造预览_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_overlay_canvases_exist ok=true step=00a_火堆建造预览_自动化实机 count=6
+AQUA_VISUAL_REVIEW check=capture_target_created ok=true step=00a_火堆建造预览_自动化实机 
+AQUA_VISUAL_REVIEW capture_canvas_state=AquaVisionCanvas:(-8.43, 9.13, -2.45):(0.02, 0.02, 0.02);AquaEnvironmentTestPanel:(-8.43, 9.13, -2.45):(0.02, 0.02, 0.02);AquaS2HudCanvas:(-8.43, 9.13, -2.45):(0.02, 0.02, 0.02);AquaHudCanvas:(-8.43, 9.13, -2.45):(0.02, 0.02, 0.02);AquaS3BuildHudCanvas:(-8.43, 9.13, -2.45):(0.02, 0.02, 0.02);AquaS4HudCanvas:(-8.43, 9.13, -2.45):(0.02, 0.02, 0.02)
+AQUA_VISUAL_REVIEW check=capture_render_request_supported ok=true step=00a_火堆建造预览_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_has_visible_pixels ok=true step=00a_火堆建造预览_自动化实机 00a_火堆建造预览_自动化实机.png
+AQUA_VISUAL_REVIEW check=screenshot_written ok=true step=00a_火堆建造预览_自动化实机 00a_火堆建造预览_自动化实机
+AQUA_VISUAL_REVIEW capture=G:\海上末日\Evidence\PlayerLayout_20261010\FinalV3_2560\VisualReview_automated_20261010_011218_0f2afc89cc1b45919d54cd2d0fbed09b\00a_火堆建造预览_自动化实机.png actual_engine_frame=true capture_mode=offscreen_camera_and_canvas automated_fixture=true art_acceptance=false
+AQUA_VISUAL_REVIEW check=fixture_start_campfire ok=true step=00a_火堆建造预览_自动化实机 
+AQUA_VISUAL_REVIEW check=construction_countdown_visible_on_canvas ok=true step=00a_火堆建造预览_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_game_camera ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_overlay_canvases_exist ok=true step=00b_火堆施工倒计时_自动化实机 count=6
+AQUA_VISUAL_REVIEW check=capture_target_created ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW capture_canvas_state=AquaVisionCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaEnvironmentTestPanel:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS2HudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaHudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS3BuildHudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS4HudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02)
+AQUA_VISUAL_REVIEW check=capture_render_request_supported ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_has_visible_pixels ok=true step=00b_火堆施工倒计时_自动化实机 00b_火堆施工倒计时_自动化实机.png
+AQUA_VISUAL_REVIEW check=screenshot_written ok=true step=00b_火堆施工倒计时_自动化实机 00b_火堆施工倒计时_自动化实机
+AQUA_VISUAL_REVIEW capture=G:\海上末日\Evidence\PlayerLayout_20261010\FinalV3_2560\VisualReview_automated_20261010_011218_0f2afc89cc1b45919d54cd2d0fbed09b\00b_火堆施工倒计时_自动化实机.png actual_engine_frame=true capture_mode=offscreen_camera_and_canvas automated_fixture=true art_acceptance=false
+AQUA_VISUAL_REVIEW check=fixture_campfire_complete ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_wood ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_metal ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_plastic ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_build_purifier_basic ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_complete_purifier_basic ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_wood ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_metal ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_build_workbench_basic ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_complete_workbench_basic ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_wood ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_plastic ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_build_storage_basic ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_complete_storage_basic ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_hook ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_wood ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_metal ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_plastic ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_fiber ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_canned_food ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_clean_water ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_polluted_water ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=fixture_add_medkit_basic ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=isolated_ui_enemy_fixture ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW fixture=noncombat_UI_review shark_spawn=public_gameplay_API enemy_updates_suspended=true combat_verified_by_separate_regressions
+AQUA_VISUAL_REVIEW fixture=loaded_pistol magazine=6 source=public_runtime_restore_for_click_through_check
+AQUA_VISUAL_REVIEW check=f6_opens_panel ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=panel_open_before_click ok=true step=00b_火堆施工倒计时_自动化实机 button=2
+AQUA_VISUAL_REVIEW check=panel_blocks_world_pointer ok=true step=00b_火堆施工倒计时_自动化实机 button=2
+AQUA_VISUAL_REVIEW check=panel_click_keeps_ammo ok=true step=00b_火堆施工倒计时_自动化实机 button=2
+AQUA_VISUAL_REVIEW check=mouse_selects_5x ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=panel_open_before_click ok=true step=00b_火堆施工倒计时_自动化实机 button=1
+AQUA_VISUAL_REVIEW check=panel_blocks_world_pointer ok=true step=00b_火堆施工倒计时_自动化实机 button=1
+AQUA_VISUAL_REVIEW check=panel_click_keeps_ammo ok=true step=00b_火堆施工倒计时_自动化实机 button=1
+AQUA_VISUAL_REVIEW check=mouse_selects_normal_rate ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=panel_open_before_click ok=true step=00b_火堆施工倒计时_自动化实机 button=3
+AQUA_VISUAL_REVIEW check=panel_blocks_world_pointer ok=true step=00b_火堆施工倒计时_自动化实机 button=3
+AQUA_VISUAL_REVIEW check=panel_click_keeps_ammo ok=true step=00b_火堆施工倒计时_自动化实机 button=3
+AQUA_VISUAL_REVIEW check=mouse_selects_20x ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=clock_accelerates_without_global_scale ok=true step=00b_火堆施工倒计时_自动化实机 ratio=20.00
+AQUA_VISUAL_REVIEW check=panel_open_before_click ok=true step=00b_火堆施工倒计时_自动化实机 button=0
+AQUA_VISUAL_REVIEW check=panel_blocks_world_pointer ok=true step=00b_火堆施工倒计时_自动化实机 button=0
+AQUA_VISUAL_REVIEW check=panel_click_keeps_ammo ok=true step=00b_火堆施工倒计时_自动化实机 button=0
+AQUA_VISUAL_REVIEW check=mouse_freezes_clock ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=clock_only_pause_keeps_weather_running ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=panel_open_before_click ok=true step=00b_火堆施工倒计时_自动化实机 button=3
+AQUA_VISUAL_REVIEW check=panel_blocks_world_pointer ok=true step=00b_火堆施工倒计时_自动化实机 button=3
+AQUA_VISUAL_REVIEW check=panel_click_keeps_ammo ok=true step=00b_火堆施工倒计时_自动化实机 button=3
+AQUA_VISUAL_REVIEW check=escape_closes_environment_panel_before_pausing ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=escape_pauses_game ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=game_pause_freezes_clock_weather_temperature ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=pause_rejects_inspection_changes ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=escape_resumes_game ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=f6_reopens_panel_after_resume ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=panel_open_before_click ok=true step=00b_火堆施工倒计时_自动化实机 button=4
+AQUA_VISUAL_REVIEW check=panel_blocks_world_pointer ok=true step=00b_火堆施工倒计时_自动化实机 button=4
+AQUA_VISUAL_REVIEW check=panel_click_keeps_ammo ok=true step=00b_火堆施工倒计时_自动化实机 button=4
+AQUA_VISUAL_REVIEW check=morning_preset ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=panel_open_before_click ok=true step=00b_火堆施工倒计时_自动化实机 button=6
+AQUA_VISUAL_REVIEW check=panel_blocks_world_pointer ok=true step=00b_火堆施工倒计时_自动化实机 button=6
+AQUA_VISUAL_REVIEW check=panel_click_keeps_ammo ok=true step=00b_火堆施工倒计时_自动化实机 button=6
+AQUA_VISUAL_REVIEW check=dusk_preset ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=panel_open_before_click ok=true step=00b_火堆施工倒计时_自动化实机 button=5
+AQUA_VISUAL_REVIEW check=panel_blocks_world_pointer ok=true step=00b_火堆施工倒计时_自动化实机 button=5
+AQUA_VISUAL_REVIEW check=panel_click_keeps_ammo ok=true step=00b_火堆施工倒计时_自动化实机 button=5
+AQUA_VISUAL_REVIEW check=panel_open_before_click ok=true step=00b_火堆施工倒计时_自动化实机 button=8
+AQUA_VISUAL_REVIEW check=panel_blocks_world_pointer ok=true step=00b_火堆施工倒计时_自动化实机 button=8
+AQUA_VISUAL_REVIEW check=panel_click_keeps_ammo ok=true step=00b_火堆施工倒计时_自动化实机 button=8
+AQUA_VISUAL_REVIEW check=day_clear_preset ok=true step=00b_火堆施工倒计时_自动化实机 
+AQUA_VISUAL_REVIEW check=day_light_settles ok=true step=day_light_settles scene=S1Gameplay
+AQUA_VISUAL_REVIEW check=orthographic_camera ok=true step=day_light_settles 
+AQUA_VISUAL_REVIEW camera_position=(-8.87, 9.98, -2.87) rotation=(55.00, 45.00, 0.00) size=9 resolution=2560x1080
+AQUA_VISUAL_REVIEW check=hud_panels_within_actual_resolution ok=true step=day_light_settles 2560x1080
+AQUA_VISUAL_REVIEW check=hud_panels_do_not_overlap ok=true step=day_light_settles 
+AQUA_VISUAL_REVIEW check=single_survival_bar_and_no_global_crafting ok=true step=day_light_settles 
+AQUA_VISUAL_REVIEW check=six_needs_have_one_hud_column ok=true step=day_light_settles 
+AQUA_VISUAL_REVIEW check=command_labels_keys_and_quantities_fit ok=true step=day_light_settles labels=21 clipped=
+AQUA_VISUAL_REVIEW check=navigation_map_coordinates_and_weather_fit ok=true step=day_light_settles labels=9 clipped=
+AQUA_VISUAL_REVIEW check=same_camera ok=true step=01_白天_自动化实机 01_白天_自动化实机
+AQUA_VISUAL_REVIEW check=capture_game_camera ok=true step=01_白天_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_overlay_canvases_exist ok=true step=01_白天_自动化实机 count=6
+AQUA_VISUAL_REVIEW check=capture_target_created ok=true step=01_白天_自动化实机 
+AQUA_VISUAL_REVIEW capture_canvas_state=AquaVisionCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaEnvironmentTestPanel:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS2HudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaHudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS3BuildHudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS4HudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02)
+AQUA_VISUAL_REVIEW check=capture_render_request_supported ok=true step=01_白天_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_has_visible_pixels ok=true step=01_白天_自动化实机 01_白天_自动化实机.png
+AQUA_VISUAL_REVIEW check=screenshot_written ok=true step=01_白天_自动化实机 01_白天_自动化实机
+AQUA_VISUAL_REVIEW capture=G:\海上末日\Evidence\PlayerLayout_20261010\FinalV3_2560\VisualReview_automated_20261010_011218_0f2afc89cc1b45919d54cd2d0fbed09b\01_白天_自动化实机.png actual_engine_frame=true capture_mode=offscreen_camera_and_canvas automated_fixture=true art_acceptance=false
+AQUA_VISUAL_REVIEW check=raincoat_recipe_in_workbench ok=true step=01_白天_自动化实机 
+AQUA_VISUAL_REVIEW check=workbench_recipe_titles_materials_and_commands_fit ok=true step=01_白天_自动化实机 labels=37 clipped=
+AQUA_VISUAL_REVIEW check=same_camera ok=true step=01a_工作台_自动化实机 01a_工作台_自动化实机
+AQUA_VISUAL_REVIEW check=capture_game_camera ok=true step=01a_工作台_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_overlay_canvases_exist ok=true step=01a_工作台_自动化实机 count=6
+AQUA_VISUAL_REVIEW check=capture_target_created ok=true step=01a_工作台_自动化实机 
+AQUA_VISUAL_REVIEW capture_canvas_state=AquaVisionCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaEnvironmentTestPanel:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS2HudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaHudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS3BuildHudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS4HudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02)
+AQUA_VISUAL_REVIEW check=capture_render_request_supported ok=true step=01a_工作台_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_has_visible_pixels ok=true step=01a_工作台_自动化实机 01a_工作台_自动化实机.png
+AQUA_VISUAL_REVIEW check=screenshot_written ok=true step=01a_工作台_自动化实机 01a_工作台_自动化实机
+AQUA_VISUAL_REVIEW capture=G:\海上末日\Evidence\PlayerLayout_20261010\FinalV3_2560\VisualReview_automated_20261010_011218_0f2afc89cc1b45919d54cd2d0fbed09b\01a_工作台_自动化实机.png actual_engine_frame=true capture_mode=offscreen_camera_and_canvas automated_fixture=true art_acceptance=false
+AQUA_VISUAL_REVIEW check=purifier_and_commands_fit ok=true step=01a_工作台_自动化实机 labels=28 clipped=
+AQUA_VISUAL_REVIEW check=same_camera ok=true step=01b_净水器_自动化实机 01b_净水器_自动化实机
+AQUA_VISUAL_REVIEW check=capture_game_camera ok=true step=01b_净水器_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_overlay_canvases_exist ok=true step=01b_净水器_自动化实机 count=6
+AQUA_VISUAL_REVIEW check=capture_target_created ok=true step=01b_净水器_自动化实机 
+AQUA_VISUAL_REVIEW capture_canvas_state=AquaVisionCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaEnvironmentTestPanel:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS2HudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaHudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS3BuildHudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS4HudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02)
+AQUA_VISUAL_REVIEW check=capture_render_request_supported ok=true step=01b_净水器_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_has_visible_pixels ok=true step=01b_净水器_自动化实机 01b_净水器_自动化实机.png
+AQUA_VISUAL_REVIEW check=screenshot_written ok=true step=01b_净水器_自动化实机 01b_净水器_自动化实机
+AQUA_VISUAL_REVIEW capture=G:\海上末日\Evidence\PlayerLayout_20261010\FinalV3_2560\VisualReview_automated_20261010_011218_0f2afc89cc1b45919d54cd2d0fbed09b\01b_净水器_自动化实机.png actual_engine_frame=true capture_mode=offscreen_camera_and_canvas automated_fixture=true art_acceptance=false
+AQUA_VISUAL_REVIEW check=panel_open_before_click ok=true step=01b_净水器_自动化实机 button=7
+AQUA_VISUAL_REVIEW check=panel_blocks_world_pointer ok=true step=01b_净水器_自动化实机 button=7
+AQUA_VISUAL_REVIEW check=panel_click_keeps_ammo ok=true step=01b_净水器_自动化实机 button=7
+AQUA_VISUAL_REVIEW check=night_preset ok=true step=01b_净水器_自动化实机 
+AQUA_VISUAL_REVIEW check=night_light_settles ok=true step=night_light_settles scene=S1Gameplay
+AQUA_VISUAL_REVIEW check=same_camera ok=true step=02_夜晚_自动化实机 02_夜晚_自动化实机
+AQUA_VISUAL_REVIEW check=capture_game_camera ok=true step=02_夜晚_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_overlay_canvases_exist ok=true step=02_夜晚_自动化实机 count=6
+AQUA_VISUAL_REVIEW check=capture_target_created ok=true step=02_夜晚_自动化实机 
+AQUA_VISUAL_REVIEW capture_canvas_state=AquaVisionCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaEnvironmentTestPanel:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS2HudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaHudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS3BuildHudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS4HudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02)
+AQUA_VISUAL_REVIEW check=capture_render_request_supported ok=true step=02_夜晚_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_has_visible_pixels ok=true step=02_夜晚_自动化实机 02_夜晚_自动化实机.png
+AQUA_VISUAL_REVIEW check=screenshot_written ok=true step=02_夜晚_自动化实机 02_夜晚_自动化实机
+AQUA_VISUAL_REVIEW capture=G:\海上末日\Evidence\PlayerLayout_20261010\FinalV3_2560\VisualReview_automated_20261010_011218_0f2afc89cc1b45919d54cd2d0fbed09b\02_夜晚_自动化实机.png actual_engine_frame=true capture_mode=offscreen_camera_and_canvas automated_fixture=true art_acceptance=false
+AQUA_VISUAL_REVIEW check=panel_open_before_click ok=true step=02_夜晚_自动化实机 button=5
+AQUA_VISUAL_REVIEW check=panel_blocks_world_pointer ok=true step=02_夜晚_自动化实机 button=5
+AQUA_VISUAL_REVIEW check=panel_click_keeps_ammo ok=true step=02_夜晚_自动化实机 button=5
+AQUA_VISUAL_REVIEW check=panel_open_before_click ok=true step=02_夜晚_自动化实机 button=9
+AQUA_VISUAL_REVIEW check=panel_blocks_world_pointer ok=true step=02_夜晚_自动化实机 button=9
+AQUA_VISUAL_REVIEW check=panel_click_keeps_ammo ok=true step=02_夜晚_自动化实机 button=9
+AQUA_VISUAL_REVIEW check=weather_warning_preset ok=true step=02_夜晚_自动化实机 
+AQUA_VISUAL_REVIEW check=panel_open_before_click ok=true step=02_夜晚_自动化实机 button=10
+AQUA_VISUAL_REVIEW check=panel_blocks_world_pointer ok=true step=02_夜晚_自动化实机 button=10
+AQUA_VISUAL_REVIEW check=panel_click_keeps_ammo ok=true step=02_夜晚_自动化实机 button=10
+AQUA_VISUAL_REVIEW check=weather_rain_preset ok=true step=02_夜晚_自动化实机 
+AQUA_VISUAL_REVIEW check=rain_light_settles ok=true step=rain_light_settles scene=S1Gameplay
+AQUA_VISUAL_REVIEW check=same_camera ok=true step=03_暴雨_自动化实机 03_暴雨_自动化实机
+AQUA_VISUAL_REVIEW check=capture_game_camera ok=true step=03_暴雨_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_overlay_canvases_exist ok=true step=03_暴雨_自动化实机 count=6
+AQUA_VISUAL_REVIEW check=capture_target_created ok=true step=03_暴雨_自动化实机 
+AQUA_VISUAL_REVIEW capture_canvas_state=AquaVisionCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaEnvironmentTestPanel:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS2HudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaHudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS3BuildHudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS4HudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02)
+AQUA_VISUAL_REVIEW check=capture_render_request_supported ok=true step=03_暴雨_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_has_visible_pixels ok=true step=03_暴雨_自动化实机 03_暴雨_自动化实机.png
+AQUA_VISUAL_REVIEW check=screenshot_written ok=true step=03_暴雨_自动化实机 03_暴雨_自动化实机
+AQUA_VISUAL_REVIEW capture=G:\海上末日\Evidence\PlayerLayout_20261010\FinalV3_2560\VisualReview_automated_20261010_011218_0f2afc89cc1b45919d54cd2d0fbed09b\03_暴雨_自动化实机.png actual_engine_frame=true capture_mode=offscreen_camera_and_canvas automated_fixture=true art_acceptance=false
+AQUA_VISUAL_REVIEW check=tab_opens_inventory ok=true step=03_暴雨_自动化实机 
+AQUA_VISUAL_REVIEW check=chinese_status_labels ok=true step=03_暴雨_自动化实机 
+AQUA_VISUAL_REVIEW check=chinese_inventory_names ok=true step=03_暴雨_自动化实机 
+AQUA_VISUAL_REVIEW check=no_known_raw_ids_or_english_status ok=true step=03_暴雨_自动化实机 扩容至50格 · 100 kg · 木材×20 塑料×10 纤维×10 | 点击物品格查看详情 每格同类物品最多99个 超重仍可拾取，移速最低20% | 负重 6.3/50.0 kg · 格子 9/30/100 · 第 1/2 页 · 移速 100% | ×1 | 塑料 ×1 | 金属 ×1 | 抓钩 ×1 | 纤维 ×1 | 木材 ×1 | ×1 | 滚动鼠标滚轮翻页 · 每页 25 格 | 污染水 ×1 | 随身背包 · Tab / Esc 关闭 | ×1
+AQUA_VISUAL_REVIEW check=backpack_last_row_leaves_space_for_page_hint ok=true step=03_暴雨_自动化实机 
+AQUA_VISUAL_REVIEW check=same_camera ok=true step=04_中文库存_自动化实机 04_中文库存_自动化实机
+AQUA_VISUAL_REVIEW check=capture_game_camera ok=true step=04_中文库存_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_overlay_canvases_exist ok=true step=04_中文库存_自动化实机 count=6
+AQUA_VISUAL_REVIEW check=capture_target_created ok=true step=04_中文库存_自动化实机 
+AQUA_VISUAL_REVIEW capture_canvas_state=AquaVisionCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaEnvironmentTestPanel:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS2HudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaHudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS3BuildHudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS4HudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02)
+AQUA_VISUAL_REVIEW check=capture_render_request_supported ok=true step=04_中文库存_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_has_visible_pixels ok=true step=04_中文库存_自动化实机 04_中文库存_自动化实机.png
+AQUA_VISUAL_REVIEW check=screenshot_written ok=true step=04_中文库存_自动化实机 04_中文库存_自动化实机
+AQUA_VISUAL_REVIEW capture=G:\海上末日\Evidence\PlayerLayout_20261010\FinalV3_2560\VisualReview_automated_20261010_011218_0f2afc89cc1b45919d54cd2d0fbed09b\04_中文库存_自动化实机.png actual_engine_frame=true capture_mode=offscreen_camera_and_canvas automated_fixture=true art_acceptance=false
+AQUA_VISUAL_REVIEW check=inventory_suspends_inspection_input ok=true step=04_中文库存_自动化实机 
+AQUA_VISUAL_REVIEW check=storage_opens_at_fixture_raft ok=true step=04_中文库存_自动化实机 
+AQUA_VISUAL_REVIEW check=storage_header_rows_and_footer_do_not_overlap ok=true step=04_中文库存_自动化实机 
+AQUA_VISUAL_REVIEW check=same_camera ok=true step=04a_储物箱_自动化实机 04a_储物箱_自动化实机
+AQUA_VISUAL_REVIEW check=capture_game_camera ok=true step=04a_储物箱_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_overlay_canvases_exist ok=true step=04a_储物箱_自动化实机 count=6
+AQUA_VISUAL_REVIEW check=capture_target_created ok=true step=04a_储物箱_自动化实机 
+AQUA_VISUAL_REVIEW capture_canvas_state=AquaVisionCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaEnvironmentTestPanel:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS2HudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaHudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS3BuildHudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS4HudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02)
+AQUA_VISUAL_REVIEW check=capture_render_request_supported ok=true step=04a_储物箱_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_has_visible_pixels ok=true step=04a_储物箱_自动化实机 04a_储物箱_自动化实机.png
+AQUA_VISUAL_REVIEW check=screenshot_written ok=true step=04a_储物箱_自动化实机 04a_储物箱_自动化实机
+AQUA_VISUAL_REVIEW capture=G:\海上末日\Evidence\PlayerLayout_20261010\FinalV3_2560\VisualReview_automated_20261010_011218_0f2afc89cc1b45919d54cd2d0fbed09b\04a_储物箱_自动化实机.png actual_engine_frame=true capture_mode=offscreen_camera_and_canvas automated_fixture=true art_acceptance=false
+AQUA_VISUAL_REVIEW check=panel_open_before_click ok=true step=04a_储物箱_自动化实机 button=5
+AQUA_VISUAL_REVIEW check=panel_blocks_world_pointer ok=true step=04a_储物箱_自动化实机 button=5
+AQUA_VISUAL_REVIEW check=panel_click_keeps_ammo ok=true step=04a_储物箱_自动化实机 button=5
+AQUA_VISUAL_REVIEW check=panel_open_before_click ok=true step=04a_储物箱_自动化实机 button=8
+AQUA_VISUAL_REVIEW check=panel_blocks_world_pointer ok=true step=04a_储物箱_自动化实机 button=8
+AQUA_VISUAL_REVIEW check=panel_click_keeps_ammo ok=true step=04a_储物箱_自动化实机 button=8
+AQUA_VISUAL_REVIEW check=clear_day_recovers ok=true step=clear_day_recovers scene=S1Gameplay
+AQUA_VISUAL_REVIEW check=chinese_status_labels ok=true step=clear_day_recovers 
+AQUA_VISUAL_REVIEW check=no_known_raw_ids_or_english_status ok=true step=clear_day_recovers 废墟 | 晴天 | 天气按原速推进；F6 收起；F7-F12 直切。 | 20倍 | 第 1 日 · 白天 / 晴天 | 浅滩 | H | 1 | 建造 | 饥饿 | 读档／新局会恢复正常时钟和移动速度。 | 连续海域 · 东：浅滩 · 西：红树林 · 北：垃圾洋流带 · 南：摩天楼废墟 | B | F | WASD | 工作台 | 口渴 | 暴雨预警 | 清晨定格 | 喝净水 | 移动 1 倍  [F11] | 储物箱已关闭 | 环境验收 · 昼夜与天气 | 体温 · 温暖 | G | 驾驶木筏驶入海域 · 浅滩需抓钩，红树林需雨衣，洋流带需基础工具 | 红树林 | 5倍 | 白天定格 | 负重 | 洋流带 | 夜晚定格 | 黄昏定格 | 第 1 日 · 白天 · 时钟暂停 | 正常 | X -4.0   Y 2.0  ·  木筏海域 | 暂停时钟 | 净水器 | 2 手枪   6/6  备弹 0 | 1 | 1 | 吃罐头 | 用药物 | E | F6 环境验收 · 时钟暂停 | E | 测试资源补满 · 仅当前会话 | Tab | 背包 | 驾驶 | 维修 | 移动 3 倍  [F12] | 海图                   ↑ 北 | E | 测试资源增量与移动倍率不会写入存档。 | 生命 | 耐力 | 暴雨
+AQUA_VISUAL_REVIEW check=same_camera ok=true step=05_环境验收面板_自动化实机 05_环境验收面板_自动化实机
+AQUA_VISUAL_REVIEW check=capture_game_camera ok=true step=05_环境验收面板_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_overlay_canvases_exist ok=true step=05_环境验收面板_自动化实机 count=6
+AQUA_VISUAL_REVIEW check=capture_target_created ok=true step=05_环境验收面板_自动化实机 
+AQUA_VISUAL_REVIEW capture_canvas_state=AquaVisionCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaEnvironmentTestPanel:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS2HudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaHudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS3BuildHudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS4HudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02)
+AQUA_VISUAL_REVIEW check=capture_render_request_supported ok=true step=05_环境验收面板_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_has_visible_pixels ok=true step=05_环境验收面板_自动化实机 05_环境验收面板_自动化实机.png
+AQUA_VISUAL_REVIEW check=screenshot_written ok=true step=05_环境验收面板_自动化实机 05_环境验收面板_自动化实机
+AQUA_VISUAL_REVIEW capture=G:\海上末日\Evidence\PlayerLayout_20261010\FinalV3_2560\VisualReview_automated_20261010_011218_0f2afc89cc1b45919d54cd2d0fbed09b\05_环境验收面板_自动化实机.png actual_engine_frame=true capture_mode=offscreen_camera_and_canvas automated_fixture=true art_acceptance=false
+AQUA_VISUAL_REVIEW check=all_panel_clicks_do_not_fire ok=true step=05_环境验收面板_自动化实机 shots=0 ammo=6
+AQUA_VISUAL_REVIEW check=ui_fixture_does_not_die ok=true step=05_环境验收面板_自动化实机 deaths=0
+AQUA_VISUAL_REVIEW check=panel_open_before_click ok=true step=05_环境验收面板_自动化实机 button=3
+AQUA_VISUAL_REVIEW check=panel_blocks_world_pointer ok=true step=05_环境验收面板_自动化实机 button=3
+AQUA_VISUAL_REVIEW check=panel_click_keeps_ammo ok=true step=05_环境验收面板_自动化实机 button=3
+AQUA_VISUAL_REVIEW check=escape_closes_panel_before_save ok=true step=05_环境验收面板_自动化实机 
+AQUA_VISUAL_REVIEW check=isolated_pause_menu_open ok=true step=05_环境验收面板_自动化实机 
+AQUA_VISUAL_REVIEW check=same_camera ok=true step=06_暂停与存档菜单_自动化实机 06_暂停与存档菜单_自动化实机
+AQUA_VISUAL_REVIEW check=capture_game_camera ok=true step=06_暂停与存档菜单_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_overlay_canvases_exist ok=true step=06_暂停与存档菜单_自动化实机 count=6
+AQUA_VISUAL_REVIEW check=capture_target_created ok=true step=06_暂停与存档菜单_自动化实机 
+AQUA_VISUAL_REVIEW capture_canvas_state=AquaVisionCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaEnvironmentTestPanel:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS2HudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaHudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS3BuildHudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02);AquaS4HudCanvas:(-8.46, 9.16, -2.46):(0.02, 0.02, 0.02)
+AQUA_VISUAL_REVIEW check=capture_render_request_supported ok=true step=06_暂停与存档菜单_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_has_visible_pixels ok=true step=06_暂停与存档菜单_自动化实机 06_暂停与存档菜单_自动化实机.png
+AQUA_VISUAL_REVIEW check=screenshot_written ok=true step=06_暂停与存档菜单_自动化实机 06_暂停与存档菜单_自动化实机
+AQUA_VISUAL_REVIEW capture=G:\海上末日\Evidence\PlayerLayout_20261010\FinalV3_2560\VisualReview_automated_20261010_011218_0f2afc89cc1b45919d54cd2d0fbed09b\06_暂停与存档菜单_自动化实机.png actual_engine_frame=true capture_mode=offscreen_camera_and_canvas automated_fixture=true art_acceptance=false
+AQUA_VISUAL_REVIEW check=explicit_pause_save_exists ok=true step=06_暂停与存档菜单_自动化实机 
+AQUA_VISUAL_REVIEW scene=S1Gameplay
+AQUA_VISUAL_REVIEW check=pause_menu_loads_saved_scene ok=true step=pause_menu_loads_saved_scene scene=S1Gameplay
+AQUA_VISUAL_REVIEW check=bind_gameplay ok=true step=pause_menu_loads_saved_scene 
+AQUA_VISUAL_REVIEW check=load_resets_inspection_rate ok=true step=pause_menu_loads_saved_scene 
+AQUA_VISUAL_REVIEW check=load_retains_fixture_facilities ok=true step=pause_menu_loads_saved_scene 
+AQUA_VISUAL_REVIEW check=loaded_deck_materials_are_alive_and_opaque ok=true step=pause_menu_loads_saved_scene 
+AQUA_VISUAL_REVIEW check=required_screenshots_complete ok=true step=pause_menu_loads_saved_scene count=12
+AQUA_VISUAL_REVIEW check=loaded_game_can_pause ok=true step=pause_menu_loads_saved_scene 
+AQUA_VISUAL_REVIEW scene=Title
+AQUA_VISUAL_REVIEW check=pause_returns_to_title ok=true step=pause_returns_to_title scene=Title
+AQUA_VISUAL_REVIEW check=return_to_title_removes_gameplay_and_pause_hud ok=true step=pause_returns_to_title 
+AQUA_VISUAL_REVIEW check=normal_save_unchanged ok=true step=pause_returns_to_title C:\Users\Administrator\AppData\LocalLow\Aqua Apocalypse Studio\海上末日：孤单浮城\s1_slot0.json
+AQUA_VISUAL_REVIEW check=normal_save_unchanged ok=true step=pause_returns_to_title C:\Users\Administrator\AppData\LocalLow\Aqua Apocalypse Studio\海上末日：孤单浮城\s1_slot0.json.tmp
+AQUA_VISUAL_REVIEW check=normal_save_unchanged ok=true step=pause_returns_to_title C:\Users\Administrator\AppData\LocalLow\Aqua Apocalypse Studio\海上末日：孤单浮城\s1_slot0.json.bak
+AQUA_VISUAL_REVIEW result=PASS mode=automated human_review=false art_acceptance=false checks=232 failures=0 screenshots=12 elapsed=20.9 exit_code=0

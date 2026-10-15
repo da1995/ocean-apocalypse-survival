@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-11 13:36:05Z" end-time="2026-10-11 13:36:08Z" duration="2.9296184">
+  <test-suite type="TestSuite" id="1165" name="海上末日：孤单浮城" fullname="海上末日：孤单浮城" runstate="Runnable" testcasecount="124" result="Passed" start-time="2026-10-11 13:36:05Z" end-time="2026-10-11 13:36:08Z" duration="2.929618" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1148" name="Aqua.S4.PlayModeTests.dll" fullname="G:/海上末日/Library/ScriptAssemblies/Aqua.S4.PlayModeTests.dll" runstate="Runnable" testcasecount="44" result="Passed" start-time="2026-10-11 13:36:05Z" end-time="2026-10-11 13:36:08Z" duration="2.921496" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="27388" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1149" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="44" result="Passed" start-time="2026-10-11 13:36:05Z" end-time="2026-10-11 13:36:08Z" duration="2.920518" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1150" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="44" result="Passed" start-time="2026-10-11 13:36:05Z" end-time="2026-10-11 13:36:08Z" duration="2.919774" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1151" name="S4" fullname="Aqua.Tests.S4" runstate="Runnable" testcasecount="44" result="Passed" start-time="2026-10-11 13:36:06Z" end-time="2026-10-11 13:36:08Z" duration="2.919020" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1139" name="S4SaveFailureDiagnosticTests" fullname="Aqua.Tests.S4.S4SaveFailureDiagnosticTests" classname="Aqua.Tests.S4.S4SaveFailureDiagnosticTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-11 13:36:06Z" end-time="2026-10-11 13:36:08Z" duration="2.917289" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1140" name="CaptureSaveCodesAcrossBaseAndEveryRegion" fullname="Aqua.Tests.S4.S4SaveFailureDiagnosticTests.CaptureSaveCodesAcrossBaseAndEveryRegion" methodname="CaptureSaveCodesAcrossBaseAndEveryRegion" classname="Aqua.Tests.S4.S4SaveFailureDiagnosticTests" runstate="Runnable" seed="67785504" result="Passed" start-time="2026-10-11 13:36:06Z" end-time="2026-10-11 13:36:08Z" duration="2.907861" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <reason>
+                  <message><![CDATA[base/fresh => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+deck-build-skip:S3_CAMPFIRE_REQUIRED
+base/at-entry/shallows => OK OK / save.ok  [raft=(39.00, 0.00, 0.00) oceanWorldEnabled=True inExp=False]
+enter-fail:shallows:S4_REGION_STEERING_REQUIRED | status=需要先建造并完成一块扩展甲板，才能驾驶玩家木筏
+base/at-entry/mangrove => OK OK / save.ok  [raft=(-34.00, 0.00, 0.00) oceanWorldEnabled=True inExp=False]
+enter-fail:mangrove:S4_GATE_MISSING_RAINCOAT | status=需要先建造并完成一块扩展甲板，才能驾驶玩家木筏
+base/at-entry/garbage_current => OK OK / save.ok  [raft=(0.00, 0.00, 38.00) oceanWorldEnabled=True inExp=False]
+enter-fail:garbage_current:S4_GATE_MISSING_BASIC_TOOL | status=需要先建造并完成一块扩展甲板，才能驾驶玩家木筏
+base/at-entry/skyline_ruins => OK OK / save.ok  [raft=(0.00, 0.00, -43.00) oceanWorldEnabled=True inExp=False]
+enter-fail:skyline_ruins:S4_GATE_MISSING_BASIC_TOOL | status=需要先建造并完成一块扩展甲板，才能驾驶玩家木筏]]></message>
+                </reason>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+SAVEDIAG base/fresh => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG deck-build-skip:S3_CAMPFIRE_REQUIRED
+SAVEDIAG base/at-entry/shallows => OK OK / save.ok  [raft=(39.00, 0.00, 0.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG enter-fail:shallows:S4_REGION_STEERING_REQUIRED | status=需要先建造并完成一块扩展甲板，才能驾驶玩家木筏
+SAVEDIAG base/at-entry/mangrove => OK OK / save.ok  [raft=(-34.00, 0.00, 0.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG enter-fail:mangrove:S4_GATE_MISSING_RAINCOAT | status=需要先建造并完成一块扩展甲板，才能驾驶玩家木筏
+SAVEDIAG base/at-entry/garbage_current => OK OK / save.ok  [raft=(0.00, 0.00, 38.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG enter-fail:garbage_current:S4_GATE_MISSING_BASIC_TOOL | status=需要先建造并完成一块扩展甲板，才能驾驶玩家木筏
+SAVEDIAG base/at-entry/skyline_ruins => OK OK / save.ok  [raft=(0.00, 0.00, -43.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG enter-fail:skyline_ruins:S4_GATE_MISSING_BASIC_TOOL | status=需要先建造并完成一块扩展甲板，才能驾驶玩家木筏
+Saving results to: C:/Users/Administrator/AppData/LocalLow/Aqua Apocalypse Studio/海上末日：孤单浮城\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

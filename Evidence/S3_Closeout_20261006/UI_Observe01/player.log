@@ -1,0 +1,51 @@
+Mono path[0] = 'E:/海上末日/Builds/S3_Closeout_20261006/AquaApocalypseS3_Data/Managed'
+Mono config path = 'E:/海上末日/Builds/S3_Closeout_20261006/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.84f1 (78ab6fc243d5)
+[Subsystems] Discovering subsystems at path E:/海上末日/Builds/S3_Closeout_20261006/AquaApocalypseS3_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.0]
+    Renderer: NVIDIA GeForce GTS 450 (ID=0x1245)
+    Vendor:   NVIDIA
+    VRAM:     969 MB
+    Driver:   23.21.13.9135
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.220 seconds
+- Finished resetting the current domain, in  0.003 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 1.171200 ms
+S3_CLOSEOUT check=isolated_save_path ok=True phase=observe detail=
+S3_CLOSEOUT check=no_other_probe_or_stage_override ok=True phase=observe detail=
+S3_CLOSEOUT check=real_time_1x ok=True phase=observe detail=
+S3_CLOSEOUT check=scope ok=True phase=observe detail=resources=input_only;timing=input_route;integration=explicit_public_API;human=false;gamepad=false
+RenderGraph is now enabled.
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+S3_CLOSEOUT check=engine_screenshot ok=True phase=observe detail=observe_1;actual_player_frame;not_final_art_acceptance
+UnloadTime: 0.029300 ms
+Unloading 3 unused Assets to reduce memory usage. Loaded Objects now: 1622.
+Total: 3.949400 ms (FindLiveObjects: 0.124700 ms CreateObjectMapping: 0.045900 ms MarkObjects: 3.770400 ms  DeleteObjects: 0.008200 ms)
+
+S3_CLOSEOUT check=engine_screenshot ok=True phase=observe detail=observe_1741;actual_player_frame;not_final_art_acceptance
+S3_CLOSEOUT check=engine_screenshot ok=True phase=observe detail=observe_3532;actual_player_frame;not_final_art_acceptance
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 1.263000 ms
+AQUA_PRESENT skinned_hud=S0
+Unloading 4 unused Assets to reduce memory usage. Loaded Objects now: 1777.
+Total: 4.293100 ms (FindLiveObjects: 0.125100 ms CreateObjectMapping: 0.050400 ms MarkObjects: 4.089500 ms  DeleteObjects: 0.027900 ms)
+
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

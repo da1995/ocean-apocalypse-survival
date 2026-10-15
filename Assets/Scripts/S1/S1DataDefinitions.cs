@@ -76,8 +76,10 @@ namespace Aqua.S1
         public float dangerThreshold = 20f;
         public float severeThreshold = 5f;
         public float severeDamagePerMinute = 1.5f;
-        public float inventoryCapacity = 20f;
+        public float inventoryCapacity = 50f;
         public float storageCapacity = 60f;
+        public int inventorySlotCapacity = 10;
+        public int storageSlotCapacity = 25;
         public float overweightMaxPenalty = 0.35f;
         public Vector3 playerSpawnPosition = new Vector3(-4f, 0.15f, 2f);
         public float respawnHp = 60f;
@@ -130,7 +132,10 @@ namespace Aqua.S1
             if (c.hpMax <= 0f || c.hungerMax <= 0f || c.thirstMax <= 0f || c.staminaMax <= 0f) errors.Add("config.vitals.invalid");
             if (c.dailyDrain <= 0f || c.dangerThreshold <= c.severeThreshold || c.severeThreshold < 0f ||
                 c.dangerThreshold >= Mathf.Min(c.hungerMax, c.thirstMax) || c.severeDamagePerMinute < 0f) errors.Add("config.thresholds.invalid");
-            if (!Finite(c.storageCapacity) || c.storageCapacity <= 0f || c.inventoryCapacity <= 0f || c.overweightMaxPenalty < 0f || c.overweightMaxPenalty > 0.35f) errors.Add("config.inventory.invalid");
+            if (!Finite(c.storageCapacity) || c.storageCapacity <= 0f || c.inventoryCapacity <= 0f ||
+                c.inventorySlotCapacity <= 0 || c.inventorySlotCapacity > 999 ||
+                c.storageSlotCapacity <= 0 || c.storageSlotCapacity > 999 ||
+                c.overweightMaxPenalty < 0f || c.overweightMaxPenalty > 0.35f) errors.Add("config.inventory.invalid");
             if (c.gameDaySeconds <= 0f || c.daySeconds <= 0f || c.daySeconds >= c.gameDaySeconds) errors.Add("config.clock.invalid");
             if (c.salvageRange < 8f || c.salvageRange > 12f || c.salvageDuration < 2f || c.salvageDuration > 5f) errors.Add("config.salvage.invalid");
             if (c.enemyAttackWindup < 0.7f || c.enemyHealth < 30f || c.enemyHealth > 45f) errors.Add("config.enemy.invalid");
@@ -327,6 +332,7 @@ namespace Aqua.S1
     [Serializable]
     public sealed class S1SaveData
     {
+        public S1BaseWorldData baseWorld;
         public int schemaVersion = 201;
         public string buildId;
         public string sceneId = "S1Gameplay";
@@ -345,6 +351,15 @@ namespace Aqua.S1
         public S1VitalsData vitals = new S1VitalsData();
         public List<S1InventoryEntry> inventory = new List<S1InventoryEntry>();
         public List<S1InventoryEntry> storage = new List<S1InventoryEntry>();
+        public int inventorySlotCapacity = 10;
+        // Persisted backpack weight tier. Legacy saves derive this from their slot tier.
+        public float inventoryWeightCapacity;
+        public int storageSlotCapacity = 25;
+        // Absent in older saves: legacy storage counted types instead of 99-item stacks.
+        public int storageGridVersion;
+        public int storageContainersVersion;
+        public string selectedStorageContainerId;
+        public List<S1StorageContainerData> storageContainers = new List<S1StorageContainerData>();
         public List<S1SalvageState> salvageTargets = CreateDefaultSalvageStates();
         public List<S1FacilityState> facilities = new List<S1FacilityState>();
         public List<S1InventoryEntry> recoveryItems = new List<S1InventoryEntry>();
@@ -364,6 +379,11 @@ namespace Aqua.S1
         public S1ProductionState production = new S1ProductionState();
         public S1RecoveryCrateState recoveryCrate = new S1RecoveryCrateState();
         public S1ProgressFlags progressFlags = new S1ProgressFlags();
+        // S4 owns this versioned payload but it travels inside the atomic S1 envelope.
+        // Keeping the field opaque preserves the S1/S3 schema contract while allowing
+        // S4 to validate and migrate its own MapSaveVersion independently.
+        public string s4ExpeditionPayload;
+        public string s5BasePayload;
 
         public static List<S1SalvageState> CreateDefaultSalvageStates() => new List<S1SalvageState>
         {

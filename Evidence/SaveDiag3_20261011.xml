@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-11 13:42:29Z" end-time="2026-10-11 13:42:31Z" duration="2.4312125">
+  <test-suite type="TestSuite" id="1165" name="海上末日：孤单浮城" fullname="海上末日：孤单浮城" runstate="Runnable" testcasecount="124" result="Passed" start-time="2026-10-11 13:42:29Z" end-time="2026-10-11 13:42:31Z" duration="2.431213" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1148" name="Aqua.S4.PlayModeTests.dll" fullname="G:/海上末日/Library/ScriptAssemblies/Aqua.S4.PlayModeTests.dll" runstate="Runnable" testcasecount="44" result="Passed" start-time="2026-10-11 13:42:29Z" end-time="2026-10-11 13:42:31Z" duration="2.423086" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="48960" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1149" name="Aqua" fullname="Aqua" runstate="Runnable" testcasecount="44" result="Passed" start-time="2026-10-11 13:42:29Z" end-time="2026-10-11 13:42:31Z" duration="2.422247" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1150" name="Tests" fullname="Aqua.Tests" runstate="Runnable" testcasecount="44" result="Passed" start-time="2026-10-11 13:42:29Z" end-time="2026-10-11 13:42:31Z" duration="2.421672" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1151" name="S4" fullname="Aqua.Tests.S4" runstate="Runnable" testcasecount="44" result="Passed" start-time="2026-10-11 13:42:29Z" end-time="2026-10-11 13:42:31Z" duration="2.421143" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1139" name="S4SaveFailureDiagnosticTests" fullname="Aqua.Tests.S4.S4SaveFailureDiagnosticTests" classname="Aqua.Tests.S4.S4SaveFailureDiagnosticTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-11 13:42:29Z" end-time="2026-10-11 13:42:31Z" duration="2.419849" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1140" name="CaptureSaveCodesAcrossBaseAndEveryRegion" fullname="Aqua.Tests.S4.S4SaveFailureDiagnosticTests.CaptureSaveCodesAcrossBaseAndEveryRegion" methodname="CaptureSaveCodesAcrossBaseAndEveryRegion" classname="Aqua.Tests.S4.S4SaveFailureDiagnosticTests" runstate="Runnable" seed="1441638040" result="Passed" start-time="2026-10-11 13:42:29Z" end-time="2026-10-11 13:42:31Z" duration="2.410940" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <reason>
+                  <message><![CDATA[base/fresh => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+base/with-extra-deck => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+base/at-entry/shallows => OK OK / save.ok  [raft=(39.00, 0.00, 0.00) oceanWorldEnabled=True inExp=False]
+expedition/entered/shallows => OK OK / save.ok  [raft=(39.00, 0.00, 0.00) oceanWorldEnabled=True inExp=True]
+expedition/moved/shallows => OK OK / save.ok  [raft=(72.00, 0.00, 14.00) oceanWorldEnabled=True inExp=True]
+base/at-entry/mangrove => OK OK / save.ok  [raft=(-34.00, 0.00, 0.00) oceanWorldEnabled=True inExp=False]
+expedition/entered/mangrove => OK OK / save.ok  [raft=(-34.00, 0.00, 0.00) oceanWorldEnabled=True inExp=True]
+expedition/moved/mangrove => OK OK / save.ok  [raft=(-72.00, 0.00, 14.00) oceanWorldEnabled=True inExp=True]
+base/at-entry/garbage_current => OK OK / save.ok  [raft=(0.00, 0.00, 38.00) oceanWorldEnabled=True inExp=False]
+expedition/entered/garbage_current => OK OK / save.ok  [raft=(0.00, 0.00, 38.00) oceanWorldEnabled=True inExp=True]
+expedition/moved/garbage_current => OK OK / save.ok  [raft=(18.00, 0.00, 66.00) oceanWorldEnabled=True inExp=True]
+base/at-entry/skyline_ruins => OK OK / save.ok  [raft=(0.00, 0.00, -43.00) oceanWorldEnabled=True inExp=False]
+expedition/entered/skyline_ruins => OK OK / save.ok  [raft=(0.00, 0.00, -43.00) oceanWorldEnabled=True inExp=True]
+expedition/moved/skyline_ruins => OK OK / save.ok  [raft=(14.00, 0.00, -62.00) oceanWorldEnabled=True inExp=True]
+workbench-build-fail:材料/位置不可用 · 净水器（wood×6 metal×2 plastic×2） · INPUT_IGNORED_STATE
+roundtrip/save => OK OK / save.ok
+roundtrip/load => OK OK / load.ok]]></message>
+                </reason>
+                <output><![CDATA[AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+SAVEDIAG base/fresh => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG base/with-extra-deck => OK OK / save.ok  [raft=(-4.00, 0.00, 2.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG base/at-entry/shallows => OK OK / save.ok  [raft=(39.00, 0.00, 0.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG expedition/entered/shallows => OK OK / save.ok  [raft=(39.00, 0.00, 0.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG expedition/moved/shallows => OK OK / save.ok  [raft=(72.00, 0.00, 14.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG base/at-entry/mangrove => OK OK / save.ok  [raft=(-34.00, 0.00, 0.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG expedition/entered/mangrove => OK OK / save.ok  [raft=(-34.00, 0.00, 0.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG expedition/moved/mangrove => OK OK / save.ok  [raft=(-72.00, 0.00, 14.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG base/at-entry/garbage_current => OK OK / save.ok  [raft=(0.00, 0.00, 38.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG expedition/entered/garbage_current => OK OK / save.ok  [raft=(0.00, 0.00, 38.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG expedition/moved/garbage_current => OK OK / save.ok  [raft=(18.00, 0.00, 66.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG base/at-entry/skyline_ruins => OK OK / save.ok  [raft=(0.00, 0.00, -43.00) oceanWorldEnabled=True inExp=False]
+SAVEDIAG expedition/entered/skyline_ruins => OK OK / save.ok  [raft=(0.00, 0.00, -43.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG expedition/moved/skyline_ruins => OK OK / save.ok  [raft=(14.00, 0.00, -62.00) oceanWorldEnabled=True inExp=True]
+SAVEDIAG workbench-build-fail:材料/位置不可用 · 净水器（wood×6 metal×2 plastic×2） · INPUT_IGNORED_STATE
+SAVEDIAG roundtrip/save => OK OK / save.ok
+SAVEDIAG roundtrip/load => OK OK / load.ok
+Saving results to: C:/Users/Administrator/AppData/LocalLow/Aqua Apocalypse Studio/海上末日：孤单浮城\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

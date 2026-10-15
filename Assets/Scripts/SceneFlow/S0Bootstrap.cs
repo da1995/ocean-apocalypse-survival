@@ -83,7 +83,6 @@ namespace Aqua.SceneFlow
         {
             switch (sceneId)
             {
-                case "TestScene":
                 case "S1Gameplay":
                     return GameStateId.Gameplay;
                 case "Title":

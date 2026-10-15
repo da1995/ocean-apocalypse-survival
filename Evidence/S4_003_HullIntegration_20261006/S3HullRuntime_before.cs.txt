@@ -1,0 +1,39 @@
+using UnityEngine;
+
+namespace Aqua.S3
+{
+    public sealed class S3HullRuntime
+    {
+        private readonly S3RuntimeConfig config;
+        private float collisionCooldown;
+        public float Health { get; private set; } = 100f;
+        public S3HullRuntime(S3RuntimeConfig config) { this.config = config; }
+        public void Tick(float seconds)
+        {
+            if (!Finite(seconds) || seconds < 0) return;
+            collisionCooldown = Mathf.Max(0, collisionCooldown - seconds);
+        }
+        public Vector3 Movement(Vector2 direction, float seconds) => Health <= 0 || seconds <= 0 || float.IsNaN(seconds) || float.IsInfinity(seconds)
+            || !Finite(direction.x) || !Finite(direction.y)
+            ? Vector3.zero : Vector3.ClampMagnitude(new Vector3(direction.x, 0, direction.y), 1f) * config.moveSpeed * seconds;
+        public bool Collide(S3PlacedModuleRecord target)
+        {
+            if (collisionCooldown > 0) return false;
+            Health = Mathf.Max(0, Health - config.collisionDamage);
+            if (target != null) target.Health = Mathf.Max(0, target.Health - config.collisionDamage);
+            collisionCooldown = config.collisionCooldown;
+            return true;
+        }
+        public void Repair(S3PlacedModuleRecord target)
+        {
+            Health = Mathf.Min(100, Health + config.repairAmount);
+            if (target != null) target.Health = Mathf.Min(100, target.Health + config.repairAmount);
+        }
+        public void Restore(float health)
+        {
+            if (!Finite(health) || health < 0 || health > 100) throw new System.ArgumentOutOfRangeException(nameof(health));
+            Health = health; collisionCooldown = 0;
+        }
+        private static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
+    }
+}

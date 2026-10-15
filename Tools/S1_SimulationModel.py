@@ -70,7 +70,7 @@ def summarize_case(directory, manifest):
         completed = not problems and phase_passed(result.get("new"), new) and phase_passed(result.get("reload"), reload_summary, True)
         first_night = next((e.get("inventory", "") for e in new_events
                             if e.get("id") in ("natural_first_night_survived", "first_night_alive_with_simulated_time")
-                            and e.get("ok") is True), "")
+                            and e.get("kind") == "check" and e.get("ok") is True), "")
         row.update(scenario=result.get("scenario", row["scenario"]),
                    status="实际输入流程通过" if completed else "实际输入流程失败或证据不完整", completed=completed,
                    evidence_kind="AI输入正常速度跑测" if acceleration == 1 else "AI输入加速回归", acceleration=acceleration,

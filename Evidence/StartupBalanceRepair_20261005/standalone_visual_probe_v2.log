@@ -1,0 +1,65 @@
+Mono path[0] = 'E:/海上末日/Builds/StartupBalanceRepair_20261005/AquaApocalypseS3_Data/Managed'
+Mono config path = 'E:/海上末日/Builds/StartupBalanceRepair_20261005/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.84f1 (78ab6fc243d5)
+[Subsystems] Discovering subsystems at path E:/海上末日/Builds/StartupBalanceRepair_20261005/AquaApocalypseS3_Data/UnitySubsystems
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.0]
+    Renderer: NVIDIA GeForce GTS 450 (ID=0x1245)
+    Vendor:   NVIDIA
+    VRAM:     969 MB
+    Driver:   23.21.13.9135
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.192 seconds
+- Finished resetting the current domain, in  0.003 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+UnloadTime: 0.554900 ms
+AQUA_VISUAL_REVIEW scene=Boot
+AQUA_VISUAL_REVIEW mode=automated human_review=false fixture=public_gameplay_APIs input=InputSystem.QueueStateEvent
+AQUA_VISUAL_REVIEW check=required_paths ok=true step=startup 
+AQUA_VISUAL_REVIEW check=absolute_paths ok=true step=startup 
+AQUA_VISUAL_REVIEW check=isolated_json_path ok=true step=startup 
+AQUA_VISUAL_REVIEW check=fresh_save_path ok=true step=startup 
+AQUA_VISUAL_REVIEW check=exclusive_probe_switch ok=true step=startup 
+AQUA_VISUAL_REVIEW check=save_override_active ok=true step=startup 
+AQUA_VISUAL_REVIEW save_path=E:\海上末日\Evidence\StartupBalanceRepair_20261005\standalone_visual_probe_v2_save.json evidence_dir=E:\海上末日\Evidence\StartupBalanceRepair_20261005\StandaloneVisual\VisualReview_automated_20261005_145945_d5721a56f3be406dac98144bddcc717c
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.020700 ms
+AQUA_VISUAL_REVIEW scene=Title
+AQUA_VISUAL_REVIEW check=boot_title ok=true step=boot_title scene=Title
+AQUA_VISUAL_REVIEW check=normal_boot_title_input ok=true step=boot_title 
+Unloading 3 unused Assets to reduce memory usage. Loaded Objects now: 1481.
+Total: 1.369400 ms (FindLiveObjects: 0.091000 ms CreateObjectMapping: 0.035600 ms MarkObjects: 1.234600 ms  DeleteObjects: 0.008200 ms)
+
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 3.651000 ms
+AQUA_VISUAL_REVIEW scene=S1Gameplay
+AQUA_PRESENT skinned_hud=S1
+AQUA_PRESENT skinned_hud=S2
+AQUA_PRESENT skinned_vision=S2
+Unloading 4 unused Assets to reduce memory usage. Loaded Objects now: 2122.
+Total: 2.482000 ms (FindLiveObjects: 0.190000 ms CreateObjectMapping: 0.107100 ms MarkObjects: 2.118000 ms  DeleteObjects: 0.066500 ms)
+
+AQUA_VISUAL_REVIEW check=title_enter_new_game ok=true step=title_enter_new_game scene=S1Gameplay
+AQUA_VISUAL_REVIEW check=bind_gameplay ok=true step=title_enter_new_game 
+AQUA_VISUAL_REVIEW check=fresh_game ok=true step=title_enter_new_game 
+AQUA_VISUAL_REVIEW check=capture_game_camera ok=true step=00_新游戏2D开场_自动化实机 
+AQUA_VISUAL_REVIEW check=capture_overlay_canvases_exist ok=false step=00_新游戏2D开场_自动化实机 count=0
+AQUA_VISUAL_REVIEW check=exception ok=false step=00_新游戏2D开场_自动化实机 System.InvalidOperationException: Required visual review check failed: capture_overlay_canvases_exist    at Aqua.Presentation.AquaVisualReviewProbe.Require (System.Boolean ok, System.String id, System.String detail) [0x00016] in <7cb0b012c26340a5abab793c9347e55a>:0     at Aqua.Presentation.AquaVisualReviewProbe+<CaptureOffscreenFrame>d__47.MoveNext () [0x000b4] in <7cb0b012c26340a5abab793c9347e55a>:0     at Aqua.Presentation.AquaVisualReviewProbe+<Guard>d__49.MoveNext () [0x00054] in <7cb0b012c26340a5abab793c9347e55a>:0 
+AQUA_VISUAL_REVIEW check=normal_save_unchanged ok=true step=00_新游戏2D开场_自动化实机 C:\Users\xu\AppData\LocalLow\Aqua Apocalypse Studio\Aqua Apocalypse\s1_slot0.json
+AQUA_VISUAL_REVIEW check=normal_save_unchanged ok=true step=00_新游戏2D开场_自动化实机 C:\Users\xu\AppData\LocalLow\Aqua Apocalypse Studio\Aqua Apocalypse\s1_slot0.json.tmp
+AQUA_VISUAL_REVIEW check=normal_save_unchanged ok=true step=00_新游戏2D开场_自动化实机 C:\Users\xu\AppData\LocalLow\Aqua Apocalypse Studio\Aqua Apocalypse\s1_slot0.json.bak
+AQUA_VISUAL_REVIEW result=FAIL mode=automated human_review=false art_acceptance=false checks=17 failures=2 screenshots=0 elapsed=3.5 exit_code=1
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

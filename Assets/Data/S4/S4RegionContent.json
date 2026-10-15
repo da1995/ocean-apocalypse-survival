@@ -1,0 +1,592 @@
+{
+  "schemaVersion": 1,
+  "buildId": "S4-001-CONTENT-20261006",
+  "contractVersion": "S4-IF-1.0",
+  "regions": [
+    {
+      "id": "shallows",
+      "displayName": "浅滩",
+      "theme": "近岸潮汐拆船带：浅蓝浑水、半沉驳船、裸露礁脊与可见返航水道",
+      "entryDescription": "从基地东南侧的浅水航道进入；入口宽、视线开阔，第一次远征无需额外区域钥匙。",
+      "returnReason": "潮位下降会缩短可通行水道；带回木料、塑料和金属后，应在搁浅风险上升前返回基地。",
+      "landmark": "半沉驳船吊臂（稳定地标与浅滩打捞点）",
+      "stablePoiId": "s4.shallows.salvage_01",
+      "entryNodeId": "s4.shallows.entry",
+      "ordinaryNodeId": "s4.shallows.salvage_lane",
+      "dangerNodeId": "s4.shallows.reef_gap",
+      "highValueNodeId": "s4.shallows.barge_hold",
+      "exitNodeId": "s4.shallows.exit_channel",
+      "ordinaryResources": [
+        "wood",
+        "plastic",
+        "fiber",
+        "polluted_water"
+      ],
+      "scarceResources": [
+        "metal",
+        "medkit_basic"
+      ],
+      "threats": [
+        "tidal_grounding"
+      ],
+      "enemies": [
+        "mutant_shark"
+      ],
+      "chestTiers": [
+        "iron",
+        "copper"
+      ],
+      "gearGateIds": [
+        "s4_gate_shallows_hook"
+      ],
+      "explorationMinutesMin": 1,
+      "explorationMinutesMax": 1,
+      "safeRouteId": "s4.shallows.route_safe",
+      "highValueRouteId": "s4.shallows.route_barge_hold",
+      "safeRouteDescription": "沿浅滩外缘打捞普通漂浮物，绕开礁脊后从东南水道撤离。",
+      "highValueRouteDescription": "穿过礁脊缺口进入半沉驳船货舱，拿到铜箱后立即沿原路折返。",
+      "riskSummary": "低到中风险；潮位预警明确，搁浅会减速并增加返航时间，不直接造成无预警死亡。",
+      "rewardSummary": "安全路线稳定补充基础材料；高价值路线提高金属与药品期望，但返航成本更高。",
+      "explorationSecondsMin": 50,
+      "explorationSecondsMax": 60
+    },
+    {
+      "id": "mangrove",
+      "displayName": "红树林",
+      "theme": "潮汐根系迷宫：密集树根、泥滩小径、废弃营地与间歇性毒泥洼地",
+      "entryDescription": "从浅滩北侧窄水道进入；入口被根系分成两股，穿戴雨衣后可稳定处理湿冷与毒泥。",
+      "returnReason": "根系水道会因潮汐回流变窄；营地物资和药草足以支撑一次短程远征，但不值得在深处久留。",
+      "landmark": "防水布营地与高杆求生旗（稳定地标与返航参照）",
+      "stablePoiId": "s4.mangrove.camp_01",
+      "entryNodeId": "s4.mangrove.entry",
+      "ordinaryNodeId": "s4.mangrove.root_path",
+      "dangerNodeId": "s4.mangrove.toxic_mud",
+      "highValueNodeId": "s4.mangrove.camp_store",
+      "exitNodeId": "s4.mangrove.tide_channel",
+      "ordinaryResources": [
+        "wood",
+        "fiber",
+        "polluted_water"
+      ],
+      "scarceResources": [
+        "mangrove_herb",
+        "medkit_basic"
+      ],
+      "threats": [
+        "root_snare",
+        "toxic_mud"
+      ],
+      "enemies": [
+        "mutant_shark",
+        "ambusher"
+      ],
+      "chestTiers": [
+        "iron",
+        "copper",
+        "silver"
+      ],
+      "gearGateIds": [
+        "s4_gate_mangrove_raincoat"
+      ],
+      "explorationMinutesMin": 1,
+      "explorationMinutesMax": 1,
+      "safeRouteId": "s4.mangrove.route_safe",
+      "highValueRouteId": "s4.mangrove.route_camp_store",
+      "safeRouteDescription": "沿根系外圈绕行，收集木料与纤维，避开毒泥后从潮汐出口撤离。",
+      "highValueRouteDescription": "穿过两段根系卡口进入废弃营地储藏处，取得银箱与药草后沿旗杆方向返航。",
+      "riskSummary": "中风险；根系减速和毒泥持续伤害都有颜色/声音预警，雨衣降低对策成本。",
+      "rewardSummary": "安全路线补充制作材料；高价值路线提供药品与银箱，适合作为第一次装备门槛检验。",
+      "explorationSecondsMin": 50,
+      "explorationSecondsMax": 60
+    },
+    {
+      "id": "garbage_current",
+      "displayName": "垃圾洋流带",
+      "theme": "外海漂浮工业废料带：集装箱、塑料堆、锈蚀管线与横向暗流",
+      "entryDescription": "从基地西南外海的浮标线进入；入口有明显顺流标记，基础工具用于拆解卡住的金属构件。",
+      "returnReason": "洋流方向会把玩家推离安全水道，且漂浮物会重新聚拢；拿到电池和铜线后应利用顺流窗口撤离。",
+      "landmark": "断裂集装箱桥与红色信标（稳定地标、危险点与返航方向）",
+      "stablePoiId": "s4.garbage_current.wreck_01",
+      "entryNodeId": "s4.garbage_current.entry",
+      "ordinaryNodeId": "s4.garbage_current.plastic_belt",
+      "dangerNodeId": "s4.garbage_current.cross_current",
+      "highValueNodeId": "s4.garbage_current.container_wreck",
+      "exitNodeId": "s4.garbage_current.downstream_exit",
+      "ordinaryResources": [
+        "plastic",
+        "metal",
+        "ammo"
+      ],
+      "scarceResources": [
+        "copper_wire",
+        "battery_cell"
+      ],
+      "threats": [
+        "debris_current",
+        "oil_slick"
+      ],
+      "enemies": [
+        "mutant_shark",
+        "ambusher"
+      ],
+      "chestTiers": [
+        "copper",
+        "silver"
+      ],
+      "gearGateIds": [
+        "s4_gate_garbage_tool"
+      ],
+      "explorationMinutesMin": 1,
+      "explorationMinutesMax": 1,
+      "safeRouteId": "s4.garbage_current.route_safe",
+      "highValueRouteId": "s4.garbage_current.route_container_wreck",
+      "safeRouteDescription": "顺着塑料堆外缘前进，只拆可见小件，在第二个浮标处转入下游出口。",
+      "highValueRouteDescription": "逆流穿过横向暗流进入断裂集装箱桥，拆出电池与铜线后借顺流快速撤离。",
+      "riskSummary": "中到高风险；暗流改变移动方向，油膜区域限制停留，必须保留返航耐力与修理余量。",
+      "rewardSummary": "安全路线产出塑料与金属；高价值路线是电池/铜线的主要来源，并为城市废墟提供明确准备目标。",
+      "explorationSecondsMin": 50,
+      "explorationSecondsMax": 60
+    },
+    {
+      "id": "skyline_ruins",
+      "displayName": "摩天楼废墟",
+      "theme": "半淹城市峡谷：倾斜高楼、架空连桥、地下停车层入口与冷灰钢结构",
+      "entryDescription": "从垃圾洋流带的西北高架入口进入；需要基础工具和雨衣，进入后视线被楼体分割。",
+      "returnReason": "城市峡谷的坠落物与低能见度会持续抬高风险；带回合金板、蓝图碎片后必须在撤退窗口关闭前离开。",
+      "landmark": "倾斜写字楼天桥与顶部红色风向标（稳定地标、深处定位与撤离参照）",
+      "stablePoiId": "s4.skyline_ruins.landmark_01",
+      "entryNodeId": "s4.skyline_ruins.entry",
+      "ordinaryNodeId": "s4.skyline_ruins.parking_deck",
+      "dangerNodeId": "s4.skyline_ruins.collapse_lane",
+      "highValueNodeId": "s4.skyline_ruins.archive_floor",
+      "exitNodeId": "s4.skyline_ruins.elevated_exit",
+      "ordinaryResources": [
+        "metal",
+        "plastic",
+        "ammo"
+      ],
+      "scarceResources": [
+        "alloy_plate",
+        "blueprint_fragment",
+        "battery_cell"
+      ],
+      "threats": [
+        "unstable_structure",
+        "visibility_loss"
+      ],
+      "enemies": [
+        "mutant_shark",
+        "ambusher",
+        "s4_wreck_guard_elite"
+      ],
+      "chestTiers": [
+        "silver",
+        "gold"
+      ],
+      "gearGateIds": [
+        "s4_gate_skyline_composite"
+      ],
+      "explorationMinutesMin": 1,
+      "explorationMinutesMax": 1,
+      "safeRouteId": "s4.skyline_ruins.route_safe",
+      "highValueRouteId": "s4.skyline_ruins.route_archive_floor",
+      "safeRouteDescription": "沿停车层外圈和低矮连廊前进，保持风向标在右侧，收集普通金属后从高架出口撤离。",
+      "highValueRouteDescription": "穿过坍塌通道进入档案楼层，处理精英守卫并取得金箱/蓝图碎片，再利用高架撤退窗口离开。",
+      "riskSummary": "高风险；坍塌与低能见度均有预警，精英原型可撤退，禁止把深处路线设计成必死单程。",
+      "rewardSummary": "安全路线满足修理与弹药补给；高价值路线提供下一阶段所需蓝图/合金，但返航距离最长。",
+      "encounterNodeIds": [
+        "s4.skyline_ruins.elite_guard"
+      ],
+      "explorationSecondsMin": 30,
+      "explorationSecondsMax": 40
+    }
+  ],
+  "resources": [
+    {
+      "id": "wood",
+      "displayName": "木料",
+      "introducedIn": "S1",
+      "sourceType": "salvage",
+      "repeatPolicy": "fixed_depletion",
+      "sourceRegionIds": [
+        "shallows",
+        "mangrove"
+      ],
+      "sourcePoiIds": [],
+      "minPerRun": 4,
+      "maxPerRun": 12,
+      "notes": "基础建造与净水材料；浅滩/红树林普通路线稳定产出。"
+    },
+    {
+      "id": "plastic",
+      "displayName": "塑料",
+      "introducedIn": "S1",
+      "sourceType": "salvage",
+      "repeatPolicy": "fixed_depletion",
+      "sourceRegionIds": [
+        "shallows",
+        "garbage_current",
+        "skyline_ruins"
+      ],
+      "sourcePoiIds": [],
+      "minPerRun": 4,
+      "maxPerRun": 15,
+      "notes": "储物与修理基础材料；垃圾洋流带为主要来源。"
+    },
+    {
+      "id": "fiber",
+      "displayName": "纤维",
+      "introducedIn": "S1",
+      "sourceType": "salvage",
+      "repeatPolicy": "fixed_depletion",
+      "sourceRegionIds": [
+        "shallows",
+        "mangrove"
+      ],
+      "sourcePoiIds": [],
+      "minPerRun": 2,
+      "maxPerRun": 8,
+      "notes": "工具与基础制作材料。"
+    },
+    {
+      "id": "polluted_water",
+      "displayName": "污染水",
+      "introducedIn": "S1",
+      "sourceType": "salvage",
+      "repeatPolicy": "fixed_depletion",
+      "sourceRegionIds": [
+        "shallows",
+        "mangrove"
+      ],
+      "sourcePoiIds": [],
+      "minPerRun": 1,
+      "maxPerRun": 5,
+      "notes": "必须回基地净化，不作为区域即时奖励。"
+    },
+    {
+      "id": "metal",
+      "displayName": "金属",
+      "introducedIn": "S1",
+      "sourceType": "salvage",
+      "repeatPolicy": "fixed_depletion",
+      "sourceRegionIds": [
+        "shallows",
+        "garbage_current",
+        "skyline_ruins"
+      ],
+      "sourcePoiIds": [],
+      "minPerRun": 2,
+      "maxPerRun": 10,
+      "notes": "维修与制作核心材料；高风险路线的收益上限更高。"
+    },
+    {
+      "id": "ammo",
+      "displayName": "弹药",
+      "introducedIn": "S1",
+      "sourceType": "poi",
+      "repeatPolicy": "fixed_depletion",
+      "sourceRegionIds": [
+        "garbage_current",
+        "skyline_ruins"
+      ],
+      "sourcePoiIds": [
+        "s4.garbage_current.wreck_01",
+        "s4.skyline_ruins.landmark_01"
+      ],
+      "minPerRun": 2,
+      "maxPerRun": 8,
+      "notes": "只在固定箱点/城市搜寻点出现，避免普通漂浮物无限补给。"
+    },
+    {
+      "id": "medkit_basic",
+      "displayName": "基础急救包",
+      "introducedIn": "S1",
+      "sourceType": "chest",
+      "repeatPolicy": "chest_once_per_save",
+      "sourceRegionIds": [
+        "shallows",
+        "mangrove"
+      ],
+      "sourcePoiIds": [
+        "s4.shallows.salvage_01",
+        "s4.mangrove.camp_01"
+      ],
+      "minPerRun": 1,
+      "maxPerRun": 2,
+      "notes": "固定宝箱/营地奖励；不允许通过普通资源点无限刷。"
+    },
+    {
+      "id": "mangrove_herb",
+      "displayName": "红树林药草",
+      "introducedIn": "S4-001",
+      "sourceType": "environment",
+      "repeatPolicy": "fixed_depletion",
+      "sourceRegionIds": [
+        "mangrove"
+      ],
+      "sourcePoiIds": [
+        "s4.mangrove.camp_01"
+      ],
+      "minPerRun": 1,
+      "maxPerRun": 4,
+      "notes": "S4 新资源；2 份药草与 1 份纤维可在工作台制作 1 个基础医疗包。"
+    },
+    {
+      "id": "copper_wire",
+      "displayName": "铜线束",
+      "introducedIn": "S4-001",
+      "sourceType": "salvage",
+      "repeatPolicy": "fixed_depletion",
+      "sourceRegionIds": [
+        "garbage_current",
+        "skyline_ruins"
+      ],
+      "sourcePoiIds": [
+        "s4.garbage_current.wreck_01"
+      ],
+      "minPerRun": 1,
+      "maxPerRun": 5,
+      "notes": "垃圾洋流带高价值路线准备目标；1 份铜线束和 1 个电池单元可在工作台生产 12 发强化弹药。"
+    },
+    {
+      "id": "battery_cell",
+      "displayName": "电池单元",
+      "introducedIn": "S4-001",
+      "sourceType": "poi",
+      "repeatPolicy": "chest_once_per_save",
+      "sourceRegionIds": [
+        "garbage_current",
+        "skyline_ruins"
+      ],
+      "sourcePoiIds": [
+        "s4.garbage_current.wreck_01",
+        "s4.skyline_ruins.landmark_01"
+      ],
+      "minPerRun": 1,
+      "maxPerRun": 3,
+      "notes": "与城市废墟入口准备目标关联；奖励来自固定 POI/宝箱，可用于制作强化弹药。"
+    },
+    {
+      "id": "alloy_plate",
+      "displayName": "合金板",
+      "introducedIn": "S4-001",
+      "sourceType": "chest",
+      "repeatPolicy": "chest_once_per_save",
+      "sourceRegionIds": [
+        "skyline_ruins"
+      ],
+      "sourcePoiIds": [
+        "s4.skyline_ruins.landmark_01"
+      ],
+      "minPerRun": 1,
+      "maxPerRun": 3,
+      "notes": "城市废墟深处稀缺材料，不能在安全路线大量出现；1 块可在工作台回收为 3 份金属。"
+    },
+    {
+      "id": "blueprint_fragment",
+      "displayName": "蓝图碎片",
+      "introducedIn": "S4-001",
+      "sourceType": "chest",
+      "repeatPolicy": "chest_once_per_save",
+      "sourceRegionIds": [
+        "skyline_ruins"
+      ],
+      "sourcePoiIds": [
+        "s4.skyline_ruins.landmark_01"
+      ],
+      "minPerRun": 1,
+      "maxPerRun": 1,
+      "notes": "后续阶段解锁内容的配置化前置奖励，不用金币替代。"
+    }
+  ],
+  "gates": [
+    {
+      "id": "s4_gate_shallows_hook",
+      "regionId": "shallows",
+      "requirementKind": "equipment",
+      "requiredItemIds": [
+        "hook"
+      ],
+      "requiredTier": 1,
+      "explanation": "基础钩爪是进入浅滩打捞带的最低工具要求；S1 开局已拥有，不形成首个区域软锁。",
+      "unlocks": "shallows"
+    },
+    {
+      "id": "s4_gate_mangrove_raincoat",
+      "regionId": "mangrove",
+      "requirementKind": "equipment",
+      "requiredItemIds": [
+        "raincoat"
+      ],
+      "requiredTier": 1,
+      "explanation": "雨衣降低湿冷与毒泥的持续成本，先完成基础工作台制作再进入。",
+      "unlocks": "mangrove"
+    },
+    {
+      "id": "s4_gate_garbage_tool",
+      "regionId": "garbage_current",
+      "requirementKind": "equipment",
+      "requiredItemIds": [
+        "basic_tool"
+      ],
+      "requiredTier": 2,
+      "explanation": "基础工具用于拆解卡住的金属构件；没有工具仍可看到入口但不能稳定完成高价值路线。",
+      "unlocks": "garbage_current"
+    },
+    {
+      "id": "s4_gate_skyline_composite",
+      "regionId": "skyline_ruins",
+      "requirementKind": "equipment_bundle",
+      "requiredItemIds": [
+        "basic_tool",
+        "raincoat"
+      ],
+      "requiredTier": 3,
+      "explanation": "工具处理城市结构件，雨衣处理湿冷/低能见度环境成本；两者共同构成进入深处的准备目标。",
+      "unlocks": "skyline_ruins"
+    }
+  ],
+  "routes": [
+    {
+      "id": "s4.shallows.route_safe",
+      "regionId": "shallows",
+      "routeType": "safe",
+      "label": "浅滩外缘安全线",
+      "nodeSequence": [
+        "s4.shallows.entry",
+        "s4.shallows.salvage_lane",
+        "s4.shallows.exit_channel"
+      ],
+      "riskLevel": "low",
+      "expectedMinutes": 1,
+      "rewardBand": "low",
+      "retreatTrigger": "潮位第一次橙色预警或背包达到 80% 负重时撤离。",
+      "exitNodeId": "s4.shallows.exit_channel",
+      "expectedSeconds": 55
+    },
+    {
+      "id": "s4.shallows.route_barge_hold",
+      "regionId": "shallows",
+      "routeType": "high_value",
+      "label": "半沉驳船货舱线",
+      "nodeSequence": [
+        "s4.shallows.entry",
+        "s4.shallows.reef_gap",
+        "s4.shallows.barge_hold",
+        "s4.shallows.exit_channel"
+      ],
+      "riskLevel": "medium",
+      "expectedMinutes": 1,
+      "rewardBand": "medium",
+      "retreatTrigger": "搁浅预警变红、鲨鱼进入攻击前摇或取得铜箱后立即折返。",
+      "exitNodeId": "s4.shallows.exit_channel",
+      "expectedSeconds": 60
+    },
+    {
+      "id": "s4.mangrove.route_safe",
+      "regionId": "mangrove",
+      "routeType": "safe",
+      "label": "红树林根系外圈",
+      "nodeSequence": [
+        "s4.mangrove.entry",
+        "s4.mangrove.root_path",
+        "s4.mangrove.tide_channel"
+      ],
+      "riskLevel": "medium",
+      "expectedMinutes": 1,
+      "rewardBand": "medium",
+      "retreatTrigger": "第一次毒泥警报或视线连续被根系遮挡时返回外圈。",
+      "exitNodeId": "s4.mangrove.tide_channel",
+      "expectedSeconds": 50
+    },
+    {
+      "id": "s4.mangrove.route_camp_store",
+      "regionId": "mangrove",
+      "routeType": "high_value",
+      "label": "废弃营地储藏线",
+      "nodeSequence": [
+        "s4.mangrove.entry",
+        "s4.mangrove.toxic_mud",
+        "s4.mangrove.camp_store",
+        "s4.mangrove.tide_channel"
+      ],
+      "riskLevel": "high",
+      "expectedMinutes": 1,
+      "rewardBand": "high",
+      "retreatTrigger": "毒泥持续伤害叠加或银箱开启后立即沿求生旗返航。",
+      "exitNodeId": "s4.mangrove.tide_channel",
+      "expectedSeconds": 60
+    },
+    {
+      "id": "s4.garbage_current.route_safe",
+      "regionId": "garbage_current",
+      "routeType": "safe",
+      "label": "塑料堆顺流线",
+      "nodeSequence": [
+        "s4.garbage_current.entry",
+        "s4.garbage_current.plastic_belt",
+        "s4.garbage_current.downstream_exit"
+      ],
+      "riskLevel": "medium",
+      "expectedMinutes": 1,
+      "rewardBand": "medium",
+      "retreatTrigger": "暗流预警出现两次或修理耐久低于 60% 时顺流撤离。",
+      "exitNodeId": "s4.garbage_current.downstream_exit",
+      "expectedSeconds": 50
+    },
+    {
+      "id": "s4.garbage_current.route_container_wreck",
+      "regionId": "garbage_current",
+      "routeType": "high_value",
+      "label": "断裂集装箱逆流线",
+      "nodeSequence": [
+        "s4.garbage_current.entry",
+        "s4.garbage_current.cross_current",
+        "s4.garbage_current.container_wreck",
+        "s4.garbage_current.downstream_exit"
+      ],
+      "riskLevel": "high",
+      "expectedMinutes": 1,
+      "rewardBand": "high",
+      "retreatTrigger": "横向暗流把玩家推离红色信标或拿到电池后立即借顺流撤离。",
+      "exitNodeId": "s4.garbage_current.downstream_exit",
+      "expectedSeconds": 60
+    },
+    {
+      "id": "s4.skyline_ruins.route_safe",
+      "regionId": "skyline_ruins",
+      "routeType": "safe",
+      "label": "停车层外圈线",
+      "nodeSequence": [
+        "s4.skyline_ruins.entry",
+        "s4.skyline_ruins.parking_deck",
+        "s4.skyline_ruins.elevated_exit"
+      ],
+      "riskLevel": "high",
+      "expectedMinutes": 1,
+      "rewardBand": "high",
+      "retreatTrigger": "坍塌预警变红、弹药低于 30% 或失去风向标参照时撤退。",
+      "exitNodeId": "s4.skyline_ruins.elevated_exit",
+      "expectedSeconds": 30
+    },
+    {
+      "id": "s4.skyline_ruins.route_archive_floor",
+      "regionId": "skyline_ruins",
+      "routeType": "high_value",
+      "label": "档案楼层深处线",
+      "nodeSequence": [
+        "s4.skyline_ruins.entry",
+        "s4.skyline_ruins.collapse_lane",
+        "s4.skyline_ruins.elite_guard",
+        "s4.skyline_ruins.archive_floor",
+        "s4.skyline_ruins.elevated_exit"
+      ],
+      "riskLevel": "extreme",
+      "expectedMinutes": 1,
+      "rewardBand": "very_high",
+      "retreatTrigger": "精英守卫进入第二阶段或撤退窗口开始闪烁时立刻离开深处。",
+      "exitNodeId": "s4.skyline_ruins.elevated_exit",
+      "expectedSeconds": 40
+    }
+  ]
+}

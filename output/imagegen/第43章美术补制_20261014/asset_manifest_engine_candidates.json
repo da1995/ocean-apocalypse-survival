@@ -1,0 +1,1144 @@
+{
+  "date": "2026-10-14",
+  "purpose": "43章素材制作；候选图已切成独立资源，仍须人工/Unity实机验收",
+  "source": "imagegen 18-item board / v3 S5 RGBA drafts",
+  "naming": "Assets/Resources/AquaSprites/<key>.png",
+  "unity": {
+    "spriteMode": "Single",
+    "textureType": "Sprite (2D and UI)",
+    "pixelsPerUnit": 64,
+    "filterMode": "Bilinear",
+    "mipMaps": false,
+    "pivotDefault": [
+      0.5,
+      0.08
+    ],
+    "worldSpriteFootPivot": true,
+    "collision": "independent gameplay collider, no alpha-derived collision",
+    "sorting": "actors/props via existing AquaBillboardSprite depth sorting; HUD inventory uses sprite images"
+  },
+  "tile_rule": "不允许任意洗牌。只对接缝与语义兼容的地块做固定seed变体；航道、入口出口、危险区、POI由地图布局固定。输出必须3x3拼接检查。",
+  "items": [
+    {
+      "key": "wood",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\01_item_icons_18.png",
+      "sheet_size": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "source_cell": [
+        0,
+        0,
+        279,
+        314
+      ],
+      "source_object_bbox": [
+        29,
+        61,
+        258,
+        278
+      ],
+      "normalized_size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        3,
+        6,
+        124,
+        121
+      ],
+      "alpha_fill": 0.491,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "plastic",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\01_item_icons_18.png",
+      "sheet_size": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "source_cell": [
+        279,
+        0,
+        557,
+        314
+      ],
+      "source_object_bbox": [
+        53,
+        44,
+        220,
+        282
+      ],
+      "normalized_size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        20,
+        3,
+        107,
+        125
+      ],
+      "alpha_fill": 0.468,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "metal",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\01_item_icons_18.png",
+      "sheet_size": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "source_cell": [
+        557,
+        0,
+        836,
+        314
+      ],
+      "source_object_bbox": [
+        29,
+        67,
+        254,
+        278
+      ],
+      "normalized_size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        3,
+        7,
+        124,
+        121
+      ],
+      "alpha_fill": 0.504,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "fiber",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\01_item_icons_18.png",
+      "sheet_size": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        3,
+        0
+      ],
+      "source_cell": [
+        836,
+        0,
+        1115,
+        314
+      ],
+      "source_object_bbox": [
+        35,
+        82,
+        245,
+        278
+      ],
+      "normalized_size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        4,
+        7,
+        125,
+        121
+      ],
+      "alpha_fill": 0.48,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "canned_food",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\01_item_icons_18.png",
+      "sheet_size": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        4,
+        0
+      ],
+      "source_cell": [
+        1115,
+        0,
+        1393,
+        314
+      ],
+      "source_object_bbox": [
+        47,
+        94,
+        215,
+        260
+      ],
+      "normalized_size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        3,
+        4,
+        124,
+        124
+      ],
+      "alpha_fill": 0.699,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "polluted_water",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\01_item_icons_18.png",
+      "sheet_size": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        5,
+        0
+      ],
+      "source_cell": [
+        1393,
+        0,
+        1672,
+        314
+      ],
+      "source_object_bbox": [
+        58,
+        45,
+        187,
+        283
+      ],
+      "normalized_size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        30,
+        3,
+        98,
+        125
+      ],
+      "alpha_fill": 0.307,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "clean_water",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\01_item_icons_18.png",
+      "sheet_size": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        0,
+        1
+      ],
+      "source_cell": [
+        0,
+        314,
+        279,
+        627
+      ],
+      "source_object_bbox": [
+        66,
+        20,
+        193,
+        256
+      ],
+      "normalized_size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        30,
+        3,
+        98,
+        125
+      ],
+      "alpha_fill": 0.306,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "medkit_basic",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\01_item_icons_18.png",
+      "sheet_size": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        1,
+        1
+      ],
+      "source_cell": [
+        279,
+        314,
+        557,
+        627
+      ],
+      "source_object_bbox": [
+        31,
+        48,
+        257,
+        243
+      ],
+      "normalized_size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        3,
+        11,
+        124,
+        117
+      ],
+      "alpha_fill": 0.516,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "hook",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\01_item_icons_18.png",
+      "sheet_size": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        2,
+        1
+      ],
+      "source_cell": [
+        557,
+        314,
+        836,
+        627
+      ],
+      "source_object_bbox": [
+        58,
+        2,
+        239,
+        261
+      ],
+      "normalized_size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        21,
+        3,
+        107,
+        125
+      ],
+      "alpha_fill": 0.255,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "basic_tool",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\01_item_icons_18.png",
+      "sheet_size": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        3,
+        1
+      ],
+      "source_cell": [
+        836,
+        314,
+        1115,
+        627
+      ],
+      "source_object_bbox": [
+        31,
+        39,
+        241,
+        253
+      ],
+      "normalized_size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        5,
+        3,
+        124,
+        125
+      ],
+      "alpha_fill": 0.317,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "ammo",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\01_item_icons_18.png",
+      "sheet_size": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        4,
+        1
+      ],
+      "source_cell": [
+        1115,
+        314,
+        1393,
+        627
+      ],
+      "source_object_bbox": [
+        37,
+        54,
+        241,
+        242
+      ],
+      "normalized_size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        3,
+        8,
+        125,
+        120
+      ],
+      "alpha_fill": 0.458,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "raincoat",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\01_item_icons_18.png",
+      "sheet_size": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        5,
+        1
+      ],
+      "source_cell": [
+        1393,
+        314,
+        1672,
+        627
+      ],
+      "source_object_bbox": [
+        23,
+        25,
+        247,
+        256
+      ],
+      "normalized_size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        5,
+        3,
+        123,
+        125
+      ],
+      "alpha_fill": 0.566,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "mangrove_herb",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\01_item_icons_18.png",
+      "sheet_size": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        0,
+        2
+      ],
+      "source_cell": [
+        0,
+        627,
+        279,
+        941
+      ],
+      "source_object_bbox": [
+        28,
+        7,
+        252,
+        244
+      ],
+      "normalized_size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        6,
+        3,
+        121,
+        125
+      ],
+      "alpha_fill": 0.525,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "copper_wire",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\01_item_icons_18.png",
+      "sheet_size": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        1,
+        2
+      ],
+      "source_cell": [
+        279,
+        627,
+        557,
+        941
+      ],
+      "source_object_bbox": [
+        43,
+        37,
+        241,
+        220
+      ],
+      "normalized_size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        3,
+        7,
+        125,
+        120
+      ],
+      "alpha_fill": 0.636,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "battery_cell",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\01_item_icons_18.png",
+      "sheet_size": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        2,
+        2
+      ],
+      "source_cell": [
+        557,
+        627,
+        836,
+        941
+      ],
+      "source_object_bbox": [
+        52,
+        16,
+        214,
+        232
+      ],
+      "normalized_size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        18,
+        3,
+        110,
+        125
+      ],
+      "alpha_fill": 0.426,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "alloy_plate",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\01_item_icons_18.png",
+      "sheet_size": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        3,
+        2
+      ],
+      "source_cell": [
+        836,
+        627,
+        1115,
+        941
+      ],
+      "source_object_bbox": [
+        26,
+        32,
+        248,
+        227
+      ],
+      "normalized_size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        3,
+        11,
+        125,
+        118
+      ],
+      "alpha_fill": 0.432,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "blueprint_fragment",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\01_item_icons_18.png",
+      "sheet_size": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        4,
+        2
+      ],
+      "source_cell": [
+        1115,
+        627,
+        1393,
+        941
+      ],
+      "source_object_bbox": [
+        24,
+        22,
+        250,
+        232
+      ],
+      "normalized_size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        3,
+        7,
+        124,
+        120
+      ],
+      "alpha_fill": 0.468,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "enemy_scrap",
+      "source": "output\\imagegen\\第43章美术补制_20261014\\01_item_icons_18.png",
+      "sheet_size": [
+        1672,
+        941
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        5,
+        2
+      ],
+      "source_cell": [
+        1393,
+        627,
+        1672,
+        941
+      ],
+      "source_object_bbox": [
+        34,
+        25,
+        249,
+        234
+      ],
+      "normalized_size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        3,
+        5,
+        125,
+        123
+      ],
+      "alpha_fill": 0.556,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_alpha_keyed_review_required"
+    },
+    {
+      "key": "seed_potato",
+      "source": "output\\imagegen\\第43章开发样板_20261013\\独立候选_v3_20261013\\v3_18b_seed_potato_rgba_chroma_draft.png",
+      "normalized_size": [
+        128,
+        128
+      ],
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_alpha_bbox": [
+        166,
+        232,
+        1077,
+        1005
+      ],
+      "alpha_fill": 0.51,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_rgba_alpha_review_required"
+    },
+    {
+      "key": "seed_carrot",
+      "source": "output\\imagegen\\第43章开发样板_20261013\\独立候选_v3_20261013\\v3_19b_seed_carrot_rgba_chroma_draft.png",
+      "normalized_size": [
+        128,
+        128
+      ],
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_alpha_bbox": [
+        305,
+        277,
+        964,
+        954
+      ],
+      "alpha_fill": 0.333,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_rgba_alpha_review_required"
+    },
+    {
+      "key": "seed_bean",
+      "source": "output\\imagegen\\第43章开发样板_20261013\\独立候选_v3_20261013\\v3_20_seed_bean_rgba_chroma_draft.png",
+      "normalized_size": [
+        128,
+        128
+      ],
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_alpha_bbox": [
+        261,
+        203,
+        1048,
+        1041
+      ],
+      "alpha_fill": 0.552,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_rgba_alpha_review_required"
+    },
+    {
+      "key": "seed_salt_herb",
+      "source": "output\\imagegen\\第43章开发样板_20261013\\独立候选_v3_20261013\\v3_21_seed_salt_herb_rgba_chroma_draft.png",
+      "normalized_size": [
+        128,
+        128
+      ],
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_alpha_bbox": [
+        307,
+        214,
+        1005,
+        1016
+      ],
+      "alpha_fill": 0.491,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_rgba_alpha_review_required"
+    },
+    {
+      "key": "crop_potato",
+      "source": "output\\imagegen\\第43章开发样板_20261013\\独立候选_v3_20261013\\v3_22_crop_potato_rgba_chroma_draft.png",
+      "normalized_size": [
+        128,
+        128
+      ],
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_alpha_bbox": [
+        314,
+        219,
+        919,
+        992
+      ],
+      "alpha_fill": 0.445,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_rgba_alpha_review_required"
+    },
+    {
+      "key": "crop_carrot",
+      "source": "output\\imagegen\\第43章开发样板_20261013\\独立候选_v3_20261013\\v3_23_crop_carrot_rgba_chroma_draft.png",
+      "normalized_size": [
+        128,
+        128
+      ],
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_alpha_bbox": [
+        403,
+        145,
+        924,
+        1102
+      ],
+      "alpha_fill": 0.207,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_rgba_alpha_review_required"
+    },
+    {
+      "key": "crop_bean",
+      "source": "output\\imagegen\\第43章开发样板_20261013\\独立候选_v3_20261013\\v3_24_crop_bean_rgba_chroma_draft.png",
+      "normalized_size": [
+        128,
+        128
+      ],
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_alpha_bbox": [
+        329,
+        213,
+        887,
+        1012
+      ],
+      "alpha_fill": 0.321,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_rgba_alpha_review_required"
+    },
+    {
+      "key": "crop_salt_herb",
+      "source": "output\\imagegen\\第43章开发样板_20261013\\独立候选_v3_20261013\\v3_25_crop_salt_herb_rgba_chroma_draft.png",
+      "normalized_size": [
+        128,
+        128
+      ],
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_alpha_bbox": [
+        241,
+        144,
+        1009,
+        1072
+      ],
+      "alpha_fill": 0.341,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_rgba_alpha_review_required"
+    },
+    {
+      "key": "food_roast_potato",
+      "source": "output\\imagegen\\第43章开发样板_20261013\\独立候选_v3_20261013\\v3_26_food_roast_potato_rgba_chroma_draft.png",
+      "normalized_size": [
+        128,
+        128
+      ],
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_alpha_bbox": [
+        182,
+        250,
+        1073,
+        1018
+      ],
+      "alpha_fill": 0.538,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_rgba_alpha_review_required"
+    },
+    {
+      "key": "food_vegetable_soup",
+      "source": "output\\imagegen\\第43章开发样板_20261013\\独立候选_v3_20261013\\v3_27_food_vegetable_soup_rgba_chroma_draft.png",
+      "normalized_size": [
+        128,
+        128
+      ],
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_alpha_bbox": [
+        199,
+        186,
+        1051,
+        1061
+      ],
+      "alpha_fill": 0.556,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_rgba_alpha_review_required"
+    },
+    {
+      "key": "food_bean_soup",
+      "source": "output\\imagegen\\第43章开发样板_20261013\\独立候选_v3_20261013\\v3_28_food_bean_soup_rgba_chroma_draft.png",
+      "normalized_size": [
+        128,
+        128
+      ],
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_alpha_bbox": [
+        223,
+        191,
+        1032,
+        1039
+      ],
+      "alpha_fill": 0.573,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_rgba_alpha_review_required"
+    },
+    {
+      "key": "food_herb_stew",
+      "source": "output\\imagegen\\第43章开发样板_20261013\\独立候选_v3_20261013\\v3_29_food_herb_stew_rgba_chroma_draft.png",
+      "normalized_size": [
+        128,
+        128
+      ],
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_alpha_bbox": [
+        194,
+        218,
+        1060,
+        1051
+      ],
+      "alpha_fill": 0.567,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "status": "candidate_rgba_alpha_review_required"
+    }
+  ],
+  "non_generated_gaps": [
+    "iron/copper/silver/gold chest closed/open animation sets",
+    "four formal NPC sprites/actions",
+    "formal elite and boss variants/actions",
+    "four independent S4 hazard visuals (tide, toxic mud, cross current, collapse)",
+    "planter built/growing/ready/damaged states",
+    "crop world growth sprites; current 12 item icons are inventory icons only",
+    "market trader/offer presentation art",
+    "seam-tested S4 terrain tilesets",
+    "sea/deck texture replacement needs GroundTexture Resources override"
+  ]
+}

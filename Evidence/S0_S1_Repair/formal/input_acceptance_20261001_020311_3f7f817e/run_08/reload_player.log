@@ -1,0 +1,81 @@
+Mono path[0] = 'E:/海上末日/Builds/S0S1_Repair_RC6/AquaApocalypse_Data/Managed'
+Mono config path = 'E:/海上末日/Builds/S0S1_Repair_RC6/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.84f1 (78ab6fc243d5)
+[Subsystems] Discovering subsystems at path E:/海上末日/Builds/S0S1_Repair_RC6/AquaApocalypse_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.0]
+    Renderer: NVIDIA GeForce GTS 450 (ID=0x1245)
+    Vendor:   NVIDIA
+    VRAM:     969 MB
+    Driver:   23.21.13.9135
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.194 seconds
+- Finished resetting the current domain, in  0.003 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 0.626400 ms
+S1_ACCEPTANCE scene Boot ok=True 
+S1_ACCEPTANCE check arguments_range ok=True 
+S1_ACCEPTANCE check phase_argument ok=True 
+S1_ACCEPTANCE check stage_isolation ok=True 
+S1_ACCEPTANCE check fresh_evidence_path ok=True 
+S1_ACCEPTANCE check trace_metadata ok=True 
+S1_ACCEPTANCE check isolated_save ok=True 
+S1_ACCEPTANCE check save_precondition ok=True 
+S1_ACCEPTANCE check save_route ok=True 
+S1_ACCEPTANCE input_setup isolate_device ok=True 1:Keyboard
+S1_ACCEPTANCE input_setup isolate_device ok=True 2:Mouse
+S1_ACCEPTANCE manifest route ok=True order=2,1,3;enemy=retreat_then_fight;no_business_calls=true;human=false;scale=8
+RenderGraph is now enabled.
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.030300 ms
+S1_ACCEPTANCE scene Title ok=True 
+S1_ACCEPTANCE check boot_title ok=True Title
+S1_ACCEPTANCE check boot_first_sequence ok=True 
+S1_ACCEPTANCE check interactive_window_focused ok=True Title
+Unloading 5 unused Assets to reduce memory usage. Loaded Objects now: 1597.
+Total: 3.807700 ms (FindLiveObjects: 0.120300 ms CreateObjectMapping: 0.049100 ms MarkObjects: 3.616500 ms  DeleteObjects: 0.021800 ms)
+
+S1_ACCEPTANCE check screenshot ok=True 01_title
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.781600 ms
+S1_ACCEPTANCE scene S1Gameplay ok=True 
+Unloading 1 unused Assets to reduce memory usage. Loaded Objects now: 1784.
+Total: 8.271200 ms (FindLiveObjects: 0.129900 ms CreateObjectMapping: 0.045700 ms MarkObjects: 8.080100 ms  DeleteObjects: 0.015300 ms)
+
+S1_ACCEPTANCE check title_input_enters_game ok=True S1Gameplay
+S1_ACCEPTANCE check read_saved_checkpoint ok=True load.ok
+S1_ACCEPTANCE check reopen_progress ok=True 
+S1_ACCEPTANCE check reopen_inventory ok=True 
+S1_ACCEPTANCE check reopen_storage ok=True 
+S1_ACCEPTANCE check reopen_position ok=True 
+S1_ACCEPTANCE check reopen_time ok=True 
+S1_ACCEPTANCE check reopen_vitals ok=True 
+S1_ACCEPTANCE check reopen_alive ok=True 
+S1_ACCEPTANCE frame_sequence reload_frame_0000_g01440.png ok=True interval_game_seconds=30;not_full_frame_rate_video
+S1_ACCEPTANCE check screenshot ok=True 09_reopened_second_process
+S1_ACCEPTANCE milestone second_process_restored ok=True 
+S1_ACCEPTANCE check reopen_movement_input ok=True target=(-3.79, 0.78, 0.38);status=S1_LOAD OK
+S1_ACCEPTANCE check reopen_world_input_active ok=True 
+S1_ACCEPTANCE check reopen_return_to_saved_position ok=True target=(-3.79, 0.78, 1.88);status=S1_LOAD OK
+S1_ACCEPTANCE check pause_input ok=True 
+S1_ACCEPTANCE check pause_saved_to_disk ok=True load.ok
+S1_ACCEPTANCE check normal_user_slot_unchanged ok=True 
+S1_ACCEPTANCE check frame_sequence_written ok=True reload_frame_0000_g01440.png
+S1_ACCEPTANCE result finished ok=True 
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

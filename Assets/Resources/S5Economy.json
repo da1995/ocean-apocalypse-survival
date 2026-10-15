@@ -1,0 +1,364 @@
+{
+  "version": 1,
+  "buildId": "S5-007-LUCKYVIP-R1-20261012",
+  "plotLimit": 4,
+  "startingCoins": 30,
+  "dailyTraderBudget": 20,
+  "dailyPurchaseLimit": 12,
+  "maxCoins": 100000,
+  "simulationStockLimit": 200,
+  "priceMin": 0.75,
+  "priceMax": 1.35,
+  "sellRate": 0.55,
+  "buyRate": 1.25,
+  "plotInputs": [
+    {
+      "itemId": "wood",
+      "quantity": 4
+    },
+    {
+      "itemId": "plastic",
+      "quantity": 2
+    },
+    {
+      "itemId": "fiber",
+      "quantity": 1
+    }
+  ],
+  "crops": [
+    {
+      "harvestItemId": "crop_potato",
+      "quality": 1,
+      "displayName": "耐盐土豆",
+      "requiredItemId": "",
+      "weedChance": 0.2,
+      "growthDays": 6,
+      "tendedYield": 2,
+      "seedRetentionYield": 1,
+      "seedItemId": "seed_potato",
+      "basicYield": 1,
+      "seedSource": "集市购买",
+      "recipeUse": "烤土豆",
+      "waterRequired": 1,
+      "id": "potato",
+      "pestChance": 0.1
+    },
+    {
+      "harvestItemId": "crop_carrot",
+      "quality": 1,
+      "displayName": "短根胡萝卜",
+      "requiredItemId": "",
+      "weedChance": 0.25,
+      "growthDays": 6,
+      "tendedYield": 2,
+      "seedRetentionYield": 1,
+      "seedItemId": "seed_carrot",
+      "basicYield": 1,
+      "seedSource": "集市购买",
+      "recipeUse": "蔬菜汤",
+      "waterRequired": 1,
+      "id": "carrot",
+      "pestChance": 0.1
+    },
+    {
+      "harvestItemId": "crop_bean",
+      "quality": 1,
+      "displayName": "海风豆",
+      "requiredItemId": "",
+      "weedChance": 0.15,
+      "growthDays": 8,
+      "tendedYield": 3,
+      "seedRetentionYield": 1,
+      "seedItemId": "seed_bean",
+      "basicYield": 1,
+      "seedSource": "集市购买",
+      "recipeUse": "豆汤",
+      "waterRequired": 2,
+      "id": "bean",
+      "pestChance": 0.2
+    },
+    {
+      "harvestItemId": "crop_salt_herb",
+      "quality": 1.1,
+      "displayName": "盐地香草",
+      "requiredItemId": "blueprint_fragment",
+      "weedChance": 0.15,
+      "growthDays": 3,
+      "tendedYield": 2,
+      "seedRetentionYield": 0,
+      "seedItemId": "seed_salt_herb",
+      "basicYield": 1,
+      "seedSource": "蓝图解锁后集市购买",
+      "recipeUse": "香草炖菜",
+      "waterRequired": 2,
+      "id": "salt_herb",
+      "pestChance": 0.15
+    }
+  ],
+  "trades": [
+    {
+      "canSell": true,
+      "basePrice": 2,
+      "canBuy": false,
+      "dailyStock": 40,
+      "itemId": "wood"
+    },
+    {
+      "canSell": true,
+      "basePrice": 2,
+      "canBuy": false,
+      "dailyStock": 20,
+      "itemId": "plastic"
+    },
+    {
+      "canSell": true,
+      "basePrice": 4,
+      "canBuy": false,
+      "dailyStock": 12,
+      "itemId": "metal"
+    },
+    {
+      "canSell": true,
+      "basePrice": 2,
+      "canBuy": false,
+      "dailyStock": 12,
+      "itemId": "fiber"
+    },
+    {
+      "canSell": false,
+      "basePrice": 3,
+      "canBuy": true,
+      "dailyStock": 6,
+      "itemId": "clean_water"
+    },
+    {
+      "canSell": false,
+      "basePrice": 4,
+      "canBuy": true,
+      "dailyStock": 6,
+      "itemId": "canned_food"
+    },
+    {
+      "canSell": false,
+      "basePrice": 3,
+      "canBuy": true,
+      "dailyStock": 4,
+      "itemId": "seed_potato"
+    },
+    {
+      "canSell": false,
+      "basePrice": 3,
+      "canBuy": true,
+      "dailyStock": 4,
+      "itemId": "seed_carrot"
+    },
+    {
+      "canSell": false,
+      "basePrice": 4,
+      "canBuy": true,
+      "dailyStock": 4,
+      "itemId": "seed_bean"
+    },
+    {
+      "canSell": false,
+      "basePrice": 8,
+      "canBuy": true,
+      "dailyStock": 2,
+      "itemId": "seed_salt_herb"
+    },
+    {
+      "canSell": true,
+      "basePrice": 4,
+      "canBuy": false,
+      "dailyStock": 8,
+      "itemId": "crop_potato"
+    },
+    {
+      "canSell": true,
+      "basePrice": 3,
+      "canBuy": false,
+      "dailyStock": 8,
+      "itemId": "crop_carrot"
+    },
+    {
+      "canSell": true,
+      "basePrice": 5,
+      "canBuy": false,
+      "dailyStock": 8,
+      "itemId": "crop_bean"
+    },
+    {
+      "canSell": true,
+      "basePrice": 8,
+      "canBuy": false,
+      "dailyStock": 4,
+      "itemId": "crop_salt_herb"
+    }
+  ],
+  "recipes": [
+    {
+      "inputs": [
+        {
+          "itemId": "crop_potato",
+          "quantity": 2
+        },
+        {
+          "itemId": "wood",
+          "quantity": 1
+        }
+      ],
+      "displayName": "烤土豆",
+      "thirstRestore": 0,
+      "seconds": 8,
+      "outputId": "food_roast_potato",
+      "hungerRestore": 30,
+      "facilityId": "campfire",
+      "id": "s5_roast_potato"
+    },
+    {
+      "inputs": [
+        {
+          "itemId": "crop_carrot",
+          "quantity": 2
+        },
+        {
+          "itemId": "clean_water",
+          "quantity": 1
+        },
+        {
+          "itemId": "wood",
+          "quantity": 1
+        }
+      ],
+      "displayName": "蔬菜汤",
+      "thirstRestore": 15,
+      "seconds": 10,
+      "outputId": "food_vegetable_soup",
+      "hungerRestore": 35,
+      "facilityId": "campfire",
+      "id": "s5_vegetable_soup"
+    },
+    {
+      "inputs": [
+        {
+          "itemId": "crop_bean",
+          "quantity": 2
+        },
+        {
+          "itemId": "clean_water",
+          "quantity": 1
+        },
+        {
+          "itemId": "wood",
+          "quantity": 1
+        }
+      ],
+      "displayName": "豆汤",
+      "thirstRestore": 10,
+      "seconds": 12,
+      "outputId": "food_bean_soup",
+      "hungerRestore": 40,
+      "facilityId": "campfire",
+      "id": "s5_bean_soup"
+    },
+    {
+      "inputs": [
+        {
+          "itemId": "crop_potato",
+          "quantity": 1
+        },
+        {
+          "itemId": "crop_carrot",
+          "quantity": 1
+        },
+        {
+          "itemId": "crop_salt_herb",
+          "quantity": 1
+        },
+        {
+          "itemId": "wood",
+          "quantity": 1
+        }
+      ],
+      "displayName": "香草炖菜",
+      "thirstRestore": 5,
+      "seconds": 15,
+      "outputId": "food_herb_stew",
+      "hungerRestore": 45,
+      "facilityId": "campfire",
+      "id": "s5_herb_stew"
+    }
+  ],
+  "profiles": [
+    {
+      "recoveryChance": 0.6,
+      "id": "beginner",
+      "careChance": 0.5,
+      "hoards": false,
+      "deathChance": 0.03,
+      "dailySalvageCycles": 2
+    },
+    {
+      "recoveryChance": 0.85,
+      "id": "normal",
+      "careChance": 0.8,
+      "hoards": false,
+      "deathChance": 0.015,
+      "dailySalvageCycles": 3
+    },
+    {
+      "recoveryChance": 0.95,
+      "id": "efficient",
+      "careChance": 1,
+      "hoards": false,
+      "deathChance": 0.005,
+      "dailySalvageCycles": 5
+    },
+    {
+      "recoveryChance": 0.8,
+      "id": "hoarder",
+      "careChance": 0.7,
+      "hoards": true,
+      "deathChance": 0.02,
+      "dailySalvageCycles": 8
+    }
+  ],
+  "lucky": {
+    "cost": 12,
+    "dailyDraws": 10,
+    "pityThreshold": 20,
+    "rewards": [
+      { "id": "lucky_wood", "itemId": "wood", "tier": "common", "quantity": 3, "weight": 30, "coinValue": 6 },
+      { "id": "lucky_plastic", "itemId": "plastic", "tier": "common", "quantity": 3, "weight": 25, "coinValue": 6 },
+      { "id": "lucky_fiber", "itemId": "fiber", "tier": "common", "quantity": 3, "weight": 20, "coinValue": 6 },
+      { "id": "lucky_scrap", "itemId": "enemy_scrap", "tier": "common", "quantity": 2, "weight": 15, "coinValue": 4 },
+      { "id": "lucky_metal", "itemId": "metal", "tier": "rare", "quantity": 2, "weight": 12, "coinValue": 8 },
+      { "id": "lucky_water", "itemId": "clean_water", "tier": "rare", "quantity": 2, "weight": 10, "coinValue": 6 },
+      { "id": "lucky_canned", "itemId": "canned_food", "tier": "rare", "quantity": 2, "weight": 8, "coinValue": 8 },
+      { "id": "lucky_copper", "itemId": "copper_wire", "tier": "rare", "quantity": 2, "weight": 6, "coinValue": 10 },
+      { "id": "lucky_alloy", "itemId": "alloy_plate", "tier": "jackpot", "quantity": 2, "weight": 3, "coinValue": 20 },
+      { "id": "lucky_battery", "itemId": "battery_cell", "tier": "jackpot", "quantity": 1, "weight": 2, "coinValue": 22 },
+      { "id": "lucky_blueprint", "itemId": "blueprint_fragment", "tier": "jackpot", "quantity": 1, "weight": 1, "coinValue": 30 }
+    ]
+  },
+  "vipTiers": [
+    {
+      "id": "deckhand",
+      "displayName": "甲板帮工",
+      "cosmeticId": "vip_banner_bronze",
+      "cost": 400,
+      "durationDays": 7,
+      "bonusDailyDraws": 2,
+      "luckyDiscountPercent": 10
+    },
+    {
+      "id": "quartermaster",
+      "displayName": "军需官",
+      "cosmeticId": "vip_banner_silver",
+      "cost": 1500,
+      "durationDays": 15,
+      "bonusDailyDraws": 5,
+      "luckyDiscountPercent": 20
+    }
+  ]
+}

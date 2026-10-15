@@ -294,7 +294,7 @@ namespace Aqua.Tests.S2
             var original = File.ReadAllBytes(savePath);
             var invalid = ValidData(); invalid.inventory.Add(new S1InventoryEntry("unknown", 1));
             Assert.That(service.Save(invalid).Succeeded, Is.False);
-            invalid = ValidData(); invalid.inventory.Add(new S1InventoryEntry("wood", 21));
+            invalid = ValidData(); invalid.inventory.Add(new S1InventoryEntry("wood", 991));
             Assert.That(service.Save(invalid).Succeeded, Is.False);
             invalid = ValidData(); invalid.facing = Vector3.zero;
             Assert.That(service.Save(invalid).Succeeded, Is.False);

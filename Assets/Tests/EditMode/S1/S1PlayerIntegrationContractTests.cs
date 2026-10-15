@@ -52,7 +52,7 @@ namespace Aqua.Tests.S1
         public void BootstrapRoutesS1GameplayToGameplayStateInsteadOfError()
         {
             Assert.That(S0Bootstrap.ResolveStateAfterLoad("S1Gameplay"), Is.EqualTo(GameStateId.Gameplay));
-            Assert.That(S0Bootstrap.ResolveStateAfterLoad("TestScene"), Is.EqualTo(GameStateId.Gameplay));
+            Assert.That(S0Bootstrap.ResolveStateAfterLoad("TestScene"), Is.EqualTo(GameStateId.Error));
             Assert.That(S0Bootstrap.ResolveStateAfterLoad("Title"), Is.EqualTo(GameStateId.Title));
             Assert.That(S0Bootstrap.ResolveStateAfterLoad("UnknownScene"), Is.EqualTo(GameStateId.Error));
         }

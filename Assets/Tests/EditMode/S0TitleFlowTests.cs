@@ -22,9 +22,9 @@ namespace Aqua.Tests
         }
 
         [Test]
-        public void MissingSourceFallsBackToS0TestSceneAndBlocksContinue()
+        public void MissingSourceFallsBackToCurrentGameplayAndBlocksContinue()
         {
-            Assert.That(S0TitleFlowRules.ResolveGameplayScene(null), Is.EqualTo("TestScene"));
+            Assert.That(S0TitleFlowRules.ResolveGameplayScene(null), Is.EqualTo("S1Gameplay"));
             Assert.That(S0TitleFlowRules.CanContinue(null), Is.False);
         }
 
@@ -35,7 +35,7 @@ namespace Aqua.Tests
             Assert.That(S0TitleFlowRules.ResolveGameplayScene(source), Is.EqualTo("S1Gameplay"));
 
             source.GameplaySceneId = "";
-            Assert.That(S0TitleFlowRules.ResolveGameplayScene(source), Is.EqualTo("TestScene"));
+            Assert.That(S0TitleFlowRules.ResolveGameplayScene(source), Is.EqualTo("S1Gameplay"));
         }
 
         [Test]
