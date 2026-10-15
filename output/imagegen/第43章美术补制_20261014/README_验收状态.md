@@ -29,6 +29,22 @@
 - 动作帧需检查角色比例、锚点和帧间一致性；玩家动作图仍未切帧接入。
 - 图标图板需拆分、统一导出尺寸并检查 32/48 px 可读性。
 - 建筑、设施、天气、战斗与 POI 图已切成独立候选并按项目的64 PPU、Sprite Single导入；墙、宝箱、危险、作物等部分状态已接入运行时，仍待Unity实机画面审查。
+- 2026-10-15 接入增量：照明、维修点和半沉废船候选图已导入 `Assets/Resources/AquaSprites`；S3 灯具/维修点已从 `S3_GRAYBOX_*` 迁移为自带 Sprite、Billboard、碰撞体和交互点的 Prefab。`AquaScenePresenter` 现在按 S1 设施 active 状态和 S3 完工、耐久、供电状态映射设施状态图；正式 Sprite 不再接收灰盒材质属性块。S4 沉船继续通过 `region_wreck` 资源覆盖程序绘制后备图。
+- 本轮目视复核：灯具、维修点、沉船 PNG 均有透明背景且主题可辨；渲染质感偏高光 3D/产品渲染，与锁定的手绘半写实 RTS 母版仍有差距。当前接入仅记为可玩范围表现候选，未签成正式美术资源；默认镜头内的尺寸、排序和轮廓可读性仍需 Unity 实机复核。
+- 本次验证：表现集成 EditMode 12/12、S3 模块结构 EditMode 22/22、维修点实际建造/供电/维修 PlayMode 1/1 通过。它们验证资源键、Prefab 结构和玩法连接，不等于美术视觉签收。
+- 2026-10-15 额外复跑完整 S3 场景 PlayMode 夹具（有图形设备）：33/35；目标维修点用例单独通过 1/1。另两项失败为背包堆叠数量标签和回收物数量标签断言，库存数据断言已通过；失败不在本次改动文件，但尚未与变更前基线比较，仍记为未定位。无图形设备运行会额外触发 `RenderTexture.Create failed`，不作为本轮表现验证结果。
+- 2026-10-15 使用最新提供的密钥重试图像生成：Bearer 鉴权成功，`/v1/models` 中有 `gpt-image-2`；按官方 `image_gen.py` 工作流及标准 OpenAI 参数调用 `POST /v1/images/generations`，服务返回 HTTP 200 的 `{code,msg,data}` 结构但 `data=null`，CLI 在读取 `result.data` 时失败，未写出图像。根地址是代理管理页面，`/openapi.json` 和 `/docs` 均为 404。未尝试猜测其他请求体；手枪专用图仍缺，游戏内 `pistol` 仍走程序占位图。已向用户请求该服务实际图像路由/格式或启用上游的确认。
+- 灯具、维修点、沉船图来自既有候选批次，当前 Prefab 接入不代表通过第 43 章美术验收。除 `region_wreck` 外，S4 的红树林、集装箱/洋流、桥梁/废墟、珊瑚等景物仍有程序绘制后备资源；S3 的甲板、墙段、储物箱、净水器、火堆和工作台仍是技术灰盒。
 - Unity 6000.0.84f1批处理导入与脚本编译通过；S4 EditMode 107/107、S5种植箱跨场景回归1/1、S3 NPC救援场景回归1/1通过。
 - 候选图仍不是正式美术交付。第43章未通过：缺同镜头白天/夜晚/暴雨实机证据、实际窗口图标预览、地形拼接语义审核、动画帧序与脚点审核。
 - Tile不会随机打乱拼接。区域路线、入口、出口、危险和POI继续使用作者确定的布局；当前地形PNG未替换GroundTexture程序生成路径。
+
+## 2026-10-16 S4景物资源接入
+
+- 按锁定母版 `ArtDirection/References/01_用户指定全游戏画风基准.png` 继续生成和接入S4独立景物。母版SHA-256：`4D1341B38C601A69D424C1AF3CBBACC073C9FD492ABE1785176F90015076DEF7`；仅参考手绘笔触、轮廓分组和光色关系，未复用森林村落内容。
+- 使用用户指定服务和 `image_gen.py` 的 `gpt-image-2` 生成路径，成功生成漂流物与天际线废墟源图：`24_region_debris_source.png`、`25_region_ruin_source.png`。保留提示词 `22_region_debris_prompt.md`、`23_region_ruin_prompt.md`；桥梁和珊瑚使用此前生成的 `20_region_bridge_source.png`、`21_region_reef_source.png`。
+- 通过 `remove_chroma_key.py` 对珊瑚、漂流物、废墟进行 #FF00FF 去底和边缘收缩；桥梁沿用既有透明候选。四张接入候选均为1254x1254，alpha>=32的可见像素中洋红键色匹配数为0。去底候选：`20_region_bridge_alpha_candidate.png`、`21_region_reef_alpha_v2_candidate.png`、`24_region_debris_alpha_v2_candidate.png`、`25_region_ruin_alpha_candidate.png`。
+- 已新增 `region_bridge.png`、`region_reef.png`、`region_debris.png`、`region_ruin.png` 到 `Assets/Resources/AquaSprites`。现有S4表现代码会按同名 `region_*` 键优先读取Resource Sprite；覆盖测试和统一导入设置测试已扩展到七种S4景物键（含此前的沉船、红树林、集装箱）。
+- 本轮Unity 6000.0.84f1验证：表现资源/导入 EditMode `26/26` 通过，S4 EditMode 回归 `107/107` 通过；报告为 `unity_s4_art_integration_20261016.xml`、`unity_s4_regression_20261016.xml`。
+- 这些图是可玩范围的表现候选，渲染细节仍偏写实高光，尚未完成与锁定母版的风格签收、默认镜头尺寸/排序检查或Unity实机截图审查。资源键和导入设置测试通过也不代表正式美术验收。
+- 当前第43章仍未通过：玩家攻击、打捞、受击动作及其特效尚未接入玩法事件；地形PNG未替换程序地面纹理，接缝和路线语义未验收；缺同镜头白天/夜晚/暴雨实机证据、动画帧序与脚点审核及窗口图标预览。区域的作者布局保持确定性，不随机打乱Tile。

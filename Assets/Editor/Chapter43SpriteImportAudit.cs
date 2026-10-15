@@ -144,7 +144,8 @@ namespace Aqua.EditorTools
                 path.EndsWith("/polluted_water.png", StringComparison.Ordinal) ||
                 path.EndsWith("/clean_water.png", StringComparison.Ordinal) ||
                 path.EndsWith("/canned_food.png", StringComparison.Ordinal) ||
-                path.EndsWith("/medkit_basic.png", StringComparison.Ordinal))
+                path.EndsWith("/medkit_basic.png", StringComparison.Ordinal) ||
+                path.EndsWith("/pistol.png", StringComparison.Ordinal))
                 return new Vector2(0.5f, 0.5f);
             return new Vector2(0.5f, 0.08f);
         }

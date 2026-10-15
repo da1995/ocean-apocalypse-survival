@@ -85,11 +85,12 @@ namespace Aqua.S3
         [SerializeField] private S3WallEdge wallEdge = S3WallEdge.North;
         [SerializeField] private Transform interactionPoint;
         [SerializeField] private S3MaterialAmount[] constructionInputs = Array.Empty<S3MaterialAmount>();
+        [SerializeField] private bool isTechnicalGraybox = true;
 
         public S3ModuleKind Kind => kind;
         public S3WallEdge WallEdge => wallEdge;
         public Transform InteractionPoint => interactionPoint;
-        public bool IsTechnicalGraybox => true;
+        public bool IsTechnicalGraybox => isTechnicalGraybox;
         public bool HasInteractionPoint => interactionPoint != null;
         public IReadOnlyList<S3MaterialAmount> ConstructionInputs => constructionInputs ?? Array.Empty<S3MaterialAmount>();
 
@@ -106,6 +107,18 @@ namespace Aqua.S3
         public void ConfigureGraybox(S3ModuleKind moduleKind, Transform moduleInteractionPoint,
             S3WallEdge moduleWallEdge = S3WallEdge.North, IEnumerable<S3MaterialAmount> moduleInputs = null)
         {
+            Configure(moduleKind, moduleInteractionPoint, moduleWallEdge, moduleInputs, true);
+        }
+
+        public void ConfigureArt(S3ModuleKind moduleKind, Transform moduleInteractionPoint,
+            S3WallEdge moduleWallEdge = S3WallEdge.North, IEnumerable<S3MaterialAmount> moduleInputs = null)
+        {
+            Configure(moduleKind, moduleInteractionPoint, moduleWallEdge, moduleInputs, false);
+        }
+
+        private void Configure(S3ModuleKind moduleKind, Transform moduleInteractionPoint,
+            S3WallEdge moduleWallEdge, IEnumerable<S3MaterialAmount> moduleInputs, bool technicalGraybox)
+        {
             if (!S3ModuleCatalog.TryGetSpecification(moduleKind, out _))
                 throw new ArgumentOutOfRangeException(nameof(moduleKind));
             if ((int)moduleWallEdge < (int)S3WallEdge.North || (int)moduleWallEdge > (int)S3WallEdge.West)
@@ -114,6 +127,7 @@ namespace Aqua.S3
             kind = moduleKind;
             interactionPoint = moduleInteractionPoint;
             wallEdge = moduleWallEdge;
+            isTechnicalGraybox = technicalGraybox;
             constructionInputs = (moduleInputs ?? S3BuildCostCatalog.DefaultCosts(moduleKind))
                 .Where(x => x != null)
                 .Select(x => x.Copy())

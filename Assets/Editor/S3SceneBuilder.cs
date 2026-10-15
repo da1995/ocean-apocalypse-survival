@@ -42,7 +42,7 @@ namespace Aqua.EditorTools
             var prefabs = new List<GameObject>();
             foreach (S3ModuleKind kind in Enum.GetValues(typeof(S3ModuleKind)))
             {
-                var path = PrefabFolder + "S3_GRAYBOX_" + PrefabName(kind) + ".prefab";
+                var path = PrefabPath(kind);
                 prefabs.Add(RequireAsset<GameObject>(path));
             }
             AssignObjectArray(controller, "modulePrefabs", prefabs.ToArray());
@@ -123,6 +123,14 @@ namespace Aqua.EditorTools
                 case S3ModuleKind.RepairPoint: return "RepairPoint_1x1";
                 default: throw new ArgumentOutOfRangeException(nameof(kind), kind, null);
             }
+        }
+
+        private static string PrefabPath(S3ModuleKind kind)
+        {
+            var prefix = kind == S3ModuleKind.Lighting || kind == S3ModuleKind.RepairPoint
+                ? "S3_"
+                : "S3_GRAYBOX_";
+            return PrefabFolder + prefix + PrefabName(kind) + ".prefab";
         }
     }
 }

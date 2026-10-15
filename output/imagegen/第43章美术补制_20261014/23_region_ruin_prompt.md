@@ -1,0 +1,11 @@
+Use case: style-transfer
+Asset type: standalone Unity world Sprite for the S4 skyline-ruins landmark, 64 PPU, about 6 world units tall
+Input images: Image 1 is the locked project master reference. Use it only for hand-painted RTS rendering, contour clarity, shape grouping, and natural light/color relationships. Do not reproduce its forest village, buildings, waterfall, people, or terrain.
+Primary request: Replace the image content with one partly collapsed modern coastal office tower ruin for a sea-wasteland survival game. Show a compact 5-to-6-story fragment with an exposed broken facade, several dark empty window openings, a jagged roofline, and some visible corroded frame structure. It is a single landmark, not a skyline illustration.
+Style/medium: Finely hand-painted semi-realistic RTS game illustration matching the locked project master: broad illustrated concrete and steel planes, restrained brush texture, narrow controlled contour, mature readable game-art finish. Clearly painted 2D artwork, not a 3D architectural render.
+Composition/framing: High oblique 45-degree RTS view revealing one side facade and a little roof. One complete tower fragment centered upright on a square canvas, full base and broken roof visible, about 75 percent of the canvas height; bottom-center foot pivot. Display height about 6 world units.
+Lighting/mood: Soft daylight, cool marine ambient fill with restrained rust warmth; no dramatic spotlight.
+Color palette: Weathered blue-gray concrete, muted steel, subdued rust and dark window interiors; natural restrained color.
+Materials/textures: Hand-painted concrete planes with broad cracks, sparse salt wear, a few large exposed beams. Keep window openings and the broken roofline clear at game scale.
+Constraints: Image 1 is style reference only; replace all pictured content. Output one isolated tower Sprite on exact uniform chroma-key RGB #FF00FF for local alpha extraction. No other buildings, road, island, ocean background, people, vehicles, signage, legible text, logo, border, or watermark.
+Avoid: photorealism, PBR, glossy 3D render, microscopic facade detail, thick black outline, anime, pixel art, landscape, collage, crop, gradients or texture in the chroma-key background.

@@ -37,7 +37,7 @@ namespace Aqua.EditorTools
 
         private static Vector2 ResolvePivot(string path)
         {
-            // Effects and UI/map symbols rotate or scale around their visual center.
+            // Effects, UI/map symbols, and held weapons use their visual center.
             // Actor/building/terrain sprites below keep the established foot pivot.
             if (path.Contains("/fx_") || path.Contains("/poi_") || path.Contains("/status_"))
                 return new Vector2(0.5f, 0.5f);
@@ -50,6 +50,7 @@ namespace Aqua.EditorTools
                 path.EndsWith("/blueprint_fragment.png") || path.EndsWith("/hook.png") ||
                 path.EndsWith("/basic_tool.png") || path.EndsWith("/raincoat.png") ||
                 path.EndsWith("/polluted_water.png") || path.EndsWith("/clean_water.png") ||
+                path.EndsWith("/pistol.png") ||
                 path.EndsWith("/canned_food.png") || path.EndsWith("/medkit_basic.png"))
                 return new Vector2(0.5f, 0.5f);
             if (path.Contains("/crop_world_") || path.Contains("/planter_level") || path.Contains("/build_wall_") || path.Contains("/build_gate_") ||

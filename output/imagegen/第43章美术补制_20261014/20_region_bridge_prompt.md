@@ -1,0 +1,11 @@
+Use case: style-transfer
+Asset type: standalone Unity world Sprite for the S4 skyline-ruins bridge landmark, 64 PPU, about 3.5 world units tall
+Input images: Image 1 is the locked project master reference. Use it only for hand-painted RTS rendering, contour clarity, shape grouping, and natural light/color relationships. Do not reproduce its forest village, buildings, waterfall, people, or terrain.
+Primary request: Replace the image content with one broken section of a modern coastal highway bridge abandoned above the sea. Show a short tilted concrete deck span, one damaged support pier, exposed bent reinforcing bars, and a broken deck end. The bridge fragment should read at a glance and remain one compact environmental landmark.
+Style/medium: Finely hand-painted semi-realistic RTS game illustration matching the locked project master: broad illustrated planes, restrained brush texture, narrow controlled contour, mature readable game-art finish. Clearly painted 2D artwork, not a 3D architectural render.
+Composition/framing: High oblique 45-degree RTS view with the top deck visible. Single complete bridge fragment centered diagonally, all ends inside a square canvas, about 70 percent of the longest dimension; bottom-center foot pivot. Display height about 3.5 world units.
+Lighting/mood: Soft daylight, cool sea fill and subtle warm corrosion, gentle contact shadow only under the pier.
+Color palette: Weathered blue-gray concrete, muted dark steel, restrained rust-brown reinforcement; natural low-to-mid saturation.
+Materials/textures: Hand-painted chipped concrete planes, a few broad cracks, simplified exposed reinforcement and salt wear. Keep structural details large enough to read when small.
+Constraints: Image 1 is style reference only; replace all pictured content. Output one isolated bridge Sprite on exact uniform chroma-key RGB #FF00FF for local alpha extraction. Full deck and pier visible. No full cityscape, road scene, island, ocean background, cars, people, text, signage, logos, border, or watermark.
+Avoid: photorealism, PBR, glossy 3D render, dense micro-detail, thick black outline, anime, pixel art, landscape, collage, crop, gradients or texture in the chroma-key background.

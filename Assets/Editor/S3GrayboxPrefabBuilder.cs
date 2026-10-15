@@ -22,7 +22,7 @@ namespace Aqua.EditorTools
             { S3ModuleKind.RepairPoint, new Color(0.38f, 0.43f, 0.47f) }
         };
 
-        [MenuItem("Aqua Apocalypse/S3/Build Technical Graybox Prefabs")]
+        [MenuItem("Aqua Apocalypse/S3/Build Prefabs")]
         public static void Build()
         {
             EnsureFolder("Assets/Prefabs");
@@ -36,22 +36,39 @@ namespace Aqua.EditorTools
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Debug.Log("S3-002 technical graybox prefabs built. These are not final art assets.");
+            Debug.Log("S3 prefabs rebuilt. Deck, wall, storage, purifier, campfire and workbench remain technical grayboxes.");
+        }
+
+        [MenuItem("Aqua Apocalypse/S3/Build Dedicated Art Prefabs")]
+        public static void BuildDedicatedArtPrefabs()
+        {
+            EnsureFolder("Assets/Prefabs");
+            EnsureFolder(PrefabFolder);
+            EnsureFolder("Assets/Art");
+            EnsureFolder(ArtFolder);
+
+            BuildModule(S3ModuleKind.Lighting);
+            BuildModule(S3ModuleKind.RepairPoint);
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+            Debug.Log("S3 lighting and repair prefabs rebuilt with dedicated art.");
         }
 
         private static void BuildModule(S3ModuleKind kind)
         {
             var title = KindName(kind);
-            var root = new GameObject("TECH_GRAYBOX_S3_" + title);
+            var hasDedicatedArt = HasDedicatedArt(kind);
+            var root = new GameObject((hasDedicatedArt ? "S3_ART_" : "TECH_GRAYBOX_S3_") + title);
             try
             {
                 var marker = root.AddComponent<S3ModuleMarker>();
                 var interaction = null as Transform;
                 if (kind != S3ModuleKind.DeckPanel && kind != S3ModuleKind.WallSegment)
                     interaction = CreateInteractionPoint(root.transform).transform;
-                marker.ConfigureGraybox(kind, interaction);
+                if (hasDedicatedArt) marker.ConfigureArt(kind, interaction);
+                else marker.ConfigureGraybox(kind, interaction);
 
-                var material = CreateMaterial("S3_TECH_GRAYBOX_" + title, ModuleColors[kind]);
+                var material = hasDedicatedArt ? null : CreateMaterial("S3_TECH_GRAYBOX_" + title, ModuleColors[kind]);
                 switch (kind)
                 {
                     case S3ModuleKind.DeckPanel: BuildDeck(root, material); break;
@@ -64,7 +81,10 @@ namespace Aqua.EditorTools
                     case S3ModuleKind.RepairPoint: BuildRepairPoint(root, material); break;
                 }
 
-                var path = PrefabFolder + "/S3_GRAYBOX_" + title + ".prefab";
+                if (hasDedicatedArt) AddArtVisual(root.transform, ArtSpriteKey(kind));
+
+                var path = PrefabPath(kind, title);
+                MigratePrefabPath(kind, title, path);
                 PrefabUtility.SaveAsPrefabAsset(root, path);
             }
             finally
@@ -125,6 +145,7 @@ namespace Aqua.EditorTools
         private static void BuildLighting(GameObject root, Material material)
         {
             AddCollider(root, new Vector3(0.34f, 1f, 0.34f), new Vector3(0f, 0.5f, 0f));
+            if (material == null) return;
             AddVisual(root.transform, "GrayboxLightBase", new Vector3(0f, 0.08f, 0f), new Vector3(0.3f, 0.16f, 0.3f), material);
             AddVisual(root.transform, "GrayboxLightMast", new Vector3(0f, 0.49f, 0f), new Vector3(0.1f, 0.68f, 0.1f), material);
             AddVisual(root.transform, "GrayboxLightHead", new Vector3(0f, 0.86f, 0f), new Vector3(0.28f, 0.16f, 0.28f), material);
@@ -133,6 +154,7 @@ namespace Aqua.EditorTools
         private static void BuildRepairPoint(GameObject root, Material material)
         {
             AddCollider(root, new Vector3(0.78f, 0.76f, 0.78f), new Vector3(0f, 0.38f, 0f));
+            if (material == null) return;
             AddVisual(root.transform, "GrayboxRepairToolbox", new Vector3(0f, 0.22f, 0f), new Vector3(0.68f, 0.4f, 0.56f), material);
             AddVisual(root.transform, "GrayboxRepairFrame", new Vector3(0f, 0.56f, 0f), new Vector3(0.52f, 0.08f, 0.42f), material);
             AddVisual(root.transform, "GrayboxRepairPost_A", new Vector3(-0.22f, 0.4f, 0f), new Vector3(0.07f, 0.72f, 0.07f), material);
@@ -151,6 +173,55 @@ namespace Aqua.EditorTools
             {
                 UnityEngine.Object.DestroyImmediate(root);
             }
+        }
+
+        private static void AddArtVisual(Transform parent, string spriteKey)
+        {
+            var sprite = EnsureSpriteImported(spriteKey);
+            var visual = new GameObject("ArtVisual");
+            visual.transform.SetParent(parent, false);
+            var renderer = visual.AddComponent<SpriteRenderer>();
+            renderer.sprite = sprite;
+            renderer.color = Color.white;
+            visual.AddComponent<Aqua.Presentation.AquaBillboardSprite>();
+            var bounds = sprite.bounds;
+            var height = 1f;
+            var scale = height / Mathf.Max(0.0001f, bounds.size.y);
+            visual.transform.localScale = new Vector3(scale, scale, scale);
+            visual.transform.localPosition = new Vector3(0f, -bounds.min.y * scale, 0f);
+        }
+
+        private static Sprite EnsureSpriteImported(string key)
+        {
+            var path = "Assets/Resources/AquaSprites/" + key + ".png";
+            AssetDatabase.ImportAsset(path,
+                ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            if (sprite == null) throw new InvalidOperationException("Could not import sprite: " + path);
+            return sprite;
+        }
+
+        private static bool HasDedicatedArt(S3ModuleKind kind) =>
+            kind == S3ModuleKind.Lighting || kind == S3ModuleKind.RepairPoint;
+
+        private static string ArtSpriteKey(S3ModuleKind kind) => kind switch
+        {
+            S3ModuleKind.Lighting => "lighting_lamp_world",
+            S3ModuleKind.RepairPoint => "repair_station",
+            _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null)
+        };
+
+        private static string PrefabPath(S3ModuleKind kind, string title) => HasDedicatedArt(kind)
+            ? PrefabFolder + "/S3_" + title + ".prefab"
+            : PrefabFolder + "/S3_GRAYBOX_" + title + ".prefab";
+
+        private static void MigratePrefabPath(S3ModuleKind kind, string title, string newPath)
+        {
+            if (!HasDedicatedArt(kind) || AssetDatabase.LoadAssetAtPath<GameObject>(newPath) != null) return;
+            var oldPath = PrefabFolder + "/S3_GRAYBOX_" + title + ".prefab";
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(oldPath) == null) return;
+            var error = AssetDatabase.MoveAsset(oldPath, newPath);
+            if (!string.IsNullOrEmpty(error)) throw new InvalidOperationException("Could not migrate S3 prefab: " + error);
         }
 
         private static GameObject CreateInteractionPoint(Transform parent)
@@ -222,4 +293,5 @@ namespace Aqua.EditorTools
             AssetDatabase.CreateFolder(parent, name);
         }
     }
+
 }

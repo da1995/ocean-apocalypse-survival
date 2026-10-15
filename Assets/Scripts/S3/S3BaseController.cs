@@ -804,7 +804,8 @@ namespace Aqua.S3
             var color = !record.IsComplete ? new Color(0.75f, 0.65f, 0.2f) : record.Health <= 0 ? new Color(0.4f, 0.15f, 0.15f) :
                 record.Powered ? new Color(0.6f, 0.55f, 0.4f) : new Color(0.3f, 0.3f, 0.3f);
             properties.SetColor("_BaseColor", color); properties.SetColor("_Color", color);
-            foreach (var renderer in record.View.GetComponentsInChildren<Renderer>()) renderer.SetPropertyBlock(properties);
+            foreach (var renderer in record.View.GetComponentsInChildren<Renderer>())
+                if (!(renderer is SpriteRenderer)) renderer.SetPropertyBlock(properties);
             if (record.Kind == S3ModuleKind.Campfire)
             {
                 if (S2ConfigRuntime.Current != null && !S2Campfire.All.Any(fire => fire != null && fire.isActiveAndEnabled))

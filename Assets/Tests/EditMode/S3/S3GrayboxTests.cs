@@ -77,16 +77,17 @@ namespace Aqua.Tests.S3
         }
 
         [Test]
-        public void AllTechnicalPrefabsExposeContractFootprintsCollidersAndFacilityInteractionPoints()
+        public void AllModulePrefabsExposeContractFootprintsCollidersAndFacilityInteractionPoints()
         {
             foreach (S3ModuleKind kind in System.Enum.GetValues(typeof(S3ModuleKind)))
             {
-                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/S3/S3_GRAYBOX_" + PrefabName(kind) + ".prefab");
-                Assert.That(prefab, Is.Not.Null, "Missing graybox prefab for " + kind);
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath(kind));
+                Assert.That(prefab, Is.Not.Null, "Missing module prefab for " + kind);
                 var marker = prefab.GetComponent<S3ModuleMarker>();
                 Assert.That(marker, Is.Not.Null);
                 Assert.That(marker.Kind, Is.EqualTo(kind));
-                Assert.That(marker.IsTechnicalGraybox, Is.True);
+                var hasDedicatedArt = kind == S3ModuleKind.Lighting || kind == S3ModuleKind.RepairPoint;
+                Assert.That(marker.IsTechnicalGraybox, Is.EqualTo(!hasDedicatedArt));
                 var collider = prefab.GetComponent<BoxCollider>();
                 Assert.That(collider, Is.Not.Null);
                 var footprint = marker.Specification.Footprint;
@@ -332,6 +333,14 @@ namespace Aqua.Tests.S3
                 case S3ModuleKind.RepairPoint: return "RepairPoint_1x1";
                 default: return kind.ToString();
             }
+        }
+
+        private static string PrefabPath(S3ModuleKind kind)
+        {
+            var prefix = kind == S3ModuleKind.Lighting || kind == S3ModuleKind.RepairPoint
+                ? "S3_"
+                : "S3_GRAYBOX_";
+            return "Assets/Prefabs/S3/" + prefix + PrefabName(kind) + ".prefab";
         }
     }
 }

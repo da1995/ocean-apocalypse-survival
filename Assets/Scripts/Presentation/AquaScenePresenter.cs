@@ -188,11 +188,19 @@ namespace Aqua.Presentation
 
         private void SkinFacilities()
         {
+            var manager = FindFirstObjectByType<S1GameManager>(FindObjectsInactive.Include);
             foreach (var facility in FindObjectsByType<S1Facility>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
-                if (!Mark(facility.gameObject)) continue;
-                facility.gameObject.AddComponent<AquaEntitySkin>()
-                    .Configure("facility_" + facility.FacilityId, 1.3f, 0f, false);
+                var key = AquaFacilitySpriteKeyMap.ForS1(facility.FacilityId,
+                    manager != null && manager.HasFacility(facility.FacilityId));
+                var skin = facility.GetComponent<AquaEntitySkin>();
+                if (skin == null)
+                {
+                    if (!Mark(facility.gameObject)) continue;
+                    skin = facility.gameObject.AddComponent<AquaEntitySkin>();
+                    skin.Configure(key, 1.3f, 0f, false);
+                }
+                else skin.SetSpriteKey(key);
             }
         }
 
@@ -381,6 +389,9 @@ namespace Aqua.Presentation
                 }
                 var placed = marker.GetComponentInParent<S3PlacedModule>();
                 var record = build != null && placed != null ? build.Construction?.FindById(placed.ModuleId) : null;
+                if (record != null && AquaFacilitySpriteKeyMap.TryForS3(record.Kind, record.IsComplete,
+                        record.Health, record.Powered, out var stateKey))
+                    key = stateKey;
                 if (marker.Kind == S3ModuleKind.WallSegment)
                 {
                     var buildState = record == null ? "complete" : record.Health < 100f ? "damaged" :
@@ -394,7 +405,27 @@ namespace Aqua.Presentation
                     }
                     else wallSkin?.SetSpriteKey(wallKey);
                 }
-                else if (marker.Kind != S3ModuleKind.DeckPanel) SkinObject(marker.gameObject, key, 1f, 0.02f);
+                else if (marker.Kind != S3ModuleKind.DeckPanel && marker.IsTechnicalGraybox)
+                {
+                    var skin = marker.GetComponent<AquaEntitySkin>();
+                    if (skin == null)
+                    {
+                        if (Mark(marker.gameObject))
+                        {
+                            skin = marker.gameObject.AddComponent<AquaEntitySkin>();
+                            skin.Configure(key, 1f, 0.02f, false);
+                        }
+                    }
+                    else skin.SetSpriteKey(key);
+                }
+                else if (record != null && (record.Kind == S3ModuleKind.Lighting || record.Kind == S3ModuleKind.RepairPoint))
+                {
+                    var tint = !record.IsComplete ? new Color(0.82f, 0.67f, 0.37f) :
+                        record.Health < 100f ? new Color(0.82f, 0.48f, 0.4f) :
+                        record.Powered ? Color.white : new Color(0.46f, 0.5f, 0.52f);
+                    foreach (var sprite in marker.GetComponentsInChildren<SpriteRenderer>(true))
+                        sprite.color = tint;
+                }
                 if (record != null)
                     AquaWorldLabel.Attach(marker.gameObject,
                         ModuleName(record.Kind) + (record.Kind == S3ModuleKind.Storage ?
@@ -575,6 +606,27 @@ namespace Aqua.Presentation
             foreach (var transform in FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
                 if (transform.name == objectName) return transform.gameObject;
             return null;
+        }
+    }
+
+    public static class AquaFacilitySpriteKeyMap
+    {
+        public static string ForS1(string facilityId, bool active) =>
+            string.IsNullOrWhiteSpace(facilityId) ? null :
+            "facility_" + facilityId + (active ? "_active" : "_inactive");
+
+        public static bool TryForS3(S3ModuleKind kind, bool complete, float health, bool powered, out string key)
+        {
+            var facilityId = S3RuntimeConfig.FacilityId(kind);
+            if (string.IsNullOrWhiteSpace(facilityId))
+            {
+                key = null;
+                return false;
+            }
+
+            var state = health < 100f ? "damaged" : !complete ? "idle" : powered ? "active" : "inactive";
+            key = "facility_" + facilityId + "_" + state;
+            return true;
         }
     }
 
