@@ -36,7 +36,7 @@ namespace Aqua.EditorTools
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Debug.Log("S3 prefabs rebuilt. Deck, wall, storage, purifier, campfire and workbench remain technical grayboxes.");
+            Debug.Log("S3 prefabs rebuilt with dedicated presentation sprites and gameplay colliders.");
         }
 
         [MenuItem("Aqua Apocalypse/S3/Build Dedicated Art Prefabs")]
@@ -47,11 +47,11 @@ namespace Aqua.EditorTools
             EnsureFolder("Assets/Art");
             EnsureFolder(ArtFolder);
 
-            BuildModule(S3ModuleKind.Lighting);
-            BuildModule(S3ModuleKind.RepairPoint);
+            foreach (S3ModuleKind kind in Enum.GetValues(typeof(S3ModuleKind)))
+                BuildModule(kind);
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Debug.Log("S3 lighting and repair prefabs rebuilt with dedicated art.");
+            Debug.Log("S3 module prefabs rebuilt with dedicated art.");
         }
 
         private static void BuildModule(S3ModuleKind kind)
@@ -81,7 +81,7 @@ namespace Aqua.EditorTools
                     case S3ModuleKind.RepairPoint: BuildRepairPoint(root, material); break;
                 }
 
-                if (hasDedicatedArt) AddArtVisual(root.transform, ArtSpriteKey(kind));
+                if (hasDedicatedArt) AddArtVisual(root.transform, kind, ArtSpriteKey(kind));
 
                 var path = PrefabPath(kind, title);
                 MigratePrefabPath(kind, title, path);
@@ -175,7 +175,7 @@ namespace Aqua.EditorTools
             }
         }
 
-        private static void AddArtVisual(Transform parent, string spriteKey)
+        private static void AddArtVisual(Transform parent, S3ModuleKind kind, string spriteKey)
         {
             var sprite = EnsureSpriteImported(spriteKey);
             var visual = new GameObject("ArtVisual");
@@ -185,7 +185,7 @@ namespace Aqua.EditorTools
             renderer.color = Color.white;
             visual.AddComponent<Aqua.Presentation.AquaBillboardSprite>();
             var bounds = sprite.bounds;
-            var height = 1f;
+            var height = kind == S3ModuleKind.DeckPanel ? 2f : 1f;
             var scale = height / Mathf.Max(0.0001f, bounds.size.y);
             visual.transform.localScale = new Vector3(scale, scale, scale);
             visual.transform.localPosition = new Vector3(0f, -bounds.min.y * scale, 0f);
@@ -201,23 +201,27 @@ namespace Aqua.EditorTools
             return sprite;
         }
 
-        private static bool HasDedicatedArt(S3ModuleKind kind) =>
-            kind == S3ModuleKind.Lighting || kind == S3ModuleKind.RepairPoint;
+        private static bool HasDedicatedArt(S3ModuleKind kind) => true;
 
         private static string ArtSpriteKey(S3ModuleKind kind) => kind switch
         {
+            S3ModuleKind.DeckPanel => "build_deck_complete",
+            S3ModuleKind.WallSegment => "build_wall_complete",
+            S3ModuleKind.Storage => "facility_storage_basic_idle",
+            S3ModuleKind.Purifier => "facility_purifier_basic_idle",
+            S3ModuleKind.Campfire => "campfire_cooking_idle",
+            S3ModuleKind.Workbench => "facility_workbench_basic_idle",
             S3ModuleKind.Lighting => "lighting_lamp_world",
             S3ModuleKind.RepairPoint => "repair_station",
             _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null)
         };
 
-        private static string PrefabPath(S3ModuleKind kind, string title) => HasDedicatedArt(kind)
-            ? PrefabFolder + "/S3_" + title + ".prefab"
-            : PrefabFolder + "/S3_GRAYBOX_" + title + ".prefab";
+        private static string PrefabPath(S3ModuleKind kind, string title) =>
+            PrefabFolder + "/S3_" + title + ".prefab";
 
         private static void MigratePrefabPath(S3ModuleKind kind, string title, string newPath)
         {
-            if (!HasDedicatedArt(kind) || AssetDatabase.LoadAssetAtPath<GameObject>(newPath) != null) return;
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(newPath) != null) return;
             var oldPath = PrefabFolder + "/S3_GRAYBOX_" + title + ".prefab";
             if (AssetDatabase.LoadAssetAtPath<GameObject>(oldPath) == null) return;
             var error = AssetDatabase.MoveAsset(oldPath, newPath);
@@ -241,6 +245,7 @@ namespace Aqua.EditorTools
 
         private static void AddVisual(Transform parent, string name, Vector3 localPosition, Vector3 localScale, Material material)
         {
+            if (material == null) return;
             var visual = GameObject.CreatePrimitive(PrimitiveType.Cube);
             visual.name = name;
             visual.transform.SetParent(parent, false);

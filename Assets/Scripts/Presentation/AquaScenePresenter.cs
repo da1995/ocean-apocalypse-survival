@@ -362,18 +362,43 @@ namespace Aqua.Presentation
             var build = FindFirstObjectByType<S3BuildController>(FindObjectsInactive.Include);
             foreach (var marker in FindObjectsByType<S3ModuleMarker>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
+                var placed = marker.GetComponentInParent<S3PlacedModule>();
+                var record = build != null && placed != null ? build.Construction?.FindById(placed.ModuleId) : null;
                 var key = marker.Kind switch
                 {
-                    S3ModuleKind.DeckPanel => "deck",
-                    S3ModuleKind.Storage => "facility_storage_basic",
-                    S3ModuleKind.Purifier => "facility_purifier_basic",
-                    S3ModuleKind.Campfire => "campfire",
-                    S3ModuleKind.Workbench => "facility_workbench_basic",
-                    S3ModuleKind.Lighting => "interaction",
-                    S3ModuleKind.RepairPoint => "facility_workbench_basic",
+                    S3ModuleKind.DeckPanel => "build_deck_complete",
+                    S3ModuleKind.WallSegment => "build_wall_complete",
+                    S3ModuleKind.Storage => "facility_storage_basic_idle",
+                    S3ModuleKind.Purifier => "facility_purifier_basic_idle",
+                    S3ModuleKind.Campfire => "campfire_cooking_idle",
+                    S3ModuleKind.Workbench => "facility_workbench_basic_idle",
+                    S3ModuleKind.Lighting => "lighting_lamp_world",
+                    S3ModuleKind.RepairPoint => "repair_station",
                     _ => "blocker"
                 };
-                if (marker.Kind == S3ModuleKind.DeckPanel)
+                if (record != null && marker.Kind == S3ModuleKind.DeckPanel)
+                {
+                    var buildState = record.Health < 100f ? "damaged" :
+                        record.IsComplete ? "complete" : "construction";
+                    key = "build_deck_" + buildState;
+                }
+                else if (record != null && marker.Kind == S3ModuleKind.WallSegment)
+                {
+                    var buildState = record.Health < 100f ? "damaged" :
+                        record.IsComplete ? "complete" : "construction";
+                    key = "build_wall_" + buildState;
+                }
+                else if (record != null && marker.Kind == S3ModuleKind.Campfire)
+                {
+                    key = record.IsComplete && record.Powered ? "campfire_cooking_active" : "campfire_cooking_idle";
+                }
+                if (record != null && AquaFacilitySpriteKeyMap.TryForS3(record.Kind, record.IsComplete,
+                        record.Health, record.Powered, out var stateKey))
+                    key = stateKey;
+                var dedicatedSpriteApplied = !marker.IsTechnicalGraybox &&
+                    ApplyDedicatedModuleSprite(marker, key, marker.Kind == S3ModuleKind.DeckPanel ? 2f : 1f,
+                        marker.Kind == S3ModuleKind.DeckPanel ? 0f : 0.02f);
+                if (!dedicatedSpriteApplied && marker.Kind == S3ModuleKind.DeckPanel)
                 {
                     // A deck is a solid surface. Preserve its mesh and depth buffer instead of
                     // replacing it with a transparent flat sprite that lets rocks/water show through.
@@ -387,12 +412,7 @@ namespace Aqua.Presentation
                         if (Mark(mesh.gameObject)) mesh.gameObject.AddComponent<AquaGroundSkin>().Configure("wood", 1f, Color.white);
                     }
                 }
-                var placed = marker.GetComponentInParent<S3PlacedModule>();
-                var record = build != null && placed != null ? build.Construction?.FindById(placed.ModuleId) : null;
-                if (record != null && AquaFacilitySpriteKeyMap.TryForS3(record.Kind, record.IsComplete,
-                        record.Health, record.Powered, out var stateKey))
-                    key = stateKey;
-                if (marker.Kind == S3ModuleKind.WallSegment)
+                if (!dedicatedSpriteApplied && marker.Kind == S3ModuleKind.WallSegment)
                 {
                     var buildState = record == null ? "complete" : record.Health < 100f ? "damaged" :
                         record.IsComplete ? "complete" : "construction";
@@ -405,7 +425,7 @@ namespace Aqua.Presentation
                     }
                     else wallSkin?.SetSpriteKey(wallKey);
                 }
-                else if (marker.Kind != S3ModuleKind.DeckPanel && marker.IsTechnicalGraybox)
+                else if (!dedicatedSpriteApplied && marker.IsTechnicalGraybox)
                 {
                     var skin = marker.GetComponent<AquaEntitySkin>();
                     if (skin == null)
@@ -442,6 +462,22 @@ namespace Aqua.Presentation
                 foreach (var sprite in marker.GetComponentsInChildren<SpriteRenderer>(true))
                     sprite.color = preview.IsLegal ? new Color(0.2f, 1f, 0.4f, 0.72f) : new Color(1f, 0.25f, 0.2f, 0.72f);
             }
+        }
+
+        private static bool ApplyDedicatedModuleSprite(S3ModuleMarker marker, string key,
+            float worldHeight, float footOffset)
+        {
+            var renderer = marker.GetComponentsInChildren<SpriteRenderer>(true)
+                .FirstOrDefault(candidate => candidate.GetComponent<AquaBillboardSprite>() != null);
+            if (renderer == null) return false;
+
+            renderer.sprite = AquaSpriteFactory.Get(key);
+            var bounds = renderer.sprite.bounds;
+            var scale = worldHeight / Mathf.Max(0.0001f, bounds.size.y);
+            renderer.transform.localScale = new Vector3(scale, scale, scale);
+            renderer.transform.localPosition = new Vector3(0f, -bounds.min.y * scale + footOffset, 0f);
+            renderer.color = Color.white;
+            return true;
         }
 
         private static string ModuleName(S3ModuleKind kind) => kind switch

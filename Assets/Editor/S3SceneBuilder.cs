@@ -127,10 +127,7 @@ namespace Aqua.EditorTools
 
         private static string PrefabPath(S3ModuleKind kind)
         {
-            var prefix = kind == S3ModuleKind.Lighting || kind == S3ModuleKind.RepairPoint
-                ? "S3_"
-                : "S3_GRAYBOX_";
-            return PrefabFolder + prefix + PrefabName(kind) + ".prefab";
+            return PrefabFolder + "S3_" + PrefabName(kind) + ".prefab";
         }
     }
 }

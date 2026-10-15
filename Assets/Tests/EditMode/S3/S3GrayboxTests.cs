@@ -86,8 +86,15 @@ namespace Aqua.Tests.S3
                 var marker = prefab.GetComponent<S3ModuleMarker>();
                 Assert.That(marker, Is.Not.Null);
                 Assert.That(marker.Kind, Is.EqualTo(kind));
-                var hasDedicatedArt = kind == S3ModuleKind.Lighting || kind == S3ModuleKind.RepairPoint;
-                Assert.That(marker.IsTechnicalGraybox, Is.EqualTo(!hasDedicatedArt));
+                Assert.That(marker.IsTechnicalGraybox, Is.False,
+                    "Playable S3 module prefabs must carry dedicated art: " + kind);
+                var expectedSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/AquaSprites/" + ArtSpriteKey(kind) + ".png");
+                Assert.That(prefab.GetComponentsInChildren<SpriteRenderer>(true)
+                    .Any(renderer => renderer.sprite == expectedSprite), Is.True,
+                    "Missing dedicated art on S3 prefab " + kind);
+                Assert.That(prefab.GetComponentsInChildren<MeshRenderer>(true)
+                    .SelectMany(renderer => renderer.sharedMaterials)
+                    .Any(material => material != null && material.name.IndexOf("GRAYBOX", System.StringComparison.OrdinalIgnoreCase) >= 0), Is.False);
                 var collider = prefab.GetComponent<BoxCollider>();
                 Assert.That(collider, Is.Not.Null);
                 var footprint = marker.Specification.Footprint;
@@ -101,7 +108,7 @@ namespace Aqua.Tests.S3
         [Test]
         public void PreviewSnapsToGridAndDisablesClonedCollision()
         {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/S3/S3_GRAYBOX_Storage_1x1.prefab");
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/S3/S3_Storage_1x1.prefab");
             var source = prefab.GetComponent<S3ModuleMarker>();
             var raft = new GameObject("TestRaftRoot").transform;
             var previewObject = new GameObject("TestPreview");
@@ -337,10 +344,20 @@ namespace Aqua.Tests.S3
 
         private static string PrefabPath(S3ModuleKind kind)
         {
-            var prefix = kind == S3ModuleKind.Lighting || kind == S3ModuleKind.RepairPoint
-                ? "S3_"
-                : "S3_GRAYBOX_";
-            return "Assets/Prefabs/S3/" + prefix + PrefabName(kind) + ".prefab";
+            return "Assets/Prefabs/S3/S3_" + PrefabName(kind) + ".prefab";
         }
+
+        private static string ArtSpriteKey(S3ModuleKind kind) => kind switch
+        {
+            S3ModuleKind.DeckPanel => "build_deck_complete",
+            S3ModuleKind.WallSegment => "build_wall_complete",
+            S3ModuleKind.Storage => "facility_storage_basic_idle",
+            S3ModuleKind.Purifier => "facility_purifier_basic_idle",
+            S3ModuleKind.Campfire => "campfire_cooking_idle",
+            S3ModuleKind.Workbench => "facility_workbench_basic_idle",
+            S3ModuleKind.Lighting => "lighting_lamp_world",
+            S3ModuleKind.RepairPoint => "repair_station",
+            _ => throw new System.ArgumentOutOfRangeException(nameof(kind), kind, null)
+        };
     }
 }

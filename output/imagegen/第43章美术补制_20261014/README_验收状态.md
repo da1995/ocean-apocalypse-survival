@@ -48,3 +48,11 @@
 - 本轮Unity 6000.0.84f1验证：表现资源/导入 EditMode `26/26` 通过，S4 EditMode 回归 `107/107` 通过；报告为 `unity_s4_art_integration_20261016.xml`、`unity_s4_regression_20261016.xml`。
 - 这些图是可玩范围的表现候选，渲染细节仍偏写实高光，尚未完成与锁定母版的风格签收、默认镜头尺寸/排序检查或Unity实机截图审查。资源键和导入设置测试通过也不代表正式美术验收。
 - 当前第43章仍未通过：玩家攻击、打捞、受击动作及其特效尚未接入玩法事件；地形PNG未替换程序地面纹理，接缝和路线语义未验收；缺同镜头白天/夜晚/暴雨实机证据、动画帧序与脚点审核及窗口图标预览。区域的作者布局保持确定性，不随机打乱Tile。
+
+## 2026-10-16 S3模块Prefab美术收口
+
+- 已将 `S3_GRAYBOX_DeckPanel_2x2`、`S3_GRAYBOX_WallSegment_1m`、`S3_GRAYBOX_Storage_1x1`、`S3_GRAYBOX_Purifier_1x1`、`S3_GRAYBOX_Campfire_1x1`、`S3_GRAYBOX_Workbench_1x1` 迁移为 `S3_*.prefab`。Prefab 自身携带 `build_*`、`facility_*` 或 `campfire_*` Sprite、Billboard、碰撞体和交互点；`S3_GRAYBOX_PlacementPreview` 保留为纯技术预览工具。
+- `S3GrayboxPrefabBuilder` 现在对八类可玩模块统一生成正式 Sprite Prefab，`S3SceneBuilder` 使用新的 Prefab 键；`AquaScenePresenter` 按施工/损坏/供电状态更新同一个 Prefab SpriteRenderer，避免程序皮肤叠加和未挂载记录时回退到占位键。
+- 新增的 S3 Prefab 断言检查每类模块：`IsTechnicalGraybox=false`、存在预期资源 Sprite、无 `GRAYBOX` Mesh 材质、碰撞体和设施交互点仍符合合同。本轮 Unity EditMode `S3GrayboxTests + AquaS3ArtIntegrationTests` 为 `48/48` 通过，报告 `unity_s3_prefab_art_tests_final_20261016.xml`。
+- Prefab 路径和场景引用重建后，S4 EditMode 全量回归 `107/107` 通过，报告 `unity_s4_regression_final_20261016.xml`。
+- 这只是技术接入和可玩范围表现收口；`build_*`、设施状态图和营火图仍需默认镜头下的尺寸、排序、昼夜与暴雨实机画面审查，不能据此把第43章标记为通过。
