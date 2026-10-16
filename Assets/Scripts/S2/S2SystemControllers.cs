@@ -188,6 +188,7 @@ namespace Aqua.S2
 
             FireCooldown = cfg.fireInterval;
             MagRemaining--;
+            manager.TriggerPresentationAction(S1PresentationAction.Firearm);
             shotFired?.Invoke();
             var feedback = "射击 · ";
             if (TryGetShotRay(out var ray))
@@ -201,14 +202,18 @@ namespace Aqua.S2
                     if (shark != null && !shark.IsDead)
                     {
                         shark.ApplyDamage(cfg.pistolDamage);
+                        manager.TriggerPresentationEffect(S1PresentationEffect.HitFlash, hit.point, ray.direction);
                         feedback = shark.IsDead ? "击杀 · " : "命中 · 剩余 HP " + shark.Health.ToString("0") + " · ";
                     }
                     else if (ambusher != null && !ambusher.IsDead)
                     {
                         ambusher.ApplyDamage(cfg.pistolDamage);
+                        manager.TriggerPresentationEffect(S1PresentationEffect.HitFlash, hit.point, ray.direction);
                         feedback = ambusher.IsDead ? "击杀 · " : "命中 · 剩余 HP " + ambusher.Health.ToString("0") + " · ";
                     }
                 }
+                manager.TriggerPresentationEffect(S1PresentationEffect.FirearmMuzzle,
+                    ray.origin + ray.direction * 0.35f, ray.direction);
                 ShotTraced?.Invoke(ray.origin, end);
             }
             manager.SetCombatStatus(feedback + "弹匣 " + MagRemaining + "/" + cfg.magSize);
@@ -323,8 +328,11 @@ namespace Aqua.S2
                 manager.SetCombatStatus("近战被遮挡");
                 return true;
             }
+            manager.TriggerPresentationAction(S1PresentationAction.Attack);
             if (sharkTarget != null) sharkTarget.ApplyDamage(S1ConfigRuntime.Current.weaponDamage);
             else ambusher.ApplyDamage(S1ConfigRuntime.Current.weaponDamage);
+            manager.TriggerPresentationEffect(S1PresentationEffect.ToolSwing,
+                target.position, delta.normalized);
             return true;
         }
 

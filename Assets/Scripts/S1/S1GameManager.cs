@@ -73,7 +73,12 @@ namespace Aqua.S1
                 windup -= Time.deltaTime;
                 if (windup <= 0f)
                 {
-                    if (distance <= definition.attackRange) manager.ApplyEnemyDamage(definition.attackDamage);
+                    if (distance <= definition.attackRange)
+                    {
+                        manager.ApplyEnemyDamage(definition.attackDamage);
+                        manager.TriggerPresentationEffect(S1PresentationEffect.SharkBiteSplash,
+                            transform.position, manager.Player.Position - transform.position);
+                    }
                     attacking = false;
                 }
             }
@@ -84,6 +89,9 @@ namespace Aqua.S1
             if (dead || amount <= 0f) return;
             health = Mathf.Max(0f, health - amount);
             hitFlashRemaining = 0.12f;
+            if (manager != null)
+                manager.TriggerPresentationEffect(S1PresentationEffect.HitFlash, transform.position,
+                    manager.Player != null ? manager.Player.Position - transform.position : Vector3.forward);
             if (health <= 0f)
             {
                 dead = true;
@@ -145,6 +153,8 @@ namespace Aqua.S1
         private static IS1SaveParticipant[] SaveParticipants() => additionalSaveParticipants
             .Concat(SaveParticipant == null ? Array.Empty<IS1SaveParticipant>() : new[] { SaveParticipant }).Distinct().ToArray();
         public static Action<List<S1InventoryEntry>> DeathExtender;
+        public event Action<S1PresentationAction> PresentationActionTriggered;
+        public event Action<S1PresentationEffectEvent> PresentationEffectTriggered;
         /// <summary>Raised inside Die() with the death position, before the raft respawn.</summary>
         public static Action<Vector3> PlayerDied;
         public static void RegisterPanelCloser(Func<bool> closer)
@@ -449,6 +459,7 @@ namespace Aqua.S1
             var ok = SalvageService.TryStartSalvage(pointedTarget, player.Position, facing, out var error);
             if (ok)
             {
+                TriggerPresentationAction(S1PresentationAction.Salvage);
                 var target = S1SalvageRuntime.Targets.FirstOrDefault(candidate => candidate.TargetId == pointedTarget);
                 if (target != null) hookTargetPosition = target.transform.position;
                 hookReturning = false;
@@ -462,7 +473,13 @@ namespace Aqua.S1
             if (target != null) hookTargetPosition = target.transform.position;
             hookReturning = true;
             hookVisualRemaining = .32f;
-            if (result.Succeeded) { salvageCount++; status = "打捞完成 · " + string.Join(" ", result.Granted.Select(x => x.itemId + "×" + x.quantity)); }
+            if (result.Succeeded)
+            {
+                salvageCount++;
+                status = "打捞完成 · " + string.Join(" ", result.Granted.Select(x => x.itemId + "×" + x.quantity));
+                TriggerPresentationEffect(S1PresentationEffect.SalvageRepair,
+                    target != null ? target.transform.position : player.Position, player.Facing);
+            }
             else status = result.Code;
         }
         public bool TryGrantSalvage(IEnumerable<S1Amount> amounts)
@@ -692,6 +709,8 @@ namespace Aqua.S1
         {
             if (FirstInjuryTime < 0) FirstInjuryTime = GameSeconds;
             status = "受到伤害 · " + source;
+            TriggerPresentationAction(S1PresentationAction.Hurt);
+            TriggerPresentationEffect(S1PresentationEffect.HitFlash, player != null ? player.Position : transform.position, player != null ? player.Facing : Vector3.forward);
             if (Vitals.hp <= 0 && !dead) Die();
         }
         public void OnEnemyDefeated(S1Enemy defeated)
@@ -708,9 +727,13 @@ namespace Aqua.S1
             status = "敌人已击败 · 废料可在工作台回收为金属";
         }
         public void SetCombatStatus(string value) { status = value; }
+        public void TriggerPresentationAction(S1PresentationAction action) => PresentationActionTriggered?.Invoke(action);
+        public void TriggerPresentationEffect(S1PresentationEffect effect, Vector3 position, Vector3 direction) =>
+            PresentationEffectTriggered?.Invoke(new S1PresentationEffectEvent(effect, position, direction));
         private void Die()
         {
             dead = true; deathCount++; if (FirstDeathTime < 0) FirstDeathTime = GameSeconds;
+            TriggerPresentationAction(S1PresentationAction.Defeated);
             salvage.Cancel(); recoveryPosition = player.Position;
             PlayerDied?.Invoke(player.Position);
             foreach (var entry in inventory.ToEntries())

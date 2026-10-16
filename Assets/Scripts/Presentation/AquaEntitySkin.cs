@@ -19,6 +19,8 @@ namespace Aqua.Presentation
         private Color highlightColor = AquaArt.Interact;
         private float lastHealth = float.NaN;
         private float flashRemaining;
+        private float transientRemaining;
+        private float configuredWorldHeight;
         private string currentSpriteKey;
         private Coroutine chestSequence;
         private Aqua.S4.S4RegionExpeditionController chestRegion;
@@ -41,6 +43,8 @@ namespace Aqua.Presentation
         public void ConfigureSprite(string spriteKey, float worldHeight, float footOffset, bool flat)
         {
             if (sprite != null) return;
+
+            configuredWorldHeight = worldHeight;
 
             HideMeshes();
 
@@ -72,11 +76,20 @@ namespace Aqua.Presentation
 
         public void SetSpriteKey(string spriteKey)
         {
-            if (sprite != null && !IsPlayingSequence && spriteKey != currentSpriteKey)
+            if (sprite != null && !IsPlayingSequence && transientRemaining <= 0f && spriteKey != currentSpriteKey)
             {
                 currentSpriteKey = spriteKey;
                 sprite.sprite = AquaSpriteFactory.Get(spriteKey);
             }
+        }
+
+        public void PlayTransient(string spriteKey, float seconds)
+        {
+            if (sprite == null || string.IsNullOrWhiteSpace(spriteKey)) return;
+            currentSpriteKey = spriteKey;
+            sprite.sprite = AquaSpriteFactory.Get(spriteKey);
+            transientRemaining = Mathf.Max(transientRemaining, Mathf.Max(0f, seconds));
+            ScaleTo(sprite.transform.parent, configuredWorldHeight);
         }
 
         public void ConfigureChestAnimation(Aqua.S4.S4RegionExpeditionController region, string id, string tier)
@@ -130,6 +143,8 @@ namespace Aqua.Presentation
         private void LateUpdate()
         {
             if (sprite == null) return;
+
+            transientRemaining = Mathf.Max(0f, transientRemaining - Time.deltaTime);
 
             // Gameplay hides consumed/respawning objects through their original renderer.
             // The presentation must follow that state even though those meshes are suppressed.

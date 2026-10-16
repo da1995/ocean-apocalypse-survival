@@ -130,5 +130,50 @@ namespace Aqua.Tests.Presentation
             Assert.That(settings.spritePivot, Is.EqualTo(expectedPivot));
             Assert.That(settings.spriteGenerateFallbackPhysicsShape, Is.False);
         }
+
+        [TestCase("player_idle")]
+        [TestCase("player_walk_a")]
+        [TestCase("player_walk_b")]
+        [TestCase("player_salvage")]
+        [TestCase("player_attack_windup")]
+        [TestCase("player_attack_swing")]
+        [TestCase("player_hurt")]
+        [TestCase("player_defeated")]
+        public void PlayerActionSpriteUsesStableFootPivotAndImportContract(string spriteKey)
+        {
+            AssertSpriteImportContract(spriteKey, new Vector2(0.5f, 0.08f));
+        }
+
+        [TestCase("fx_firearm_muzzle")]
+        [TestCase("fx_hit_flash")]
+        [TestCase("fx_salvage_repair")]
+        [TestCase("fx_shark_bite_splash")]
+        [TestCase("fx_tool_swing")]
+        public void InteractionEffectFramesUseStableCenterPivotAndImportContract(string prefix)
+        {
+            for (var frame = 1; frame <= 4; frame++)
+                AssertSpriteImportContract(prefix + "_" + frame.ToString("00"), new Vector2(0.5f, 0.5f));
+        }
+
+        private static void AssertSpriteImportContract(string spriteKey, Vector2 expectedPivot)
+        {
+            var path = "Assets/Resources/AquaSprites/" + spriteKey + ".png";
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            Assert.That(importer, Is.Not.Null, "Missing texture importer for " + spriteKey);
+            Assert.That(importer.textureType, Is.EqualTo(TextureImporterType.Sprite));
+            Assert.That(importer.spriteImportMode, Is.EqualTo(SpriteImportMode.Single));
+            Assert.That(importer.spritePixelsPerUnit, Is.EqualTo(AquaSpriteFactory.PixelsPerUnit));
+            Assert.That(importer.alphaIsTransparency, Is.True);
+            Assert.That(importer.mipmapEnabled, Is.False);
+            Assert.That(importer.filterMode, Is.EqualTo(FilterMode.Bilinear));
+            Assert.That(importer.wrapMode, Is.EqualTo(TextureWrapMode.Clamp));
+
+            var settings = new TextureImporterSettings();
+            importer.ReadTextureSettings(settings);
+            Assert.That(settings.spriteMeshType, Is.EqualTo(SpriteMeshType.FullRect));
+            Assert.That(settings.spriteAlignment, Is.EqualTo((int)SpriteAlignment.Custom));
+            Assert.That(settings.spritePivot, Is.EqualTo(expectedPivot));
+            Assert.That(settings.spriteGenerateFallbackPhysicsShape, Is.False);
+        }
     }
 }

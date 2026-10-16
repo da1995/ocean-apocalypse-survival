@@ -120,6 +120,10 @@ namespace Aqua.Presentation
                 skin = player.gameObject.AddComponent<AquaEntitySkin>();
                 skin.Configure("player_idle", 1.7f, 0f, false);
             }
+            var manager = FindFirstObjectByType<S1GameManager>(FindObjectsInactive.Include);
+            var presentation = player.GetComponent<AquaPlayerPresentation>();
+            if (presentation == null) presentation = player.gameObject.AddComponent<AquaPlayerPresentation>();
+            presentation.Configure(manager, skin);
             var moving = player.GetComponent<CharacterController>()?.velocity.sqrMagnitude > 0.04f;
             var key = moving
                 ? (Mathf.FloorToInt(Time.time / 0.22f) % 2 == 0 ? "player_walk_a" : "player_walk_b")

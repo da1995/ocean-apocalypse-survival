@@ -56,3 +56,14 @@
 - 新增的 S3 Prefab 断言检查每类模块：`IsTechnicalGraybox=false`、存在预期资源 Sprite、无 `GRAYBOX` Mesh 材质、碰撞体和设施交互点仍符合合同。本轮 Unity EditMode `S3GrayboxTests + AquaS3ArtIntegrationTests` 为 `48/48` 通过，报告 `unity_s3_prefab_art_tests_final_20261016.xml`。
 - Prefab 路径和场景引用重建后，S4 EditMode 全量回归 `107/107` 通过，报告 `unity_s4_regression_final_20261016.xml`。
 - 这只是技术接入和可玩范围表现收口；`build_*`、设施状态图和营火图仍需默认镜头下的尺寸、排序、昼夜与暴雨实机画面审查，不能据此把第43章标记为通过。
+
+## 2026-10-16 地面纹理与动作导入续接
+
+- 按用户恢复的本地图像服务生成木筏地面纹理源图：`28_ground_raft_deck_api.png`，提示词保留在 `28_ground_raft_deck_api_prompt.md`。调用使用 `/v1`、`gpt-image-2`；密钥未写入仓库。
+- 源图左右边缘 RGB 平均差为约 `36.99`，直接接入会产生木板断缝。使用固定 48px 的左右边缘混合生成 `28_ground_raft_deck_api_seamless_lr.png`，最终候选左右边缘平均差为 `0.00`、上下约 `9.01`；未打乱木板方向，也未改变作者确定的模块布局。
+- 派生候选已复制到 `Assets/Resources/AquaSprites/Ground/raft_deck_api.png`，Unity 自动生成 `.meta`，并由 `AquaSpriteFactory.GroundTexture("wood")` 读取。`GroundTexture("sea")` 同时读取现有 `Ground/deep_ocean.png`；资源缺失时仍保留程序纹理回退。
+- 新增 `AquaGroundTextureTests`，断言海面/木板使用实际 PNG、纹理导入为双线性/Repeat/启用 mipmap；扩展 `AquaS3ArtIntegrationTests`，断言玩家 8 张动作帧和 5 组共 20 张特效帧的 PPU、透明、轴点、图集模式和边界稳定。
+- Unity 6000.0.84f1 定向表现回归：`Aqua.Tests.Presentation` `56/56` 通过，报告 `unity_presentation_ground_editmode_20261016.xml`。这是导入、资源键和事件表现验证，不等于默认镜头下的美术风格签收。
+- 同一版本全量 EditMode `529/529` 通过，报告 `unity_full_editmode_20261016.xml`；S2 战斗冒烟与沉船/木筏维修 PlayMode `2/2` 通过，报告 `unity_ground_playmode_20261016.xml`。这些结果验证代码和玩法回归，仍不替代有图形设备的实机截图审查。
+- 当前收口范围：S0/S1 平面海水与木筏甲板已从程序纹理切换到可追溯 PNG；六套区域 3×3 地形板仍保持未接入，原因是其路线语义、跨块接缝和可走区尚未通过第 43 章验收。区域布局继续使用作者确定性，不随机打乱 Tile。
+- 第 43 章仍未通过：缺同镜头白天/夜晚/暴雨实机截图、实际窗口图标预览、默认镜头的动作帧脚点/排序目视复核及 S3/S4 全量正式美术风格签收。API 生成图与工程接入候选均不作为概念图之外的实机证据。

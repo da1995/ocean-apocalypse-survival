@@ -687,6 +687,9 @@ namespace Aqua.S3
                     resumeSteeringAfterRepair = false;
                     SetSteering(true);
                 }
+                manager.TriggerPresentationEffect(S1PresentationEffect.RepairSparks,
+                    record != null && record.View != null ? record.View.transform.position : raftRoot.position,
+                    player != null ? player.Facing : Vector3.forward);
             }
             SetStatus(job.type == "Craft" ? "生产完成 · " + AquaPlayerText.Localize(job.recipeId) : job.type == "Repair" ?
                 "维修完成" + (recoveredDistance > 0 ? " · 已脱离障碍 " + recoveredDistance.ToString("0.00") + " 米" : "") : "模块施工完成");
@@ -740,6 +743,7 @@ namespace Aqua.S3
             {
                 resumeSteeringAfterRepair = wasSteering;
                 ClearModuleSelection();
+                manager.TriggerPresentationAction(S1PresentationAction.Repair);
             }
             else if (wasSteering)
             {

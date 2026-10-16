@@ -26,9 +26,22 @@ namespace Aqua.Presentation
         public static Texture2D GroundTexture(string key)
         {
             if (TextureCache.TryGetValue(key, out var cached)) return cached;
-            // Candidate ground art stays out of runtime until it passes Chapter 43
-            // seam and in-game lighting review. Keep the existing procedural surface.
-            var tex = key == "wood" ? PaintWood() : PaintSea();
+            // Ground candidates are authored as flat, repeatable textures. Keep the
+            // procedural paint only as a deterministic fallback for missing content.
+            var resourceKey = key switch
+            {
+                "sea" => "deep_ocean",
+                "wood" => "raft_deck_api",
+                "shallows" => "shallows",
+                "mangrove" => "mangrove",
+                "current" => "current",
+                "skyline" => "skyline",
+                _ => null
+            };
+            var tex = !string.IsNullOrEmpty(resourceKey)
+                ? Resources.Load<Texture2D>("AquaSprites/Ground/" + resourceKey)
+                : null;
+            if (tex == null) tex = key == "wood" ? PaintWood() : PaintSea();
             TextureCache[key] = tex;
             return tex;
         }

@@ -101,6 +101,8 @@ namespace Aqua.S2
                     if (FlatDistance(closest, playerPosition) <= cfg.contactRange && CanReachPlayer(closest, playerPosition))
                     {
                         manager.ApplyEnemyDamage(cfg.damage);
+                        manager.TriggerPresentationEffect(S1PresentationEffect.SharkBiteSplash,
+                            transform.position, playerPosition - transform.position);
                         BeginChase();
                     }
                     else if (timer <= 0f)
@@ -130,7 +132,11 @@ namespace Aqua.S2
                     if (timer <= 0f)
                     {
                         if (distance <= cfg.contactRange && CanReachPlayer(transform.position, playerPosition))
+                        {
                             manager.ApplyEnemyDamage(cfg.damage);
+                            manager.TriggerPresentationEffect(S1PresentationEffect.SharkBiteSplash,
+                                transform.position, playerPosition - transform.position);
+                        }
                         contactCooldown = cfg.windupSeconds;
                         state = State.Chase;
                     }
